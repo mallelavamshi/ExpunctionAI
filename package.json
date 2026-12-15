@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "read": "pnpm --filter @expunction/reader read",
+    "judge": "pnpm --filter @expunction/judge judge",
+    "web": "pnpm --filter @expunction/web dev",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "fixtures": "python fixtures/make_fixtures.py"

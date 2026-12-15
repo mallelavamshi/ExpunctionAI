@@ -6,6 +6,7 @@ export const DOC_TYPES = [
   "judgment_of_conviction",
   "deferred_adjudication_order",
   "discharge_order",
+  "charge_declined",
   "dps_criminal_history",
   "docket_sheet",
   "other",

@@ -26,7 +26,7 @@ W, H = letter
 
 def typed_pdf(path, pages):
     """pages: list of lists of (kind, text). kind: center|centerb|para|line|sign|gap"""
-    c = canvas.Canvas(path, pagesize=letter)
+    c = canvas.Canvas(path, pagesize=letter, invariant=1)  # no timestamps: same bytes every run
     c.setTitle(os.path.basename(path))
     for blocks in pages:
         y = H - 72
@@ -134,7 +134,7 @@ def scanned_pdf(path, pngs):
         page = doc.new_page(width=W, height=H)
         page.insert_image(page.rect, stream=png)
     doc.set_metadata({'title': os.path.basename(path), 'producer': 'Scanner (fictional)'})
-    doc.save(path, deflate=True)
+    doc.save(path, deflate=True, no_new_id=True)
     doc.close()
 
 
@@ -301,10 +301,46 @@ def case_sato():
     scanned_pdf(os.path.join(d, 'booking-sheet.pdf'), [booking])
 
 
+def case_raman():
+    """Arrested, but the DA declined to file: eligible one year after the arrest."""
+    d = os.path.join(ROOT, 'raman-priya')
+    os.makedirs(d, exist_ok=True)
+    booking = scan_image('POLICE DEPT - ARREST / BOOKING RECORD (FICTIONAL)', [
+        ('BOOKING NO', 'TEST-25-1218-061'),
+        ('NAME', 'RAMAN, PRIYA'),
+        ('DOB', '04/22/1997'),
+        ('ARREST DATE', '12/18/2025'),
+        ('ARRESTING AGENCY', 'SUGAR LAND POLICE DEPT'),
+        ('CHARGE', 'CRIMINAL TRESPASS'),
+        ('LEVEL', 'CLASS B MISDEMEANOR'),
+        ('RELEASE', '12/18/2025 - PERSONAL BOND'),
+    ], seed=41)
+    scanned_pdf(os.path.join(d, 'booking-record.pdf'), [booking])
+    typed_pdf(os.path.join(d, 'da-decline-letter.pdf'), [[
+        ('centerb', 'OFFICE OF THE DISTRICT ATTORNEY (FICTIONAL)'),
+        ('center', 'Fort Bend County, Texas - Intake Division'),
+        ('gap', ''),
+        ('line', 'January 9, 2026'),
+        ('gap', ''),
+        ('line', 'Re: Priya Raman'),
+        ('line', 'Arrest date: December 18, 2025'),
+        ('line', 'Arresting agency: Sugar Land Police Department'),
+        ('line', 'Offense referred: Criminal Trespass (Class B Misdemeanor)'),
+        ('gap', ''),
+        ('centerb', 'NOTICE OF CHARGE REFUSAL'),
+        ('gap', ''),
+        ('para', 'After review of the offense report submitted by the Sugar Land Police Department, this office has '
+                 'declined to file charges against Priya Raman for the offense referred above. No information will be '
+                 'filed based on this arrest.'),
+        ('sign', 'Assistant District Attorney (fictional)'),
+    ]])
+
+
 if __name__ == '__main__':
     case_okafor()
     case_ferreira()
     case_sato()
+    case_raman()
     for root, _, files in os.walk(ROOT):
         for f in sorted(files):
             p = os.path.join(root, f)

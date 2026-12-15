@@ -71,6 +71,8 @@ describe("valueSupported", () => {
     expect(valueSupported("offense_level", "class_a", "Class B Misdemeanor")).toBe(false);
     expect(valueSupported("disposition", "dismissed", "the above cause is hereby DISMISSED")).toBe(true);
     expect(valueSupported("disposition", "convicted", "the above cause is hereby DISMISSED")).toBe(false);
+    expect(valueSupported("disposition", "not_filed", "this office has declined to file charges")).toBe(true);
+    expect(valueSupported("disposition", "not_filed", "DISPOSITION REFUSED BY PROSECUTOR")).toBe(true);
   });
   it("matches names in either order", () => {
     expect(valueSupported("person_name", "Malik Okafor", "NAME OKAFOR, MALIK")).toBe(true);

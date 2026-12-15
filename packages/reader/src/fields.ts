@@ -20,6 +20,7 @@ export const DISPOSITIONS = [
   "deferred_adjudication",
   "discharged",
   "no_billed",
+  "not_filed",
   "pending",
   "other",
 ] as const;
@@ -59,6 +60,7 @@ export const FIELDS_BY_TYPE: Record<DocType, FieldName[]> = {
   judgment_of_conviction: [...CASE, "offense", "statute", "offense_level", "offense_date", "plea", "disposition", "disposition_date", "sentence"],
   deferred_adjudication_order: [...CASE, "offense", "statute", "offense_level", "offense_date", "plea", "plea_date", "supervision_period", "disposition", "disposition_date"],
   discharge_order: [...CASE, "offense", "disposition", "disposition_date"],
+  charge_declined: ["person_name", "arrest_date", "arresting_agency", "county", "offense", "offense_level", "disposition", "disposition_date"],
   dps_criminal_history: ["person_name", "date_of_birth", "arrest_date", "arresting_agency", "offense", "offense_level", "disposition", "disposition_date"],
   docket_sheet: [...CASE, "offense", "offense_level", "disposition", "disposition_date"],
   other: [],

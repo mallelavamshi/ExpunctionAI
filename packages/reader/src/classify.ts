@@ -12,6 +12,7 @@ Document types:
 - judgment_of_conviction: judgment finding the person guilty and assessing punishment
 - deferred_adjudication_order: order deferring adjudication and placing on community supervision
 - discharge_order: order discharging from deferred adjudication and dismissing
+- charge_declined: prosecutor's notice refusing or declining to file a charge after an arrest
 - dps_criminal_history: Texas DPS computerized criminal history report
 - docket_sheet: court docket or case summary listing events
 - other: anything else
@@ -46,7 +47,36 @@ export async function classifyPage(page: PageInput): Promise<{ docType: DocType;
   return { docType: data.doc_type, continues: data.continues_previous_page, confidence: data.confidence, event };
 }
 
-/** Group a file's pages into documents: a new document starts unless the page continues the last one. */
+/** How many non-empty lines count as "the top of the page". */
+const TOP_LINES = 15;
+/** A caption line on its own, e.g. "CAUSE NO. 2389117" or "Cause No. MD-0413-2019". */
+const CAPTION = /^cause\s+(?:no\.?|number)\s*:?\s*[a-z0-9][\w-]*/i;
+const PAGE_OF = /\bpage\s+(\d+)\s+of\s+\d+\b/gi;
+const CONTINUED = /\bcontinued\b|\(cont\.?\)/i;
+
+/**
+ * True when a page plainly begins a new document: a cause-number caption near the top or
+ * "Page 1 of N", and no continuation marker ("Page 2 of 3", "continued", "(cont.)").
+ * Page numbers count anywhere on the page (they are often footers); captions and
+ * "continued" only near the top, since body text can mention another cause or a continued hearing.
+ */
+export function startsNewDocument(text: string): boolean {
+  const top = text
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .slice(0, TOP_LINES);
+  const pageNumbers = [...text.matchAll(PAGE_OF)].map((m) => Number(m[1]));
+  if (pageNumbers.some((n) => n > 1)) return false;
+  if (top.some((l) => CONTINUED.test(l))) return false;
+  return pageNumbers.includes(1) || top.some((l) => CAPTION.test(l));
+}
+
+/**
+ * Group a file's pages into documents. A typed page of the same type merges unless it plainly
+ * starts a new document (so two orders back to back stay apart); a scan merges when it continues
+ * or has the same type; a page of another type merges only when it continues.
+ */
 export function buildSegments(
   pages: PageInput[],
   results: { docType: DocType; continues: boolean; confidence: number; model: string }[],
@@ -56,7 +86,9 @@ export function buildSegments(
     const r = results[i]!;
     const last = segments.at(-1);
     const sameFile = last?.file === p.file;
-    if (last && sameFile && (r.continues || r.docType === last.docType)) {
+    const sameType = r.docType === last?.docType;
+    const merge = sameType ? !(p.hasTextLayer && startsNewDocument(p.text)) : r.continues;
+    if (last && sameFile && merge) {
       last.pages.push(p.page);
       last.confidence = Math.min(last.confidence, r.confidence);
     } else {
