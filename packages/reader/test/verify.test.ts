@@ -74,6 +74,11 @@ describe("valueSupported", () => {
     expect(valueSupported("disposition", "not_filed", "this office has declined to file charges")).toBe(true);
     expect(valueSupported("disposition", "not_filed", "DISPOSITION REFUSED BY PROSECUTOR")).toBe(true);
   });
+  it("reads 'no complaint will be filed' in a decline letter as not filed", () => {
+    expect(valueSupported("disposition", "not_filed", "No complaint will be filed in municipal court based on this arrest.")).toBe(true);
+    expect(valueSupported("disposition", "not_filed", "No charges will be filed.")).toBe(true);
+    expect(valueSupported("disposition", "not_filed", "A complaint was filed on March 3, 2026.")).toBe(false);
+  });
   it("matches names in either order", () => {
     expect(valueSupported("person_name", "Malik Okafor", "NAME OKAFOR, MALIK")).toBe(true);
     expect(valueSupported("person_name", "Malik Okafor", "NAME OKAFOR, MARCUS")).toBe(false);

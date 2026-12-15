@@ -1,9 +1,20 @@
-# Inbox cases: expected answers (NOT run)
+# Inbox cases: expected answers
 
-These six fictional cases were made for you to check in the morning. Neither the reader nor the
-judge has been run on them, so the answers below are worked out by hand from Texas law as the
-judge encodes it. Treat any difference between this sheet and the app as something to look into:
-either the app is wrong or this sheet is.
+These six fictional cases were made overnight and left unread for a check in the morning. The answers
+below were worked out by hand from Texas law as the judge encodes it, before any case was run. Treat
+any difference between this sheet and the app as something to look into: either the app is wrong or
+this sheet is.
+
+**Run on Dec 15, 2026 (Import with Nexus Auto):** Bell, Mensah, Cole, Holloway and Ortega's DWI matched
+on the first run. Two results didn't, and both were bugs in our code, not misreads by Nexus Auto:
+
+- **Duarte:** the quote check didn't accept "No complaint will be filed…" as proof of "not filed", so the
+  decline letter's outcome was set aside.
+- **Ortega's possession charge:** the reader never asked a dismissal order for the offense level, offense
+  date or filing date, and the judge didn't expand the DPS abbreviation "POSS CS PG 1 < 1G". The charge
+  split in two, and limitations were counted from the arrest instead of the filing date.
+
+After both fixes (with tests), all six match this sheet. Ortega's possession date is Feb 7, 2027.
 
 How to check them:
 

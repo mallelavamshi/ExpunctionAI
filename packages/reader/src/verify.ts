@@ -87,7 +87,8 @@ const DISPOSITION_PATTERNS: Record<string, RegExp> = {
   deferred_adjudication: /defer/,
   discharged: /discharg/,
   no_billed: /no[- ]?bill/,
-  not_filed: /declin|refus|reject|not (be )?filed|no charges? (was |were )?filed/,
+  // "no complaint will be filed", "no charges were filed", "no charge filed"
+  not_filed: /declin|refus|reject|not (be )?filed|\bno (charges?|complaints?|information|indictments?) (\w+ ){0,2}filed/,
   pending: /pending/,
   other: /./,
 };

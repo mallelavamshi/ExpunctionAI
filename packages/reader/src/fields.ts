@@ -55,7 +55,8 @@ const CASE: FieldName[] = ["person_name", "cause_number", "court", "county"];
 export const FIELDS_BY_TYPE: Record<DocType, FieldName[]> = {
   booking_sheet: ["person_name", "date_of_birth", "arrest_date", "arresting_agency", "booking_number", "offense", "offense_level"],
   charging_instrument: [...CASE, "offense", "statute", "offense_level", "offense_date", "filing_date"],
-  dismissal_order: [...CASE, "offense", "disposition", "disposition_date", "dismissal_reason"],
+  // Limitations (art. 55A.054) run from the offense date, minus the time the charge was pending (art. 12.05(b)).
+  dismissal_order: [...CASE, "offense", "statute", "offense_level", "offense_date", "filing_date", "disposition", "disposition_date", "dismissal_reason"],
   acquittal_judgment: [...CASE, "offense", "disposition", "disposition_date"],
   judgment_of_conviction: [...CASE, "offense", "statute", "offense_level", "offense_date", "plea", "disposition", "disposition_date", "sentence"],
   deferred_adjudication_order: [...CASE, "offense", "statute", "offense_level", "offense_date", "plea", "plea_date", "supervision_period", "disposition", "disposition_date"],
