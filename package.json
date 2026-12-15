@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "read": "pnpm --filter @expunction/reader read",
+    "score": "pnpm --filter @expunction/reader score",
     "judge": "pnpm --filter @expunction/judge judge",
     "web": "pnpm --filter @expunction/web dev",
     "test": "pnpm -r test",

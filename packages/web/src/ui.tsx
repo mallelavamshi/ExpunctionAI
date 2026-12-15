@@ -2,6 +2,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import {
   ArrowLeft,
   CalendarClock,
+  FileUp,
   ChevronsUpDown,
   ClipboardCheck,
   CreditCard,
@@ -21,7 +22,21 @@ import type { Confirmation } from "@expunction/judge";
 import type { CheckResponse, Confirmations } from "./api.ts";
 import { addDays, daysBetween, isClosedModel, modelName, type Day, type Tone } from "./lib.ts";
 
-export type Route = { page: "home" } | { page: "library" } | { page: "case"; caseId: string };
+export type Route =
+  | { page: "home" }
+  | { page: "library" }
+  | { page: "case"; caseId: string }
+  | { page: "import" }
+  | { page: "reports"; caseId?: string }
+  | { page: "outreach" }
+  | { page: "leads" }
+  | { page: "petitions"; id?: string }
+  | { page: "court" }
+  | { page: "inbox" }
+  | { page: "payments" }
+  | { page: "ai" }
+  | { page: "integrations" }
+  | { page: "portal"; token: string };
 
 export type AppState = {
   data: CheckResponse;
@@ -55,25 +70,32 @@ type NavItem = { label: string; icon: typeof House; href?: string; page?: Route[
 
 export function Sidebar({ route, data }: { route: Route; data: CheckResponse | null }) {
   const cases = data?.cases ?? [];
-  const calls = cases.reduce((n, c) => n + c.events.length, 0);
-  const closed = cases.reduce((n, c) => n + c.events.filter((e) => isClosedModel(e.model)).length, 0);
+  const models = [...cases.flatMap((c) => c.events.map((e) => e.model)), ...(data?.firm.aiEvents ?? []).filter((e) => e.model).map((e) => e.model)];
+  const calls = models.length;
+  const closed = models.filter(isClosedModel).length;
   const openPct = calls ? Math.round(((calls - closed) / calls) * 100) : 100;
   const current = route.page === "case" ? "library" : route.page;
+  const toContact = cases.filter((c) => c.lead.canContact && !c.lead.outreach?.sentAt).length;
+  const leads = cases.filter((c) => ["contacted", "opened", "verified", "said_yes", "paid"].includes(c.lead.stage)).length;
+  const petitions = cases.flatMap((c) => c.lead.petitions);
+  const unread = (data?.firm.messages ?? []).filter((m) => m.direction === "in" && !m.read).length;
+  const some = (n: number) => (n ? n : undefined);
 
   const work: NavItem[] = [
     { label: "Home", icon: House, href: "#/", page: "home" },
     { label: "Case library", icon: FolderOpen, href: "#/library", page: "library", count: cases.length },
-    { label: "Screening reports", icon: ClipboardCheck },
-    { label: "Outreach", icon: Send },
-    { label: "Leads", icon: Users },
-    { label: "Petitions", icon: FileText },
-    { label: "Court tracker", icon: Landmark },
+    { label: "Import", icon: FileUp, href: "#/import", page: "import" },
+    { label: "Screening reports", icon: ClipboardCheck, href: "#/reports", page: "reports" },
+    { label: "Outreach", icon: Send, href: "#/outreach", page: "outreach", count: some(toContact) },
+    { label: "Leads", icon: Users, href: "#/leads", page: "leads", count: some(leads) },
+    { label: "Petitions", icon: FileText, href: "#/petitions", page: "petitions", count: some(petitions.filter((p) => p.status === "draft" || p.status === "ready").length) },
+    { label: "Court tracker", icon: Landmark, href: "#/court", page: "court", count: some(petitions.filter((p) => p.status === "filed" || p.status === "hearing_set").length) },
   ];
   const firm: NavItem[] = [
-    { label: "Inbox", icon: Inbox },
-    { label: "Payments", icon: CreditCard },
-    { label: "AI activity", icon: Sparkles },
-    { label: "Integrations", icon: Plug },
+    { label: "Inbox", icon: Inbox, href: "#/inbox", page: "inbox", count: some(unread) },
+    { label: "Payments", icon: CreditCard, href: "#/payments", page: "payments" },
+    { label: "AI activity", icon: Sparkles, href: "#/ai", page: "ai" },
+    { label: "Integrations", icon: Plug, href: "#/integrations", page: "integrations" },
   ];
   const item = (n: NavItem) =>
     n.href ? (
@@ -132,7 +154,7 @@ export function Sidebar({ route, data }: { route: Route; data: CheckResponse | n
               {100 - openPct}% Claude
             </span>
           </div>
-          <p>Routed by Fireworks Nexus Auto · the rules use no AI</p>
+          <p>Routed by Fireworks Nexus Auto · the eligibility rules use no AI</p>
         </div>
         <div className="me">
           <span className="me-mark">AR</span>

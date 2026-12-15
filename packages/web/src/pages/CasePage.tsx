@@ -1,4 +1,4 @@
-import { Check, ChevronRight, CircleCheck, Clock, ExternalLink, FileText, Info, ListChecks, Scale, ScanText, TriangleAlert, Undo2, X } from "lucide-react";
+import { Check, ChevronRight, CircleCheck, ClipboardList, Clock, ExternalLink, FileText, Info, ListChecks, Scale, ScanText, TriangleAlert, Undo2, X } from "lucide-react";
 import type { FactRef, Finding } from "@expunction/judge";
 import { fileUrl, type CaseView, type KeyedFact } from "../api.ts";
 import {
@@ -58,9 +58,18 @@ export function CasePage({ caseId }: { caseId: string }) {
         title={nameOf(c)}
         sub={`Born ${fmtDay(j.person.dateOfBirth)} · ${plural(j.arrests.length, "arrest")} · ${plural(charges.length, "charge")} · ${plural(c.files.length, "document")}`}
       >
-        <button className="btn" type="button" disabled title="Not built yet">
-          <FileText size={16} /> Draft petition
-        </button>
+        <a className="btn" href={`#/reports/${c.caseId}`}>
+          <ClipboardList size={16} /> Screening report
+        </a>
+        {c.lead.petitions[0] ? (
+          <a className="btn primary" href={`#/petitions/${c.lead.petitions[0].id}`}>
+            <FileText size={16} /> Open petition
+          </a>
+        ) : best?.finding.status === "eligible" ? (
+          <a className="btn primary" href="#/petitions">
+            <FileText size={16} /> Draft petition
+          </a>
+        ) : null}
       </Top>
       <div className="content">
         <section className="card hero">
@@ -140,7 +149,7 @@ export function CasePage({ caseId }: { caseId: string }) {
             <p className="notice">
               <Info size={16} style={{ flex: "0 0 16px", marginTop: 1 }} />
               <span>
-                {data.notice} Your confirmations stay in this browser tab until you reload; saving them needs storage, which isn't built yet.
+                {data.notice} Your confirmations are saved with the firm's records and apply every time the case is checked.
               </span>
             </p>
           </div>

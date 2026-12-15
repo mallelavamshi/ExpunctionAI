@@ -21,6 +21,8 @@ export type PageInput = {
   /** Text from the PDF's own text layer. Empty for scans. */
   text: string;
   hasTextLayer: boolean;
+  /** The page had a text layer, but it was bad OCR, so it is read from the image like a scan. */
+  garbledText?: boolean;
   /** Rendered page image, only for pages without a text layer. */
   png?: Uint8Array;
 };
@@ -56,9 +58,9 @@ export type Fact = {
   model: string;
 };
 
-/** One call to Nexus Auto. */
+/** One call to Nexus Auto: the reader's steps, and the web app's drafting and review steps. */
 export type AiEvent = {
-  step: "classify" | "extract";
+  step: "classify" | "extract" | "outreach" | "explain" | "review";
   target: string;
   model: string;
   ms: number;

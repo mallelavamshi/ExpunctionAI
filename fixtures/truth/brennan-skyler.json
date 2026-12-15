@@ -1,0 +1,120 @@
+{
+  "caseId": "brennan-skyler",
+  "note": "One faxed PDF of three scans: a cover sheet of handwriting and gibberish, the DA's refusal letter faxed sideways (landscape page, text rotated 90 degrees), and a faded low-contrast booking sheet.",
+  "expected": "Expunction eligible since 2026-06-30: no charge filed for a Class A misdemeanor, one year after the arrest (art. 55A.052(a)(2)).",
+  "documents": [
+    {
+      "file": "fax-packet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "other"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "pages": [
+        2
+      ],
+      "docType": "charge_declined"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "pages": [
+        3
+      ],
+      "docType": "booking_sheet"
+    }
+  ],
+  "facts": [
+    {
+      "file": "fax-packet.pdf",
+      "docType": "charge_declined",
+      "field": "person_name",
+      "value": "Skyler Brennan"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "charge_declined",
+      "field": "arrest_date",
+      "value": "2025-06-30"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "charge_declined",
+      "field": "arresting_agency",
+      "value": "Montgomery County Sheriff's Office"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "charge_declined",
+      "field": "county",
+      "value": "Montgomery"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "charge_declined",
+      "field": "offense",
+      "value": "Possession of Marijuana 2-4 oz"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "charge_declined",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "charge_declined",
+      "field": "disposition",
+      "value": "not_filed"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "charge_declined",
+      "field": "disposition_date",
+      "value": "2025-10-02"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Skyler Brennan"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "2000-03-30"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2025-06-30"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Montgomery County Sheriffs Office"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-25-0630-913"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Poss Marijuana >2oz<=4oz"
+    },
+    {
+      "file": "fax-packet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_a"
+    }
+  ]
+}

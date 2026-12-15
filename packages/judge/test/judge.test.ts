@@ -232,3 +232,46 @@ describe("other rules", () => {
     expect(f.missing[0]).toMatch(/how the charge ended/);
   });
 });
+
+describe("two orders of one type in one PDF", () => {
+  const order = (page: number, cause: string, offense: string) =>
+    doc("dismissals.pdf", "dismissal_order", [
+      ["person_name", "Dana Whitfield"],
+      ["cause_number", cause],
+      ["court", "County Criminal Court at Law No. 2"],
+      ["county", "Harris"],
+      ["offense", offense],
+      ["disposition", "dismissed"],
+      ["disposition_date", "2021-06-02"],
+      ["dismissal_reason", "in the interest of justice"],
+    ]).map((f) => ({ ...f, page }));
+  const booking = doc("booking.pdf", "booking_sheet", [
+    ["person_name", "Dana Whitfield"],
+    ["arrest_date", "2020-11-14"],
+    ["arresting_agency", "BAYTOWN POLICE DEPT"],
+    ["offense", "THEFT PROP >=$100<$750"],
+    ["offense_level", "class_b"],
+    ["offense", "CRIMINAL TRESPASS", 2],
+    ["offense_level", "class_b", 2],
+  ]);
+  const whitfield = {
+    caseId: "whitfield-dana",
+    facts: [...order(1, "2377120", "Theft of Property >=$100<$750"), ...order(2, "2377121", "Criminal Trespass"), ...booking],
+    segments: [
+      { file: "dismissals.pdf", docType: "dismissal_order" as const, pages: [1], confidence: 1, model: "test" },
+      { file: "dismissals.pdf", docType: "dismissal_order" as const, pages: [2], confidence: 1, model: "test" },
+      { file: "booking.pdf", docType: "booking_sheet" as const, pages: [1], confidence: 1, model: "test" },
+    ],
+  };
+
+  it("keeps each order with its own charge when the reader says where each document starts", () => {
+    const j = judgeCase(whitfield, { asOf: TODAY });
+    expect(j.arrests).toHaveLength(1);
+    expect(charges(j).map((c) => [c.causeNumber, c.ended]).sort()).toEqual([
+      ["2377120", "dismissed"],
+      ["2377121", "dismissed"],
+    ]);
+    expect(finding(j, /Trespass/i, "expunction").status).toBe("eligible");
+    expect(finding(j, /Theft/i, "expunction").status).toBe("eligible");
+  });
+});

@@ -31,6 +31,13 @@ export function fmtShort(d: Day, asOf?: Day): string {
   return asOf && parts(asOf)[0] === y ? `${MONTHS[m - 1]} ${dd}` : `${MONTHS[m - 1]} ${dd}, ${y}`;
 }
 
+/** "January 21, 2027" */
+export function fmtFull(d: Day | null | undefined): string {
+  if (!d) return "a date to be set";
+  const [y, m, dd] = parts(d);
+  return `${MONTHS_LONG[m - 1]} ${dd}, ${y}`;
+}
+
 export function fmtLong(d: Day): string {
   const [, m, dd] = parts(d);
   return `${WEEKDAYS[new Date(utc(d)).getUTCDay()]}, ${MONTHS_LONG[m - 1]} ${dd}`;

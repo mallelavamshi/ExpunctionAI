@@ -1,17 +1,47 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LoaderCircle } from "lucide-react";
 import type { Confirmation } from "@expunction/judge";
-import { runCheck, type CheckResponse, type Confirmations } from "./api.ts";
+import { call, runCheck, type CheckResponse, type Confirmations } from "./api.ts";
+import { AiActivity } from "./pages/AiActivity.tsx";
 import { CasePage } from "./pages/CasePage.tsx";
+import { Court } from "./pages/Court.tsx";
 import { Home } from "./pages/Home.tsx";
+import { Import } from "./pages/Import.tsx";
+import { InboxPage } from "./pages/Inbox.tsx";
+import { Integrations } from "./pages/Integrations.tsx";
+import { Leads } from "./pages/Leads.tsx";
 import { Library } from "./pages/Library.tsx";
+import { Outreach } from "./pages/Outreach.tsx";
+import { Payments } from "./pages/Payments.tsx";
+import { Petitions } from "./pages/Petitions.tsx";
+import { Portal } from "./pages/Portal.tsx";
+import { Reports } from "./pages/Reports.tsx";
 import { AppContext, Sidebar, type AppState, type Route } from "./ui.tsx";
 
-function parseRoute(hash: string): Route {
-  const m = /^#\/cases\/([a-z0-9-]+)/.exec(hash);
+const SIMPLE: Record<string, Route["page"]> = {
+  "#/library": "library",
+  "#/import": "import",
+  "#/outreach": "outreach",
+  "#/leads": "leads",
+  "#/court": "court",
+  "#/inbox": "inbox",
+  "#/payments": "payments",
+  "#/ai": "ai",
+  "#/integrations": "integrations",
+};
+
+export function parseRoute(hash: string): Route {
+  let m = /^#\/cases\/([a-z0-9-]+)/.exec(hash);
   if (m) return { page: "case", caseId: m[1]! };
-  if (hash.startsWith("#/library")) return { page: "library" };
-  return { page: "home" };
+  m = /^#\/portal\/([a-z0-9_]+)/.exec(hash);
+  if (m) return { page: "portal", token: m[1]! };
+  m = /^#\/reports(?:\/([a-z0-9-]+))?/.exec(hash);
+  if (m) return m[1] ? { page: "reports", caseId: m[1] } : { page: "reports" };
+  m = /^#\/petitions(?:\/([a-z0-9_-]+))?/.exec(hash);
+  if (m) return m[1] ? { page: "petitions", id: m[1] } : { page: "petitions" };
+  const base = hash.split("?")[0]!;
+  const simple = SIMPLE[base];
+  return simple ? ({ page: simple } as Route) : { page: "home" };
 }
 
 function useRoute(): Route {
@@ -29,8 +59,12 @@ function useRoute(): Route {
 
 export function App() {
   const route = useRoute();
+  if (route.page === "portal") return <Portal token={route.token} />;
+  return <Firm route={route} />;
+}
+
+function Firm({ route }: { route: Exclude<Route, { page: "portal" }> }) {
   const [asOf, setAsOf] = useState<string | null>(null);
-  const [confirmations, setConfirmations] = useState<Confirmations>({});
   const [data, setData] = useState<CheckResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
@@ -41,7 +75,7 @@ export function App() {
   useEffect(() => {
     let live = true;
     setChecking(true);
-    runCheck(asOf, confirmations)
+    runCheck(asOf)
       .then((d) => {
         if (!live) return;
         setData(d);
@@ -53,33 +87,23 @@ export function App() {
     return () => {
       live = false;
     };
-  }, [asOf, confirmations, nonce]);
+  }, [asOf, nonce]);
 
-  const answer = useCallback((caseId: string, key: string, a: Confirmation | null) => {
-    setConfirmations((prev) => {
-      const forCase = { ...prev[caseId] };
-      if (a) forCase[key] = a;
-      else delete forCase[key];
-      return { ...prev, [caseId]: forCase };
-    });
-  }, []);
-
-  const state = useMemo<AppState | null>(
-    () =>
-      data && {
-        data,
-        asOf: data.asOf,
-        setAsOf,
-        confirmations,
-        answer,
-        recheck: () => setNonce((n) => n + 1),
-        checking,
-        checkedAt,
-        query,
-        setQuery,
-      },
-    [data, confirmations, answer, checking, checkedAt, query],
+  const recheck = useCallback(() => setNonce((n) => n + 1), []);
+  const answer = useCallback(
+    (caseId: string, key: string, a: Confirmation | null) => {
+      call("POST", "/api/confirm", { caseId, key, answer: a })
+        .then(recheck)
+        .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
+    },
+    [recheck],
   );
+
+  const state = useMemo<AppState | null>(() => {
+    if (!data) return null;
+    const confirmations: Confirmations = Object.fromEntries(data.cases.map((c) => [c.caseId, c.confirmations]));
+    return { data, asOf: data.asOf, setAsOf, confirmations, answer, recheck, checking, checkedAt, query, setQuery };
+  }, [data, answer, recheck, checking, checkedAt, query]);
 
   let page;
   if (!state) {
@@ -97,9 +121,48 @@ export function App() {
         <LoaderCircle className="spin" size={20} /> Checking cases…
       </div>
     );
-  } else if (route.page === "case") page = <CasePage caseId={route.caseId} />;
-  else if (route.page === "library") page = <Library />;
-  else page = <Home />;
+  } else {
+    switch (route.page) {
+      case "case":
+        page = <CasePage caseId={route.caseId} />;
+        break;
+      case "library":
+        page = <Library />;
+        break;
+      case "import":
+        page = <Import />;
+        break;
+      case "reports":
+        page = <Reports caseId={route.caseId} />;
+        break;
+      case "outreach":
+        page = <Outreach />;
+        break;
+      case "leads":
+        page = <Leads />;
+        break;
+      case "petitions":
+        page = <Petitions id={route.id} />;
+        break;
+      case "court":
+        page = <Court />;
+        break;
+      case "inbox":
+        page = <InboxPage />;
+        break;
+      case "payments":
+        page = <Payments />;
+        break;
+      case "ai":
+        page = <AiActivity />;
+        break;
+      case "integrations":
+        page = <Integrations />;
+        break;
+      default:
+        page = <Home />;
+    }
+  }
 
   return (
     <div className="app">

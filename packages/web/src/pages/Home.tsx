@@ -67,9 +67,9 @@ export function Home() {
   return (
     <>
       <Top title={`${greeting()}, Ana`} sub={`${fmtLong(asOf)} · ${todo.length ? `${plural(todo.length, "thing")} need${todo.length === 1 ? "s" : ""} you` : "nothing needs you"}`}>
-        <button className="btn" type="button" disabled title="Not built yet">
+        <a className="btn" href="#/import">
           <Upload size={16} /> Import cases
-        </button>
+        </a>
         <button className="btn primary" type="button" onClick={recheck} disabled={checking}>
           {checking ? <RefreshCw size={16} className="spin" /> : <Play size={16} />} Run check
         </button>
@@ -202,10 +202,57 @@ export function Home() {
             </div>
           </section>
         </div>
+
+        <Funnel />
       </div>
     </>
   );
 }
+
+/** Screened to granted: where every client stands, from the firm's records. */
+function Funnel() {
+  const { data } = useApp();
+  const cs = data.cases;
+  const reached = (stages: string[]) => cs.filter((c) => stages.includes(c.lead.stage)).length;
+  const after = (i: number) => STAGES.slice(i);
+  const rows = [
+    { label: "Screened", n: cs.length, href: "#/library" },
+    { label: "Have a result to offer", n: cs.filter((c) => c.lead.canContact).length, href: "#/outreach" },
+    { label: "Emailed", n: reached(after(2)), href: "#/inbox" },
+    { label: "Confirmed identity", n: reached(after(4)), href: "#/leads" },
+    { label: "Said yes", n: reached(after(5)), href: "#/leads" },
+    { label: "Paid", n: reached(after(6)), href: "#/payments" },
+    { label: "Filed in court", n: reached(after(8)), href: "#/court" },
+    { label: "Granted", n: reached(["granted"]), href: "#/court" },
+  ];
+  const max = Math.max(1, rows[0]!.n);
+  return (
+    <section className="card" style={{ animationDelay: "360ms" }}>
+      <div className="card-head">
+        <div>
+          <h2>From file to order</h2>
+          <p>Where every client stands. Each step moves by itself as clients act in the portal and you update the court tracker.</p>
+        </div>
+      </div>
+      <div className="funnel">
+        {rows.map((r) => (
+          <a key={r.label} className="funnel-row" href={r.href} style={{ color: "inherit" }}>
+            <span>{r.label}</span>
+            <span className="funnel-bar">
+              <span style={{ width: `${(r.n / max) * 100}%`, minWidth: r.n ? 4 : 0 }} />
+            </span>
+            <b className="num" style={{ textAlign: "right" }}>
+              {r.n}
+            </b>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Lead stages in order; "denied" counts as filed. */
+const STAGES = ["new", "drafted", "contacted", "opened", "verified", "said_yes", "paid", "petition", "filed", "hearing_set", "granted", "denied"];
 
 function Kpi({ label, icon, tint, value, sub, delay }: { label: string; icon: React.ReactNode; tint: string; value: number | string; sub: string; delay: number }) {
   return (

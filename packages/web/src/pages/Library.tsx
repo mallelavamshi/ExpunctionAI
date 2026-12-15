@@ -34,9 +34,9 @@ export function Library() {
   return (
     <>
       <Top title="Case library" sub={`${plural(cases.length, "closed case")} · ${plural(pages, "page")} read from uploaded PDFs · judged as of ${fmtDay(asOf)}`}>
-        <button className="btn" type="button" disabled title="Not built yet">
+        <a className="btn" href="#/import">
           <Upload size={16} /> Import
-        </button>
+        </a>
         <button
           className="btn primary"
           type="button"
@@ -108,7 +108,7 @@ export function Library() {
                         <span className="cell-sub">{line.sub}</span>
                       </td>
                       <td>{countyOf(c)}</td>
-                      <td>Upload</td>
+                      <td>{c.source === "inbox" ? "Import" : "Upload"}</td>
                       <td className="num">{fmtShort(c.readAt.slice(0, 10), asOf)}</td>
                       <td>
                         <Pill tone={pill.tone}>{pill.text}</Pill>

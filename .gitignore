@@ -1,6 +1,8 @@
 node_modules/
 out/
+data/
 .env
 .env.*
 !.env.example
 *.log
+dist/

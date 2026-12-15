@@ -3,7 +3,7 @@
  * Court papers are tied together by cause number. Booking sheets, DPS histories and
  * decline letters carry no cause number, so they join a charge by offense name and arrest date.
  */
-import type { DocType } from "@expunction/reader";
+import type { DocType, Segment } from "@expunction/reader";
 import { isDay, type Day } from "./dates.ts";
 import { offenseSimilarity } from "./offense.ts";
 import type { CaseFact, Track } from "./types.ts";
@@ -82,29 +82,38 @@ export type ChargeRec = { id: string; arrestId: string; facts: CaseFact[]; files
 export type ArrestRec = { id: string; date: Picked | undefined; agency: Picked | undefined; charges: ChargeRec[] };
 export type Joined = { name: Picked | undefined; dob: Picked | undefined; arrests: ArrestRec[] };
 
-/** One document's facts about one arrest or charge (the reader's "group"). */
-type Rec = { file: string; docType: DocType; group: number; facts: CaseFact[] };
+/**
+ * One document's facts about one arrest or charge (the reader's "group"). `doc` is the first page
+ * of the document inside its file, so two orders of one type in one PDF stay two documents.
+ */
+type Rec = { file: string; docType: DocType; doc: number; group: number; facts: CaseFact[] };
 type Cluster = { recs: Rec[] };
 
-export function join(facts: readonly CaseFact[]): Joined {
+export function join(facts: readonly CaseFact[], segments: readonly Segment[] = []): Joined {
   const person = facts.filter((f) => PERSON.has(f.field));
   const relevant = facts.filter((f) => !PERSON.has(f.field) && (COURT.has(f.docType) || ARREST.has(f.docType)));
-  const arrests = groupArrests(cluster(records(relevant)));
+  const arrests = groupArrests(cluster(records(relevant, segments)));
   return { name: pick(person, "person_name"), dob: pick(person, "date_of_birth"), arrests };
 }
 
-function records(facts: readonly CaseFact[]): Rec[] {
+/** The document a fact came from: the first page of its segment, or 0 when segments aren't known. */
+function docOf(f: CaseFact, segments: readonly Segment[]): number {
+  return segments.find((s) => s.file === f.file && s.docType === f.docType && s.pages.includes(f.page))?.pages[0] ?? 0;
+}
+
+function records(facts: readonly CaseFact[], segments: readonly Segment[]): Rec[] {
   const byKey = new Map<string, Rec>();
   for (const f of facts) {
-    const key = `${f.file}\u0000${f.docType}\u0000${f.group}`;
+    const doc = docOf(f, segments);
+    const key = `${f.file}\u0000${f.docType}\u0000${doc}\u0000${f.group}`;
     let rec = byKey.get(key);
-    if (!rec) byKey.set(key, (rec = { file: f.file, docType: f.docType, group: f.group, facts: [] }));
+    if (!rec) byKey.set(key, (rec = { file: f.file, docType: f.docType, doc, group: f.group, facts: [] }));
     rec.facts.push(f);
   }
-  const list = [...byKey.values()].sort((a, b) => a.file.localeCompare(b.file) || a.group - b.group);
+  const list = [...byKey.values()].sort((a, b) => a.file.localeCompare(b.file) || a.doc - b.doc || a.group - b.group);
   for (const rec of list) {
     if (rec.group === 1) continue;
-    const earlier = list.filter((e) => e.file === rec.file && e.docType === rec.docType && e.group < rec.group).reverse();
+    const earlier = list.filter((e) => e.file === rec.file && e.docType === rec.docType && e.doc === rec.doc && e.group < rec.group).reverse();
     for (const field of SHARED) {
       if (rec.facts.some((f) => f.field === field)) continue;
       const inherited = earlier.map((e) => e.facts.find((f) => f.field === field)).find((f) => f !== undefined);
@@ -141,7 +150,7 @@ function cluster(recs: Rec[]): Cluster[] {
     let bestScore = 0;
     for (const c of clusters) {
       // Two lines of one document are two charges.
-      if (c.recs.some((x) => x.file === rec.file && x.docType === rec.docType)) continue;
+      if (c.recs.some((x) => x.file === rec.file && x.docType === rec.docType && x.doc === rec.doc)) continue;
       const cf = c.recs.flatMap((x) => x.facts);
       const arrestDates = new Set(cf.filter((f) => f.field === "arrest_date").map((f) => f.value));
       if (arrested && arrestDates.size && !arrestDates.has(arrested)) continue;
