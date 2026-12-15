@@ -1,0 +1,103 @@
+import { describe, expect, it } from "vitest";
+import { datesIn, findQuote, normalizeText, valueSupported, verifyFact } from "../src/verify.ts";
+import type { PageInput } from "../src/types.ts";
+
+const dismissalPage = `CAUSE NO. 2389117
+
+THE STATE OF TEXAS
+§
+IN THE COUNTY CRIMINAL COURT AT LAW NO. 9
+§
+MALIK OKAFOR
+§
+HARRIS COUNTY, TEXAS
+
+MALIK OKAFOR, charged with Theft of Property >= $100 < $750, for the following
+reason: The evidence is insufficient to prove the case beyond a reasonable doubt.
+
+ORDER
+On this the 12th day of August, 2021, the State's motion to dismiss is GRANTED, and
+the above entitled and numbered cause is hereby DISMISSED.`;
+
+const textPage: PageInput = { file: "order.pdf", page: 1, text: dismissalPage, hasTextLayer: true };
+const scanPage: PageInput = { file: "booking.pdf", page: 1, text: "", hasTextLayer: false };
+
+describe("normalizeText", () => {
+  it("decodes HTML entities a model may add", () => {
+    expect(normalizeText("THEFT PROP &gt;=$100&lt;$750")).toBe("theft prop >=$100<$750");
+  });
+  it("collapses spacing and unifies dashes and quotes", () => {
+    expect(normalizeText("ARREST DATE   \n 03/04/2021 — State’s")).toBe("arrest date 03/04/2021 - state's");
+  });
+});
+
+describe("findQuote", () => {
+  it("finds a quote that wraps across lines", () => {
+    expect(findQuote("charged with Theft of Property >= $100 < $750, for the following reason", dismissalPage)).toBe("exact");
+  });
+  it("finds a caption quote whose parts are on separate lines", () => {
+    expect(findQuote("IN THE COUNTY CRIMINAL COURT AT LAW NO. 9   §   HARRIS COUNTY, TEXAS", dismissalPage)).toBe("parts");
+  });
+  it("finds a quote with entities and extra spaces", () => {
+    expect(findQuote("Theft of Property &gt;= $100 &lt;    $750", dismissalPage)).toBe("exact");
+  });
+  it("rejects words that are not on the page", () => {
+    expect(findQuote("dismissed on August 13, 2021", dismissalPage)).toBe("none");
+  });
+});
+
+describe("datesIn", () => {
+  it("reads the common court and form formats", () => {
+    expect(datesIn("ARREST DATE 03/04/2021")).toEqual(["2021-03-04"]);
+    expect(datesIn("on or about March 4, 2021")).toEqual(["2021-03-04"]);
+    expect(datesIn("On this the 12th day of August, 2021")).toEqual(["2021-08-12"]);
+    expect(datesIn("entered 2 Nov 2018")).toEqual(["2018-11-02"]);
+    expect(datesIn("DOB 6-9-94")).toEqual(["1994-06-09"]);
+    expect(datesIn("2019-11-04")).toEqual(["2019-11-04"]);
+  });
+  it("ignores impossible dates", () => {
+    expect(datesIn("13/45/2021")).toEqual([]);
+  });
+});
+
+describe("valueSupported", () => {
+  it("matches dates in any written format", () => {
+    expect(valueSupported("disposition_date", "2021-08-12", "On this the 12th day of August, 2021")).toBe(true);
+    expect(valueSupported("disposition_date", "2021-08-13", "On this the 12th day of August, 2021")).toBe(false);
+  });
+  it("matches level and outcome codes to their wording", () => {
+    expect(valueSupported("offense_level", "class_b", "Degree of Offense: Class B Misdemeanor")).toBe(true);
+    expect(valueSupported("offense_level", "class_b", "LEVEL MB")).toBe(true);
+    expect(valueSupported("offense_level", "class_a", "Class B Misdemeanor")).toBe(false);
+    expect(valueSupported("disposition", "dismissed", "the above cause is hereby DISMISSED")).toBe(true);
+    expect(valueSupported("disposition", "convicted", "the above cause is hereby DISMISSED")).toBe(false);
+  });
+  it("matches names in either order", () => {
+    expect(valueSupported("person_name", "Malik Okafor", "NAME OKAFOR, MALIK")).toBe(true);
+    expect(valueSupported("person_name", "Malik Okafor", "NAME OKAFOR, MARCUS")).toBe(false);
+  });
+  it("matches free text by its words", () => {
+    expect(valueSupported("arresting_agency", "Houston Police Department", "Houston Police Department")).toBe(true);
+    expect(valueSupported("cause_number", "2389117", "CAUSE NO. 2389117")).toBe(true);
+    expect(valueSupported("cause_number", "2389118", "CAUSE NO. 2389117")).toBe(false);
+  });
+});
+
+describe("verifyFact", () => {
+  it("verifies a fact whose quote is on the text layer and backs the value", () => {
+    const r = verifyFact({ field: "disposition_date", value: "2021-08-12", quote: "On this the 12th day of August, 2021" }, textPage);
+    expect(r.verification).toBe("verified");
+  });
+  it("flags a quote the page does not contain", () => {
+    const r = verifyFact({ field: "disposition_date", value: "2021-08-12", quote: "Signed August 12, 2021" }, textPage);
+    expect(r.verification).toBe("quote_not_found");
+  });
+  it("flags a real quote that does not back the value", () => {
+    const r = verifyFact({ field: "disposition_date", value: "2021-09-12", quote: "On this the 12th day of August, 2021" }, textPage);
+    expect(r.verification).toBe("value_mismatch");
+  });
+  it("sends facts from scans to the lawyer", () => {
+    const r = verifyFact({ field: "date_of_birth", value: "1994-06-09", quote: "DOB 06/09/1994" }, scanPage);
+    expect(r.verification).toBe("needs_confirmation");
+  });
+});

@@ -1,0 +1,69 @@
+import type { DocType } from "./types.ts";
+
+export type FieldKind = "date" | "name" | "level" | "disposition" | "text";
+
+export const OFFENSE_LEVELS = [
+  "capital",
+  "felony_1",
+  "felony_2",
+  "felony_3",
+  "state_jail",
+  "class_a",
+  "class_b",
+  "class_c",
+] as const;
+
+export const DISPOSITIONS = [
+  "dismissed",
+  "acquitted",
+  "convicted",
+  "deferred_adjudication",
+  "discharged",
+  "no_billed",
+  "pending",
+  "other",
+] as const;
+
+export const FIELDS = {
+  person_name: { kind: "name", hint: "full name of the person charged, as First Last" },
+  date_of_birth: { kind: "date", hint: "date of birth" },
+  arrest_date: { kind: "date", hint: "date of arrest" },
+  arresting_agency: { kind: "text", hint: "agency that made the arrest" },
+  booking_number: { kind: "text", hint: "jail booking number" },
+  cause_number: { kind: "text", hint: "court cause or case number" },
+  court: { kind: "text", hint: "name of the court" },
+  county: { kind: "text", hint: "county name without the word County" },
+  offense: { kind: "text", hint: "offense charged, as written" },
+  statute: { kind: "text", hint: "statute or code section" },
+  offense_level: { kind: "level", hint: "offense level code" },
+  offense_date: { kind: "date", hint: "date the offense happened" },
+  filing_date: { kind: "date", hint: "date the charge was filed" },
+  plea: { kind: "text", hint: "plea entered" },
+  plea_date: { kind: "date", hint: "date of the plea or order placing on supervision" },
+  supervision_period: { kind: "text", hint: "length of community supervision" },
+  disposition: { kind: "disposition", hint: "outcome code" },
+  disposition_date: { kind: "date", hint: "date of the outcome (order signed, judgment entered, discharge)" },
+  dismissal_reason: { kind: "text", hint: "reason given for dismissal" },
+  sentence: { kind: "text", hint: "punishment assessed" },
+} as const satisfies Record<string, { kind: FieldKind; hint: string }>;
+
+export type FieldName = keyof typeof FIELDS;
+
+const CASE: FieldName[] = ["person_name", "cause_number", "court", "county"];
+
+export const FIELDS_BY_TYPE: Record<DocType, FieldName[]> = {
+  booking_sheet: ["person_name", "date_of_birth", "arrest_date", "arresting_agency", "booking_number", "offense", "offense_level"],
+  charging_instrument: [...CASE, "offense", "statute", "offense_level", "offense_date", "filing_date"],
+  dismissal_order: [...CASE, "offense", "disposition", "disposition_date", "dismissal_reason"],
+  acquittal_judgment: [...CASE, "offense", "disposition", "disposition_date"],
+  judgment_of_conviction: [...CASE, "offense", "statute", "offense_level", "offense_date", "plea", "disposition", "disposition_date", "sentence"],
+  deferred_adjudication_order: [...CASE, "offense", "statute", "offense_level", "offense_date", "plea", "plea_date", "supervision_period", "disposition", "disposition_date"],
+  discharge_order: [...CASE, "offense", "disposition", "disposition_date"],
+  dps_criminal_history: ["person_name", "date_of_birth", "arrest_date", "arresting_agency", "offense", "offense_level", "disposition", "disposition_date"],
+  docket_sheet: [...CASE, "offense", "offense_level", "disposition", "disposition_date"],
+  other: [],
+};
+
+export function fieldKind(field: string): FieldKind {
+  return (FIELDS as Record<string, { kind: FieldKind }>)[field]?.kind ?? "text";
+}

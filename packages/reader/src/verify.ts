@@ -1,0 +1,136 @@
+import { fieldKind } from "./fields.ts";
+import type { Fact, PageInput, Verification } from "./types.ts";
+
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", sect: "§" };
+
+export function decodeEntities(s: string): string {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
+    if (e[0] === "#") {
+      const code = e[1]?.toLowerCase() === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : m;
+    }
+    return ENTITIES[e.toLowerCase()] ?? m;
+  });
+}
+
+/** Lowercase, entity-free, one space between words, plain quotes and dashes. */
+export function normalizeText(s: string): string {
+  return decodeEntities(s)
+    .normalize("NFKC")
+    .replace(/[‘’‛′]/g, "'")
+    .replace(/[“”‟″]/g, '"')
+    .replace(/[‐-―−]/g, "-")
+    .replace(/≥/g, ">=")
+    .replace(/≤/g, "<=")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+/** Where a quote sits on a page: whole, in pieces (table rows, captions), or not at all. */
+export function findQuote(quote: string, pageText: string): "exact" | "parts" | "none" {
+  const page = normalizeText(pageText);
+  const q = normalizeText(quote);
+  if (!q) return "none";
+  if (page.includes(q)) return "exact";
+  const parts = decodeEntities(quote)
+    .split(/\s{2,}|\n|\t|:|§/)
+    .map(normalizeText)
+    .filter((p) => p.length >= 2);
+  if (parts.length >= 2 && parts.every((p) => page.includes(p))) return "parts";
+  return "none";
+}
+
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+function iso(y: number, m: number, d: number): string | null {
+  if (y < 100) y += y <= 40 ? 2000 : 1900;
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+}
+
+function monthIndex(word: string): number {
+  const w = word.toLowerCase().replace(/\.$/, "");
+  const i = MONTHS.findIndex((m) => m === w || (w.length >= 3 && m.startsWith(w)));
+  return i + 1;
+}
+
+/** Every date written in the text, as YYYY-MM-DD. */
+export function datesIn(text: string): string[] {
+  const s = normalizeText(text);
+  const out = new Set<string>();
+  const add = (v: string | null) => v && out.add(v);
+  for (const m of s.matchAll(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g)) add(iso(+m[1]!, +m[2]!, +m[3]!));
+  for (const m of s.matchAll(/\b(\d{1,2})[/-](\d{1,2})[/-](\d{4}|\d{2})\b/g)) add(iso(+m[3]!, +m[1]!, +m[2]!));
+  const mon = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?";
+  for (const m of s.matchAll(new RegExp(`\\b${mon}\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\\b`, "g"))) add(iso(+m[3]!, monthIndex(m[1]!), +m[2]!));
+  for (const m of s.matchAll(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:day\\s+of\\s+)?${mon},?\\s+(\\d{4})\\b`, "g"))) add(iso(+m[3]!, monthIndex(m[2]!), +m[1]!));
+  return [...out];
+}
+
+const LEVEL_PATTERNS: Record<string, RegExp> = {
+  capital: /capital/,
+  felony_1: /first[- ]degree|\bf1\b|1st degree/,
+  felony_2: /second[- ]degree|\bf2\b|2nd degree/,
+  felony_3: /third[- ]degree|\bf3\b|3rd degree/,
+  state_jail: /state jail|\bsjf\b/,
+  class_a: /class a\b|\bma\b/,
+  class_b: /class b\b|\bmb\b/,
+  class_c: /class c\b|\bmc\b/,
+};
+
+const DISPOSITION_PATTERNS: Record<string, RegExp> = {
+  dismissed: /dismiss/,
+  acquitted: /acquit|not guilty/,
+  convicted: /guilty|convict/,
+  deferred_adjudication: /defer/,
+  discharged: /discharg/,
+  no_billed: /no[- ]?bill/,
+  pending: /pending/,
+  other: /./,
+};
+
+function tokens(s: string): string[] {
+  return normalizeText(s)
+    .split(/[^a-z0-9$<>=.]+/)
+    .map((t) => t.replace(/^\.+|\.+$/g, ""))
+    .filter((t) => t.length >= 2);
+}
+
+/** Does the quote actually back the value? */
+export function valueSupported(field: string, value: string, quote: string): boolean {
+  const q = normalizeText(quote);
+  const v = normalizeText(value);
+  if (!v) return false;
+  switch (fieldKind(field)) {
+    case "date": {
+      const want = datesIn(value)[0];
+      return !!want && datesIn(quote).includes(want);
+    }
+    case "level":
+      return LEVEL_PATTERNS[v]?.test(q) ?? false;
+    case "disposition":
+      return DISPOSITION_PATTERNS[v]?.test(q) ?? false;
+    case "name": {
+      const t = tokens(value);
+      return t.length > 0 && t.every((x) => q.includes(x));
+    }
+    default: {
+      if (q.includes(v)) return true;
+      const t = tokens(value);
+      if (!t.length) return false;
+      const hit = t.filter((x) => q.includes(x)).length;
+      return hit / t.length >= 0.6;
+    }
+  }
+}
+
+export function verifyFact(fact: Pick<Fact, "field" | "value" | "quote">, page: PageInput | undefined): { verification: Verification; note?: string } {
+  if (!page) return { verification: "quote_not_found", note: "page number is not in this document" };
+  if (!page.hasTextLayer) return { verification: "needs_confirmation", note: "read from a scan; confirm against the page" };
+  const where = findQuote(fact.quote, page.text);
+  if (where === "none") return { verification: "quote_not_found", note: "quote is not on the page" };
+  if (!valueSupported(fact.field, fact.value, fact.quote)) return { verification: "value_mismatch", note: "quote does not show this value" };
+  return { verification: "verified", ...(where === "parts" ? { note: "quote found in pieces on the page" } : {}) };
+}

@@ -1,0 +1,12 @@
+{
+  "name": "expunction-ai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "read": "pnpm --filter @expunction/reader read",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "fixtures": "python fixtures/make_fixtures.py"
+  },
+  "packageManager": "pnpm@11.1.0"
+}
