@@ -107,4 +107,11 @@ describe("verifyFact", () => {
     const r = verifyFact({ field: "date_of_birth", value: "1994-06-09", quote: "DOB 06/09/1994" }, scanPage);
     expect(r.verification).toBe("needs_confirmation");
   });
+  it("flags a fact from a scan whose own quote does not back the value", () => {
+    // Brennan's refusal notice: the model's quote says the charges were refused, but it answered no_billed.
+    const quote = "this office has REFUSED charges against Skyler Brennan for the offense referred above";
+    const r = verifyFact({ field: "disposition", value: "no_billed", quote }, scanPage);
+    expect(r.verification).toBe("value_mismatch");
+    expect(verifyFact({ field: "disposition", value: "not_filed", quote }, scanPage).verification).toBe("needs_confirmation");
+  });
 });

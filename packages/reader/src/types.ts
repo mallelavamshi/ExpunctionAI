@@ -38,7 +38,7 @@ export type Segment = {
 
 /**
  * verified: the quote is on the page's text layer and backs the value.
- * needs_confirmation: read from a scan, so code can't check it; the lawyer confirms it.
+ * needs_confirmation: read from a scan, so code can't find the quote on the page; the quote backs the value, and the lawyer confirms it.
  * quote_not_found / value_mismatch: unverified; never used for eligibility.
  */
 export type Verification = "verified" | "needs_confirmation" | "quote_not_found" | "value_mismatch";
