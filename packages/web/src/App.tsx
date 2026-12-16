@@ -16,7 +16,7 @@ import { Payments } from "./pages/Payments.tsx";
 import { Petitions } from "./pages/Petitions.tsx";
 import { Portal } from "./pages/Portal.tsx";
 import { Reports } from "./pages/Reports.tsx";
-import { AppContext, Sidebar, type AppState, type Route } from "./ui.tsx";
+import { AppContext, Rail, type AppState, type Route } from "./ui.tsx";
 
 const SIMPLE: Record<string, Route["page"]> = {
   "#/library": "library",
@@ -102,8 +102,8 @@ function Firm({ route }: { route: Exclude<Route, { page: "portal" }> }) {
   const state = useMemo<AppState | null>(() => {
     if (!data) return null;
     const confirmations: Confirmations = Object.fromEntries(data.cases.map((c) => [c.caseId, c.confirmations]));
-    return { data, asOf: data.asOf, setAsOf, confirmations, answer, recheck, checking, checkedAt, query, setQuery };
-  }, [data, answer, recheck, checking, checkedAt, query]);
+    return { data, route, asOf: data.asOf, setAsOf, confirmations, answer, recheck, checking, checkedAt, query, setQuery };
+  }, [data, route, answer, recheck, checking, checkedAt, query]);
 
   let page;
   if (!state) {
@@ -166,7 +166,7 @@ function Firm({ route }: { route: Exclude<Route, { page: "portal" }> }) {
 
   return (
     <div className="app">
-      <Sidebar route={route} data={data} />
+      <Rail route={route} data={data} />
       <main className="main">{state ? <AppContext.Provider value={state}>{page}</AppContext.Provider> : page}</main>
     </div>
   );

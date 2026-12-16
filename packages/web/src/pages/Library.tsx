@@ -1,35 +1,19 @@
 import { useState } from "react";
 import { CircleCheck, Play, RefreshCw, Upload } from "lucide-react";
-import type { CaseView } from "../api.ts";
-import { bestOf, bucketOf, caseLine, countyOf, fmtDay, fmtShort, initials, nameOf, openItems, plural, REMEDY, statusPill, type Bucket } from "../lib.ts";
-import { Pill, Top, useApp } from "../ui.tsx";
-
-const TABS: { id: Bucket | "all"; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "now", label: "Eligible now" },
-  { id: "later", label: "Eligible later" },
-  { id: "needs", label: "Needs you" },
-  { id: "missing", label: "Missing facts" },
-  { id: "no", label: "Not eligible" },
-];
+import { bestOf, caseLine, countyOf, fmtDay, fmtShort, initials, inLibraryTab, nameOf, openItems, plural, REMEDY, statusPill, type Bucket } from "../lib.ts";
+import { LIBRARY_TABS, libraryTab } from "../nav.ts";
+import { Content, Pill, Top, useApp } from "../ui.tsx";
 
 export function Library() {
   const { data, asOf, recheck, checking, checkedAt, query } = useApp();
-  const [tab, setTab] = useState<Bucket | "all">("all");
+  const tab = libraryTab(location.hash);
   const [ranAt, setRanAt] = useState<number | null>(null);
   const cases = data.cases;
-  /** Tabs by best result, except "needs" and "missing", which hold any client with such an open item. */
-  const inTab = (c: CaseView, id: Bucket | "all") => {
-    if (id === "all") return true;
-    const open = openItems(c);
-    if (id === "needs") return open.some((o) => o.finding.status !== "missing_facts");
-    if (id === "missing") return !c.judgment.best || open.some((o) => o.finding.status === "missing_facts");
-    return bucketOf(c.judgment.best?.status) === id;
-  };
-  const count = (id: Bucket | "all") => cases.filter((c) => inTab(c, id)).length;
+  const count = (id: Bucket | "all") => cases.filter((c) => inLibraryTab(c, id)).length;
   const q = query.trim().toLowerCase();
-  const shown = cases.filter((c) => inTab(c, tab) && (!q || `${nameOf(c)} ${caseLine(c).title} ${countyOf(c)}`.toLowerCase().includes(q)));
+  const shown = cases.filter((c) => inLibraryTab(c, tab) && (!q || `${nameOf(c)} ${caseLine(c).title} ${countyOf(c)}`.toLowerCase().includes(q)));
   const pages = cases.reduce((n, c) => n + c.files.reduce((m, f) => m + f.pages, 0), 0);
+  const tabLabel = LIBRARY_TABS.find((t) => t.id === tab)?.label ?? "All cases";
 
   return (
     <>
@@ -49,7 +33,7 @@ export function Library() {
           {checking ? <RefreshCw size={16} className="spin" /> : <Play size={16} />} Run check
         </button>
       </Top>
-      <div className="content">
+      <Content>
         {ranAt !== null && checkedAt >= ranAt && (
           <div className="banner">
             <CircleCheck size={22} color="#047857" />
@@ -61,7 +45,7 @@ export function Library() {
             </div>
             <div className="summary">
               <Pill tone="green">{count("now")} eligible now</Pill>
-              <Pill tone="violet">{count("later")} eligible later</Pill>
+              <Pill tone="blue">{count("later")} eligible later</Pill>
               <Pill tone="amber">{count("needs")} need you</Pill>
               <Pill tone="pink">{count("missing")} missing facts</Pill>
               <Pill tone="grey">{count("no")} not eligible</Pill>
@@ -69,12 +53,10 @@ export function Library() {
           </div>
         )}
         <section className="card">
-          <div className="tabs" role="tablist">
-            {TABS.map((t) => (
-              <button key={t.id} type="button" role="tab" className="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>
-                {t.label} <span className="count num">{count(t.id)}</span>
-              </button>
-            ))}
+          <div className="card-head">
+            <div>
+              <h2>{tabLabel}</h2>
+            </div>
           </div>
           <div className="table-wrap">
             <table className="t">
@@ -139,7 +121,7 @@ export function Library() {
             <span>Click a client to see each finding and the quotes behind it</span>
           </div>
         </section>
-      </div>
+      </Content>
     </>
   );
 }

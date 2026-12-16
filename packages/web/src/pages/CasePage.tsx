@@ -21,14 +21,14 @@ import {
   whenText,
   type Tone,
 } from "../lib.ts";
-import { ModelChip, Pill, Top, useApp } from "../ui.tsx";
+import { Content, ModelChip, Pill, Top, useApp } from "../ui.tsx";
 
 const HERO: Record<Tone, { bg: string; fg: string }> = {
   green: { bg: "#E3F8EF", fg: "#047857" },
-  violet: { bg: "#F0EDFF", fg: "#4A31C8" },
+  violet: { bg: "#E3F6F2", fg: "#0B9F8A" },
   blue: { bg: "#E2F3FE", fg: "#0369A1" },
   amber: { bg: "#FFF3DC", fg: "#B45309" },
-  pink: { bg: "#FDE8F3", fg: "#BE185D" },
+  pink: { bg: "#FDE9E5", fg: "#D4351C" },
   grey: { bg: "#F0F1F6", fg: "#4A5068" },
 };
 
@@ -39,9 +39,9 @@ export function CasePage({ caseId }: { caseId: string }) {
     return (
       <>
         <Top title="Case not found" back={{ href: "#/library", label: "Case library" }} />
-        <div className="content">
+        <Content>
           <div className="card empty">There is no reader output for “{caseId}”.</div>
-        </div>
+        </Content>
       </>
     );
   }
@@ -71,7 +71,7 @@ export function CasePage({ caseId }: { caseId: string }) {
           </a>
         ) : null}
       </Top>
-      <div className="content">
+      <Content>
         <section className="card hero">
           <span className="hero-icon" style={{ background: tone.bg }}>
             {best?.finding.status === "eligible" ? (
@@ -159,7 +159,7 @@ export function CasePage({ caseId }: { caseId: string }) {
             <HowRead c={c} />
           </div>
         </div>
-      </div>
+      </Content>
     </>
   );
 }

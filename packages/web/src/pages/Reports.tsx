@@ -1,7 +1,7 @@
 import { ClipboardCheck, Printer } from "lucide-react";
 import type { CaseView } from "../api.ts";
 import { bestOf, caseLine, chargesOf, DOC, fieldValue, FIELD, fmtDay, initials, LEVEL, nameOf, openItems, plural, prettyDates, REMEDY, statusPill, TRACK, whenText } from "../lib.ts";
-import { Pill, Top, useApp } from "../ui.tsx";
+import { Content, Pill, Top, useApp } from "../ui.tsx";
 
 export function Reports({ caseId }: { caseId?: string }) {
   const { data } = useApp();
@@ -14,7 +14,7 @@ function List() {
   return (
     <>
       <Top title="Screening reports" sub="A one-page summary of each client's file: what the documents say, what the rules found, and what's left to check" />
-      <div className="content">
+      <Content>
         <section className="card">
           <div className="table-wrap">
             <table className="t">
@@ -60,7 +60,7 @@ function List() {
             <span>Click a client to open the report; print it from there</span>
           </div>
         </section>
-      </div>
+      </Content>
     </>
   );
 }
@@ -84,11 +84,11 @@ function Report({ c }: { c: CaseView }) {
           <Printer size={16} /> Print
         </button>
       </Top>
-      <div className="content">
+      <Content>
         <article className="card report">
           <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
-            <span className="hero-icon" style={{ background: "#F0EDFF" }}>
-              <ClipboardCheck size={22} color="#4A31C8" />
+            <span className="hero-icon" style={{ background: "#E3F6F2" }}>
+              <ClipboardCheck size={22} color="#0B9F8A" />
             </span>
             <div style={{ flex: 1 }}>
               <div className="muted" style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" }}>
@@ -213,7 +213,7 @@ function Report({ c }: { c: CaseView }) {
           </p>
           <p className="muted" style={{ fontSize: 11.5 }}>Fictional demo data.</p>
         </article>
-      </div>
+      </Content>
     </>
   );
 }

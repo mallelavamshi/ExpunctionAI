@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { CreditCard, Database, FolderOpen, Landmark, Mail, Scale, Sparkles } from "lucide-react";
 import type { Tone } from "../lib.ts";
-import { Pill, Top, useApp } from "../ui.tsx";
+import { Content, Pill, Top, useApp } from "../ui.tsx";
 
 type Item = { title: string; icon: ReactNode; tint: string; sub: ReactNode; tone: Tone; status: string; connect?: boolean; action?: ReactNode };
 
@@ -12,16 +12,16 @@ export function Integrations() {
   const items: Item[] = [
     {
       title: "Fireworks Nexus Auto",
-      icon: <Sparkles size={16} color="#4A31C8" />,
-      tint: "#F0EDFF",
+      icon: <Sparkles size={16} color="#0B9F8A" />,
+      tint: "#E3F6F2",
       sub: 'Reads case PDFs, drafts outreach emails and client explanations, and proofreads petitions. Model "auto" picks a model for each call; no Anthropic key is sent, so calls stay on open models. The key is never shown here.',
       tone: nexusConfigured ? "green" : "pink",
       status: nexusConfigured ? "Connected" : "Key missing",
     },
     {
       title: "Eligibility rules",
-      icon: <Scale size={16} color="#4A31C8" />,
-      tint: "#F0EDFF",
+      icon: <Scale size={16} color="#0B9F8A" />,
+      tint: "#E3F6F2",
       sub: "Texas Code of Criminal Procedure ch. 55A and Government Code ch. 411, subchapter E-1, written as code. No AI decides eligibility.",
       tone: "violet",
       status: "Built in",
@@ -83,7 +83,7 @@ export function Integrations() {
   return (
     <>
       <Top title="Integrations" sub="What Expunction AI connects to, and what is still a demo" />
-      <div className="content">
+      <Content>
         <section className="card">
           <div className="card-head">
             <div>
@@ -112,7 +112,7 @@ export function Integrations() {
             ))}
           </div>
         </section>
-      </div>
+      </Content>
     </>
   );
 }

@@ -2,7 +2,7 @@ import { Fragment, useState } from "react";
 import { Cpu, FileSearch, Gauge, Mail, MessageSquareText, ScanText, ShieldCheck, SpellCheck } from "lucide-react";
 import type { AppAiEvent } from "../api.ts";
 import { fmtShort, isClosedModel, nameOf, plural } from "../lib.ts";
-import { ModelChip, Pill, Top, useApp } from "../ui.tsx";
+import { Content, ModelChip, Pill, Top, useApp } from "../ui.tsx";
 
 type Row = {
   id: string;
@@ -18,11 +18,11 @@ type Row = {
 };
 
 const STEP: Record<AppAiEvent["step"], { label: string; icon: typeof Cpu; bg: string; fg: string; checked: string }> = {
-  classify: { label: "Sort a page", icon: ScanText, bg: "#F0EDFF", fg: "#4A31C8", checked: "page types are checked by the reader's segment rules" },
+  classify: { label: "Sort a page", icon: ScanText, bg: "#E3F6F2", fg: "#0B9F8A", checked: "page types are checked by the reader's segment rules" },
   extract: { label: "Read facts", icon: FileSearch, bg: "#E2F3FE", fg: "#0369A1", checked: "every quote is checked against the page text" },
   outreach: { label: "Draft first email", icon: Mail, bg: "#FFF3DC", fg: "#B45309", checked: "9 privacy and tone checks before you can send" },
   explain: { label: "Explain to client", icon: MessageSquareText, bg: "#E3F8EF", fg: "#047857", checked: "remedy, date, no promises, length checked" },
-  review: { label: "Proofread petition", icon: SpellCheck, bg: "#FDE8F3", fg: "#BE185D", checked: "issues that misquote the draft or cite the repealed Chapter 55 are dropped" },
+  review: { label: "Proofread petition", icon: SpellCheck, bg: "#FDE9E5", fg: "#D4351C", checked: "issues that misquote the draft or cite the repealed Chapter 55 are dropped" },
 };
 
 const OUTCOME: Record<AppAiEvent["outcome"], { tone: "green" | "amber" | "pink" | "violet"; text: string }> = {
@@ -55,7 +55,7 @@ export function AiActivity() {
   const caught = data.firm.aiEvents.filter((e) => e.outcome !== "used").length;
 
   const kpis = [
-    { label: "AI calls", value: all.length.toLocaleString(), sub: `${reader.length} reading documents, ${app.length} drafting or proofreading`, icon: Cpu, bg: "#F0EDFF", fg: "#4A31C8" },
+    { label: "AI calls", value: all.length.toLocaleString(), sub: `${reader.length} reading documents, ${app.length} drafting or proofreading`, icon: Cpu, bg: "#E3F6F2", fg: "#0B9F8A" },
     { label: "On open models", value: withModel.length ? `${Math.round((open_ / withModel.length) * 100)}%` : "-", sub: "no Anthropic key is ever sent", icon: ShieldCheck, bg: "#E3F8EF", fg: "#047857" },
     { label: "Average time", value: `${(avgMs / 1000).toFixed(1)} s`, sub: `${tokens.toLocaleString()} tokens in all`, icon: Gauge, bg: "#E2F3FE", fg: "#0369A1" },
     { label: "Caught by checks", value: caught, sub: caught ? "drafts retried, replaced or trimmed" : "every draft passed so far", icon: SpellCheck, bg: "#FFF3DC", fg: "#B45309" },
@@ -64,7 +64,7 @@ export function AiActivity() {
   return (
     <>
       <Top title="AI activity" sub="Every Nexus Auto call: which model served it, how long it took, and what code checked" />
-      <div className="content">
+      <Content>
         <div className="grid-kpi">
           {kpis.map((k) => (
             <div key={k.label} className="card kpi">
@@ -127,7 +127,7 @@ export function AiActivity() {
                       </span>
                     </div>
                     <div className="bar">
-                      <span style={{ width: `${(n / withModel.length) * 100}%`, background: isClosedModel(m) ? "#7C5CFF" : "#10B981" }} />
+                      <span style={{ width: `${(n / withModel.length) * 100}%`, background: isClosedModel(m) ? "#087A6A" : "#10B981" }} />
                     </div>
                   </div>
                 ))}
@@ -218,7 +218,7 @@ export function AiActivity() {
             <span>Model names as Nexus Auto reported them. Times and tokens include any retry.</span>
           </div>
         </section>
-      </div>
+      </Content>
     </>
   );
 }

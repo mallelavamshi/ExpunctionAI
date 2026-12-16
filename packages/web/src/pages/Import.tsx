@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { CircleCheck, CircleX, FileText, FolderOpen, LoaderCircle, ScanText } from "lucide-react";
 import { call } from "../api.ts";
 import { fmtShort, plural } from "../lib.ts";
-import { Pill, Top, useApp } from "../ui.tsx";
+import { Content, Pill, Top, useApp } from "../ui.tsx";
 
 type Folder = { caseId: string; files: string[]; imported: boolean; running: boolean };
 
@@ -49,7 +49,7 @@ export function Import() {
   return (
     <>
       <Top title="Import" sub="Read a client's file of PDFs with Nexus Auto, then check it like any other case" />
-      <div className="content">
+      <Content>
         <section className="card">
           <div className="card-head">
             <div>
@@ -68,8 +68,8 @@ export function Import() {
             )}
             {folders?.map((f) => (
               <div key={f.caseId} className="row">
-                <span className="row-icon" style={{ background: "#F0EDFF" }}>
-                  <FolderOpen size={17} color="#4A31C8" />
+                <span className="row-icon" style={{ background: "#E3F6F2" }}>
+                  <FolderOpen size={17} color="#0B9F8A" />
                 </span>
                 <div className="row-main">
                   <div className="row-title">{f.caseId}</div>
@@ -106,8 +106,8 @@ export function Import() {
           <div className="rows">
             {jobs.map((j) => (
               <div key={j.id} className="row" style={{ alignItems: "flex-start" }}>
-                <span className="row-icon" style={{ background: j.status === "failed" ? "#FDE8F3" : "#E3F8EF" }}>
-                  {j.status === "running" ? <LoaderCircle size={16} className="spin" color="#4A31C8" /> : j.status === "failed" ? <CircleX size={16} color="#BE185D" /> : <FileText size={16} color="#047857" />}
+                <span className="row-icon" style={{ background: j.status === "failed" ? "#FDE9E5" : "#E3F8EF" }}>
+                  {j.status === "running" ? <LoaderCircle size={16} className="spin" color="#0B9F8A" /> : j.status === "failed" ? <CircleX size={16} color="#D4351C" /> : <FileText size={16} color="#047857" />}
                 </span>
                 <div className="row-main">
                   <div className="row-title">
@@ -128,7 +128,7 @@ export function Import() {
             {jobs.length === 0 && <p className="empty">Nothing imported yet.</p>}
           </div>
         </section>
-      </div>
+      </Content>
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { CircleDollarSign, Handshake, Mail, MousePointerClick } from "lucide-react";
 import type { CaseView, Stage } from "../api.ts";
 import { bestOf, fmtShort, nameOf, plural, REMEDY } from "../lib.ts";
-import { Top, useApp } from "../ui.tsx";
+import { Content, Top, useApp } from "../ui.tsx";
 
 const LANES: { id: string; label: string; stages: Stage[]; next: string }[] = [
   { id: "contacted", label: "Emailed", stages: ["contacted"], next: "Waiting for them to open the link" },
@@ -33,7 +33,7 @@ export function Leads() {
   const yes = data.cases.filter((c) => c.lead.portal?.saidYesAt).length;
   const paid = data.cases.filter((c) => c.lead.payment).length;
   const kpis = [
-    { label: "Emailed", value: contacted, sub: "first emails approved and sent", icon: Mail, bg: "#F0EDFF", fg: "#4A31C8" },
+    { label: "Emailed", value: contacted, sub: "first emails approved and sent", icon: Mail, bg: "#E3F6F2", fg: "#0B9F8A" },
     { label: "Opened", value: data.cases.filter((c) => c.lead.portal?.openedAt).length, sub: "opened their private link", icon: MousePointerClick, bg: "#E2F3FE", fg: "#0369A1" },
     { label: "Said yes", value: yes, sub: contacted ? `${Math.round((yes / contacted) * 100)}% of emailed` : "nobody emailed yet", icon: Handshake, bg: "#FFF3DC", fg: "#B45309" },
     { label: "Paid", value: paid, sub: `$${(paid * data.firm.fee).toLocaleString("en-US")} in demo payments`, icon: CircleDollarSign, bg: "#E3F8EF", fg: "#047857" },
@@ -42,7 +42,7 @@ export function Leads() {
   return (
     <>
       <Top title="Leads" sub="Former clients you've contacted, from first email to the courtroom" />
-      <div className="content">
+      <Content>
         <div className="grid-kpi">
           {kpis.map((k) => (
             <div key={k.label} className="card kpi">
@@ -87,7 +87,7 @@ export function Leads() {
                             {best ? REMEDY[best.finding.remedy] : "No result"}
                             {when && ` · ${fmtShort(when.slice(0, 10), asOf)}`}
                           </small>
-                          <small style={{ color: "#4A31C8", fontWeight: 600 }}>{lane.id === "court" ? COURT_TEXT[c.lead.stage] : lane.next}</small>
+                          <small style={{ color: "#087A6A", fontWeight: 600 }}>{lane.id === "court" ? COURT_TEXT[c.lead.stage] : lane.next}</small>
                         </a>
                       );
                     })}
@@ -101,7 +101,7 @@ export function Leads() {
             </p>
           </div>
         </section>
-      </div>
+      </Content>
     </>
   );
 }

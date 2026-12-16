@@ -1,0 +1,26 @@
+import { describe, expect, it } from "vitest";
+import { LIBRARY_TABS, SECTIONS, libraryHref, libraryTab, sectionOf } from "../src/nav.ts";
+
+describe("navigation sections", () => {
+  it("puts every lawyer page in exactly one section", () => {
+    const pages = SECTIONS.flatMap((s) => s.pages.map((p) => p.page));
+    expect(new Set(pages).size).toBe(pages.length);
+    expect(pages.sort()).toEqual(["ai", "court", "home", "import", "inbox", "integrations", "leads", "library", "outreach", "payments", "petitions", "reports"]);
+  });
+
+  it("maps routes to their section", () => {
+    expect(sectionOf({ page: "case", caseId: "bell-marcus" })).toBe("cases");
+    expect(sectionOf({ page: "reports", caseId: "bell-marcus" })).toBe("cases");
+    expect(sectionOf({ page: "inbox" })).toBe("clients");
+    expect(sectionOf({ page: "court" })).toBe("filing");
+    expect(sectionOf({ page: "integrations" })).toBe("firm");
+    expect(sectionOf({ page: "home" })).toBe("home");
+  });
+
+  it("reads the library tab from the URL and round-trips it", () => {
+    expect(libraryTab("#/library")).toBe("all");
+    expect(libraryTab("#/library?tab=later")).toBe("later");
+    expect(libraryTab("#/library?tab=bogus")).toBe("all");
+    for (const t of LIBRARY_TABS) expect(libraryTab(libraryHref(t.id))).toBe(t.id);
+  });
+});

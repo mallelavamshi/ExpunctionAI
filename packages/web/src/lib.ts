@@ -163,7 +163,7 @@ export function statusPill(status: Status, eligibleOn: Day | null, asOf: Day, un
     case "eligible":
       return { tone: "green", text: eligibleOn === asOf ? "Eligible today" : "Eligible now" };
     case "waiting":
-      return { tone: "violet", text: eligibleOn ? `Eligible ${fmtShort(eligibleOn, asOf)}` : "Waiting" };
+      return { tone: "blue", text: eligibleOn ? `Eligible ${fmtShort(eligibleOn, asOf)}` : "Waiting" };
     case "confirm_facts":
       return { tone: "amber", text: `Confirm ${plural(unconfirmed, "fact")}` };
     case "needs_review":
@@ -247,6 +247,15 @@ export function countyOf(c: CaseView): string {
 
 /** Dates inside the rules' reasons, "2020-02-10" → "Feb 10, 2020". */
 export const prettyDates = (s: string) => s.replace(/\b(\d{4}-\d{2}-\d{2})\b/g, (d) => fmtDay(d));
+
+/** Library tabs by best result, except "needs" and "missing", which hold any client with such an open item. */
+export function inLibraryTab(c: CaseView, id: Bucket | "all"): boolean {
+  if (id === "all") return true;
+  const open = openItems(c);
+  if (id === "needs") return open.some((o) => o.finding.status !== "missing_facts");
+  if (id === "missing") return !c.judgment.best || open.some((o) => o.finding.status === "missing_facts");
+  return bucketOf(c.judgment.best?.status) === id;
+}
 
 /** Charges whose best finding waits on the lawyer: facts to confirm, a question of law, or a missing fact. */
 export function openItems(c: CaseView): { charge: ChargeSummary; finding: Finding }[] {

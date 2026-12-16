@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { BadgeDollarSign, CircleDollarSign, Hourglass, Receipt, TriangleAlert } from "lucide-react";
 import { fmtDay, initials, nameOf, plural } from "../lib.ts";
-import { Pill, Top, useApp } from "../ui.tsx";
+import { Content, Pill, Top, useApp } from "../ui.tsx";
 
 const dollars = (n: number) => `$${n.toLocaleString("en-US")}`;
 
@@ -31,7 +31,7 @@ export function Payments() {
   return (
     <>
       <Top title="Payments" sub="Flat-fee payments made in the client portal" />
-      <div className="content">
+      <Content>
         <div className="box amber" style={{ marginTop: 0 }}>
           <div className="box-title">
             <TriangleAlert size={16} /> Demo mode
@@ -40,7 +40,7 @@ export function Payments() {
         </div>
         <div className="grid-kpi">
           <Kpi label="Collected" icon={<CircleDollarSign size={17} color="#047857" />} tint="#E3F8EF" value={dollars(collected)} sub="All demo payments so far" />
-          <Kpi label="Payments" icon={<Receipt size={17} color="#4A31C8" />} tint="#F0EDFF" value={payments.length} sub={`From ${plural(new Set(payments.map((p) => p.caseId)).size, "client")} in the portal`} />
+          <Kpi label="Payments" icon={<Receipt size={17} color="#0B9F8A" />} tint="#E3F6F2" value={payments.length} sub={`From ${plural(new Set(payments.map((p) => p.caseId)).size, "client")} in the portal`} />
           <Kpi label="Waiting to pay" icon={<Hourglass size={17} color="#B45309" />} tint="#FFF3DC" value={waiting} sub={`${dollars(waiting * fee)} still to come`} />
           <Kpi label="Flat fee" icon={<BadgeDollarSign size={17} color="#0369A1" />} tint="#E2F3FE" value={dollars(fee)} sub="per petition, set by the firm" />
         </div>
@@ -94,7 +94,7 @@ export function Payments() {
             </table>
           </div>
         </section>
-      </div>
+      </Content>
     </>
   );
 }

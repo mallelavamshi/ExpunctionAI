@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CircleCheck, FilePlus2, LoaderCircle, Printer, Save, Sparkles } from "lucide-react";
 import { call, type CaseView, type Petition } from "../api.ts";
 import { chargesOf, fmtDay, initials, nameOf, offenseLabel, plural, REMEDY } from "../lib.ts";
-import { ModelChip, Pill, Top, useApp } from "../ui.tsx";
+import { Content, ModelChip, Pill, Top, useApp } from "../ui.tsx";
 
 const STATUS: Record<Petition["status"], { tone: "grey" | "violet" | "blue" | "amber" | "green" | "pink"; text: string }> = {
   draft: { tone: "grey", text: "Draft" },
@@ -55,7 +55,7 @@ function List() {
   return (
     <>
       <Top title="Petitions" sub="Drafted from the verified facts, proofread by Nexus Auto, then checked and signed by you" />
-      <div className="content">
+      <Content>
         <section className="card">
           <div className="card-head">
             <div>
@@ -110,7 +110,7 @@ function List() {
             {petitions.length === 0 && <p className="empty">No petitions yet.</p>}
           </div>
         </section>
-      </div>
+      </Content>
     </>
   );
 }
@@ -149,7 +149,7 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
           <Printer size={16} /> Print
         </button>
       </Top>
-      <div className="content">
+      <Content>
         <div className="split" style={{ gridTemplateColumns: "minmax(0, 1.5fr) minmax(0, 1fr)" }}>
           <section className="card">
             <div className="card-head no-print">
@@ -243,7 +243,7 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
         <div className="doc-print print-only" aria-hidden="true">
           {text}
         </div>
-      </div>
+      </Content>
     </>
   );
 }

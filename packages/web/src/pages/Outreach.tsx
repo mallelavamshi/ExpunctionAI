@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CircleCheck, CircleX, ExternalLink, LoaderCircle, Mail, RotateCcw, Save, Send, ShieldCheck, Sparkles } from "lucide-react";
 import { call, type AppAiEvent, type CaseView, type Check, type Outreach as OutreachRec } from "../api.ts";
 import { bestOf, fmtDay, initials, nameOf, plural, REMEDY, statusPill } from "../lib.ts";
-import { ModelChip, Pill, Top, useApp } from "../ui.tsx";
+import { Content, ModelChip, Pill, Top, useApp } from "../ui.tsx";
 
 const CHECK_LABEL: Record<string, string> = {
   greets_by_name: "Greets them by first name",
@@ -21,7 +21,7 @@ export function CheckList({ checks, labels = CHECK_LABEL }: { checks: Check[]; l
     <ul className="checks">
       {checks.map((c) => (
         <li key={c.id} title={c.detail}>
-          {c.ok ? <CircleCheck size={16} color="#047857" /> : <CircleX size={16} color="#BE185D" />}
+          {c.ok ? <CircleCheck size={16} color="#047857" /> : <CircleX size={16} color="#D4351C" />}
           <span>
             {labels[c.id] ?? c.id}
             {!c.ok && <small>{c.detail}</small>}
@@ -55,7 +55,7 @@ export function Outreach() {
   return (
     <>
       <Top title="Outreach" sub="Nexus Auto drafts each first email, code checks it, and you approve it before it goes out" />
-      <div className="content">
+      <Content>
         <div className="box violet" style={{ marginTop: 0 }}>
           <div className="box-title">
             <ShieldCheck size={16} /> Private by design
@@ -91,7 +91,7 @@ export function Outreach() {
             )}
           </div>
         </section>
-      </div>
+      </Content>
     </>
   );
 }

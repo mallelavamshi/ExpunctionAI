@@ -3,7 +3,7 @@ import { CalendarClock, ChevronRight, FileText, Gavel, Send } from "lucide-react
 import { call } from "../api.ts";
 import type { CourtStatus, Petition } from "../api.ts";
 import { daysBetween, fmtDay, initials, nameOf, plural, REMEDY, type Tone } from "../lib.ts";
-import { Pill, Top, useApp } from "../ui.tsx";
+import { Content, Pill, Top, useApp } from "../ui.tsx";
 
 const COURT: Record<CourtStatus, { tone: Tone; text: string }> = {
   draft: { tone: "grey", text: "Draft" },
@@ -59,9 +59,9 @@ export function Court() {
   return (
     <>
       <Top title="Court tracker" sub="Every petition from draft to the judge's order" />
-      <div className="content">
+      <Content>
         <div className="grid-kpi">
-          <Kpi label="Ready to file" icon={<FileText size={17} color="#4A31C8" />} tint="#F0EDFF" value={readyToFile} sub="Drafts and approved petitions" delay={0} />
+          <Kpi label="Ready to file" icon={<FileText size={17} color="#0B9F8A" />} tint="#E3F6F2" value={readyToFile} sub="Drafts and approved petitions" delay={0} />
           <Kpi label="Filed and waiting" icon={<Send size={17} color="#0369A1" />} tint="#E2F3FE" value={filed} sub="With the court, no hearing yet" delay={80} />
           <Kpi
             label="Hearings set"
@@ -238,13 +238,13 @@ export function Court() {
               </tbody>
             </table>
           </div>
-          {error && <div style={{ padding: "10px 18px", borderTop: "1px solid var(--line)", fontSize: 13, color: "#be185d" }}>{error}</div>}
+          {error && <div style={{ padding: "10px 18px", borderTop: "1px solid var(--line)", fontSize: 13, color: "#D4351C" }}>{error}</div>}
           <div className="table-foot">
             <span>{rows.length ? `Showing ${plural(rows.length, "petition")}` : "None yet"}</span>
             <span>Click a client to open the case</span>
           </div>
         </section>
-      </div>
+      </Content>
     </>
   );
 }

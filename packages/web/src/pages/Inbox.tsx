@@ -2,13 +2,13 @@ import { useState } from "react";
 import { CircleDollarSign, Handshake, Lock, Mail, MousePointerClick, ShieldCheck } from "lucide-react";
 import { call, type Message } from "../api.ts";
 import { fmtShort, nameOf } from "../lib.ts";
-import { Pill, Top, useApp } from "../ui.tsx";
+import { Content, Pill, Top, useApp } from "../ui.tsx";
 
 function iconFor(m: Message) {
-  if (m.direction === "out") return { icon: Mail, bg: "#F0EDFF", fg: "#4A31C8" };
+  if (m.direction === "out") return { icon: Mail, bg: "#E3F6F2", fg: "#0B9F8A" };
   if (/payment/i.test(m.subject)) return { icon: CircleDollarSign, bg: "#E3F8EF", fg: "#047857" };
   if (/said yes/i.test(m.subject)) return { icon: Handshake, bg: "#FFF3DC", fg: "#B45309" };
-  if (/locked/i.test(m.subject)) return { icon: Lock, bg: "#FDE8F3", fg: "#BE185D" };
+  if (/locked/i.test(m.subject)) return { icon: Lock, bg: "#FDE9E5", fg: "#D4351C" };
   if (/confirmed/i.test(m.subject)) return { icon: ShieldCheck, bg: "#E2F3FE", fg: "#0369A1" };
   return { icon: MousePointerClick, bg: "#F0F1F6", fg: "#4A5068" };
 }
@@ -34,7 +34,7 @@ export function InboxPage() {
           </button>
         )}
       </Top>
-      <div className="content">
+      <Content>
         <section className="card">
           <div className="tabs" role="tablist">
             <button type="button" role="tab" className="tab" aria-selected={tab === "in"} onClick={() => setTab("in")}>
@@ -54,7 +54,7 @@ export function InboxPage() {
                   <button
                     type="button"
                     className="row"
-                    style={{ width: "100%", border: "none", borderTop: "1px solid var(--line)", background: isOpen ? "#FAFAFF" : "#fff", textAlign: "left" }}
+                    style={{ width: "100%", border: "none", borderTop: "1px solid var(--line)", background: isOpen ? "#F4FAF9" : "#fff", textAlign: "left" }}
                     onClick={() => {
                       setOpen(isOpen ? null : m.id);
                       if (!m.read) markRead([m.id]);
@@ -91,7 +91,7 @@ export function InboxPage() {
             {shown.length === 0 && <p className="empty">{tab === "in" ? "No client activity yet. It shows up here when a client opens their link." : "Nothing sent yet. Approve a draft on the Outreach page."}</p>}
           </div>
         </section>
-      </div>
+      </Content>
     </>
   );
 }
