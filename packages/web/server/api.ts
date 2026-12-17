@@ -11,7 +11,7 @@
  */
 import { Hono, type Context } from "hono";
 import { getCookie, setCookie } from "hono/cookie";
-import { isDay, judgeCase, keyFacts, NOTICE } from "@expunction/judge";
+import { addDays, isDay, judgeCase, keyFacts, NOTICE, type Day } from "@expunction/judge";
 import type { CaseJudgment, Confirmation, Finding } from "@expunction/judge";
 import { loadPreparedPages, readPages, type CaseResult, type Fact, type PageManifest } from "@expunction/reader/core";
 import { draftOutreach, explainForClient, FIRM, reviewPetition } from "./ai.ts";
@@ -102,10 +102,18 @@ export type PublicStats = {
   contacted: number;
   saidYes: number;
   paid: number;
+  firm: { name: string; city: string };
+  /** The day these numbers are judged as of (the firm's day, in Houston). */
+  asOf: Day;
   filed: number;
   granted: number;
   feesCollected: number;
-  aiSteps: number;
+  /** The days waiting clients become eligible within the next 90 days, soonest first. Days only: the page is public. */
+  upcoming: Day[];
+  /** Client folders in Import the firm hasn't read yet. */
+  unread: number;
+  /** Every AI step on record: the calls that read each client's file, plus the firm's drafts, explanations and proofreads. */
+  ai: { steps: number; models: { model: string; calls: number }[]; medianReadSeconds: number | null };
 };
 
 // ---------- cases ----------
@@ -300,7 +308,22 @@ app.post("/api/check", async (c) => {
 app.get("/api/public/stats", async (c) => {
   const s = load();
   const asOf = today();
-  const best = (await readResults()).map(({ result }) => judge(result, asOf).best?.status);
+  const rows = await readResults();
+  const bests = rows.map(({ result }) => judge(result, asOf).best);
+  const best = bests.map((b) => b?.status);
+  const horizon = addDays(asOf, 90);
+  const upcoming = bests
+    .filter((b) => b?.status === "waiting" && b.eligibleOn && b.eligibleOn <= horizon)
+    .map((b) => b!.eligibleOn!)
+    .sort();
+  const read = new Set(rows.map((r) => r.result.caseId));
+  const unread = (await waitingFolders(c.env)).filter((f) => !read.has(f.caseId)).length;
+  const models = new Map<string, number>();
+  const count = (m: string, n: number) => models.set(m, (models.get(m) ?? 0) + n);
+  for (const { result } of rows) for (const [m, n] of Object.entries(result.totals.models)) count(m, n);
+  for (const e of s.aiEvents) if (e.model) count(e.model, 1);
+  const readMs = rows.map((r) => r.result.totals.ms).sort((x, y) => x - y);
+  const median = readMs.length ? (readMs.length % 2 ? readMs[(readMs.length - 1) / 2]! : (readMs[readMs.length / 2 - 1]! + readMs[readMs.length / 2]!) / 2) : null;
   const petitions = Object.values(s.petitions);
   const portals = Object.values(s.portals);
   const stats: PublicStats = {
@@ -313,9 +336,17 @@ app.get("/api/public/stats", async (c) => {
     filed: petitions.filter((p) => p.status === "filed" || p.status === "hearing_set" || p.status === "granted" || p.status === "denied").length,
     granted: petitions.filter((p) => p.status === "granted").length,
     feesCollected: s.payments.reduce((sum, p) => sum + p.amount, 0),
-    aiSteps: s.aiEvents.length,
+    firm: { name: FIRM.name, city: FIRM.city },
+    asOf,
+    ai: {
+      steps: rows.reduce((n, r) => n + r.result.totals.calls, 0) + s.aiEvents.filter((e) => e.model).length,
+      models: [...models].map(([model, calls]) => ({ model, calls })).sort((x, y) => y.calls - x.calls || x.model.localeCompare(y.model)),
+      medianReadSeconds: median === null ? null : Math.round(median / 100) / 10,
+    },
   };
   return c.json(stats);
+    upcoming,
+    unread,
 });
 
 /** Back to the sample firm. Works in D1 directly, so the middleware's save has nothing to write. */

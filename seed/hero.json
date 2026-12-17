@@ -1,0 +1,69 @@
+{
+ "caseId": "bell-marcus",
+ "readAt": "2026-12-17T22:15:11.403Z",
+ "seconds": 3,
+ "calls": 6,
+ "models": {
+  "deepseek-v4p1-flash-1214-ultrafast": 6
+ },
+ "file": "judgment-of-acquittal.pdf",
+ "text": "CAUSE NO. 15-08841\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY COURT AT LAW NO. 3\n§\nV.\n§\nOF\n§\nMARCUS BELL\n§\nMONTGOMERY COUNTY, TEXAS\n\nJUDGMENT OF ACQUITTAL\n\nOn May 10, 2016, this cause was called for trial. The State appeared by her\nAssistant District Attorney and the Defendant, Marcus Bell, appeared in person with\ncounsel. The Defendant was charged by information filed November 20, 2015 with the\noffense of Assault Causes Bodily Injury, a Class A misdemeanor, alleged to have been\ncommitted on or about November 3, 2015. A jury was selected, heard the evidence and\nreturned a verdict of NOT GUILTY.\n\nIT IS THEREFORE ORDERED, ADJUDGED AND DECREED that the Defendant is ACQUITTED of the\noffense charged and is discharged.\n\nSIGNED on May 10, 2016.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+ "facts": [
+  {
+   "field": "person_name",
+   "value": "Marcus Bell",
+   "quote": "MARCUS BELL",
+   "page": 1,
+   "verification": "verified"
+  },
+  {
+   "field": "cause_number",
+   "value": "15-08841",
+   "quote": "CAUSE NO. 15-08841",
+   "page": 1,
+   "verification": "verified"
+  },
+  {
+   "field": "court",
+   "value": "COUNTY COURT AT LAW NO. 3",
+   "quote": "IN THE COUNTY COURT AT LAW NO. 3",
+   "page": 1,
+   "verification": "verified"
+  },
+  {
+   "field": "county",
+   "value": "MONTGOMERY",
+   "quote": "MONTGOMERY COUNTY, TEXAS",
+   "page": 1,
+   "verification": "verified"
+  },
+  {
+   "field": "offense",
+   "value": "Assault Causes Bodily Injury",
+   "quote": "offense of Assault Causes Bodily Injury, a Class A misdemeanor",
+   "page": 1,
+   "verification": "verified"
+  },
+  {
+   "field": "disposition",
+   "value": "acquitted",
+   "quote": "returned a verdict of NOT GUILTY.",
+   "page": 1,
+   "verification": "verified"
+  },
+  {
+   "field": "disposition_date",
+   "value": "2016-05-10",
+   "quote": "SIGNED on May 10, 2016.",
+   "page": 1,
+   "verification": "verified"
+  }
+ ],
+ "result": {
+  "status": "eligible",
+  "remedy": "expunction",
+  "eligibleOn": "2016-05-10",
+  "cite": "Tex. Code Crim. Proc. art. 55A.002",
+  "title": "Acquitted at trial"
+ }
+}

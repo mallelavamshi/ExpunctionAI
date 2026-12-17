@@ -15,7 +15,8 @@
     "seed": "pnpm --filter @expunction/web exec tsx ../../scripts/seed.ts --force",
     "seed:remote": "pnpm --filter @expunction/web exec tsx ../../scripts/seed.ts --remote",
     "deploy": "pnpm --filter @expunction/web run deploy",
-    "story": "pnpm --filter @expunction/web exec tsx ../../scripts/story.ts"
+    "story": "pnpm --filter @expunction/web exec tsx ../../scripts/story.ts",
+    "hero": "pnpm --filter @expunction/web exec tsx ../../scripts/hero.ts"
   },
   "packageManager": "pnpm@11.1.0"
 }

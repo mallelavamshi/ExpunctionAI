@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { CaseResult } from "@expunction/reader/core";
 import { templateEmail } from "../server/ai.ts";
-import { createApp, type CheckResponse } from "../server/api.ts";
+import { createApp, type CheckResponse, type PublicStats } from "../server/api.ts";
 import type { Env, R2Like } from "../server/env.ts";
 import { BASE, loadStore, putCase } from "../server/repo.ts";
 import { openSqliteD1 } from "../server/sqlite-d1.ts";
@@ -314,10 +314,28 @@ describe("public stats", () => {
     const r = await t.raw("/api/public/stats");
     expect(r.status).toBe(200);
     expect(r.headers.get("set-cookie")).toBeNull();
-    const stats = (await r.json()) as Record<string, number>;
+    const stats = (await r.json()) as PublicStats;
     expect(stats.clients).toBe(3);
-    expect(Object.keys(stats).sort()).toEqual(["aiSteps", "clients", "contacted", "eligibleNow", "feesCollected", "filed", "granted", "paid", "saidYes", "waiting"]);
     expect(await countWorkspaces(t.env)).toBe(before);
+  });
+
+  it("gives the landing page its numbers: eligibility, the next 90 days, unread folders and every AI step by model", async () => {
+    const t = await setup({ SEED_MODE: "1" });
+    const stats = (await (await t.raw("/api/public/stats", { headers: { "x-seed-clock": `${AS_OF}T18:00:00.000Z` } })).json()) as PublicStats;
+    const reads = Object.keys(BASE_CASES).map((id) => (JSON.parse(readFileSync(join(REPO, "seed", "cases", `${id}.json`), "utf8")) as CaseResult).totals);
+    const models = new Map<string, number>();
+    for (const r of reads) for (const [m, n] of Object.entries(r.models)) models.set(m, (models.get(m) ?? 0) + n);
+    const ms = reads.map((r) => r.ms).sort((x, y) => x - y);
+
+    expect(stats.firm).toEqual({ name: "Quintavalle Defense Law", city: "Houston" });
+    expect(stats.asOf).toBe(AS_OF);
+    expect(stats.eligibleNow).toBe(1);
+    expect(stats.waiting).toBe(1);
+    expect(stats.upcoming).toEqual(["2027-02-14"]); // pacheco-veronica, 59 days out
+    expect(stats.unread).toBe(1); // bell-marcus, in pages/index.json and not read
+    expect(stats.ai.steps).toBe(reads.reduce((n, r) => n + r.calls, 0));
+    expect(stats.ai.models).toEqual([...models].map(([model, calls]) => ({ model, calls })).sort((x, y) => y.calls - x.calls || x.model.localeCompare(y.model)));
+    expect(stats.ai.medianReadSeconds).toBe(Math.round(ms[1]! / 100) / 10);
   });
 });
 
