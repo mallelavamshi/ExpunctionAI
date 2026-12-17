@@ -156,6 +156,13 @@ describe("scoreCase documents", () => {
 });
 
 describe("scoreCase facts", () => {
+  it("counts a discharge order read as dismissed as discharged: the order does both", () => {
+    const got = fact({ field: "disposition", value: "dismissed", docType: "discharge_order" });
+    const want = tfact({ field: "disposition", value: "discharged", docType: "discharge_order" });
+    expect(scoreCase(result([got]), truth([], [want])).facts.correct).toBe(1);
+    const plain = scoreCase(result([{ ...got, docType: "dismissal_order" }]), truth([], [{ ...want, docType: "dismissal_order" }]));
+    expect(plain.facts.correct).toBe(0);
+  });
   it("marks a fact correct when the value matches", () => {
     const score = scoreCase(result([fact({ field: "disposition", value: "DISMISSED" })]), truth([], [tfact({ field: "disposition", value: "dismissed" })]));
     expect(score.facts.outcomes[0]).toEqual({

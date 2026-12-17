@@ -112,6 +112,22 @@ describe("valueSupported", () => {
 });
 
 describe("verifyFact", () => {
+  const letter = "After review, this office has declined to file charges against Dev Mehta for the offense referred above.";
+  const letterPage: PageInput = { file: "letter.pdf", page: 1, text: letter, hasTextLayer: true };
+  it("takes the outcome the quote shows when the model picked a code the quote rules out", () => {
+    const r = verifyFact({ field: "disposition", value: "no_billed", quote: "this office has declined to file charges against Dev Mehta" }, letterPage);
+    expect(r).toEqual({ verification: "verified", value: "not_filed", note: "read as no_billed; the quote says not_filed" });
+  });
+  it("still asks the lawyer to confirm a corrected outcome read from a scan", () => {
+    const r = verifyFact({ field: "disposition", value: "no_billed", quote: "this office has declined to file charges" }, scanPage);
+    expect(r).toEqual({ verification: "needs_confirmation", value: "not_filed", note: "read from a scan as no_billed; the quote says not_filed; confirm against the page" });
+  });
+  it("leaves an outcome unverified when the quote fits more than one code", () => {
+    const quote = "is hereby discharged, and the proceedings against the Defendant are DISMISSED";
+    const r = verifyFact({ field: "disposition", value: "acquitted", quote }, { file: "o.pdf", page: 1, text: quote, hasTextLayer: true });
+    expect(r.verification).toBe("value_mismatch");
+    expect(r.value).toBeUndefined();
+  });
   it("verifies a fact whose quote is on the text layer and backs the value", () => {
     const r = verifyFact({ field: "disposition_date", value: "2021-08-12", quote: "On this the 12th day of August, 2021" }, textPage);
     expect(r.verification).toBe("verified");
@@ -129,10 +145,13 @@ describe("verifyFact", () => {
     expect(r.verification).toBe("needs_confirmation");
   });
   it("flags a fact from a scan whose own quote does not back the value", () => {
-    // Brennan's refusal notice: the model's quote says the charges were refused, but it answered no_billed.
-    const quote = "this office has REFUSED charges against Skyler Brennan for the offense referred above";
-    const r = verifyFact({ field: "disposition", value: "no_billed", quote }, scanPage);
+    const r = verifyFact({ field: "disposition", value: "no_billed", quote: "Re: Skyler Brennan, arrested June 30, 2025" }, scanPage);
     expect(r.verification).toBe("value_mismatch");
+  });
+  it("follows the quote on Brennan's scanned refusal notice, and the lawyer still confirms it", () => {
+    // The model's quote says the charges were refused, but it answered no_billed.
+    const quote = "this office has REFUSED charges against Skyler Brennan for the offense referred above";
+    expect(verifyFact({ field: "disposition", value: "no_billed", quote }, scanPage)).toMatchObject({ verification: "needs_confirmation", value: "not_filed" });
     expect(verifyFact({ field: "disposition", value: "not_filed", quote }, scanPage).verification).toBe("needs_confirmation");
   });
 });

@@ -508,6 +508,7 @@ def case_whitfield():
 
     rows = lambda cause, offense: [  # noqa: E731
         ('person_name', name), ('cause_number', cause), ('court', court), ('county', county), ('offense', offense),
+        ('offense_level', 'class_b'), ('offense_date', '2020-11-14'), ('filing_date', '2020-11-20'),
         ('disposition', 'dismissed'), ('disposition_date', '2021-06-02'), ('dismissal_reason', 'in the interest of justice')]
     truth('whitfield-dana',
           'Two orders of dismissal of the same type back to back in one PDF (two causes, one arrest), and a booking scan whose invisible OCR text layer is garbled (0 for O, 1 for I, l for 1).',
@@ -523,7 +524,7 @@ def case_whitfield():
               ('offense', 'Theft Prop >=$100<$750'), ('offense_level', 'class_b'),
               ('offense', 'Criminal Trespass'), ('offense_level', 'class_b')])
           + intake_facts('intake-sheet.pdf', client),
-          expected_result={'status': 'eligible', 'remedy': 'expunction', 'eligibleOn': '2023-06-03', 'rule': '55A.054'})
+          expected_result={'status': 'eligible', 'remedy': 'expunction', 'eligibleOn': '2023-05-28', 'rule': '55A.054'})
 
 
 # ---------- 3. Jamal Pryor: phone photo of an acquittal + a 2-page DPS printout ----------

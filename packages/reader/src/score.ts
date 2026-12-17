@@ -87,6 +87,13 @@ function sameStatute(expected: string, actual: string): boolean {
   return sameText(expected, actual);
 }
 
+/** A discharge order both discharges the person and dismisses the proceedings, so either word reads it right. */
+function sameFact(expected: Truth["facts"][number], actual: string): boolean {
+  if (sameValue(expected.field, expected.value, actual)) return true;
+  const both = new Set(["discharged", "dismissed"]);
+  return expected.docType === "discharge_order" && expected.field === "disposition" && both.has(expected.value) && both.has(actual.trim().toLowerCase());
+}
+
 /** Does the reader's value say the same thing as the hand-written answer key? */
 export function sameValue(field: FieldName, expected: string, actual: string): boolean {
   if (field === "cause_number" || field === "booking_number") {
@@ -154,7 +161,7 @@ export function scoreCase(result: CaseResult, truth: Truth): CaseScore {
   // First pass: every truth fact gets a chance at an unused candidate that actually matches.
   const pending: number[] = [];
   truth.facts.forEach((expected, ti) => {
-    const hit = candidatesFor(expected).find(({ f }) => sameValue(expected.field, expected.value, f.value));
+    const hit = candidatesFor(expected).find(({ f }) => sameFact(expected, f.value));
     if (!hit) {
       pending.push(ti);
       return;

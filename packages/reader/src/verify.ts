@@ -148,15 +148,39 @@ export function valueSupported(field: string, value: string, quote: string): boo
   }
 }
 
-export function verifyFact(fact: Pick<Fact, "field" | "value" | "quote">, page: PageInput | undefined): { verification: Verification; note?: string } {
+/**
+ * The one outcome code the quote supports, when exactly one does. A model sometimes quotes
+ * "declined to file charges" and still picks no_billed; the quote is the evidence, so the code
+ * follows the quote, with a note saying so.
+ */
+function onlyDisposition(field: string, quote: string): string | null {
+  if (fieldKind(field) !== "disposition") return null;
+  const q = normalizeText(quote);
+  const hits = Object.keys(DISPOSITION_PATTERNS).filter((k) => k !== "other" && DISPOSITION_PATTERNS[k]!.test(q));
+  return hits.length === 1 ? hits[0]! : null;
+}
+
+export function verifyFact(
+  fact: Pick<Fact, "field" | "value" | "quote">,
+  page: PageInput | undefined,
+): { verification: Verification; note?: string; value?: string } {
   if (!page) return { verification: "quote_not_found", note: "page number is not in this document" };
   // A scan has no text to find the quote in, but the model's own quote must still back its value.
   if (!page.hasTextLayer) {
-    if (!valueSupported(fact.field, fact.value, fact.quote)) return { verification: "value_mismatch", note: "read from a scan; the quote does not show this value" };
+    if (!valueSupported(fact.field, fact.value, fact.quote)) {
+      const fixed = onlyDisposition(fact.field, fact.quote);
+      if (fixed) return { verification: "needs_confirmation", value: fixed, note: `read from a scan as ${fact.value}; the quote says ${fixed}; confirm against the page` };
+      return { verification: "value_mismatch", note: "read from a scan; the quote does not show this value" };
+    }
     return { verification: "needs_confirmation", note: "read from a scan; confirm against the page" };
   }
   const where = findQuote(fact.quote, page.text);
   if (where === "none") return { verification: "quote_not_found", note: "quote is not on the page" };
-  if (!valueSupported(fact.field, fact.value, fact.quote)) return { verification: "value_mismatch", note: "quote does not show this value" };
-  return { verification: "verified", ...(where === "parts" ? { note: "quote found in pieces on the page" } : {}) };
+  const pieces = where === "parts" ? "quote found in pieces on the page" : null;
+  if (!valueSupported(fact.field, fact.value, fact.quote)) {
+    const fixed = onlyDisposition(fact.field, fact.quote);
+    if (fixed) return { verification: "verified", value: fixed, note: [`read as ${fact.value}; the quote says ${fixed}`, pieces].filter(Boolean).join("; ") };
+    return { verification: "value_mismatch", note: "quote does not show this value" };
+  }
+  return { verification: "verified", ...(pieces ? { note: pieces } : {}) };
 }

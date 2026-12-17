@@ -66,6 +66,24 @@
     {
       "file": "dismissals.pdf",
       "docType": "dismissal_order",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "offense_date",
+      "value": "2020-11-14"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "filing_date",
+      "value": "2020-11-20"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
       "field": "disposition",
       "value": "dismissed"
     },
@@ -110,6 +128,24 @@
       "docType": "dismissal_order",
       "field": "offense",
       "value": "Criminal Trespass"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "offense_date",
+      "value": "2020-11-14"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "filing_date",
+      "value": "2020-11-20"
     },
     {
       "file": "dismissals.pdf",
@@ -217,7 +253,7 @@
   "expectedResult": {
     "status": "eligible",
     "remedy": "expunction",
-    "eligibleOn": "2023-06-03",
+    "eligibleOn": "2023-05-28",
     "rule": "55A.054"
   }
 }
