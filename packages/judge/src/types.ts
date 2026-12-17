@@ -56,6 +56,8 @@ export type Finding = {
 
 export type ChargeSummary = {
   id: string;
+  /** When the offense was alleged to have happened, from any document of this charge. */
+  offenseDate: Day | null;
   causeNumber: string | null;
   court: string | null;
   county: string | null;

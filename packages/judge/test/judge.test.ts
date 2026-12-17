@@ -26,6 +26,11 @@ describe("joining documents into arrests and charges", () => {
     expect(j.person).toEqual({ name: "Malik Okafor", dateOfBirth: "1994-06-09" });
   });
 
+  it("gives each charge its offense date, whatever rule its findings use", () => {
+    const j = judgeCase(okafor, { asOf: TODAY });
+    expect(charges(j)[0]!.offenseDate).toBe("2021-03-04");
+  });
+
   it("splits one booking sheet with two charges into two charges of one arrest", () => {
     const j = judgeCase(sato, { asOf: TODAY });
     expect(j.arrests).toHaveLength(1);

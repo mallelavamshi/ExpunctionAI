@@ -1,0 +1,290 @@
+{
+ "barNumber": "99000417",
+ "agencies": {
+  "angleton police department": {
+   "mail": "Angleton Police Department, 104 Cannan Dr., Angleton, TX 77515",
+   "email": "",
+   "source": "https://www.angleton.tx.us/Directory.aspx?did=7"
+  },
+  "austin police department": {
+   "mail": "Austin Police Department, PO Box 689001, Austin, TX 78768-9001",
+   "email": "",
+   "source": "https://www.austintexas.gov/police/about"
+  },
+  "baytown police department": {
+   "mail": "Baytown Police Department Records Division, 3200 N. Main Street, Baytown, TX 77521",
+   "email": "openrecords@baytown.org",
+   "source": "https://www.baytown.org/581/Records-Request"
+  },
+  "beaumont police department": {
+   "mail": "Beaumont Police Department, c/o Beaumont Police Records, PO Box 3827, Beaumont, TX 77704",
+   "email": "",
+   "source": "https://police.beaumonttexas.gov/administration-division/records-management/"
+  },
+  "bexar county clerk": {
+   "mail": "Bexar County Clerk, 100 Dolorosa, Suite 104, San Antonio, TX 78205",
+   "email": "",
+   "source": "https://www.bexar.org/2947/Contact-the-County-Clerk"
+  },
+  "bexar county district attorney's office": {
+   "mail": "Bexar County Criminal District Attorney's Office, 101 W. Nueva St, San Antonio, TX 78205",
+   "email": "DAOpenRecords@bexar.org",
+   "source": "https://www.bexar.org/1474/Media-Open-Records"
+  },
+  "bexar county district clerk": {
+   "mail": "Bexar County District Clerk, Paul Elizondo Tower, 101 W. Nueva, Suite 217, San Antonio, TX 78205-3411",
+   "email": "",
+   "source": "https://www.bexar.org/3702/Administration"
+  },
+  "bexar county sheriff's office": {
+   "mail": "Bexar County Sheriff's Office, 200 North Comal Street, San Antonio, TX 78207",
+   "email": "record@bexar.org",
+   "source": "https://gov.bexar.org/"
+  },
+  "brazoria county clerk": {
+   "mail": "Brazoria County Clerk, 237 E. Locust, Ste 102, Angleton, TX 77515",
+   "email": "",
+   "source": "https://www.brazoriacountyclerktx.gov/services/contact-information-143"
+  },
+  "brazoria county district attorney's office": {
+   "mail": "Brazoria County District Attorney's Office, 237 E. Locust St, Suite 305, Angleton, TX 77515",
+   "email": "",
+   "source": "https://www.brazoriacountytx.gov/departments/district_attorney/contact_us.php"
+  },
+  "brazoria county district clerk": {
+   "mail": "Brazoria County District Clerk, Criminal Division, 237 E. Locust Street, Suite 206, Angleton, TX 77515",
+   "email": "dccriminal@brazoriacountytx.gov",
+   "source": "https://www.brazoriacountytx.gov/departments/district_clerk/criminal_department.php"
+  },
+  "brazoria county sheriff's office": {
+   "mail": "Brazoria County Sheriff's Office, 3602 County Road 45, Angleton, TX 77515",
+   "email": "",
+   "source": "https://www.brazoriacountytx.gov/departments/sheriffs_office/contact_us.php"
+  },
+  "conroe police department": {
+   "mail": "Conroe Police Department Records Division, 2300 Plantation Drive, Conroe, TX 77303",
+   "email": "records@cityofconroe.org",
+   "source": "https://www.cityofconroe.org/services/police/support_services_bureau.php"
+  },
+  "dallas county clerk": {
+   "mail": "Dallas County Clerk, Central Records Division, 133 N. Riverfront Blvd., LB-43, Dallas, TX 75207",
+   "email": "DC.CriminalRecords@dallascounty.org",
+   "source": "https://www.dallascounty.org/government/county-clerk/central-records/faqs.php"
+  },
+  "dallas county district attorney's office": {
+   "mail": "Dallas County District Attorney's Office, 133 N. Riverfront Blvd., LB-19, Dallas, TX 75207",
+   "email": "DCDAExpunctions@dallascounty.org",
+   "source": "https://www.dallascounty.org/government/district-attorney/contact-us.php"
+  },
+  "dallas county district clerk": {
+   "mail": "Dallas County District Clerk, 133 N. Riverfront Blvd, 2nd Floor, Dallas, TX 75207",
+   "email": "dcexpunctions@dallascounty.org",
+   "source": "https://www.dallascounty.org/government/district-clerk/expunction-agencies.php"
+  },
+  "dallas county sheriff's office": {
+   "mail": "Dallas County Sheriff's Office, Attention: Legal, 133 N. Riverfront Blvd, LB-31, Dallas, TX 75207-4313",
+   "email": "",
+   "source": "https://www.dallascounty.org/departments/sheriff/legal-advisor/"
+  },
+  "dallas police department": {
+   "mail": "Dallas Police Department Open Records Unit, 1400 Botham Jean Blvd., Dallas, TX 75215",
+   "email": "",
+   "source": "https://www.dallaspolice.net/division/recordssection/faqs"
+  },
+  "federal bureau of investigation criminal justice information services division": {
+   "mail": "Federal Bureau of Investigation, Criminal Justice Information Services Division, 1000 Custer Hollow Road, Clarksburg, WV 26306",
+   "email": "",
+   "source": "https://www.fbi.gov/services/cjis"
+  },
+  "fort bend county clerk": {
+   "mail": "Fort Bend County Clerk, 301 Jackson Street, Suite 101, Richmond, TX 77469",
+   "email": "cclerkcourts@fortbendcountytx.gov",
+   "source": "https://www.fortbendcountytx.gov/government/departments/county-clerk/contact-us"
+  },
+  "fort bend county district attorney's office": {
+   "mail": "Fort Bend County District Attorney's Office, 301 Jackson Street, Richmond, TX 77469",
+   "email": "",
+   "source": "https://www.fortbendcountytx.gov/government/departments/district-attorney/contact-us"
+  },
+  "fort bend county district clerk": {
+   "mail": "Fort Bend County District Clerk's Office, 301 Jackson Street, Room 101, Richmond, TX 77469",
+   "email": "distclerk@fortbendcountytx.gov",
+   "source": "https://www.fortbendcountytx.gov/government/departments/fort-bend-county-district-clerks-office/contact-us"
+  },
+  "fort bend county sheriff's office": {
+   "mail": "Fort Bend County Sheriff's Office, Attn: Records Division, 1410 Richmond Parkway, Richmond, TX 77469",
+   "email": "fbcsorecords@fbctx.gov",
+   "source": "https://www.fortbendcountytx.gov/government/departments/sheriff-s-office/public-information-request"
+  },
+  "galveston county clerk": {
+   "mail": "Galveston County Clerk, P.O. Box 17253, Galveston, TX 77552",
+   "email": "",
+   "source": "https://www.galvestoncountytx.gov/our-county/county-clerk/county-clerk-86"
+  },
+  "galveston county district attorney's office": {
+   "mail": "Galveston County Criminal District Attorney's Office, 600 59th Street, Suite 1001, Galveston, TX 77551",
+   "email": "",
+   "source": "https://www.galvestoncountytx.gov/our-county/district-attorney/district-attorney-s-office"
+  },
+  "galveston county district clerk": {
+   "mail": "Galveston County District Clerk, 600 59th Street, Room 4001, P.O. Box 17250, Galveston, TX 77551",
+   "email": "DCWEB@co.galveston.tx.us",
+   "source": "https://www.galvestoncountytx.gov/our-county/district-clerk"
+  },
+  "galveston county sheriff's office": {
+   "mail": "Galveston County Sheriff's Office, Records Division, 601 54th Street, Galveston, TX 77551",
+   "email": "GCSOrecords@co.galveston.tx.us",
+   "source": "https://sheriff.galvestoncountytx.gov/ID.html"
+  },
+  "galveston police department": {
+   "mail": "Galveston Police Department, 601 54th Street, Galveston, TX 77551",
+   "email": "",
+   "source": "https://www.galvestontx.gov/1345/Galveston-Police-Department"
+  },
+  "garland police department": {
+   "mail": "Garland Police Department Records Division, 1891 Forest Lane, Garland, TX 75042",
+   "email": "GPDPIAREQUESTS@garlandtx.gov",
+   "source": "https://www.garlandtx.gov/4452/Records-Division"
+  },
+  "harris county clerk": {
+   "mail": "Harris County Clerk, P.O. Box 1525, Houston, TX 77251-1525",
+   "email": "",
+   "source": "https://cclerk.hctx.net/"
+  },
+  "harris county district attorney's office": {
+   "mail": "Harris County District Attorney's Office, 1201 Franklin, Suite 600, Houston, TX 77002",
+   "email": "da@dao.hctx.net",
+   "source": "https://dao.harriscountytx.gov/Contact-Us"
+  },
+  "harris county district clerk": {
+   "mail": "Harris County District Clerk, P.O. Box 4651, Houston, TX 77210-4651",
+   "email": "Criminal.Customer@hcdistrictclerk.com",
+   "source": "https://www.hcdistrictclerk.com/common/About/Hours_Locations.aspx"
+  },
+  "harris county sheriff's office": {
+   "mail": "Harris County Sheriff's Office, 1200 Baker Street, Houston, TX 77002",
+   "email": "",
+   "source": "https://www.harriscountyso.org/JailInfo/inmateinfopayfinescourtcosts"
+  },
+  "houston police department": {
+   "mail": "Houston Police Department Office of Legal Services / Open Records Unit, 1200 Travis Street, 10th Floor, Houston, TX 77002",
+   "email": "HPD.OpenRecords@houstontx.gov",
+   "source": "https://www.houstontx.gov/police/public-information"
+  },
+  "jefferson county clerk": {
+   "mail": "Jefferson County Clerk's Office, P.O. Box 1151, Beaumont, TX 77704",
+   "email": "countyclerk@jeffersoncountytx.gov",
+   "source": "https://jeffersoncountytx.gov/blobs/dclerk/Documents/agencies.pdf"
+  },
+  "jefferson county district attorney's office": {
+   "mail": "Jefferson County District Attorney's Office, 1085 Pearl Street, Ste. 300, Beaumont, TX 77701",
+   "email": "da-expunctions@jeffersoncountytx.gov",
+   "source": "https://jeffersoncountytx.gov/blobs/dclerk/Documents/agencies.pdf"
+  },
+  "jefferson county district clerk": {
+   "mail": "Jefferson County District Clerk's Office, 1085 Pearl Street, Room 203, Beaumont, TX 77701",
+   "email": "districtclerk@jeffersoncountytx.gov",
+   "source": "https://jeffersoncountytx.gov/dclerk/contact.html"
+  },
+  "jefferson county sheriff's office": {
+   "mail": "Jefferson County Sheriff's Office, 1001 Pearl St. #103, Beaumont, TX 77701",
+   "email": "records@jeffersoncountytx.gov",
+   "source": "https://www.sheriff.jeffersoncountytx.gov/recordsrequest"
+  },
+  "lake jackson police department": {
+   "mail": "Lake Jackson Police Department, 5 Oak Drive, Lake Jackson, TX 77566",
+   "email": "",
+   "source": "https://www.lakejackson-tx.gov/Directory.aspx?did=9"
+  },
+  "league city police department": {
+   "mail": "League City Police Department Records Management Unit, 555 W. Walker Street, League City, TX 77573",
+   "email": "records@leaguecitytx.gov",
+   "source": "https://www.leaguecitytx.gov/607/Records"
+  },
+  "missouri city police department": {
+   "mail": "Missouri City Police Department Records, 3849 Cartwright Road, Missouri City, TX 77489",
+   "email": "",
+   "source": "https://www.missouricitytx.gov/229/Records"
+  },
+  "montgomery county clerk": {
+   "mail": "Montgomery County Clerk, Post Office Box 959, Conroe, TX 77305",
+   "email": "CountyClerk@mctx.org",
+   "source": "https://www.mctx.org/courts/criminalindex_clerk/criminal/index.php"
+  },
+  "montgomery county district attorney's office": {
+   "mail": "Montgomery County District Attorney's Office, 207 W. Phillips, 2nd Floor, Conroe, TX 77301",
+   "email": "DA.Info@mctx.org",
+   "source": "http://www.mctxdao.org/"
+  },
+  "montgomery county district clerk": {
+   "mail": "Montgomery County District Clerk, P.O. Box 2985, Conroe, TX 77305",
+   "email": "districtclerk@mctx.org",
+   "source": "https://www.mctx.org/departments/departments_d_-_f/district_clerk/index.php"
+  },
+  "montgomery county sheriff's office": {
+   "mail": "Montgomery County Sheriff's Office, #1 Criminal Justice Drive, Conroe, TX 77301",
+   "email": "",
+   "source": "https://www.mctxsheriff.org/divisions/executive_division/warrants_and_records/"
+  },
+  "pasadena police department": {
+   "mail": "Pasadena Police Department Open Records, 1201 Davis Street, Pasadena, TX 77506",
+   "email": "",
+   "source": "https://www.pasadenatx.gov/Directory.aspx?did=83"
+  },
+  "pearland police department": {
+   "mail": "Pearland Police Department Records Division, 2555 Cullen Parkway, Pearland, TX 77581",
+   "email": "",
+   "source": "https://www.pearlandtx.gov/departments/police"
+  },
+  "port arthur police department": {
+   "mail": "Port Arthur Police Department, PO Box 1089, Port Arthur, TX 77640",
+   "email": "",
+   "source": "https://www.portarthurtx.gov/394/Police-Department"
+  },
+  "richmond police department": {
+   "mail": "Richmond Police Department, 600 Preston Street, Richmond, TX 77469",
+   "email": "",
+   "source": "https://www.richmondtx.gov/departments/police-department"
+  },
+  "san antonio police department": {
+   "mail": "San Antonio Police Department Records Office, 315 S. Santa Rosa, San Antonio, TX 78207",
+   "email": "",
+   "source": "https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data/Open-Records-Requests"
+  },
+  "sugar land police department": {
+   "mail": "City of Sugar Land Records Division (Police reports / open records), 2700 Town Center Blvd. North, Sugar Land, TX 77479",
+   "email": "cityclerkorr@sugarlandtx.gov",
+   "source": "https://www.sugarlandtx.gov/582/Records-Division"
+  },
+  "texas city police department": {
+   "mail": "Texas City Police Department Records Division, 1004 9th Avenue N., Texas City, TX 77590",
+   "email": "pd-records@texascitytx.gov",
+   "source": "https://www.texascitytx.gov/directory.aspx?did=33"
+  },
+  "texas department of public safety crime records service": {
+   "mail": "Texas Department of Public Safety, Crime Records Service, CHRI Services Bureau (Expunctions), PO Box 4143, Austin, TX 78765-4143",
+   "email": "Expunctions@dps.texas.gov",
+   "source": "https://www.dps.texas.gov/section/crime-records/contact-crime-records-service"
+  },
+  "travis county clerk": {
+   "mail": "Travis County Clerk, P.O. Box 149325, Austin, TX 78714",
+   "email": "misdemeanor@traviscountytx.gov",
+   "source": "https://countyclerk.traviscountytx.gov/departments/misdemeanor/"
+  },
+  "travis county district attorney's office": {
+   "mail": "Travis County District Attorney's Office, P.O. Box 1748, Austin, TX 78767",
+   "email": "TCDAPublic@traviscountytx.gov",
+   "source": "https://districtattorney.traviscountytx.gov/contact/"
+  },
+  "travis county district clerk": {
+   "mail": "Travis County District Clerk, P.O. Box 679003, Austin, TX 78767-9003",
+   "email": "DistrictCriminalRecords@traviscountytx.gov",
+   "source": "https://www.traviscountytx.gov/district-clerk/contact"
+  },
+  "travis county sheriff's office": {
+   "mail": "Travis County Sheriff's Office, Attn: Central Records, P.O. Box 1748, Austin, TX 78767",
+   "email": "tcsor@traviscountytx.gov",
+   "source": "https://www.tcsheriff.org/about/about-tcso/contact-us"
+  }
+ }
+}

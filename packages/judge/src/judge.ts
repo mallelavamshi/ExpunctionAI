@@ -63,6 +63,7 @@ export function judgeCase(result: Pick<CaseResult, "caseId" | "facts"> & Partial
       const findings = [expunction(ctx), nondisclosure(ctx)].filter((f): f is Finding => f !== null);
       return {
         id: c.id,
+        offenseDate: value(c, "offense_date") as Day | null,
         causeNumber: value(c, "cause_number"),
         court: value(c, "court"),
         county: value(c, "county"),

@@ -74,8 +74,8 @@ function sample(): Store {
   // ids deliberately out of alphabetical order, so order must come from seq
   s.messages = [message("m_b", "first"), message("m_a", "second")];
   s.payments = [
-    { id: "pay_z", caseId: "C1", amount: 500, at: NOW, method: "demo", note: "deposit" },
-    { id: "pay_y", caseId: "C2", amount: 250, at: NOW, method: "demo", note: "fee" },
+    { id: "pay_z", caseId: "C1", amount: 500, at: NOW, method: "in_app_checkout", note: "deposit" },
+    { id: "pay_y", caseId: "C2", amount: 250, at: NOW, method: "in_app_checkout", note: "fee" },
   ];
   s.aiEvents = [
     { id: "ai_2", at: NOW, caseId: "C1", checks: [], outcome: "used", step: "outreach", target: "C1", model: "kimi", ms: 10, tokensIn: 5, tokensOut: 6, attempts: 1 },

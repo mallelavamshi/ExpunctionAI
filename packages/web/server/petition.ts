@@ -8,10 +8,10 @@
  * the offense date; the arrest date; county (and city) of arrest; arresting agency; case number and
  * court; and every agency believed to hold records, with addresses.
  */
-import type { ArrestSummary, CaseJudgment, ChargeSummary, Finding } from "@expunction/judge";
+import { daysBetween, type ArrestSummary, type CaseJudgment, type ChargeSummary, type Finding } from "@expunction/judge";
 import { monthDayYear } from "./checks.ts";
 import { FIRM } from "./ai.ts";
-import { agencyAddress, type Directory } from "./directory.ts";
+import { agencyAddress, withoutOri, type Directory } from "./directory.ts";
 import type { Identity } from "./identity.ts";
 
 const LEVEL: Record<string, string> = {
@@ -38,7 +38,26 @@ const ENDED: Record<ChargeSummary["ended"], string> = {
 
 const ASK = (what: string) => `[${what}]`;
 const day = (d: string | null | undefined, what: string) => (d ? monthDayYear(d) : ASK(`${what}: not in the documents`));
-const titleCase = (s: string) => s.toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase()).replace(/\bDept\b/, "Department");
+/** "DEVON MCALLISTER" → "Devon McAllister", "SEAN O'BRIEN" → "Sean O'Brien"; a possessive stays lower case ("Sheriff's"). */
+export function titleCase(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/(^|[^a-z'])([a-z])/g, (_, pre: string, ch: string) => pre + ch.toUpperCase())
+    .replace(/\b([OD])'([a-z])/g, (_, o: string, ch: string) => `${o}'${ch.toUpperCase()}`)
+    .replace(/\bMc([a-z])/g, (_, ch: string) => `Mc${ch.toUpperCase()}`)
+    .replace(/\bDept\b/, "Department");
+}
+
+/** How the day a case ended reads after "on <date>, the day of …". */
+const ENDED_DAY: Partial<Record<ChargeSummary["ended"], string>> = {
+  acquitted: "the acquittal",
+  dismissed: "the dismissal",
+  no_billed: "the no-bill",
+  deferred: "the discharge and dismissal",
+};
+const entitledOn = (c: ChargeSummary, d: string) => `${monthDayYear(d)}${d === c.endedOn && ENDED_DAY[c.ended] ? `, the day of ${ENDED_DAY[c.ended]}` : ""}`;
+/** A quotation closes the sentence: add the period unless the quoted words end in one. */
+const quoted = (q: string) => `"${q}"${/[.!?]$/.test(q) ? "" : "."}`;
 const county = (c: string | null) => (c ? `${titleCase(c.replace(/\s+county$/i, ""))} County` : ASK("county of arrest"));
 
 /** The clerk assigns these when the petition is filed; they never block "ready". */
@@ -64,7 +83,7 @@ export function withCauseNumber(text: string, causeNumber: string): string {
 
 /** The city of arrest when a city's own police department made it ("Houston Police Dept" → "Houston"). */
 export function cityOfArrest(agency: string | null): string | null {
-  const m = agency ? /^(.+?)\s+police\s+(department|dept\.?)$/i.exec(agency.trim()) : null;
+  const m = agency ? /^(.+?)\s+police\s+(department|dept\.?)$/i.exec(withoutOri(agency)) : null;
   if (!m || /universit|college|\bisd\b|school|airport|transit|metro|county|state/i.test(m[1]!)) return null;
   return titleCase(m[1]!);
 }
@@ -72,9 +91,12 @@ export function cityOfArrest(agency: string | null): string | null {
 const provided = (v: string | null | undefined) => (v && v.trim() ? v.trim() : ASK("client to provide"));
 const barNumber = (dir: Directory) => (dir.barNumber.trim() ? dir.barNumber.trim() : ASK("bar number"));
 
-function agencyAddressText(dir: Directory, name: string, alt?: string): string {
+/** One agency as the petition lists it: the directory's envelope address (it starts with the office's own name), or the name and a blank. */
+function agencyEntry(dir: Directory, name: string, alt?: string): string {
   const addr = agencyAddress(dir, name) ?? (alt ? agencyAddress(dir, alt) : null);
-  return addr ? `${addr.mail}; ${addr.email}` : ASK("mailing and e-mail address");
+  if (!addr) return `${name}, ${ASK("mailing and e-mail address")}`;
+  // Many agencies publish no e-mail address; the mailing address alone is then what the law needs.
+  return addr.email ? `${addr.mail}; ${addr.email}` : addr.mail;
 }
 
 function factValue(f: Finding, field: string): string | null {
@@ -114,15 +136,21 @@ function expunctionGrounds(c: ChargeSummary, f: Finding): string[] {
   const reason = factValue(f, "dismissal_reason")?.replace(/\s+/g, " ").trim();
   const out: string[] = [];
   if (c.ended === "acquitted") out.push(`Petitioner was tried for the offense charged and acquitted${on(c.endedOn)}.`);
-  else if (c.ended === "dismissed") out.push(`The charge was dismissed${on(c.endedOn)}.${reason ? ` The order of dismissal states the reason: "${reason}"` : ""}`);
+  else if (c.ended === "dismissed") out.push(`The charge was dismissed${on(c.endedOn)}.${reason ? ` The order of dismissal states the reason: ${quoted(reason)}` : ""}`);
   else if (c.ended === "no_billed") out.push(`The grand jury declined to indict Petitioner for the offense (no-bill)${on(c.endedOn)}.`);
   else if (c.ended === "not_filed") out.push("No indictment or information was filed for the offense arising from this arrest.");
   else out.push(`Disposition: ${ENDED[c.ended]}${on(c.endedOn)}.`);
   if (["dismissed", "no_billed", "not_filed"].includes(c.ended))
-    out.push("Petitioner has been released, and the charge did not result in a final conviction, is no longer pending, and did not result in court-ordered community supervision.");
-  if (f.eligibleOn && /55A\.054\b/.test(f.rule.cite))
-    out.push(`The limitations period for the offense has expired. It ran from the date of the offense, the time the charge was pending is not counted in it (Tex. Code Crim. Proc. art. 12.05(b)), and a new prosecution has been barred since ${monthDayYear(f.eligibleOn)}.`);
-  else if (f.eligibleOn) out.push(`Petitioner became entitled to expunction under ${f.rule.cite} on ${monthDayYear(f.eligibleOn)}.`);
+    out.push("Petitioner has been released from custody on this arrest. The charge did not result in a final conviction, is no longer pending, and did not result in court-ordered community supervision.");
+  if (f.eligibleOn && /55A\.054\b/.test(f.rule.cite)) {
+    const offenseOn = factValue(f, "offense_date");
+    const filedOn = factValue(f, "filing_date");
+    const pending = filedOn && c.endedOn ? `, from its filing on ${monthDayYear(filedOn)} to its ${c.ended === "dismissed" ? "dismissal" : "end"} on ${monthDayYear(c.endedOn)}` : "";
+    out.push(
+      `The limitations period for the offense has expired. The period ran from the date of the offense${offenseOn ? `, ${monthDayYear(offenseOn)},` : ","} not counting ${filedOn && c.endedOn ? `the ${daysBetween(filedOn, c.endedOn)} days` : "the time"} the charge was pending${pending} (Tex. Code Crim. Proc. art. 12.05(b)). A new prosecution has been barred since ${monthDayYear(f.eligibleOn)}.`,
+    );
+  }
+  else if (f.eligibleOn) out.push(`Petitioner became entitled to expunction under ${f.rule.cite} on ${entitledOn(c, f.eligibleOn)}.`);
   return numbered(out);
 }
 
@@ -132,20 +160,22 @@ function nondisclosureGrounds(c: ChargeSummary, f: Finding, who: string): string
     out.push(`${who} was placed on deferred adjudication community supervision for this offense, and the court discharged ${who} and dismissed the proceedings${on(c.endedOn)}.`);
   else if (c.ended === "convicted") out.push(`${who} was convicted of this offense${on(c.endedOn)}.`);
   else out.push(`Disposition: ${ENDED[c.ended]}${on(c.endedOn)}.`);
-  if (f.eligibleOn) out.push(`${who} became entitled to this order under ${f.rule.cite} on ${monthDayYear(f.eligibleOn)}.`);
+  if (f.eligibleOn) out.push(`${who} became entitled to this order under ${f.rule.cite} on ${entitledOn(c, f.eligibleOn)}.`);
+  out.push(`${who} has not been convicted of or placed on deferred adjudication for any other offense that would bar this order under Section 411.074, Government Code, except fine-only traffic offenses. ${ATTEST_BLANK}`);
   return numbered(out);
 }
 
 function expunction(j: CaseJudgment, a: ArrestSummary, c: ChargeSummary, f: Finding, identity: Identity, directory: Directory): string {
   const { name, upper } = people(j);
   const where = county(c.county);
-  const agency = a.agency ? titleCase(a.agency) : ASK("arresting agency");
+  const agency = a.agency ? titleCase(withoutOri(a.agency)) : ASK("arresting agency");
   const offense = c.offense ? `${c.offense}${c.level ? ` (${LEVEL[c.level] ?? c.level})` : ""}` : ASK("offense charged");
-  const offenseDate = factValue(f, "offense_date");
+  // The finding lists only the facts its rule used; an acquittal doesn't need the offense date.
+  const offenseDate = factValue(f, "offense_date") ?? c.offenseDate;
   const clerk = `${where} ${c.court && /district/i.test(c.court) ? "District Clerk" : "Clerk"}`;
   const verificationCounty = c.county ? titleCase(c.county.replace(/\s+county$/i, "")).toUpperCase() : ASK("county");
   const lines = [
-    "DRAFT - FOR ATTORNEY REVIEW - FICTIONAL DEMO DATA",
+    "DRAFT - FOR ATTORNEY REVIEW - FICTIONAL TEST DATA",
     "",
     `CAUSE NO. ${ASK("assigned by the district clerk")}`,
     "",
@@ -181,12 +211,12 @@ function expunction(j: CaseJudgment, a: ArrestSummary, c: ChargeSummary, f: Find
     ...expunctionGrounds(c, f),
     "",
     "IV. AGENCIES BELIEVED TO HOLD RECORDS (art. 55A.253(a)(8))",
-    `   1. Texas Department of Public Safety, Crime Records Service, ${agencyAddressText(directory, "Texas Department of Public Safety, Crime Records Service", "Texas Department of Public Safety")}`,
-    `   2. ${agency}, ${agencyAddressText(directory, agency)}`,
-    `   3. ${where} Sheriff's Office, ${agencyAddressText(directory, `${where} Sheriff's Office`)}`,
-    `   4. ${where} District Attorney's Office, ${agencyAddressText(directory, `${where} District Attorney's Office`)}`,
-    `   5. ${clerk}, ${agencyAddressText(directory, clerk)}`,
-    `   6. Federal Bureau of Investigation, Criminal Justice Information Services Division, ${agencyAddressText(directory, "Federal Bureau of Investigation, Criminal Justice Information Services Division")}`,
+    `   1. ${agencyEntry(directory, "Texas Department of Public Safety, Crime Records Service", "Texas Department of Public Safety")}`,
+    `   2. ${agencyEntry(directory, agency)}`,
+    `   3. ${agencyEntry(directory, `${where} Sheriff's Office`)}`,
+    `   4. ${agencyEntry(directory, `${where} District Attorney's Office`)}`,
+    `   5. ${agencyEntry(directory, clerk)}`,
+    `   6. ${agencyEntry(directory, "Federal Bureau of Investigation, Criminal Justice Information Services Division")}`,
     "   7. Any other agency or private entity that holds records relating to this arrest.",
     "",
     "PRAYER",
@@ -206,6 +236,9 @@ function expunction(j: CaseJudgment, a: ArrestSummary, c: ChargeSummary, f: Find
     "",
     `   ______________________________          ______________________________`,
     `   ${name.padEnd(36)}Notary Public, State of Texas`,
+    "",
+    "   Sworn to and subscribed before me on ____________________.",
+    "   My commission expires: ____________",
   ];
   return lines.join("\n");
 }
@@ -220,7 +253,7 @@ function nondisclosure(j: CaseJudgment, c: ChargeSummary, f: Finding, identity: 
     ? `REQUEST FOR ORDER OF NONDISCLOSURE UNDER SECTION 411.072, GOVERNMENT CODE`
     : `PETITION FOR ORDER OF NONDISCLOSURE OF CRIMINAL HISTORY RECORD INFORMATION (${f.rule.cite})`;
   const lines = [
-    "DRAFT - FOR ATTORNEY REVIEW - FICTIONAL DEMO DATA",
+    "DRAFT - FOR ATTORNEY REVIEW - FICTIONAL TEST DATA",
     "",
     `CAUSE NO. ${c.causeNumber ?? ASK("original cause number")}`,
     "",
@@ -243,11 +276,12 @@ function nondisclosure(j: CaseJudgment, c: ChargeSummary, f: Finding, identity: 
     "II. THE OFFENSE",
     `   Offense: ${offense}`,
     `   Cause No. ${c.causeNumber ?? ASK("cause number")}, ${c.court ?? ASK("court")}, ${where}`,
-    `   Disposition: ${ENDED[c.ended]}${c.endedOn ? `, ${monthDayYear(c.endedOn)}` : ""}`,
+    c.ended === "deferred"
+      ? `   Disposition: deferred adjudication community supervision; discharged and the proceedings dismissed${on(c.endedOn)}`
+      : `   Disposition: ${ENDED[c.ended]}${c.endedOn ? `, ${monthDayYear(c.endedOn)}` : ""}`,
     "",
     `III. GROUNDS (${f.rule.cite})`,
     ...nondisclosureGrounds(c, f, who),
-    `   ${who} has not been convicted of or placed on deferred adjudication for any other offense that would bar this order under Section 411.074, Government Code, except fine-only traffic offenses. ${ATTEST_BLANK}`,
     "",
     "PRAYER",
     `   ${who} asks the Court to issue an order prohibiting criminal justice agencies from disclosing to the public criminal history record information related to this offense.`,

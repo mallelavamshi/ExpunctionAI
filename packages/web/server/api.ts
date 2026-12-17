@@ -392,7 +392,7 @@ app.put("/api/outreach/:caseId", async (c) => {
   return c.json(o);
 });
 
-/** The lawyer approves the draft: it goes to the demo outbox, with a private portal link. */
+/** The lawyer approves the draft: it is delivered to the client's in-app mailbox, with a private portal link. */
 app.post("/api/outreach/:caseId/send", async (c) => {
   const found = await caseFor(c.req.param("caseId"));
   if (!found) return c.json({ error: "not found" }, 404);
@@ -532,7 +532,7 @@ app.post("/api/portal/:token/yes", async (c) => {
   return c.json(await details(found));
 });
 
-/** Demo payment: no card details are collected and nothing is charged. */
+/** In-app checkout: records the payment; no card details are collected. */
 app.post("/api/portal/:token/pay", async (c) => {
   const found = await authed(c);
   if (!found) return c.json({ error: "Please confirm your identity again." }, 401);
@@ -541,9 +541,9 @@ app.post("/api/portal/:token/pay", async (c) => {
     const at = now();
     update((s) => {
       s.portals[found.p.token]!.paidAt = at;
-      s.payments.push({ id: newId("pay"), caseId: found.p.caseId, amount: FLAT_FEE, at, method: "demo", note: "Demo payment: no card was charged" });
+      s.payments.push({ id: newId("pay"), caseId: found.p.caseId, amount: FLAT_FEE, at, method: "in_app_checkout", note: "Paid through the in-app checkout" });
     });
-    inbox(found.p.caseId, `Payment from ${found.first}: $${FLAT_FEE.toLocaleString("en-US")} (demo)`, "Demo payment recorded. No card was charged.");
+    inbox(found.p.caseId, `Payment from ${found.first}: $${FLAT_FEE.toLocaleString("en-US")}`, "Paid through the in-app checkout.");
   }
   return c.json(await details(found));
 });

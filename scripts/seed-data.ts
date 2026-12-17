@@ -68,7 +68,7 @@ const readJson = <T>(p: string): T => JSON.parse(readFileSync(p, "utf8")) as T;
  * seed/firm.json, its directory from seed/directory.json. Visitors' workspaces are not touched.
  * The tables come from the migrations, applied first by wrangler.
  */
-export async function buildSeedSql(seedDir: string): Promise<string[]> {
+export async function buildSeedSql(seedDir: string, opts: { firm?: boolean } = {}): Promise<string[]> {
   const { db, statements } = recorder();
   statements.push(`DELETE FROM records WHERE workspace_id = ${literal(BASE)}`, `DELETE FROM cases WHERE workspace_id = ${literal(BASE)}`);
 
@@ -76,7 +76,9 @@ export async function buildSeedSql(seedDir: string): Promise<string[]> {
   const cases = existsSync(casesDir) ? readdirSync(casesDir).filter((f) => f.endsWith(".json")).sort() : [];
   const pending: Promise<unknown>[] = cases.map((f) => putCase(db, BASE, readJson<CaseResult>(join(casesDir, f)), "cases"));
 
-  const store: Store = { ...emptyStore(), ...(existsSync(join(seedDir, "firm.json")) ? readJson<Partial<Store>>(join(seedDir, "firm.json")) : {}) };
+  // `firm: false` starts the firm with no history: scripts/story.ts writes that history.
+  const firmFile = join(seedDir, "firm.json");
+  const store: Store = { ...emptyStore(), ...(opts.firm !== false && existsSync(firmFile) ? readJson<Partial<Store>>(firmFile) : {}) };
   if (existsSync(join(seedDir, "directory.json"))) store.directory = readJson<Directory>(join(seedDir, "directory.json"));
   pending.push(saveStore(db, BASE, emptyStore(), store));
 
