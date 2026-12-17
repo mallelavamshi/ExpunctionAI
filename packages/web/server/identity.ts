@@ -4,7 +4,7 @@
  * only the last four digits of an ID number; the petition text alone shows the full value.
  */
 import type { Confirmation } from "@expunction/judge";
-import type { Fact } from "@expunction/reader";
+import type { Fact } from "@expunction/reader/core";
 
 export type Identity = {
   sex: string | null;

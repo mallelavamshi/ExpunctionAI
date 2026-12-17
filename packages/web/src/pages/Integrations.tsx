@@ -7,7 +7,7 @@ type Item = { title: string; icon: ReactNode; tint: string; sub: ReactNode; tone
 
 export function Integrations() {
   const { data } = useApp();
-  const { nexusConfigured, dataFile } = data.firm;
+  const { nexusConfigured } = data.firm;
 
   const items: Item[] = [
     {
@@ -70,13 +70,9 @@ export function Integrations() {
       title: "Firm records",
       icon: <Database size={16} color="#0369A1" />,
       tint: "#E2F3FE",
-      sub: (
-        <>
-          Confirmations, drafts, payments and court status are saved in <code className="mono">{dataFile}</code>.
-        </>
-      ),
+      sub: "Confirmations, drafts, payments and court status are kept in Cloudflare D1, in this browser's private copy of the firm.",
       tone: "blue",
-      status: "Local file",
+      status: "Cloudflare D1",
     },
   ];
 

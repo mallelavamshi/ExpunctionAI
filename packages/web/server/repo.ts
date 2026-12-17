@@ -5,7 +5,7 @@
  *
  * Runs on Workers: no node: imports here.
  */
-import type { CaseResult } from "@expunction/reader";
+import type { CaseResult } from "@expunction/reader/core";
 import type { Db, Stmt } from "./db.ts";
 import { emptyDirectory } from "./directory.ts";
 import type { Store } from "./store.ts";

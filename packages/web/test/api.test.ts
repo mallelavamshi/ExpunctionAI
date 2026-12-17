@@ -1,0 +1,364 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { CaseResult } from "@expunction/reader/core";
+import { templateEmail } from "../server/ai.ts";
+import { createApp, type CheckResponse } from "../server/api.ts";
+import type { Env, R2Like } from "../server/env.ts";
+import { BASE, loadStore, putCase } from "../server/repo.ts";
+import { openSqliteD1 } from "../server/sqlite-d1.ts";
+import type { ImportJob, Outreach } from "../server/store.ts";
+import worker from "../server/worker.ts";
+
+const REPO = resolve(import.meta.dirname, "../../..");
+const SERVER = resolve(import.meta.dirname, "../server");
+/** Judged as of this day, so "waiting" stays waiting whatever day the tests run. */
+const AS_OF = "2026-12-17";
+
+/** One client of each kind, from the sample firm: see fixtures/truth/<id>.json expectedResult. */
+const BASE_CASES = { "bhatt-anish": "eligible", "pacheco-veronica": "waiting", "grissom-tara": "not_eligible" } as const;
+const WITH_PDFS = "bhatt-anish";
+
+function memR2(): R2Like {
+  const map = new Map<string, Uint8Array>();
+  return {
+    async get(key) {
+      const v = map.get(key);
+      return v ? { arrayBuffer: async () => new Uint8Array(v).buffer } : null;
+    },
+    async put(key, body) {
+      map.set(key, typeof body === "string" ? new TextEncoder().encode(body) : body);
+    },
+  };
+}
+
+async function setup(extra: Partial<Env> = {}) {
+  const env: Env = { DB: openSqliteD1(":memory:"), FILES: memR2(), ...extra };
+  for (const id of Object.keys(BASE_CASES)) {
+    const result = JSON.parse(readFileSync(join(REPO, "seed", "cases", `${id}.json`), "utf8")) as CaseResult;
+    await putCase(env.DB, BASE, result, "cases");
+  }
+  const withPdfs = JSON.parse(readFileSync(join(REPO, "seed", "cases", `${WITH_PDFS}.json`), "utf8")) as CaseResult;
+  for (const f of withPdfs.files) await env.FILES.put(`pdf/${WITH_PDFS}/${f.file}`, new Uint8Array(readFileSync(join(REPO, "fixtures", "cases", WITH_PDFS, f.file))));
+  await env.FILES.put("pages/index.json", JSON.stringify({ folders: [{ caseId: "bell-marcus", files: ["booking-sheet.pdf", "intake-sheet.pdf", "judgment-of-acquittal.pdf"] }] }));
+  const pagesDir = join(REPO, "seed", "pages", "bell-marcus");
+  for (const name of readdirSync(pagesDir)) await env.FILES.put(`pages/bell-marcus/${name}`, new Uint8Array(readFileSync(join(pagesDir, name))));
+
+  const app = createApp();
+  const pending: Promise<unknown>[] = [];
+  const execCtx = { waitUntil: (p: Promise<unknown>) => void pending.push(p), passThroughOnException() {}, props: {} };
+  const settle = async () => {
+    while (pending.length) await Promise.allSettled(pending.splice(0));
+  };
+  return { env, app, settle, raw: (path: string, init: RequestInit = {}) => app.request(path, init, env, execCtx) };
+}
+
+type Setup = Awaited<ReturnType<typeof setup>>;
+
+/** A browser: keeps the xws cookie between requests. */
+function browser(t: Setup) {
+  let ws: string | undefined;
+  const req = async (path: string, init: RequestInit & { json?: unknown } = {}) => {
+    const headers = new Headers(init.headers);
+    if (ws) headers.set("cookie", `xws=${ws}`);
+    const { json, ...rest } = init;
+    if (json !== undefined) {
+      headers.set("content-type", "application/json");
+      rest.body = JSON.stringify(json);
+      rest.method ??= "POST";
+    }
+    const res = await t.raw(path, { ...rest, headers });
+    const set = res.headers.get("set-cookie");
+    const m = set?.match(/xws=([^;]+)/);
+    if (m) ws = m[1];
+    return res;
+  };
+  return {
+    req,
+    get ws() {
+      return ws;
+    },
+    check: async () => (await (await req("/api/check", { json: { asOf: AS_OF } })).json()) as CheckResponse,
+  };
+}
+
+const countWorkspaces = async (env: Env) => (await env.DB.prepare("SELECT COUNT(*) AS n FROM workspaces").first<{ n: number }>())!.n;
+
+/** Answers every Nexus call with a usable tool call. Counts any request not made with test-key. */
+function stubNexus(firstName = "Anish") {
+  const seen = { calls: 0, badAuth: 0 };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (_url: string, init: RequestInit) => {
+      seen.calls++;
+      if (new Headers(init.headers).get("authorization") !== "Bearer test-key") {
+        seen.badAuth++;
+        throw new Error("a Nexus call was made without test-key");
+      }
+      const tool = (JSON.parse(String(init.body)) as { tools: { function: { name: string } }[] }).tools[0]!.function.name;
+      const args =
+        tool === "write_email"
+          ? templateEmail(firstName)
+          : tool === "classify_page"
+            ? { doc_type: "dismissal_order", continues_previous_page: false, confidence: 0.9 }
+            : tool === "record_facts"
+              ? { facts: [] }
+              : tool === "report_issues"
+                ? { issues: [] }
+                : { text: "" };
+      return Response.json({
+        model: "stub-model",
+        choices: [{ message: { tool_calls: [{ function: { name: tool, arguments: JSON.stringify(args) } }] } }],
+        usage: { prompt_tokens: 1, completion_tokens: 1 },
+      });
+    }),
+  );
+  return seen;
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("workspaces", () => {
+  it("gives each new visitor their own private copy of the firm", async () => {
+    const t = await setup();
+    const a = browser(t);
+    const first = await a.req("/api/check", { json: {} });
+    expect(first.status).toBe(200);
+    expect(first.headers.get("set-cookie")).toMatch(/^xws=[0-9a-z]+;.*HttpOnly/i);
+    expect(first.headers.get("set-cookie")).toMatch(/SameSite=Lax/i);
+    expect(first.headers.get("set-cookie")).not.toMatch(/Secure/i);
+
+    const again = await a.req("/api/check", { json: {} });
+    expect(again.headers.get("set-cookie")).toBeNull();
+
+    const b = browser(t);
+    await b.check();
+    expect(b.ws).toBeTruthy();
+    expect(b.ws).not.toBe(a.ws);
+
+    expect((await a.req("/api/outreach/bhatt-anish/draft", { method: "POST" })).status).toBe(200);
+    const inA = (await a.check()).cases.find((c) => c.caseId === "bhatt-anish")!;
+    const inB = (await b.check()).cases.find((c) => c.caseId === "bhatt-anish")!;
+    expect(inA.lead.outreach).toBeDefined();
+    expect(inB.lead.outreach).toBeUndefined();
+  });
+
+  it("/api/check returns the sample firm's cases, judged, with today's limits", async () => {
+    const t = await setup();
+    const r = await browser(t).check();
+    expect(Object.fromEntries(r.cases.map((c) => [c.caseId, c.judgment.best?.status]))).toEqual(BASE_CASES);
+    expect(r.cases.every((c) => c.source === "cases")).toBe(true);
+    expect(r.firm.hosted).toBe(false);
+    expect(r.firm.nexusConfigured).toBe(false);
+    expect(r.firm.workspace).toBe("private");
+    expect(r.firm.limits).toEqual({ importsLeft: 3, draftsLeft: 20 });
+  });
+
+  it("resets a workspace to the sample firm", async () => {
+    const t = await setup();
+    const a = browser(t);
+    const key = (await a.check()).cases.find((c) => c.caseId === "bhatt-anish")!.facts[0]!.key;
+    expect((await a.req("/api/confirm", { json: { caseId: "bhatt-anish", key, answer: { value: "checked" } } })).status).toBe(200);
+    expect((await a.check()).cases.find((c) => c.caseId === "bhatt-anish")!.confirmations[key]).toEqual({ value: "checked" });
+
+    const reset = await a.req("/api/workspace/reset", { method: "POST" });
+    expect(reset.status).toBe(200);
+    expect(await reset.json()).toEqual({ ok: true });
+    expect((await a.check()).cases.find((c) => c.caseId === "bhatt-anish")!.confirmations).toEqual({});
+  });
+
+  it("the scheduled job deletes workspaces unseen for a day, and keeps fresh ones", async () => {
+    const t = await setup();
+    const old = browser(t);
+    const fresh = browser(t);
+    await old.check();
+    await fresh.check();
+    const twoDaysAgo = new Date(Date.now() - 2 * 24 * 3600_000).toISOString();
+    await t.env.DB.prepare("UPDATE workspaces SET last_seen = ? WHERE id = ?").bind(twoDaysAgo, old.ws).run();
+
+    await worker.scheduled({}, t.env);
+
+    const ids = (await t.env.DB.prepare("SELECT id FROM workspaces").all<{ id: string }>()).results.map((r) => r.id);
+    expect(ids).toEqual([fresh.ws]);
+  });
+});
+
+describe("client portal", () => {
+  it("opens on a phone with no cookie and records the visit in the workspace that sent it", async () => {
+    const t = await setup();
+    const a = browser(t);
+    expect((await a.req("/api/outreach/bhatt-anish/draft", { method: "POST" })).status).toBe(200);
+    const sent = await a.req("/api/outreach/bhatt-anish/send", { method: "POST" });
+    expect(sent.status).toBe(200);
+    const { token } = (await sent.json()) as { token: string };
+
+    const phone = await t.raw(`/api/portal/${token}`);
+    expect(phone.status).toBe(200);
+    expect(phone.headers.get("set-cookie")).toBeNull();
+    expect(((await phone.json()) as { firstName: string }).firstName).toBe("Anish");
+    expect((await a.check()).cases.find((c) => c.caseId === "bhatt-anish")!.lead.stage).toBe("opened");
+
+    const unknown = await t.raw("/api/portal/p_notarealtoken1");
+    expect(unknown.status).toBe(404);
+    expect(await unknown.json()).toEqual({ error: "This link isn't valid. Please call the office." });
+  });
+});
+
+describe("AI limits", () => {
+  it("allows 20 drafts a day, then gives the template with a limit message", async () => {
+    const t = await setup({ NEXUS_API_KEY: "test-key" });
+    const seen = stubNexus();
+    const a = browser(t);
+    for (let i = 0; i < 20; i++) {
+      const r = await a.req("/api/outreach/bhatt-anish/draft", { method: "POST" });
+      expect(r.status).toBe(200);
+      const o = (await r.json()) as Outreach & { limited?: string };
+      expect(o.source).toBe("ai");
+      expect(o.limited).toBeUndefined();
+    }
+    const r = await a.req("/api/outreach/bhatt-anish/draft", { method: "POST" });
+    expect(r.status).toBe(200);
+    const o = (await r.json()) as Outreach & { limited?: string };
+    expect(o.source).toBe("template");
+    expect(o.checks.every((c) => c.ok)).toBe(true);
+    expect(o.limited).toContain("midnight US Central");
+    expect(seen.badAuth).toBe(0);
+    expect(seen.calls).toBe(20);
+    const check = await a.check();
+    expect(check.firm.limits.draftsLeft).toBe(0);
+    expect(check.firm.nexusConfigured).toBe(true);
+  });
+
+  it("refuses a 4th import the same day", async () => {
+    const t = await setup({ NEXUS_API_KEY: "test-key" });
+    const seen = stubNexus();
+    const a = browser(t);
+    for (let i = 0; i < 3; i++) {
+      expect((await a.req("/api/imports", { json: { caseId: "bell-marcus" } })).status).toBe(200);
+      await t.settle();
+    }
+    const fourth = await a.req("/api/imports", { json: { caseId: "bell-marcus" } });
+    expect(fourth.status).toBe(429);
+    expect(((await fourth.json()) as { error: string }).error).toContain("midnight US Central");
+    expect((await a.check()).firm.limits.importsLeft).toBe(0);
+    expect(seen.badAuth).toBe(0);
+  });
+
+  it("without a key, drafts from the template and calls nothing", async () => {
+    const t = await setup();
+    const fetchStub = vi.fn(async () => {
+      throw new Error("fetch must not be called");
+    });
+    vi.stubGlobal("fetch", fetchStub);
+    const a = browser(t);
+    const r = await a.req("/api/outreach/bhatt-anish/draft", { method: "POST" });
+    expect(r.status).toBe(200);
+    const o = (await r.json()) as Outreach & { limited?: string };
+    expect(o.source).toBe("template");
+    expect(o.limited).toBeUndefined();
+    const imp = await a.req("/api/imports", { json: { caseId: "bell-marcus" } });
+    expect(imp.status).toBe(409);
+    expect(((await imp.json()) as { error: string }).error).toContain("NEXUS_API_KEY is not set");
+    expect(fetchStub).not.toHaveBeenCalled();
+    const events = (await a.check()).firm.aiEvents;
+    expect(events[0]).toMatchObject({ outcome: "fallback", note: "NEXUS_API_KEY is not set" });
+  });
+});
+
+describe("seed mode", () => {
+  const SEED_AT = "2026-03-02T15:00:00.000Z";
+
+  it("ignores x-seed-clock unless SEED_MODE is on", async () => {
+    const t = await setup();
+    const a = browser(t);
+    const r = await a.req("/api/outreach/bhatt-anish/draft", { method: "POST", headers: { "x-seed-clock": SEED_AT, "x-seed-workspace": BASE } });
+    const o = (await r.json()) as Outreach;
+    expect(o.draftedAt.slice(0, 10)).not.toBe("2026-03-02");
+    expect((await loadStore(t.env.DB, BASE)).outreach["bhatt-anish"]).toBeUndefined();
+  });
+
+  it("with SEED_MODE, uses the clock and the given workspace, BASE included", async () => {
+    const t = await setup({ SEED_MODE: "1" });
+    const before = await countWorkspaces(t.env);
+    const r = await t.raw("/api/outreach/bhatt-anish/draft", { method: "POST", headers: { "x-seed-clock": SEED_AT, "x-seed-workspace": BASE } });
+    expect(r.status).toBe(200);
+    expect(r.headers.get("set-cookie")).toBeNull();
+    expect(((await r.json()) as Outreach).draftedAt).toBe(SEED_AT);
+    expect((await loadStore(t.env.DB, BASE)).outreach["bhatt-anish"]?.draftedAt).toBe(SEED_AT);
+    expect(await countWorkspaces(t.env)).toBe(before);
+  });
+});
+
+describe("files", () => {
+  it("serves only PDFs the case read, from this workspace's cases", async () => {
+    const t = await setup();
+    const a = browser(t);
+    const result = JSON.parse(readFileSync(join(REPO, "seed", "cases", `${WITH_PDFS}.json`), "utf8")) as CaseResult;
+    const file = result.files[0]!.file;
+    const ok = await a.req(`/api/files/${WITH_PDFS}/${file}`);
+    expect(ok.status).toBe(200);
+    expect(ok.headers.get("content-type")).toBe("application/pdf");
+    expect(new TextDecoder().decode((await ok.arrayBuffer()).slice(0, 5))).toBe("%PDF-");
+
+    expect((await a.req(`/api/files/${WITH_PDFS}/not-in-the-case.pdf`)).status).toBe(404);
+    expect((await a.req(`/api/files/pacheco-veronica/${file}`)).status).toBe(404);
+  });
+});
+
+describe("public stats", () => {
+  it("counts the sample firm without creating a workspace or a cookie", async () => {
+    const t = await setup();
+    const before = await countWorkspaces(t.env);
+    const r = await t.raw("/api/public/stats");
+    expect(r.status).toBe(200);
+    expect(r.headers.get("set-cookie")).toBeNull();
+    const stats = (await r.json()) as Record<string, number>;
+    expect(stats.clients).toBe(3);
+    expect(Object.keys(stats).sort()).toEqual(["aiSteps", "clients", "contacted", "eligibleNow", "feesCollected", "filed", "granted", "paid", "saidYes", "waiting"]);
+    expect(await countWorkspaces(t.env)).toBe(before);
+  });
+});
+
+describe("imports", () => {
+  it("reads a prepared folder in the background into this workspace only", async () => {
+    const t = await setup({ NEXUS_API_KEY: "test-key" });
+    const seen = stubNexus();
+    const a = browser(t);
+    const folders = (await (await a.req("/api/imports/folders")).json()) as { folders: { caseId: string; imported: boolean; running: boolean }[] };
+    expect(folders.folders).toEqual([{ caseId: "bell-marcus", files: ["booking-sheet.pdf", "intake-sheet.pdf", "judgment-of-acquittal.pdf"], imported: false, running: false }]);
+
+    const r = await a.req("/api/imports", { json: { caseId: "bell-marcus" } });
+    expect(r.status).toBe(200);
+    expect(((await r.json()) as ImportJob).status).toBe("running");
+    await t.settle();
+
+    const mine = await a.check();
+    expect(mine.firm.imports[0]!.status).toBe("done");
+    expect(mine.cases.find((c) => c.caseId === "bell-marcus")?.source).toBe("inbox");
+    const after = (await (await a.req("/api/imports/folders")).json()) as { folders: { imported: boolean }[] };
+    expect(after.folders[0]!.imported).toBe(true);
+
+    const other = await browser(t).check();
+    expect(other.cases.map((c) => c.caseId)).not.toContain("bell-marcus");
+    expect(seen.calls).toBeGreaterThan(0);
+    expect(seen.badAuth).toBe(0);
+  });
+
+  it("answers 404 for a folder that isn't waiting", async () => {
+    const t = await setup({ NEXUS_API_KEY: "test-key" });
+    stubNexus();
+    expect((await browser(t).req("/api/imports", { json: { caseId: "nobody-here" } })).status).toBe(404);
+  });
+});
+
+describe("worker-safe imports", () => {
+  it("no server file but sqlite-d1.ts imports node:fs, node:path, node:sqlite or the Node reader", () => {
+    const bad = /from\s+["'](node:fs|node:path|node:sqlite|@expunction\/reader)["']/;
+    const offenders = readdirSync(SERVER)
+      .filter((f) => f.endsWith(".ts") && f !== "sqlite-d1.ts")
+      .filter((f) => bad.test(readFileSync(join(SERVER, f), "utf8")));
+    expect(offenders).toEqual([]);
+  });
+});

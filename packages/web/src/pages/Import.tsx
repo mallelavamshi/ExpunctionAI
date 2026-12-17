@@ -10,17 +10,13 @@ type Folder = { caseId: string; files: string[]; imported: boolean; running: boo
 export function Import() {
   const { data, asOf, recheck } = useApp();
   const [folders, setFolders] = useState<Folder[] | null>(null);
-  const [inbox, setInbox] = useState("");
   const [error, setError] = useState<string | null>(null);
   const jobs = data.firm.imports;
   const running = jobs.some((j) => j.status === "running");
 
   const load = useCallback(() => {
-    call<{ folders: Folder[]; inbox: string }>("GET", "/api/imports/folders")
-      .then((r) => {
-        setFolders(r.folders);
-        setInbox(r.inbox);
-      })
+    call<{ folders: Folder[] }>("GET", "/api/imports/folders")
+      .then((r) => setFolders(r.folders))
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
   }, []);
   useEffect(load, [load]);
@@ -55,7 +51,7 @@ export function Import() {
             <div>
               <h2>Folders waiting to be read</h2>
               <p>
-                From <code className="mono">{inbox || "the inbox folder"}</code>. Each folder is one client. Nexus Auto sorts every page, reads the facts, and code checks each
+                Each folder is one client's file, its pages prepared ahead of time. Nexus Auto sorts every page, reads the facts, and code checks each
                 quote against the page.
               </p>
             </div>
@@ -92,7 +88,7 @@ export function Import() {
                 )}
               </div>
             ))}
-            {folders?.length === 0 && <p className="empty">No folders with PDFs in the inbox folder.</p>}
+            {folders?.length === 0 && <p className="empty">No folders waiting to be read.</p>}
           </div>
           {error && <p className="err" style={{ padding: "0 18px 14px" }}>{error}</p>}
         </section>

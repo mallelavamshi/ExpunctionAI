@@ -26,7 +26,7 @@ const Classification = z.object({
   confidence: z.number().min(0).max(1),
 });
 
-export async function classifyPage(page: PageInput): Promise<{ docType: DocType; continues: boolean; confidence: number; event: AiEvent }> {
+export async function classifyPage(page: PageInput, opts: { apiKey?: string } = {}): Promise<{ docType: DocType; continues: boolean; confidence: number; event: AiEvent }> {
   const content: ContentPart[] = page.hasTextLayer
     ? [{ type: "text", text: `Page ${page.page} of ${page.file}. Page text:\n\n${page.text.slice(0, 6000)}` }]
     : [
@@ -44,6 +44,7 @@ export async function classifyPage(page: PageInput): Promise<{ docType: DocType;
       { role: "user", content },
     ],
     maxTokens: 300,
+    ...(opts.apiKey ? { apiKey: opts.apiKey } : {}),
   });
   return { docType: data.doc_type, continues: data.continues_previous_page, confidence: data.confidence, event };
 }

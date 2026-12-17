@@ -1,31 +1,38 @@
 /**
- * The web app's API.
- * - Cases: reads the case reader's output (out/<case>.json) and runs the eligibility rules on it.
- *   Judging is pure and makes no AI calls.
- * - Firm records (confirmations, outreach, portal, payments, petitions, court status, AI events)
- *   live in the store (server/store.ts).
+ * The web app's API, run as a Cloudflare Worker (server/worker.ts) on D1 and R2.
+ * - Each visitor works in a private copy ("workspace") of the sample firm, picked by the xws cookie.
+ *   One middleware loads the workspace's store, runs the handler with it (server/store.ts) and saves
+ *   what changed.
+ * - Cases: the case reader's results, kept in D1, judged by the eligibility rules. Judging is pure
+ *   and makes no AI calls.
  * - Nexus Auto drafts emails and client explanations and proofreads petitions (server/ai.ts);
- *   code checks every draft before anyone sees it.
- * Nothing is really sent or charged: the outbox and payments are demo records.
+ *   code checks every draft before anyone sees it. Imports read prepared pages from R2.
+ * Nothing is really sent or charged: the outbox and payments are in-app records.
  */
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { Hono } from "hono";
-import { isDay, judgeCase, keyFacts, NOTICE, today } from "@expunction/judge";
+import { Hono, type Context } from "hono";
+import { getCookie, setCookie } from "hono/cookie";
+import { isDay, judgeCase, keyFacts, NOTICE } from "@expunction/judge";
 import type { CaseJudgment, Confirmation, Finding } from "@expunction/judge";
-import { readCase as readFolder, type CaseResult, type Fact } from "@expunction/reader";
+import { loadPreparedPages, readPages, type CaseResult, type Fact, type PageManifest } from "@expunction/reader/core";
 import { draftOutreach, explainForClient, FIRM, reviewPetition } from "./ai.ts";
+import { clockFrom } from "./clock.ts";
 import { agencyKey, type Directory } from "./directory.ts";
+import type { Env } from "./env.ts";
 import { identityFrom } from "./identity.ts";
 import { checkOutreach, forbiddenFromFacts } from "./checks.ts";
+import { leftToday, takeAi } from "./limits.ts";
 import { ATTEST_BLANK, blanksBlockingReady, draftPetition, findCharge, withAttestation, withCauseNumber } from "./petition.ts";
+import { BASE, ensureWorkspace, findPortalWorkspace, listCases, loadStore, putCase, resetWorkspace, saveStore } from "./repo.ts";
 import {
-  DATA_FILE,
+  ctx,
   load,
   newId,
   now,
+  runWithContext,
+  today,
   update,
   type AppAiEvent,
+  type CaseRow,
   type CourtStatus,
   type Explanation,
   type ImportJob,
@@ -34,13 +41,12 @@ import {
   type Payment,
   type Petition,
   type Portal,
+  type Store,
 } from "./store.ts";
 
-const REPO = resolve(import.meta.dirname, "../../..");
-const OUT = resolve(process.env.EXPUNCTION_OUT ?? join(REPO, "out"));
-const DOCS = resolve(process.env.EXPUNCTION_DOCS ?? join(REPO, "fixtures", "cases"));
-/** Folders of PDFs waiting to be imported (read by Nexus Auto). */
-const INBOX = resolve(process.env.EXPUNCTION_INBOX ?? join(REPO, "fixtures", "inbox"));
+/** The cookie that names the visitor's workspace. */
+const WORKSPACE_COOKIE = "xws";
+const BAD_PORTAL_LINK = "This link isn't valid. Please call the office.";
 
 export const FLAT_FEE = 1500;
 const MAX_PORTAL_TRIES = 5;
@@ -77,27 +83,39 @@ export type Firm = {
   aiEvents: AppAiEvent[];
   imports: ImportJob[];
   nexusConfigured: boolean;
-  dataFile: string;
+  /** True on the public site. */
+  hosted: boolean;
+  /** What this workspace has left of today's AI budget. */
+  limits: { importsLeft: number; draftsLeft: number };
+  /** "base" only for the sample firm itself (seeding); a visitor's copy is "private". */
+  workspace: "base" | "private";
   fee: number;
   firm: typeof FIRM;
   directory: Directory;
 };
 export type CheckRequest = { asOf?: string };
 export type CheckResponse = { asOf: string; today: string; notice: string; judgedInMs: number; cases: CaseView[]; firm: Firm };
+export type PublicStats = {
+  clients: number;
+  eligibleNow: number;
+  waiting: number;
+  contacted: number;
+  saidYes: number;
+  paid: number;
+  filed: number;
+  granted: number;
+  feesCollected: number;
+  aiSteps: number;
+};
 
 // ---------- cases ----------
 
-function readResult(caseId: string): CaseResult | null {
-  const p = join(OUT, `${caseId}.json`);
-  return existsSync(p) ? (JSON.parse(readFileSync(p, "utf8")) as CaseResult) : null;
+async function readResult(caseId: string): Promise<CaseResult | null> {
+  return (await ctx().cases()).find((r) => r.result.caseId === caseId)?.result ?? null;
 }
 
-function readResults(): CaseResult[] {
-  if (!existsSync(OUT)) return [];
-  return readdirSync(OUT)
-    .filter((f) => f.endsWith(".json") && !f.endsWith(".judgment.json"))
-    .sort()
-    .map((f) => JSON.parse(readFileSync(join(OUT, f), "utf8")) as CaseResult);
+async function readResults(): Promise<CaseRow[]> {
+  return ctx().cases();
 }
 
 function judge(result: CaseResult, asOf: string): CaseJudgment {
@@ -150,7 +168,7 @@ function leadOf(caseId: string, j: CaseJudgment): Lead {
   };
 }
 
-function view(result: CaseResult, asOf: string): CaseView {
+function view({ result, source }: CaseRow, asOf: string): CaseView {
   const judgment = judge(result, asOf);
   return {
     ...result,
@@ -158,19 +176,22 @@ function view(result: CaseResult, asOf: string): CaseView {
     judgment,
     lead: leadOf(result.caseId, judgment),
     confirmations: load().confirmations[result.caseId] ?? {},
-    source: existsSync(join(DOCS, result.caseId)) ? "cases" : "inbox",
+    source: source === "cases" ? "cases" : "inbox",
   };
 }
 
-function firm(): Firm {
+async function firm(): Promise<Firm> {
   const s = load();
+  const { env, ws } = ctx();
   return {
     messages: [...s.messages].reverse(),
     payments: [...s.payments].reverse(),
     aiEvents: [...s.aiEvents].reverse(),
     imports: [...s.imports].reverse(),
-    nexusConfigured: !!process.env.NEXUS_API_KEY,
-    dataFile: DATA_FILE.replace(REPO, "").replace(/\\/g, "/").replace(/^\//, ""),
+    nexusConfigured: !!env.NEXUS_API_KEY,
+    hosted: env.HOSTED === "1",
+    limits: await leftToday(env.DB, ws, today()),
+    workspace: ws === BASE ? "base" : "private",
     fee: FLAT_FEE,
     firm: FIRM,
     directory: s.directory,
@@ -196,15 +217,113 @@ function offer(j: CaseJudgment): { finding: Finding; chargeId: string } | null {
   return finding ? { finding, chargeId: best.chargeId } : null;
 }
 
-export const app = new Hono();
+type AppEnv = { Bindings: Env };
+
+/** Load a workspace, change it and save what changed: for work outside a request (an import job). */
+async function updateWorkspace(env: Env, ws: string, fn: (s: Store) => void): Promise<void> {
+  const s = await loadStore(env.DB, ws);
+  const before = structuredClone(s);
+  fn(s);
+  await saveStore(env.DB, ws, before, s);
+}
+
+/**
+ * Pick the request's workspace, load it, run the handler in its context, save what changed.
+ * - SEED_MODE with x-seed-workspace: that workspace, BASE included (the seeding script).
+ * - /api/public/*: BASE, read only.
+ * - /api/portal/:token/...: the workspace that sent the link (a client's phone has no cookie).
+ * - everything else: the cookie's workspace, or a new copy of the sample firm.
+ */
+async function withWorkspace(c: Context<AppEnv>, next: () => Promise<void>) {
+  const env = c.env;
+  const seedMode = env.SEED_MODE === "1";
+  const clock = clockFrom(c.req.header("x-seed-clock"), seedMode);
+  const seedWs = seedMode ? c.req.header("x-seed-workspace") : undefined;
+  const path = c.req.path;
+  const readOnly = !seedWs && path.startsWith("/api/public/");
+  let ws: string;
+  if (seedWs) ws = seedWs;
+  else if (readOnly) ws = BASE;
+  else {
+    const cookieWs = getCookie(c, WORKSPACE_COOKIE);
+    const portal = path.match(/^\/api\/portal\/([^/]+)/);
+    if (portal) {
+      const found = await findPortalWorkspace(env.DB, decodeURIComponent(portal[1]!), cookieWs);
+      if (!found) return c.json({ error: BAD_PORTAL_LINK }, 404);
+      ws = found;
+    } else {
+      const got = await ensureWorkspace(env.DB, cookieWs, clock.now());
+      ws = got.id;
+      if (got.created) {
+        const secure = new URL(c.req.url).protocol === "https:";
+        setCookie(c, WORKSPACE_COOKIE, ws, { httpOnly: true, sameSite: "Lax", path: "/", maxAge: 86400, ...(secure ? { secure: true } : {}) });
+      }
+    }
+  }
+
+  const store = await loadStore(env.DB, ws);
+  const before = structuredClone(store);
+  let cases: Promise<CaseRow[]> | null = null;
+  let markSaved = () => {};
+  const saved = new Promise<void>((r) => (markSaved = r));
+  const context = { ws, store, clock, env, cases: () => (cases ??= listCases(env.DB, ws)), saved };
+  try {
+    await runWithContext(context, next);
+    if (!readOnly) await saveStore(env.DB, ws, before, store);
+  } finally {
+    markSaved();
+  }
+}
+
+/** The API, ready for a Worker's fetch: every route behind the workspace middleware. */
+export function createApp() {
+  const api = new Hono<AppEnv>();
+  api.use("/api/*", withWorkspace);
+  api.route("/", app);
+  api.notFound((c) => c.json({ error: "not found" }, 404));
+  return api;
+}
+
+/** Every route; createApp puts them behind the middleware. */
+const app = new Hono<AppEnv>();
 
 app.post("/api/check", async (c) => {
   const body = (await c.req.json().catch(() => ({}))) as CheckRequest;
   const asOf = body.asOf && isDay(body.asOf) ? body.asOf : today();
   const started = performance.now();
-  const cases = readResults().map((r) => view(r, asOf));
+  const cases = (await readResults()).map((r) => view(r, asOf));
   const judgedInMs = Math.round((performance.now() - started) * 10) / 10;
-  return c.json({ asOf, today: today(), notice: NOTICE, judgedInMs, cases, firm: firm() } satisfies CheckResponse);
+  return c.json({ asOf, today: today(), notice: NOTICE, judgedInMs, cases, firm: await firm() } satisfies CheckResponse);
+});
+
+/** Numbers for the landing page: the sample firm, judged as of today. Creates nothing. */
+app.get("/api/public/stats", async (c) => {
+  const s = load();
+  const asOf = today();
+  const best = (await readResults()).map(({ result }) => judge(result, asOf).best?.status);
+  const petitions = Object.values(s.petitions);
+  const portals = Object.values(s.portals);
+  const stats: PublicStats = {
+    clients: best.length,
+    eligibleNow: best.filter((b) => b === "eligible").length,
+    waiting: best.filter((b) => b === "waiting").length,
+    contacted: Object.values(s.outreach).filter((o) => o.sentAt).length,
+    saidYes: portals.filter((p) => p.saidYesAt).length,
+    paid: s.payments.length,
+    filed: petitions.filter((p) => p.status === "filed" || p.status === "hearing_set" || p.status === "granted" || p.status === "denied").length,
+    granted: petitions.filter((p) => p.status === "granted").length,
+    feesCollected: s.payments.reduce((sum, p) => sum + p.amount, 0),
+    aiSteps: s.aiEvents.length,
+  };
+  return c.json(stats);
+});
+
+/** Back to the sample firm. Works in D1 directly, so the middleware's save has nothing to write. */
+app.post("/api/workspace/reset", async (c) => {
+  const { env, ws } = ctx();
+  if (ws === BASE) return c.json({ error: "The sample firm itself can't be reset." }, 409);
+  await resetWorkspace(env.DB, ws, now());
+  return c.json({ ok: true });
 });
 
 /** The lawyer confirms, corrects or rejects one fact. `answer: null` undoes it. */
@@ -235,16 +354,16 @@ app.post("/api/messages/read", async (c) => {
 
 // ---------- outreach ----------
 
-function caseFor(caseId: string) {
+async function caseFor(caseId: string) {
   if (!CASE_ID.test(caseId)) return null;
-  const result = readResult(caseId);
+  const result = await readResult(caseId);
   if (!result) return null;
   const judgment = judge(result, today());
   return { result, judgment, ...nameParts(judgment.person.name) };
 }
 
 app.post("/api/outreach/:caseId/draft", async (c) => {
-  const found = caseFor(c.req.param("caseId"));
+  const found = await caseFor(c.req.param("caseId"));
   if (!found) return c.json({ error: "not found" }, 404);
   if (!offer(found.judgment)) return c.json({ error: "This client has no eligible or waiting result yet, so there is nothing to offer." }, 409);
   if (load().outreach[found.result.caseId]?.sentAt) return c.json({ error: "Already sent." }, 409);
@@ -254,11 +373,11 @@ app.post("/api/outreach/:caseId/draft", async (c) => {
   update((s) => {
     s.outreach[o.caseId] = o;
   });
-  return c.json(o);
+  return c.json({ ...o, ...(r.limited ? { limited: r.limited } : {}) });
 });
 
 app.put("/api/outreach/:caseId", async (c) => {
-  const found = caseFor(c.req.param("caseId"));
+  const found = await caseFor(c.req.param("caseId"));
   if (!found) return c.json({ error: "not found" }, 404);
   const prev = load().outreach[found.result.caseId];
   if (!prev || prev.sentAt) return c.json({ error: "Nothing to edit." }, 409);
@@ -275,7 +394,7 @@ app.put("/api/outreach/:caseId", async (c) => {
 
 /** The lawyer approves the draft: it goes to the demo outbox, with a private portal link. */
 app.post("/api/outreach/:caseId/send", async (c) => {
-  const found = caseFor(c.req.param("caseId"));
+  const found = await caseFor(c.req.param("caseId"));
   if (!found) return c.json({ error: "not found" }, 404);
   const caseId = found.result.caseId;
   const o = load().outreach[caseId];
@@ -296,11 +415,11 @@ app.post("/api/outreach/:caseId/send", async (c) => {
 
 // ---------- client portal ----------
 
-function portalFor(token: string) {
+async function portalFor(token: string) {
   if (!TOKEN.test(token)) return null;
   const p = load().portals[token];
   if (!p) return null;
-  const found = caseFor(p.caseId);
+  const found = await caseFor(p.caseId);
   return found ? { p, ...found } : null;
 }
 
@@ -311,9 +430,9 @@ function inbox(caseId: string, subject: string, body: string) {
 }
 
 /** Before identity is confirmed the portal shows only the first name and the firm. */
-app.get("/api/portal/:token", (c) => {
-  const found = portalFor(c.req.param("token"));
-  if (!found) return c.json({ error: "This link isn't valid. Please call the office." }, 404);
+app.get("/api/portal/:token", async (c) => {
+  const found = await portalFor(c.req.param("token"));
+  if (!found) return c.json({ error: BAD_PORTAL_LINK }, 404);
   const { p, first } = found;
   if (!p.openedAt) {
     update((s) => {
@@ -324,7 +443,7 @@ app.get("/api/portal/:token", (c) => {
   return c.json({ firstName: first, firm: FIRM, locked: !!p.lockedAt, canVerify: !!found.judgment.person.dateOfBirth });
 });
 
-async function details(found: NonNullable<ReturnType<typeof portalFor>>) {
+async function details(found: NonNullable<Awaited<ReturnType<typeof portalFor>>>) {
   const o = offer(found.judgment);
   if (!o) return { offer: null };
   const s = load();
@@ -355,8 +474,8 @@ async function details(found: NonNullable<ReturnType<typeof portalFor>>) {
 }
 
 app.post("/api/portal/:token/verify", async (c) => {
-  const found = portalFor(c.req.param("token"));
-  if (!found) return c.json({ error: "This link isn't valid. Please call the office." }, 404);
+  const found = await portalFor(c.req.param("token"));
+  if (!found) return c.json({ error: BAD_PORTAL_LINK }, 404);
   const { p } = found;
   if (p.lockedAt) return c.json({ error: `Too many tries. Please call ${FIRM.name} at ${FIRM.phone}.` }, 423);
   const { lastName, dob } = (await c.req.json().catch(() => ({}))) as { lastName?: unknown; dob?: unknown };
@@ -387,21 +506,21 @@ app.post("/api/portal/:token/verify", async (c) => {
   return c.json({ session, ...(await details(found)) });
 });
 
-function authed(c: { req: { header: (n: string) => string | undefined; param: (n: string) => string } }) {
-  const found = portalFor(c.req.param("token"));
+async function authed(c: { req: { header: (n: string) => string | undefined; param: (n: string) => string } }) {
+  const found = await portalFor(c.req.param("token"));
   const session = c.req.header("x-portal-session");
   if (!found || !session || found.p.session !== session) return null;
   return found;
 }
 
 app.get("/api/portal/:token/details", async (c) => {
-  const found = authed(c);
+  const found = await authed(c);
   if (!found) return c.json({ error: "Please confirm your identity again." }, 401);
   return c.json(await details(found));
 });
 
 app.post("/api/portal/:token/yes", async (c) => {
-  const found = authed(c);
+  const found = await authed(c);
   if (!found) return c.json({ error: "Please confirm your identity again." }, 401);
   if (!offer(found.judgment)) return c.json({ error: "Nothing to agree to yet." }, 409);
   if (!found.p.saidYesAt) {
@@ -415,7 +534,7 @@ app.post("/api/portal/:token/yes", async (c) => {
 
 /** Demo payment: no card details are collected and nothing is charged. */
 app.post("/api/portal/:token/pay", async (c) => {
-  const found = authed(c);
+  const found = await authed(c);
   if (!found) return c.json({ error: "Please confirm your identity again." }, 401);
   if (!found.p.saidYesAt) return c.json({ error: "Say yes first." }, 409);
   if (!found.p.paidAt) {
@@ -433,7 +552,7 @@ app.post("/api/portal/:token/pay", async (c) => {
 
 app.post("/api/petitions", async (c) => {
   const { caseId, chargeId, remedy } = (await c.req.json().catch(() => ({}))) as { caseId?: string; chargeId?: string; remedy?: string };
-  const found = caseId ? caseFor(caseId) : null;
+  const found = caseId ? await caseFor(caseId) : null;
   if (!found || typeof chargeId !== "string" || (remedy !== "expunction" && remedy !== "nondisclosure")) return c.json({ error: "bad request" }, 400);
   const hit = findCharge(found.judgment, chargeId);
   const finding = hit?.charge.findings.find((f) => f.remedy === remedy);
@@ -473,11 +592,11 @@ app.post("/api/petitions/:id/review", async (c) => {
   if (!p) return c.json({ error: "not found" }, 404);
   try {
     const r = await reviewPetition(p.caseId, id, p.text);
-    const next: Petition = { ...p, review: { at: now(), model: r.model, issues: r.issues, dropped: r.dropped, droppedWhy: r.droppedWhy } };
+    const next: Petition = { ...p, review: { at: now(), model: r.model, issues: r.issues, dropped: r.dropped, ...(r.droppedWhy ? { droppedWhy: r.droppedWhy } : {}) } };
     update((s) => {
       s.petitions[id] = next;
     });
-    return c.json(next);
+    return c.json({ ...next, ...(r.limited ? { limited: r.limited } : {}) });
   } catch (e) {
     return c.json({ error: `The review didn't finish: ${(e as Error).message.slice(0, 200)}` }, 502);
   }
@@ -564,70 +683,102 @@ app.put("/api/directory", async (c) => {
   return c.json(directory);
 });
 
-// ---------- import: read a folder of PDFs with Nexus Auto ----------
+// ---------- import: read a prepared folder with Nexus Auto ----------
 
-app.get("/api/imports/folders", (c) => {
-  if (!existsSync(INBOX)) return c.json({ folders: [], inbox: INBOX.replace(REPO, "").replace(/\\/g, "/") });
+type Folder = { caseId: string; files: string[] };
+
+async function r2Text(env: Env, key: string): Promise<string | null> {
+  const obj = await env.FILES.get(key);
+  return obj ? new TextDecoder().decode(await obj.arrayBuffer()) : null;
+}
+
+/** Folders whose pages are prepared in R2 (pages/index.json), waiting to be read. */
+async function waitingFolders(env: Env): Promise<Folder[]> {
+  const text = await r2Text(env, "pages/index.json");
+  if (!text) return [];
+  const { folders } = JSON.parse(text) as { folders?: Folder[] };
+  return (folders ?? []).filter((f) => CASE_ID.test(f.caseId));
+}
+
+app.get("/api/imports/folders", async (c) => {
   const running = new Set(load().imports.filter((j) => j.status === "running").map((j) => j.caseId));
-  const folders = readdirSync(INBOX)
-    .filter((f) => CASE_ID.test(f) && statSync(join(INBOX, f)).isDirectory())
-    .map((f) => {
-      const pdfs = readdirSync(join(INBOX, f)).filter((x) => PDF_NAME.test(x));
-      return { caseId: f, files: pdfs, imported: existsSync(join(OUT, `${f}.json`)), running: running.has(f) };
-    })
-    .filter((f) => f.files.length);
-  return c.json({ folders, inbox: INBOX.replace(REPO, "").replace(/\\/g, "/").replace(/^\//, "") });
+  const have = new Set((await readResults()).map((r) => r.result.caseId));
+  const folders = (await waitingFolders(c.env)).map((f) => ({ caseId: f.caseId, files: f.files, imported: have.has(f.caseId), running: running.has(f.caseId) }));
+  return c.json({ folders });
 });
 
+/**
+ * Read a folder's prepared pages and add the case to the workspace. Runs after the response
+ * (waitUntil), once the request has saved the job, and writes through updateWorkspace.
+ */
+async function runImport(env: Env, ws: string, job: ImportJob, apiKey: string, requestSaved: Promise<void>): Promise<void> {
+  await requestSaved;
+  let writes = Promise.resolve();
+  const set = (fn: (j: ImportJob) => void) =>
+    (writes = writes
+      .then(() =>
+        updateWorkspace(env, ws, (s) => {
+          const j = s.imports.find((x) => x.id === job.id);
+          if (j) fn(j);
+        }),
+      )
+      .catch(() => {}));
+  const dir = `pages/${job.caseId}`;
+  try {
+    const manifest = await r2Text(env, `${dir}/manifest.json`);
+    if (!manifest) throw new Error(`No prepared pages for ${job.caseId}.`);
+    const pages = await loadPreparedPages(JSON.parse(manifest) as PageManifest, async (name) => {
+      const obj = await env.FILES.get(`${dir}/${name}`);
+      if (!obj) throw new Error(`Page image ${name} is missing.`);
+      return new Uint8Array(await obj.arrayBuffer());
+    });
+    const result = await readPages(job.caseId, pages, { apiKey, onProgress: (msg) => void set((j) => void j.progress.push(msg)) });
+    await putCase(env.DB, ws, result, "inbox");
+    await set((j) => {
+      j.status = "done";
+      j.finishedAt = now();
+      j.progress.push(`done: ${result.facts.length} facts from ${result.totals.calls} Nexus calls in ${(result.totals.ms / 1000).toFixed(1)} s`);
+    });
+  } catch (e) {
+    await set((j) => {
+      j.status = "failed";
+      j.finishedAt = now();
+      j.error = (e instanceof Error ? e.message : String(e)).slice(0, 300);
+    });
+  }
+}
+
 app.post("/api/imports", async (c) => {
+  const { env, ws, saved } = ctx();
   const { caseId } = (await c.req.json().catch(() => ({}))) as { caseId?: string };
-  if (!caseId || !CASE_ID.test(caseId) || !existsSync(join(INBOX, caseId))) return c.json({ error: "not found" }, 404);
-  if (!process.env.NEXUS_API_KEY) return c.json({ error: "NEXUS_API_KEY is not set, so Nexus Auto can't read the documents." }, 409);
+  if (!caseId || !CASE_ID.test(caseId) || !(await waitingFolders(env)).some((f) => f.caseId === caseId)) return c.json({ error: "not found" }, 404);
+  const apiKey = env.NEXUS_API_KEY;
+  if (!apiKey) return c.json({ error: "NEXUS_API_KEY is not set, so Nexus Auto can't read the documents. Put it in packages/web/.dev.vars (see .dev.vars.example)." }, 409);
   if (load().imports.some((j) => j.caseId === caseId && j.status === "running")) return c.json({ error: "Already reading." }, 409);
+  const taken = await takeAi(env.DB, ws, "import", today());
+  if (!taken.ok) return c.json({ error: taken.message }, 429);
   const job: ImportJob = { id: newId("imp"), folder: caseId, caseId, startedAt: now(), status: "running", progress: [] };
   update((s) => {
     s.imports.push(job);
   });
-  const set = (fn: (j: ImportJob) => void) =>
-    update((s) => {
-      const j = s.imports.find((x) => x.id === job.id);
-      if (j) fn(j);
-    });
-  void readFolder(join(INBOX, caseId), { onProgress: (msg) => set((j) => void j.progress.push(msg)) })
-    .then((result) => {
-      writeFileSync(join(OUT, `${caseId}.json`), JSON.stringify(result, null, 2));
-      set((j) => {
-        j.status = "done";
-        j.finishedAt = now();
-        j.progress.push(`done: ${result.facts.length} facts from ${result.totals.calls} Nexus calls in ${(result.totals.ms / 1000).toFixed(1)} s`);
-      });
-    })
-    .catch((e: unknown) =>
-      set((j) => {
-        j.status = "failed";
-        j.finishedAt = now();
-        j.error = (e instanceof Error ? e.message : String(e)).slice(0, 300);
-      }),
-    );
+  c.executionCtx.waitUntil(runImport(env, ws, structuredClone(job), apiKey, saved));
   return c.json(job);
 });
 
 // ---------- source documents ----------
 
 /** The source PDF, so the lawyer can check a quote against the page. Only files the reader read. */
-app.get("/api/files/:caseId/:file", (c) => {
+app.get("/api/files/:caseId/:file", async (c) => {
   const { caseId, file } = c.req.param();
   if (!CASE_ID.test(caseId) || !PDF_NAME.test(file)) return c.text("Not found", 404);
-  const result = readResult(caseId);
+  const result = await readResult(caseId);
   if (!result || !result.files.some((f) => f.file === file)) return c.text("Not found", 404);
-  const path = [join(DOCS, caseId, file), join(INBOX, caseId, file)].find((p) => existsSync(p));
-  if (!path) return c.text("Not found", 404);
-  return c.body(new Uint8Array(readFileSync(path)), 200, {
+  const obj = await c.env.FILES.get(`pdf/${caseId}/${file}`);
+  if (!obj) return c.text("Not found", 404);
+  return c.body(new Uint8Array(await obj.arrayBuffer()), 200, {
     "Content-Type": "application/pdf",
     "Content-Disposition": `inline; filename="${file}"`,
     "X-Content-Type-Options": "nosniff",
     "Cache-Control": "no-store",
   });
 });
-
-app.notFound((c) => c.json({ error: "not found" }, 404));

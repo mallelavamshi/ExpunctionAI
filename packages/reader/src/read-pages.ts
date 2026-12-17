@@ -5,7 +5,12 @@ import type { AiEvent, CaseResult, Fact, PageInput, Verification } from "./types
 import { verifyFact } from "./verify.ts";
 
 export type Progress = (msg: string) => void;
-export type ReadOptions = { concurrency?: number; onProgress?: Progress };
+export type ReadOptions = {
+  concurrency?: number;
+  onProgress?: Progress;
+  /** The Nexus key for every call; without it, NEXUS_API_KEY from the environment. */
+  apiKey?: string;
+};
 
 /**
  * Read one case's pages into facts with proof:
@@ -17,6 +22,7 @@ export async function readPages(caseId: string, pages: PageInput[], opts: ReadOp
   const limit = pLimit(opts.concurrency ?? 6);
   const say = opts.onProgress ?? (() => {});
   const events: AiEvent[] = [];
+  const key = opts.apiKey ? { apiKey: opts.apiKey } : {};
 
   const files = [...new Set(pages.map((p) => p.file))];
   say(`${files.length} files, ${pages.length} pages (${pages.filter((p) => !p.hasTextLayer).length} scanned)`);
@@ -24,7 +30,7 @@ export async function readPages(caseId: string, pages: PageInput[], opts: ReadOp
   const classified = await Promise.all(
     pages.map((p) =>
       limit(async () => {
-        const r = await classifyPage(p);
+        const r = await classifyPage(p, key);
         events.push(r.event);
         say(`classified ${p.file} p${p.page}: ${r.docType} (${r.event.model})`);
         return { ...r, model: r.event.model };
@@ -39,7 +45,7 @@ export async function readPages(caseId: string, pages: PageInput[], opts: ReadOp
     segments.map((seg) =>
       limit(async () => {
         const segPages = seg.pages.map((n) => pageOf(seg.file, n)!);
-        const r = await extractSegment(seg, segPages);
+        const r = await extractSegment(seg, segPages, key);
         if (!r) return;
         events.push(r.event);
         say(`read ${seg.file} as ${seg.docType}: ${r.facts.length} facts (${r.event.model})`);

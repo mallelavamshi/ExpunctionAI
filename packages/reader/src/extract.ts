@@ -48,7 +48,7 @@ function tidyValue(field: FieldName, value: string): string {
   return v;
 }
 
-export async function extractSegment(segment: Segment, pages: PageInput[]): Promise<{ facts: RawFact[]; event: AiEvent } | null> {
+export async function extractSegment(segment: Segment, pages: PageInput[], opts: { apiKey?: string } = {}): Promise<{ facts: RawFact[]; event: AiEvent } | null> {
   const fields = FIELDS_BY_TYPE[segment.docType];
   if (!fields.length) return null;
 
@@ -79,6 +79,7 @@ export async function extractSegment(segment: Segment, pages: PageInput[]): Prom
       { role: "user", content },
     ],
     maxTokens: 2000,
+    ...(opts.apiKey ? { apiKey: opts.apiKey } : {}),
   });
   return { facts: data.facts.map((f) => ({ ...f, value: tidyValue(f.field, f.value) })), event };
 }

@@ -1,20 +1,19 @@
 /**
  * The app's own records: what the lawyer confirmed, what was drafted, sent, paid and filed.
- * One JSON file (data/store.json, gitignored), written whole after every change. That is enough
- * for a one-firm demo; a real deployment would use a database with the same shapes.
+ * Each request works on its workspace's Store, loaded from D1 before the handler runs and saved
+ * once after it (server/api.ts, server/repo.ts). The request's Store, clock and bindings are held
+ * in an AsyncLocalStorage, so handlers call load(), update() and now() without passing them around.
  *
- * Nothing here leaves the machine. "Sent" messages go to a demo outbox and payments are demo
- * records: no email is sent and no card is charged.
+ * "Sent" messages go to an in-app outbox and payments are in-app records: no email is sent and no
+ * card is charged.
  */
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import type { Confirmation } from "@expunction/judge";
-import type { AiEvent } from "@expunction/reader";
+import { AsyncLocalStorage } from "node:async_hooks";
+import type { Confirmation, Day } from "@expunction/judge";
+import type { AiEvent, CaseResult } from "@expunction/reader/core";
 import type { Check } from "./checks.ts";
-import { emptyDirectory, type Directory } from "./directory.ts";
-
-const REPO = resolve(import.meta.dirname, "../../..");
-export const DATA_FILE = resolve(process.env.EXPUNCTION_DATA ?? join(REPO, "data", "store.json"));
+import { realClock, type Clock } from "./clock.ts";
+import type { Directory } from "./directory.ts";
+import type { Env } from "./env.ts";
 
 /** A Nexus Auto call made by the web app, with what the code checks said about its answer. */
 export type AppAiEvent = AiEvent & {
@@ -118,47 +117,45 @@ export type Store = {
   directory: Directory;
 };
 
-const empty = (): Store => ({
-  version: 1,
-  confirmations: {},
-  outreach: {},
-  messages: [],
-  portals: {},
-  explanations: {},
-  payments: [],
-  petitions: {},
-  aiEvents: [],
-  imports: [],
-  directory: emptyDirectory(),
-});
+/** A workspace's cases, as listCases returns them. */
+export type CaseRow = { result: CaseResult; source: string };
 
-let cache: Store | null = null;
+/** What one request works on. */
+export type RequestContext = {
+  ws: string;
+  store: Store;
+  clock: Clock;
+  env: Env;
+  /** This workspace's cases, loaded on first use and kept for the request. */
+  cases: () => Promise<CaseRow[]>;
+  /** Settles once the middleware has saved the store, so background work starts from saved records. */
+  saved: Promise<void>;
+};
+
+const current = new AsyncLocalStorage<RequestContext>();
+
+export function runWithContext<T>(c: RequestContext, fn: () => T): T {
+  return current.run(c, fn);
+}
+
+/** The request being handled. Throws outside one. */
+export function ctx(): RequestContext {
+  const c = current.getStore();
+  if (!c) throw new Error("no request context: this runs only inside an API request");
+  return c;
+}
 
 export function load(): Store {
-  if (cache) return cache;
-  cache = existsSync(DATA_FILE) ? { ...empty(), ...(JSON.parse(readFileSync(DATA_FILE, "utf8")) as Partial<Store>) } : empty();
-  return cache;
+  return ctx().store;
 }
 
-function save(s: Store) {
-  mkdirSync(dirname(DATA_FILE), { recursive: true });
-  const tmp = `${DATA_FILE}.tmp`;
-  writeFileSync(tmp, JSON.stringify(s, null, 2));
-  renameSync(tmp, DATA_FILE);
-}
-
-/** Change the store and write it. The one way to change anything. */
+/** Change the request's store. The middleware saves it once the handler is done. */
 export function update<T>(fn: (s: Store) => T): T {
-  const s = load();
-  const out = fn(s);
-  save(s);
-  return out;
+  return fn(ctx().store);
 }
 
-/** For tests: start from an empty store (or a given one) without touching the disk file. */
-export function resetForTest(s: Store = empty()) {
-  cache = s;
-}
-
-export const now = () => new Date().toISOString();
+/** The request's time; outside a request, the real time. */
+export const now = (): string => (current.getStore()?.clock ?? realClock).now();
+/** The request's day in America/Chicago; outside a request, today's. */
+export const today = (): Day => (current.getStore()?.clock ?? realClock).today();
 export const newId = (prefix: string) => `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;

@@ -5,11 +5,32 @@
  *
  * No step passes an Anthropic key, so Nexus Auto routes them to Fireworks-hosted open models,
  * like the reader.
+ *
+ * The Nexus key comes from the Worker's env, never process.env. With no key, or with today's
+ * budget used (server/limits.ts), nothing is called: the template (or a code-only check) is used.
  */
 import { z } from "zod";
-import { record, RecordError, type AiEvent, type Message } from "@expunction/reader";
+import { record, RecordError, type AiEvent, type Message } from "@expunction/reader/core";
 import { allOk, checkExplanation, checkOutreach, monthDayYear, screenReviewIssues, type Check } from "./checks.ts";
-import { newId, now, update, type AppAiEvent, type Draft, type PetitionIssue } from "./store.ts";
+import { takeAi } from "./limits.ts";
+import { blanksBlockingReady } from "./petition.ts";
+import { ctx, newId, now, today, update, type AppAiEvent, type Draft, type PetitionIssue } from "./store.ts";
+
+export const NO_KEY = "NEXUS_API_KEY is not set";
+
+/**
+ * The key to call Nexus with, after taking one draft from today's budget; or why there is no call.
+ * `limited` is set only when a budget is used up.
+ */
+async function draftKey(): Promise<{ apiKey: string } | { apiKey: null; note: string; limited?: string }> {
+  const { env, ws } = ctx();
+  if (!env.NEXUS_API_KEY) return { apiKey: null, note: NO_KEY };
+  const taken = await takeAi(env.DB, ws, "draft", today());
+  if (!taken.ok) return { apiKey: null, note: taken.message, limited: taken.message };
+  return { apiKey: env.NEXUS_API_KEY };
+}
+
+const noCall = (step: AiEvent["step"], target: string): AiEvent => ({ step, target, model: "", ms: 0, tokensIn: 0, tokensOut: 0, attempts: 0 });
 
 export const FIRM = { name: "Quintavalle Defense Law", lawyer: "Ana Quintavalle", phone: "(713) 555-0148", city: "Houston" };
 
@@ -43,9 +64,16 @@ async function draftChecked<T>(opts: {
   check: (draft: T) => Check[];
   fallback: () => T;
   show: (draft: T) => string;
-}): Promise<{ draft: T; checks: Check[]; source: "ai" | "template"; model?: string; event: AppAiEvent }> {
+}): Promise<{ draft: T; checks: Check[]; source: "ai" | "template"; model?: string; event: AppAiEvent; limited?: string }> {
+  const key = await draftKey();
+  if (key.apiKey === null) {
+    const draft = opts.fallback();
+    const event = log(opts.caseId, noCall(opts.step, opts.target), opts.check(draft), "fallback", key.note);
+    return { draft, checks: event.checks, source: "template", event, ...(key.limited ? { limited: key.limited } : {}) };
+  }
+  const apiKey = key.apiKey;
   const ask = (messages: Message[]) =>
-    record({ step: opts.step, target: opts.target, tool: opts.tool, description: opts.description, schema: opts.schema, messages, maxTokens: 3000 });
+    record({ step: opts.step, target: opts.target, tool: opts.tool, description: opts.description, schema: opts.schema, messages, maxTokens: 3000, apiKey });
   let first;
   try {
     first = await ask(opts.messages);
@@ -203,8 +231,29 @@ const ReviewSchema = z.object({
     .max(12),
 });
 
+export type PetitionReview = {
+  issues: PetitionIssue[];
+  dropped: number;
+  droppedWhy?: { notInDraft: number; outdatedLaw: number; blanks: number };
+  model: string;
+  /** Set when today's budget is used, so only the code check ran. */
+  limited?: string;
+};
+
+/** The review without a model: one issue per [blank] still to fill. */
+function codeReview(text: string): PetitionReview {
+  const issues = blanksBlockingReady(text).map((b) => ({ quote: b, problem: "This blank is still to be filled.", suggestion: "Fill it in before marking the petition ready." }));
+  return { issues, dropped: 0, model: "code check" };
+}
+
 /** Issues whose quote isn't in the draft are dropped: the model made them up. */
-export async function reviewPetition(caseId: string, petitionId: string, text: string) {
+export async function reviewPetition(caseId: string, petitionId: string, text: string): Promise<PetitionReview> {
+  const key = await draftKey();
+  if (key.apiKey === null) {
+    const review = codeReview(text);
+    log(caseId, noCall("review", petitionId), [], "fallback", key.note);
+    return { ...review, ...(key.limited ? { limited: key.limited } : {}) };
+  }
   const messages: Message[] = [
     {
       role: "system",
@@ -230,6 +279,7 @@ export async function reviewPetition(caseId: string, petitionId: string, text: s
       maxTokens: 3000,
       // Without this, a routed reasoning model spent 8,000 tokens thinking and never called the tool.
       reasoningEffort: "none",
+      apiKey: key.apiKey,
     });
   } catch (err) {
     if (err instanceof RecordError) log(caseId, err.event, [], "failed", err.message.slice(0, 200));
@@ -244,6 +294,6 @@ export async function reviewPetition(caseId: string, petitionId: string, text: s
   ];
   const bad = [...notInDraft.map((i) => ({ i, why: "quotes_in_draft" })), ...outdatedLaw.map((i) => ({ i, why: "current_law" }))];
   const rejected = bad.length ? bad.map(({ i, why }) => ({ text: `"${i.quote}": ${i.problem} ${i.suggestion}`, failed: [why] })) : undefined;
-  const e = log(caseId, event, checks, bad.length ? "dropped_some" : "used", undefined, rejected);
-  return { issues: kept, dropped: bad.length, droppedWhy: { notInDraft: notInDraft.length, outdatedLaw: outdatedLaw.length, blanks: blanks.length }, model: event.model, event: e };
+  log(caseId, event, checks, bad.length ? "dropped_some" : "used", undefined, rejected);
+  return { issues: kept, dropped: bad.length, droppedWhy: { notInDraft: notInDraft.length, outdatedLaw: outdatedLaw.length, blanks: blanks.length }, model: event.model };
 }
