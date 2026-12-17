@@ -1,0 +1,527 @@
+{
+  "caseId": "ashford-simone",
+  "readAt": "2026-12-17T20:33:39.070Z",
+  "files": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "information.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Simone Ashford",
+      "quote": "NAME ASHFORD, SIMONE",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1986-10-12",
+      "quote": "DOB 10/12/1986",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2019-08-14",
+      "quote": "ARREST DATE 08/14/2019",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Texas City Police Department",
+      "quote": "ARRESTING AGENCY TEXAS CITY POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-19-0814-402",
+      "quote": "BOOKING NO TEST-19-0814-402",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT OF PROPERTY >= $100 < $750",
+      "quote": "CHARGE THEFT OF PROPERTY >= $100 < $750",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "LEVEL CLASS B MISDEMEANOR",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Simone Ashford",
+      "quote": "SIMONE ASHFORD",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "MD-0842-2019",
+      "quote": "CAUSE NO. MD-0842-2019",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 1",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 1",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Galveston",
+      "quote": "GALVESTON COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750",
+      "quote": "Offense: Theft of Property >= $100 < $750",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(2)(A)",
+      "quote": "Statute: Penal Code § 31.03(e)(2)(A)",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Degree of Offense: Class B Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2019-08-14",
+      "quote": "Date of Offense: August 14, 2019",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2019-08-28",
+      "quote": "Filed: August 28, 2019",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Sex:\nFemale",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "Black",
+      "quote": "Race:\nBlack",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99067834",
+      "quote": "Driver's license (Texas):\n99067834",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-65-9034",
+      "quote": "Social Security No.:\n000-65-9034",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "4102 Driftwood Pass, League City, TX 77573",
+      "quote": "Address at the time of the arrest:\n4102 Driftwood Pass, League City, TX 77573",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Simone Ashford",
+      "quote": "SIMONE ASHFORD",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "MD-0842-2019",
+      "quote": "CAUSE NO. MD-0842-2019",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 1",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 1",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Galveston",
+      "quote": "GALVESTON COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750",
+      "quote": "Offense: Theft of Property >= $100 < $750",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(2)(A)",
+      "quote": "Statute: Penal Code § 31.03(e)(2)(A)",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Degree of Offense: Class B Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2019-08-14",
+      "quote": "Date of Offense: August 14, 2019",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2019-08-28",
+      "quote": "Information filed: August 28, 2019",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "dismissed",
+      "quote": "The motion is GRANTED and this cause is DISMISSED.",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2020-03-06",
+      "quote": "SIGNED on March 6, 2020.",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dismissal_reason",
+      "value": "in the interest of justice",
+      "quote": "for the following reason: in the interest of justice.",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "order-of-dismissal.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 849,
+      "tokensIn": 894,
+      "tokensOut": 95,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 916,
+      "tokensIn": 782,
+      "tokensOut": 96,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 956,
+      "tokensIn": 932,
+      "tokensOut": 94,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1232,
+      "tokensIn": 1661,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1346,
+      "tokensIn": 1122,
+      "tokensOut": 855,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1366,
+      "tokensIn": 933,
+      "tokensOut": 888,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1409,
+      "tokensIn": 1834,
+      "tokensOut": 615,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "order-of-dismissal.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1916,
+      "tokensIn": 1132,
+      "tokensOut": 1165,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 5173,
+    "calls": 8,
+    "tokensIn": 9290,
+    "tokensOut": 3906,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 8
+    },
+    "verification": {
+      "verified": 26,
+      "needs_confirmation": 7,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "caseId": "thibodeaux-corey",
+  "readAt": "2026-12-17T20:35:27.321Z",
+  "files": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "information.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Corey Thibodeaux",
+      "quote": "Name: THIBODEAUX, COREY",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1989-05-08",
+      "quote": "Date of Birth: 05/08/1989",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2009-10-17",
+      "quote": "Arrest Date: 10/17/2009",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Beaumont Police Department",
+      "quote": "Arresting Agency: Beaumont Police Department",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-09-1017-104",
+      "quote": "Booking Number: TEST-09-1017-104",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Driving While Intoxicated",
+      "quote": "Charge: Driving While Intoxicated",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Level: Class B Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Corey Thibodeaux",
+      "quote": "COREY THIBODEAUX",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "09-CC-11842",
+      "quote": "CAUSE NO. 09-CC-11842",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 2",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 2",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Jefferson",
+      "quote": "JEFFERSON COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Driving While Intoxicated",
+      "quote": "Offense: Driving While Intoxicated",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 49.04",
+      "quote": "Statute: Penal Code § 49.04",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Degree of Offense: Class B Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2009-10-17",
+      "quote": "Date of Offense: October 17, 2009",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2009-11-02",
+      "quote": "Filed: November 2, 2009",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex:\nMale",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "White",
+      "quote": "Race:\nWhite",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99218466",
+      "quote": "Driver's license (Texas):\n99218466",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-73-1928",
+      "quote": "Social Security No.:\n000-73-1928",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "1187 Piney Point Lane, Beaumont, TX 77706",
+      "quote": "Address at the time of the arrest:\n1187 Piney Point Lane, Beaumont, TX 77706",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Corey Thibodeaux",
+      "quote": "COREY THIBODEAUX",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "09-CC-11842",
+      "quote": "CAUSE NO. 09-CC-11842",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 2",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 2",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Jefferson",
+      "quote": "JEFFERSON COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Driving While Intoxicated",
+      "quote": "with the offense of Driving While Intoxicated, a class b misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "acquitted",
+      "quote": "returned a verdict of NOT GUILTY",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2010-06-03",
+      "quote": "SIGNED on June 3, 2010.",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 646,
+      "tokensIn": 784,
+      "tokensOut": 97,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "judgment-of-acquittal.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 647,
+      "tokensIn": 932,
+      "tokensOut": 95,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 787,
+      "tokensIn": 807,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 849,
+      "tokensIn": 915,
+      "tokensOut": 92,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 959,
+      "tokensIn": 976,
+      "tokensOut": 562,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "judgment-of-acquittal.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1168,
+      "tokensIn": 1102,
+      "tokensOut": 655,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1592,
+      "tokensIn": 1105,
+      "tokensOut": 809,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1947,
+      "tokensIn": 935,
+      "tokensOut": 693,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 2845,
+    "calls": 8,
+    "tokensIn": 7556,
+    "tokensOut": 3101,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 8
+    },
+    "verification": {
+      "verified": 28,
+      "needs_confirmation": 0,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

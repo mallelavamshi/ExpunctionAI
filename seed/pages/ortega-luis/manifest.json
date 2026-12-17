@@ -1,0 +1,43 @@
+{
+  "caseId": "ortega-luis",
+  "files": [
+    "dps-criminal-history.pdf",
+    "dwi-deferred-order.pdf",
+    "dwi-discharge.pdf",
+    "intake-sheet.pdf",
+    "possession-dismissal.pdf"
+  ],
+  "pages": [
+    {
+      "file": "dps-criminal-history.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "dps-criminal-history-p1.png"
+    },
+    {
+      "file": "dwi-deferred-order.pdf",
+      "page": 1,
+      "text": "CAUSE NO. MD-0091-2020\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY COURT AT LAW NO. 1\n§\nV.\n§\nOF\n§\nLUIS ORTEGA\n§\nGALVESTON COUNTY, TEXAS\n\nORDER OF DEFERRED ADJUDICATION\n\nOffense: Driving While Intoxicated\nStatute: Penal Code § 49.04\nDegree: Class B Misdemeanor\nDate of Offense: October 5, 2019\nPlea: Nolo Contendere\nDate of Order: January 10, 2020\nPeriod of Community Supervision: 12 months\nAlcohol concentration: 0.11\nIgnition interlock: Not required\n\nThe Court finds that the evidence substantiates the Defendant's guilt but defers\nfurther proceedings without entering an adjudication of guilt, and places the\nDefendant on community supervision for 12 months.\n\nSIGNED on January 10, 2020.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    },
+    {
+      "file": "dwi-discharge.pdf",
+      "page": 1,
+      "text": "CAUSE NO. MD-0091-2020\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY COURT AT LAW NO. 1\n§\nV.\n§\nOF\n§\nLUIS ORTEGA\n§\nGALVESTON COUNTY, TEXAS\n\nORDER OF DISCHARGE AND DISMISSAL\n\nThe Defendant, Luis Ortega, having satisfactorily completed the period of community\nsupervision imposed on January 10, 2020 for the offense of Driving While\nIntoxicated, is hereby discharged, and the proceedings against the Defendant are\nDISMISSED.\n\nSIGNED on January 11, 2021.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "page": 1,
+      "text": "CLIENT INTAKE\n\nQuintavalle Defense Law (fictional)\n\nName:\nLuis Ortega\n\nDate of birth:\n10/11/1992\n\nSex:\nMale\n\nRace:\nHispanic\n\nDriver's license (Texas):\n99250943\n\nSocial Security No.:\n000-84-7361\n\nAddress at the time of the arrest:\n3308 Bayou Vista Drive, Texas City, TX 77590\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    },
+    {
+      "file": "possession-dismissal.pdf",
+      "page": 1,
+      "text": "CAUSE NO. 23-CR-2210\n\nTHE STATE OF TEXAS\n§\nIN THE 56TH DISTRICT COURT\n§\nV.\n§\nOF\n§\nLUIS ORTEGA\n§\nGALVESTON COUNTY, TEXAS\n\nORDER OF DISMISSAL\n\nOffense: Possession of a Controlled Substance, Penalty Group 1, less than 1 gram\nStatute: Health and Safety Code § 481.115(b)\nDegree: State Jail Felony\nDate of Offense: August 19, 2023\nIndictment filed: September 12, 2023\n\nOn March 1, 2024, the State moved to dismiss this cause for the following reason:\ninsufficient evidence; the laboratory was unable to confirm the substance. The\nmotion is GRANTED and this cause is DISMISSED.\n\nSIGNED on March 1, 2024.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    }
+  ]
+}

@@ -1,0 +1,638 @@
+{
+  "caseId": "doyle-megan",
+  "readAt": "2026-12-17T20:34:06.792Z",
+  "files": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "information.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Megan Doyle",
+      "quote": "Name: DOYLE, MEGAN",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1992-03-09",
+      "quote": "Date of Birth: 03/09/1992",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2020-02-11",
+      "quote": "Arrest Date: 02/11/2020",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Houston Police Department",
+      "quote": "Arresting Agency: Houston Police Department",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-20-0211-501",
+      "quote": "Booking Number: TEST-20-0211-501",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750",
+      "quote": "Charge: Theft of Property >= $100 < $750",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Level: Class B Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Megan Doyle",
+      "quote": "MEGAN DOYLE, hereafter styled the Defendant",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "2290451",
+      "quote": "CAUSE NO. 2290451",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Criminal Court at Law No. 1",
+      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 1",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Harris",
+      "quote": "HARRIS COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750",
+      "quote": "Offense: Theft of Property >= $100 < $750",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(2)(A)",
+      "quote": "Statute: Penal Code § 31.03(e)(2)(A)",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Degree of Offense: Class B Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2020-02-11",
+      "quote": "Date of Offense: February 11, 2020",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2020-02-26",
+      "quote": "Filed: February 26, 2020",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Sex: Female",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "White",
+      "quote": "Race: White",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99174028",
+      "quote": "Driver's license (Texas): 99174028",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-33-4920",
+      "quote": "Social Security No.: 000-33-4920",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "2255 Sycamore Flats, Pasadena, TX 77502",
+      "quote": "Address at the time of the arrest: 2255 Sycamore Flats, Pasadena, TX 77502",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Megan Doyle",
+      "quote": "MEGAN DOYLE",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "2290451",
+      "quote": "CAUSE NO. 2290451",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Criminal Court at Law No. 1",
+      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 1",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Harris",
+      "quote": "HARRIS COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750",
+      "quote": "Offense: Theft of Property >= $100 < $750",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(2)(A)",
+      "quote": "Statute: Penal Code § 31.03(e)(2)(A)",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Degree of Offense: Class B Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2020-02-11",
+      "quote": "Date of Offense: February 11, 2020",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "plea",
+      "value": "Guilty",
+      "quote": "Plea: Guilty",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "plea_date",
+      "value": "2020-06-18",
+      "quote": "Date of Order: June 18, 2020",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "supervision_period",
+      "value": "12 months",
+      "quote": "Period of Community Supervision: 12 months",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "deferred_adjudication",
+      "quote": "ORDER OF DEFERRED ADJUDICATION",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2020-06-18",
+      "quote": "SIGNED on June 18, 2020.",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Megan Doyle",
+      "quote": "The Defendant, Megan Doyle, having satisfactorily completed",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "2290451",
+      "quote": "CAUSE NO. 2290451",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Criminal Court at Law No. 1",
+      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 1",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Harris",
+      "quote": "HARRIS COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750",
+      "quote": "for the offense of Theft of Property >= $100 < $750",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "dismissed",
+      "quote": "proceedings against the Defendant are DISMISSED",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2021-06-17",
+      "quote": "SIGNED on June 17, 2021.",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 856,
+      "tokensIn": 808,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 888,
+      "tokensIn": 783,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 967,
+      "tokensIn": 925,
+      "tokensOut": 94,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "order-of-deferred-adjudication.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 971,
+      "tokensIn": 919,
+      "tokensOut": 103,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "order-of-discharge.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 982,
+      "tokensIn": 857,
+      "tokensOut": 93,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1062,
+      "tokensIn": 977,
+      "tokensOut": 571,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1163,
+      "tokensIn": 934,
+      "tokensOut": 459,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "order-of-discharge.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1306,
+      "tokensIn": 1024,
+      "tokensOut": 665,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1337,
+      "tokensIn": 1115,
+      "tokensOut": 914,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "order-of-deferred-adjudication.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1403,
+      "tokensIn": 1173,
+      "tokensOut": 1102,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 2506,
+    "calls": 10,
+    "tokensIn": 9515,
+    "tokensOut": 4197,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 10
+    },
+    "verification": {
+      "verified": 41,
+      "needs_confirmation": 0,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

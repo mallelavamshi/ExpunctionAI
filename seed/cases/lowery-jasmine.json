@@ -1,0 +1,518 @@
+{
+  "caseId": "lowery-jasmine",
+  "readAt": "2026-12-17T20:34:36.531Z",
+  "files": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "information.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "pages": [
+        1
+      ],
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Jasmine Lowery",
+      "quote": "Name: LOWERY, JASMINE",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1994-04-19",
+      "quote": "Date of Birth: 04/19/1994",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2016-03-11",
+      "quote": "Arrest Date: 03/11/2016",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Houston Police Department",
+      "quote": "Arresting Agency: Houston Police Department",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-16-0311-301",
+      "quote": "Booking Number: TEST-16-0311-301",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750",
+      "quote": "Charge: Theft of Property >= $100 < $750",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Level: Class B Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Jasmine Lowery",
+      "quote": "JASMINE LOWERY",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "2130458",
+      "quote": "CAUSE NO. 2130458",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Criminal Court at Law No. 3",
+      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 3",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Harris",
+      "quote": "HARRIS COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750",
+      "quote": "Offense: Theft of Property >= $100 < $750",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(2)(A)",
+      "quote": "Statute: Penal Code § 31.03(e)(2)(A)",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Degree of Offense: Class B Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2016-03-11",
+      "quote": "Date of Offense: March 11, 2016",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2016-03-24",
+      "quote": "Filed: March 24, 2016",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Sex:\nFemale",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "Black",
+      "quote": "Race:\nBlack",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99280041",
+      "quote": "Driver's license (Texas):\n99280041",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-23-5578",
+      "quote": "Social Security No.:\n000-23-5578",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "4920 Copper Kettle Lane, Houston, TX 77016",
+      "quote": "Address at the time of the arrest:\n4920 Copper Kettle Lane, Houston, TX 77016",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Jasmine Lowery",
+      "quote": "JASMINE LOWERY",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "2130458",
+      "quote": "CAUSE NO. 2130458",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Criminal Court at Law No. 3",
+      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 3",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Harris",
+      "quote": "HARRIS COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750",
+      "quote": "Offense: Theft of Property >= $100 < $750",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(2)(A)",
+      "quote": "Statute: Penal Code § 31.03(e)(2)(A)",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Degree of Offense: Class B Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2016-03-11",
+      "quote": "Date of Offense: March 11, 2016",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2016-03-24",
+      "quote": "Information filed: March 24, 2016",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "dismissed",
+      "quote": "The motion is GRANTED and this cause is DISMISSED.",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2016-06-15",
+      "quote": "SIGNED on June 15, 2016.",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dismissal_reason",
+      "value": "the arrest was based on a mistake of identity",
+      "quote": "for the following reason: the arrest was based on a mistake of identity.",
+      "page": 1,
+      "group": 1,
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 737,
+      "tokensIn": 927,
+      "tokensOut": 93,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "order-of-dismissal.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 735,
+      "tokensIn": 897,
+      "tokensOut": 102,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 780,
+      "tokensIn": 809,
+      "tokensOut": 87,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 921,
+      "tokensIn": 781,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1031,
+      "tokensIn": 978,
+      "tokensOut": 501,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1055,
+      "tokensIn": 932,
+      "tokensOut": 505,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1311,
+      "tokensIn": 1117,
+      "tokensOut": 883,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "order-of-dismissal.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1651,
+      "tokensIn": 1135,
+      "tokensOut": 1136,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 2655,
+    "calls": 8,
+    "tokensIn": 7576,
+    "tokensOut": 3405,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 8
+    },
+    "verification": {
+      "verified": 33,
+      "needs_confirmation": 0,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

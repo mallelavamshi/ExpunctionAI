@@ -1,0 +1,344 @@
+{
+  "caseId": "mehta-dev",
+  "readAt": "2026-12-17T20:34:41.215Z",
+  "files": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Dev Mehta",
+      "quote": "Name: MEHTA, DEV",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1995-08-22",
+      "quote": "Date of Birth: 08/22/1995",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2025-12-29",
+      "quote": "Arrest Date: 12/29/2025",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Sugar Land Police Department",
+      "quote": "Arresting Agency: Sugar Land Police Department",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-25-1229-202",
+      "quote": "Booking Number: TEST-25-1229-202",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Criminal Mischief >= $100 < $750",
+      "quote": "Charge: Criminal Mischief >= $100 < $750",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Level: Class B Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Dev Mehta",
+      "quote": "Re: Dev Mehta",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2025-12-29",
+      "quote": "Arrest date: December 29, 2025",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Sugar Land Police Department",
+      "quote": "Arresting agency: Sugar Land Police Department",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Fort Bend",
+      "quote": "Fort Bend County, Texas - Intake Division",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Criminal Mischief >= $100 < $750",
+      "quote": "Offense referred: Criminal Mischief >= $100 < $750 (Class B Misdemeanor)",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Offense referred: Criminal Mischief >= $100 < $750 (Class B Misdemeanor)",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "not_filed",
+      "quote": "this office has declined to file charges against Dev Mehta",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified",
+      "note": "read as no_billed; the quote says not_filed"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2026-01-20",
+      "quote": "January 20, 2026",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex: Male",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "Asian",
+      "quote": "Race: Asian",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99701264",
+      "quote": "Driver's license (Texas): 99701264",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-37-8845",
+      "quote": "Social Security No.: 000-37-8845",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "4408 Riverstone Loop, Sugar Land, TX 77479",
+      "quote": "Address at the time of the arrest: 4408 Riverstone Loop, Sugar Land, TX 77479",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 616,
+      "tokensIn": 780,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 724,
+      "tokensIn": 807,
+      "tokensOut": 94,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "da-decline-letter.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 758,
+      "tokensIn": 835,
+      "tokensOut": 100,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 995,
+      "tokensIn": 976,
+      "tokensOut": 572,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1285,
+      "tokensIn": 931,
+      "tokensOut": 736,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "da-decline-letter.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1333,
+      "tokensIn": 1023,
+      "tokensOut": 1031,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 2157,
+    "calls": 6,
+    "tokensIn": 5352,
+    "tokensOut": 2631,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 6
+    },
+    "verification": {
+      "verified": 20,
+      "needs_confirmation": 0,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

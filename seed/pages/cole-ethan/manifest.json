@@ -1,0 +1,36 @@
+{
+  "caseId": "cole-ethan",
+  "files": [
+    "booking-sheet.pdf",
+    "information.pdf",
+    "intake-sheet.pdf",
+    "order-of-dismissal.pdf"
+  ],
+  "pages": [
+    {
+      "file": "booking-sheet.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "booking-sheet-p1.png"
+    },
+    {
+      "file": "information.pdf",
+      "page": 1,
+      "text": "CAUSE NO. 2455901\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY CRIMINAL COURT AT LAW NO. 4\n§\nV.\n§\nOF\n§\nETHAN COLE\n§\nHARRIS COUNTY, TEXAS\n\nINFORMATION\n\nIn the name and by authority of the State of Texas: The undersigned Assistant\nDistrict Attorney of Harris County, Texas, presents in the County Criminal Court at\nLaw No. 4 of Harris County, Texas, that in Harris County, Texas, ETHAN COLE,\nhereafter styled the Defendant, heretofore on or about February 2, 2024, did then\nand there unlawfully appropriate property, namely merchandise, owned by the\ncomplainant, of the value of at least $750 and under $2,500, with intent to deprive\nthe complainant of the property and without the effective consent of the\ncomplainant.\n\nOffense: Theft $750-$2,500 (Class A Misdemeanor)\nStatute: Penal Code § 31.03(e)(3)\nFiled: February 20, 2024\n\nAssistant District Attorney (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "page": 1,
+      "text": "CLIENT INTAKE\n\nQuintavalle Defense Law (fictional)\n\nName:\nEthan Cole\n\nDate of birth:\n06/30/1998\n\nSex:\nMale\n\nRace:\nWhite\n\nDriver's license (Texas):\n99308274\n\nSocial Security No.:\n000-61-2495\n\nAddress at the time of the arrest:\n1502 Live Oak Trace, Houston, TX 77008\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "page": 1,
+      "text": "CAUSE NO. 2455901\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY CRIMINAL COURT AT LAW NO. 4\n§\nV.\n§\nOF\n§\nETHAN COLE\n§\nHARRIS COUNTY, TEXAS\n\nORDER OF DISMISSAL\n\nOn November 3, 2025, the State moved to dismiss this cause because the Defendant\nsuccessfully completed a pretrial intervention program authorized under Section\n76.011, Government Code. The motion is GRANTED and this cause is DISMISSED.\n\nSIGNED on November 3, 2025.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    }
+  ]
+}

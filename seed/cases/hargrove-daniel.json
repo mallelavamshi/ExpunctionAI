@@ -1,0 +1,472 @@
+{
+  "caseId": "hargrove-daniel",
+  "readAt": "2026-12-17T20:34:23.830Z",
+  "files": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "information.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Daniel Hargrove",
+      "quote": "NAME HARGROVE, DANIEL",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1985-03-14",
+      "quote": "DOB 03/14/1985",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2011-06-18",
+      "quote": "ARREST DATE 06/18/2011",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "HOUSTON POLICE DEPARTMENT",
+      "quote": "ARRESTING AGENCY HOUSTON POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-11-0618-101",
+      "quote": "BOOKING NO TEST-11-0618-101",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "ASSAULT CAUSING BODILY INJURY",
+      "quote": "CHARGE ASSAULT CAUSING BODILY INJURY",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "LEVEL CLASS A MISDEMEANOR",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Daniel Hargrove",
+      "quote": "DANIEL HARGROVE",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "1204567",
+      "quote": "CAUSE NO. 1204567",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Criminal Court at Law No. 5",
+      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 5",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Harris",
+      "quote": "HARRIS COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Assault Causing Bodily Injury",
+      "quote": "Offense: Assault Causing Bodily Injury",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 22.01(a)(1)",
+      "quote": "Statute: Penal Code § 22.01(a)(1)",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "Degree of Offense: Class A Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2011-06-18",
+      "quote": "Date of Offense: June 18, 2011",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2011-07-05",
+      "quote": "Filed: July 5, 2011",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex: Male",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "White",
+      "quote": "Race: White",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99410273",
+      "quote": "Driver's license (Texas): 99410273",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-41-8273",
+      "quote": "Social Security No.: 000-41-8273",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "3418 Saltgrass Way, Houston, TX 77008",
+      "quote": "Address at the time of the arrest: 3418 Saltgrass Way, Houston, TX 77008",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Daniel Hargrove",
+      "quote": "DANIEL HARGROVE",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "1204567",
+      "quote": "CAUSE NO. 1204567",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Criminal Court at Law No. 5",
+      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 5",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Harris",
+      "quote": "HARRIS COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Assault Causing Bodily Injury",
+      "quote": "offense of Assault Causing Bodily Injury, a class a misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "acquitted",
+      "quote": "returned a verdict of NOT GUILTY.",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2012-02-16",
+      "quote": "SIGNED on February 16, 2012.",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 648,
+      "tokensIn": 920,
+      "tokensOut": 94,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 711,
+      "tokensIn": 780,
+      "tokensOut": 93,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "judgment-of-acquittal.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 732,
+      "tokensIn": 933,
+      "tokensOut": 96,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 968,
+      "tokensIn": 1661,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 996,
+      "tokensIn": 931,
+      "tokensOut": 540,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "judgment-of-acquittal.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1304,
+      "tokensIn": 1103,
+      "tokensOut": 640,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1365,
+      "tokensIn": 1110,
+      "tokensOut": 759,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1865,
+      "tokensIn": 1834,
+      "tokensOut": 616,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 3135,
+    "calls": 8,
+    "tokensIn": 9272,
+    "tokensOut": 2936,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 8
+    },
+    "verification": {
+      "verified": 21,
+      "needs_confirmation": 7,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

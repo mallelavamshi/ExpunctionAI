@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { record, type ContentPart } from "./nexus.ts";
-import { pngDataUrl } from "./pdf.ts";
+import { pngDataUrl } from "./png.ts";
 import { DOC_TYPES, type AiEvent, type DocType, type PageInput, type Segment } from "./types.ts";
 
 const SYSTEM = `You sort pages from a Texas criminal defense case file.

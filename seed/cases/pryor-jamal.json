@@ -1,0 +1,362 @@
+{
+  "caseId": "pryor-jamal",
+  "readAt": "2026-12-17T20:35:05.245Z",
+  "files": [
+    {
+      "file": "acquittal-photo.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "dps-history.pdf",
+      "pages": 2,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "pages": [
+        1,
+        2
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Jamal Pryor",
+      "quote": "JAMAL PRYOR",
+      "page": 1,
+      "group": 1,
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "cause_number",
+      "value": "18-DCR-0457",
+      "quote": "CAUSE NO. 18-DCR-0457",
+      "page": 1,
+      "group": 1,
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "court",
+      "value": "400th Judicial District Court",
+      "quote": "IN THE DISTRICT COURT 400TH JUDICIAL DISTRICT",
+      "page": 1,
+      "group": 1,
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Fort Bend",
+      "quote": "FORT BEND COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "Burglary of a Habitation",
+      "quote": "of Burglary of a Habitation, a felony of the second degree,",
+      "page": 1,
+      "group": 1,
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "disposition",
+      "value": "acquitted",
+      "quote": "returned a verdict of NOT GUILTY.",
+      "page": 1,
+      "group": 1,
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2019-04-22",
+      "quote": "SIGNED on April 22, 2019.",
+      "page": 1,
+      "group": 1,
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Jamal Pryor",
+      "quote": "NAME: PRYOR, JAMAL",
+      "page": 1,
+      "group": 1,
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1996-11-30",
+      "quote": "DOB: 11/30/1996",
+      "page": 1,
+      "group": 1,
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2018-06-09",
+      "quote": "ARREST DATE: 06/09/2018",
+      "page": 1,
+      "group": 1,
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "SUGAR LAND POLICE DEPT (TX0790200)",
+      "quote": "AGENCY: SUGAR LAND POLICE DEPT (TX0790200)",
+      "page": 1,
+      "group": 1,
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "BURGLARY OF HABITATION",
+      "quote": "OFFENSE: BURGLARY OF HABITATION",
+      "page": 1,
+      "group": 1,
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "felony_2",
+      "quote": "LEVEL: F2",
+      "page": 1,
+      "group": 1,
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "acquitted",
+      "quote": "DISP: ACQUITTED",
+      "page": 2,
+      "group": 1,
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2019-04-22",
+      "quote": "DATE: 04/22/2019",
+      "page": 2,
+      "group": 1,
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex:\nMale",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "Black",
+      "quote": "Race:\nBlack",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99618340",
+      "quote": "Driver's license (Texas):\n99618340",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-48-7315",
+      "quote": "Social Security No.:\n000-48-7315",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "1733 Riverstone Loop, Sugar Land, TX 77478",
+      "quote": "Address at the time of the arrest:\n1733 Riverstone Loop, Sugar Land, TX 77478",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 736,
+      "tokensIn": 781,
+      "tokensOut": 96,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "dps-history.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 767,
+      "tokensIn": 1468,
+      "tokensOut": 103,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "dps-history.pdf p2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 789,
+      "tokensIn": 1320,
+      "tokensOut": 118,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "acquittal-photo.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1049,
+      "tokensIn": 1662,
+      "tokensOut": 97,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1098,
+      "tokensIn": 932,
+      "tokensOut": 619,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "dps-history.pdf p1,2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1305,
+      "tokensIn": 2307,
+      "tokensOut": 810,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "acquittal-photo.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2321,
+      "tokensIn": 1836,
+      "tokensOut": 1265,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 3547,
+    "calls": 7,
+    "tokensIn": 10306,
+    "tokensOut": 3108,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 7
+    },
+    "verification": {
+      "verified": 13,
+      "needs_confirmation": 7,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

@@ -1,0 +1,518 @@
+{
+  "caseId": "lindqvist-oscar",
+  "readAt": "2026-12-17T20:34:33.870Z",
+  "files": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "information.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Oscar Lindqvist",
+      "quote": "Name: LINDQVIST, OSCAR",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1990-05-17",
+      "quote": "Date of Birth: 05/17/1990",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2024-09-08",
+      "quote": "Arrest Date: 09/08/2024",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Richmond Police Department",
+      "quote": "Arresting Agency: Richmond Police Department",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-24-0908-803",
+      "quote": "Booking Number: TEST-24-0908-803",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Unlawful Carry of a Weapon",
+      "quote": "Charge: Unlawful Carry of a Weapon",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "Level: Class A Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Oscar Lindqvist",
+      "quote": "OSCAR LINDQVIST",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "24-CCL-0822",
+      "quote": "CAUSE NO. 24-CCL-0822",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 3",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 3",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Fort Bend",
+      "quote": "FORT BEND COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Unlawful Carry of a Weapon",
+      "quote": "Offense: Unlawful Carry of a Weapon",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 46.02",
+      "quote": "Statute: Penal Code § 46.02",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "Degree of Offense: Class A Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2024-09-08",
+      "quote": "Date of Offense: September 8, 2024",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2024-09-23",
+      "quote": "Filed: September 23, 2024",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex: Male",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "White",
+      "quote": "Race: White",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99670934",
+      "quote": "Driver's license (Texas): 99670934",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-42-7165",
+      "quote": "Social Security No.: 000-42-7165",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "2811 Riverstone Loop, Richmond, TX 77406",
+      "quote": "Address at the time of the arrest: 2811 Riverstone Loop, Richmond, TX 77406",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Oscar Lindqvist",
+      "quote": "OSCAR LINDQVIST",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "24-CCL-0822",
+      "quote": "CAUSE NO. 24-CCL-0822",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 3",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 3",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "FORT BEND",
+      "quote": "FORT BEND COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Unlawful Carry of a Weapon",
+      "quote": "Offense: Unlawful Carry of a Weapon",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 46.02",
+      "quote": "Statute: Penal Code § 46.02",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "Degree: Class A Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2024-09-08",
+      "quote": "Date of Offense: September 8, 2024",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "plea",
+      "value": "Guilty",
+      "quote": "Plea: Guilty",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "convicted",
+      "quote": "finds the Defendant, Oscar Lindqvist, GUILTY of the offense indicated above",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2025-02-20",
+      "quote": "Date Judgment Entered: February 20, 2025",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sentence",
+      "value": "90 days county jail, $1,500 fine",
+      "quote": "Punishment: 90 days county jail, $1,500 fine",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "judgment-of-conviction.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 771,
+      "tokensIn": 916,
+      "tokensOut": 96,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 780,
+      "tokensIn": 780,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 791,
+      "tokensIn": 920,
+      "tokensOut": 94,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 802,
+      "tokensIn": 806,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1074,
+      "tokensIn": 975,
+      "tokensOut": 497,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1322,
+      "tokensIn": 1110,
+      "tokensOut": 951,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1352,
+      "tokensIn": 931,
+      "tokensOut": 729,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "judgment-of-conviction.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1694,
+      "tokensIn": 1145,
+      "tokensOut": 1195,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 2574,
+    "calls": 8,
+    "tokensIn": 7583,
+    "tokensOut": 3758,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 8
+    },
+    "verification": {
+      "verified": 33,
+      "needs_confirmation": 0,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

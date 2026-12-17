@@ -1,0 +1,353 @@
+{
+  "caseId": "whitaker-bianca",
+  "readAt": "2026-12-17T20:35:42.806Z",
+  "files": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Bianca Whitaker",
+      "quote": "NAME WHITAKER, BIANCA",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1987-07-07",
+      "quote": "DOB 07/07/1987",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2019-02-11",
+      "quote": "ARREST DATE 02/11/2019",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "ANGLETON POLICE DEPARTMENT",
+      "quote": "ARRESTING AGENCY ANGLETON POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-19-0211-206",
+      "quote": "BOOKING NO TEST-19-0211-206",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "BURGLARY OF A BUILDING",
+      "quote": "CHARGE BURGLARY OF A BUILDING",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "state_jail",
+      "quote": "LEVEL STATE JAIL FELONY",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Bianca Whitaker",
+      "quote": "Re: Bianca Whitaker",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2019-02-11",
+      "quote": "Arrest date: February 11, 2019",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Angleton Police Department",
+      "quote": "Arresting agency: Angleton Police Department",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Brazoria",
+      "quote": "Brazoria County, Texas - Intake Division",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Burglary of a Building",
+      "quote": "Offense referred: Burglary of a Building (State Jail Felony)",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "state_jail",
+      "quote": "Offense referred: Burglary of a Building (State Jail Felony)",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "not_filed",
+      "quote": "this office has declined to file charges against Bianca Whitaker",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified",
+      "note": "read as no_billed; the quote says not_filed"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2019-03-04",
+      "quote": "March 4, 2019",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Sex: Female",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "Black",
+      "quote": "Race: Black",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99027458",
+      "quote": "Driver's license (Texas): 99027458",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-67-9120",
+      "quote": "Social Security No.: 000-67-9120",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "604 Sycamore Flats, Angleton, TX 77515",
+      "quote": "Address at the time of the arrest: 604 Sycamore Flats, Angleton, TX 77515",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 857,
+      "tokensIn": 783,
+      "tokensOut": 96,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "da-decline-letter.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 893,
+      "tokensIn": 834,
+      "tokensOut": 94,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1074,
+      "tokensIn": 1661,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 990,
+      "tokensIn": 934,
+      "tokensOut": 392,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "da-decline-letter.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1490,
+      "tokensIn": 1022,
+      "tokensOut": 794,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1647,
+      "tokensIn": 1834,
+      "tokensOut": 622,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 2860,
+    "calls": 6,
+    "tokensIn": 7068,
+    "tokensOut": 2096,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 6
+    },
+    "verification": {
+      "verified": 13,
+      "needs_confirmation": 7,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

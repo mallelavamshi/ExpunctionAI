@@ -9,7 +9,8 @@
     "web": "pnpm --filter @expunction/web dev",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
-    "fixtures": "python fixtures/make_fixtures.py"
+    "fixtures": "python fixtures/make_fixtures.py",
+    "pages": "pnpm --filter @expunction/reader pages"
   },
   "packageManager": "pnpm@11.1.0"
 }

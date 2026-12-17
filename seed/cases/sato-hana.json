@@ -1,0 +1,540 @@
+{
+  "caseId": "sato-hana",
+  "readAt": "2026-12-17T20:35:13.228Z",
+  "files": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "dismissal-evading.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "judgment-dwi.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "pages": [
+        1
+      ],
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "booking_number",
+      "value": "TEST-19-1006-207",
+      "quote": "BOOKING NO TEST-19-1006-207",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "HANA SATO",
+      "quote": "NAME SATO, HANA",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1988-11-30",
+      "quote": "DOB 11/30/1988",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2019-10-06",
+      "quote": "ARREST DATE 10/06/2019",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "GALVESTON POLICE DEPT",
+      "quote": "ARRESTING AGENCY GALVESTON POLICE DEPT",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "DRIVING WHILE INTOXICATED",
+      "quote": "CHARGE 1 DRIVING WHILE INTOXICATED",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "LEVEL 1 CLASS B MISDEMEANOR",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "EVADING ARREST/DETENTION",
+      "quote": "CHARGE 2 EVADING ARREST/DETENTION",
+      "page": 1,
+      "group": 2,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "LEVEL 2 CLASS A MISDEMEANOR",
+      "page": 1,
+      "group": 2,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Hana Sato",
+      "quote": "HANA SATO",
+      "page": 1,
+      "group": 1,
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "MD-0413-2019",
+      "quote": "CAUSE NO. MD-0413-2019",
+      "page": 1,
+      "group": 1,
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 2",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 2",
+      "page": 1,
+      "group": 1,
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Galveston",
+      "quote": "GALVESTON COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Evading Arrest or Detention",
+      "quote": "charge of Evading Arrest or Detention",
+      "page": 1,
+      "group": 1,
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "dismissed",
+      "quote": "The motion is GRANTED and this cause is DISMISSED on February 10, 2020.",
+      "page": 1,
+      "group": 1,
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2020-02-10",
+      "quote": "this cause is DISMISSED on February 10, 2020.",
+      "page": 1,
+      "group": 1,
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dismissal_reason",
+      "value": "Defendant was convicted in another case, Cause No. MD-0412-2019, arising from the same arrest",
+      "quote": "because the Defendant was convicted in another case, Cause No. MD-0412-2019, arising from the same arrest.",
+      "page": 1,
+      "group": 1,
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Sex:\nFemale",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "Asian",
+      "quote": "Race:\nAsian",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99374126",
+      "quote": "Driver's license (Texas):\n99374126",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-66-4821",
+      "quote": "Social Security No.:\n000-66-4821",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "2814 Harbor Light Lane, Galveston, TX 77550",
+      "quote": "Address at the time of the arrest:\n2814 Harbor Light Lane, Galveston, TX 77550",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Hana Sato",
+      "quote": "Defendant: HANA SATO",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "MD-0412-2019",
+      "quote": "CAUSE NO. MD-0412-2019",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 2",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 2",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Galveston",
+      "quote": "GALVESTON COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Driving While Intoxicated",
+      "quote": "Offense: Driving While Intoxicated",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code 49.04",
+      "quote": "Statute: Penal Code 49.04",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Degree: Class B Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2019-10-06",
+      "quote": "Date of Offense: October 6, 2019",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "plea",
+      "value": "Guilty",
+      "quote": "Plea: Guilty",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "convicted",
+      "quote": "The Court finds the Defendant GUILTY",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2020-02-10",
+      "quote": "Date Judgment Entered: February 10, 2020",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sentence",
+      "value": "3 days county jail, $750 fine",
+      "quote": "Punishment: 3 days county jail, $750 fine",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "dismissal-evading.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 789,
+      "tokensIn": 843,
+      "tokensOut": 105,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "judgment-dwi.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 815,
+      "tokensIn": 885,
+      "tokensOut": 100,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 961,
+      "tokensIn": 781,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1136,
+      "tokensIn": 1661,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1253,
+      "tokensIn": 932,
+      "tokensOut": 726,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "dismissal-evading.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1372,
+      "tokensIn": 1081,
+      "tokensOut": 1036,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1420,
+      "tokensIn": 1834,
+      "tokensOut": 857,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "judgment-dwi.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1599,
+      "tokensIn": 1114,
+      "tokensOut": 973,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 2902,
+    "calls": 8,
+    "tokensIn": 9131,
+    "tokensOut": 3993,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 8
+    },
+    "verification": {
+      "verified": 25,
+      "needs_confirmation": 9,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

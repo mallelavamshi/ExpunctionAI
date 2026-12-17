@@ -1,0 +1,518 @@
+{
+  "caseId": "mendoza-gabriel",
+  "readAt": "2026-12-17T20:34:43.481Z",
+  "files": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "information.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Gabriel Mendoza",
+      "quote": "Name: MENDOZA, GABRIEL",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1988-09-12",
+      "quote": "Date of Birth: 09/12/1988",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2020-07-19",
+      "quote": "Arrest Date: 07/19/2020",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "San Antonio Police Department",
+      "quote": "Arresting Agency: San Antonio Police Department",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-20-0719-801",
+      "quote": "Booking Number: TEST-20-0719-801",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Assault Causing Bodily Injury",
+      "quote": "Charge: Assault Causing Bodily Injury",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "Level: Class A Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Gabriel Mendoza",
+      "quote": "GABRIEL MENDOZA",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "2020CR07912",
+      "quote": "CAUSE NO. 2020CR07912",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 5",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 5",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Bexar",
+      "quote": "BEXAR COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Assault Causing Bodily Injury",
+      "quote": "Offense: Assault Causing Bodily Injury",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 22.01(a)(1)",
+      "quote": "Statute: Penal Code § 22.01(a)(1)",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "Degree of Offense: Class A Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2020-07-19",
+      "quote": "Date of Offense: July 19, 2020",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2020-08-03",
+      "quote": "Filed: August 3, 2020",
+      "page": 1,
+      "group": 1,
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex: Male",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "Hispanic",
+      "quote": "Race: Hispanic",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99410269",
+      "quote": "Driver's license (Texas): 99410269",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-24-8371",
+      "quote": "Social Security No.: 000-24-8371",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "4033 Canyon Rim Drive, San Antonio, TX 78230",
+      "quote": "Address at the time of the arrest: 4033 Canyon Rim Drive, San Antonio, TX 78230",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Gabriel Mendoza",
+      "quote": "GABRIEL MENDOZA",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "2020CR07912",
+      "quote": "CAUSE NO. 2020CR07912",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 5",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 5",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Bexar",
+      "quote": "BEXAR COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Assault Causing Bodily Injury",
+      "quote": "Offense: Assault Causing Bodily Injury",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 22.01(a)(1)",
+      "quote": "Statute: Penal Code § 22.01(a)(1)",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "Degree: Class A Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2020-07-19",
+      "quote": "Date of Offense: July 19, 2020",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "plea",
+      "value": "Guilty",
+      "quote": "Plea: Guilty",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "convicted",
+      "quote": "finds the Defendant, Gabriel Mendoza, GUILTY of the offense indicated above",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2021-02-08",
+      "quote": "Date Judgment Entered: February 8, 2021",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sentence",
+      "value": "180 days county jail, $1,000 fine",
+      "quote": "Punishment: 180 days county jail, $1,000 fine",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "judgment-of-conviction.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 706,
+      "tokensIn": 916,
+      "tokensOut": 100,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 769,
+      "tokensIn": 781,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 789,
+      "tokensIn": 925,
+      "tokensOut": 93,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 853,
+      "tokensIn": 808,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 962,
+      "tokensIn": 977,
+      "tokensOut": 501,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1049,
+      "tokensIn": 932,
+      "tokensOut": 445,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1183,
+      "tokensIn": 1115,
+      "tokensOut": 843,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "judgment-of-conviction.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1335,
+      "tokensIn": 1145,
+      "tokensOut": 974,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 2263,
+    "calls": 8,
+    "tokensIn": 7599,
+    "tokensOut": 3152,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 8
+    },
+    "verification": {
+      "verified": 33,
+      "needs_confirmation": 0,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

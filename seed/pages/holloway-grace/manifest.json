@@ -1,0 +1,29 @@
+{
+  "caseId": "holloway-grace",
+  "files": [
+    "dps-criminal-history.pdf",
+    "intake-sheet.pdf",
+    "judgment-of-conviction.pdf"
+  ],
+  "pages": [
+    {
+      "file": "dps-criminal-history.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "dps-criminal-history-p1.png"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "page": 1,
+      "text": "CLIENT INTAKE\n\nQuintavalle Defense Law (fictional)\n\nName:\nGrace Holloway\n\nDate of birth:\n01/19/1987\n\nSex:\nFemale\n\nRace:\nWhite\n\nDriver's license (Texas):\n99684510\n\nSocial Security No.:\n000-29-4673\n\nAddress at the time of the arrest:\n1207 Cedar Post Drive, Angleton, TX 77515\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "page": 1,
+      "text": "CAUSE NO. 14-CR-1187\n\nTHE STATE OF TEXAS\n§\nIN THE 239TH DISTRICT COURT\n§\nV.\n§\nOF\n§\nGRACE HOLLOWAY\n§\nBRAZORIA COUNTY, TEXAS\n\nJUDGMENT OF CONVICTION BY COURT - WAIVER OF JURY TRIAL\n\nOffense: Forgery of a Government Record\nStatute: Penal Code § 32.21(e)\nDegree: State Jail Felony\nDate of Offense: August 8, 2014\nPlea: Guilty\nDate Judgment Entered: March 2, 2015\nPunishment: 1 year, State Jail Division, Texas Department of Criminal Justice\n\nThe Court, having heard the plea of guilty and the evidence, finds the Defendant,\nGrace Holloway, GUILTY of the offense indicated above and assesses punishment as\nindicated above.\n\nSIGNED on March 2, 2015.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    }
+  ]
+}

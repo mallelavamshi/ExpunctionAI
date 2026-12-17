@@ -1,0 +1,42 @@
+{
+  "caseId": "holland-paige",
+  "files": [
+    "booking-sheet.pdf",
+    "information.pdf",
+    "intake-sheet.pdf",
+    "order-of-deferred-adjudication.pdf",
+    "order-of-discharge.pdf"
+  ],
+  "pages": [
+    {
+      "file": "booking-sheet.pdf",
+      "page": 1,
+      "text": "POLICE DEPT - BOOKING SHEET (FICTIONAL)\n\nBooking Number: TEST-23-1201-972\nName: HOLLAND, PAIGE\nDate of Birth: 04/11/1996\nSex / Race: Female / White\nArrest Date: 12/01/2023\nArresting Agency: League City Police Department\nCharge: Assault Causing Bodily Injury\nLevel: Class A Misdemeanor\nRelease: 12/01/2023 - Surety Bond\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    },
+    {
+      "file": "information.pdf",
+      "page": 1,
+      "text": "CAUSE NO. MD-0619-2023\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY COURT AT LAW NO. 3\n§\nV.\n§\nOF\n§\nPAIGE HOLLAND\n§\nGALVESTON COUNTY, TEXAS\n\nINFORMATION\n\nIn the name and by the authority of the State of Texas: The undersigned Assistant\nDistrict Attorney of Galveston County, Texas, presents in the County Court at Law\nNo. 3 of Galveston County, Texas, that in Galveston County, Texas, PAIGE HOLLAND,\nhereafter styled the Defendant, heretofore on or about December 1, 2023, did then\nand there commit the offense of Assault Causing Bodily Injury.\n\nOffense: Assault Causing Bodily Injury\nStatute: Penal Code § 22.01(a)(1)\nDegree of Offense: Class A Misdemeanor\nDate of Offense: December 1, 2023\nFiled: December 14, 2023\n\nAssistant District Attorney (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "page": 1,
+      "text": "CLIENT INTAKE\n\nQuintavalle Defense Law (fictional)\n\nName:\nPaige Holland\n\nDate of birth:\n04/11/1996\n\nSex:\nFemale\n\nRace:\nWhite\n\nDriver's license (Texas):\n99741805\n\nSocial Security No.:\n000-53-6942\n\nAddress at the time of the arrest:\n2718 Harbor Light Lane, League City, TX 77573\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "page": 1,
+      "text": "CAUSE NO. MD-0619-2023\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY COURT AT LAW NO. 3\n§\nV.\n§\nOF\n§\nPAIGE HOLLAND\n§\nGALVESTON COUNTY, TEXAS\n\nORDER OF DEFERRED ADJUDICATION\n\nOffense: Assault Causing Bodily Injury\nStatute: Penal Code § 22.01(a)(1)\nDegree of Offense: Class A Misdemeanor\nDate of Offense: December 1, 2023\nPlea: Guilty\nDate of Order: February 5, 2024\nPeriod of Community Supervision: 12 months\n\nThe Court, having heard the plea of guilty, finds that the evidence substantiates\nthe Defendant's guilt but defers further proceedings without entering an\nadjudication of guilt, and places the Defendant on community supervision for 12\nmonths.\n\nSIGNED on February 5, 2024.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "page": 1,
+      "text": "CAUSE NO. MD-0619-2023\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY COURT AT LAW NO. 3\n§\nV.\n§\nOF\n§\nPAIGE HOLLAND\n§\nGALVESTON COUNTY, TEXAS\n\nORDER OF DISCHARGE AND DISMISSAL\n\nThe Defendant, Paige Holland, having satisfactorily completed the period of\ncommunity supervision imposed on February 5, 2024 for the offense of Assault Causing\nBodily Injury, is hereby discharged, and the proceedings against the Defendant are\nDISMISSED under Article 42A.111, Code of Criminal Procedure.\n\nSIGNED on February 4, 2025.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    }
+  ]
+}

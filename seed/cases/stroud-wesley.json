@@ -1,0 +1,518 @@
+{
+  "caseId": "stroud-wesley",
+  "readAt": "2026-12-17T20:35:20.678Z",
+  "files": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "indictment.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Wesley Stroud",
+      "quote": "Name: STROUD, WESLEY",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1984-02-18",
+      "quote": "Date of Birth: 02/18/1984",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2012-01-21",
+      "quote": "Arrest Date: 01/21/2012",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Dallas Police Department",
+      "quote": "Arresting Agency: Dallas Police Department",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-12-0121-951",
+      "quote": "Booking Number: TEST-12-0121-951",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Burglary of a Habitation",
+      "quote": "Charge: Burglary of a Habitation",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "felony_2",
+      "quote": "Level: Second-Degree Felony",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Wesley Stroud",
+      "quote": "WESLEY STROUD",
+      "page": 1,
+      "group": 1,
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "F12-04518",
+      "quote": "CAUSE NO. F12-04518",
+      "page": 1,
+      "group": 1,
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "204th District Court",
+      "quote": "IN THE 204TH DISTRICT COURT",
+      "page": 1,
+      "group": 1,
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Dallas",
+      "quote": "DALLAS COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Burglary of a Habitation",
+      "quote": "Offense: Burglary of a Habitation",
+      "page": 1,
+      "group": 1,
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 30.02(c)(2)",
+      "quote": "Statute: Penal Code § 30.02(c)(2)",
+      "page": 1,
+      "group": 1,
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "felony_2",
+      "quote": "Degree of Offense: Second-Degree Felony",
+      "page": 1,
+      "group": 1,
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2012-01-21",
+      "quote": "Date of Offense: January 21, 2012",
+      "page": 1,
+      "group": 1,
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2012-02-06",
+      "quote": "Filed: February 6, 2012",
+      "page": 1,
+      "group": 1,
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex: Male",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "White",
+      "quote": "Race: White",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99310284",
+      "quote": "Driver's license (Texas): 99310284",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-76-4139",
+      "quote": "Social Security No.: 000-76-4139",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "1846 Foxfire Lane, Dallas, TX 75208",
+      "quote": "Address at the time of the arrest: 1846 Foxfire Lane, Dallas, TX 75208",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Wesley Stroud",
+      "quote": "WESLEY STROUD",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "F12-04518",
+      "quote": "CAUSE NO. F12-04518",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "204TH DISTRICT COURT",
+      "quote": "IN THE 204TH DISTRICT COURT",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Dallas",
+      "quote": "DALLAS COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Burglary of a Habitation",
+      "quote": "Offense: Burglary of a Habitation",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 30.02(c)(2)",
+      "quote": "Statute: Penal Code § 30.02(c)(2)",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "felony_2",
+      "quote": "Degree: Second-Degree Felony",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2012-01-21",
+      "quote": "Date of Offense: January 21, 2012",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "plea",
+      "value": "Guilty",
+      "quote": "Plea: Guilty",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "convicted",
+      "quote": "finds the Defendant, Wesley Stroud, GUILTY of the offense indicated above",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2012-08-14",
+      "quote": "Date Judgment Entered: August 14, 2012",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sentence",
+      "value": "5 years, Institutional Division, Texas Department of Criminal Justice",
+      "quote": "Punishment: 5 years, Institutional Division, Texas Department of Criminal Justice",
+      "page": 1,
+      "group": 1,
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "indictment.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 648,
+      "tokensIn": 895,
+      "tokensOut": 94,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 723,
+      "tokensIn": 806,
+      "tokensOut": 95,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "judgment-of-conviction.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 739,
+      "tokensIn": 913,
+      "tokensOut": 101,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 788,
+      "tokensIn": 780,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 964,
+      "tokensIn": 975,
+      "tokensOut": 547,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "indictment.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1059,
+      "tokensIn": 1085,
+      "tokensOut": 721,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1260,
+      "tokensIn": 931,
+      "tokensOut": 547,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "judgment-of-conviction.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1645,
+      "tokensIn": 1142,
+      "tokensOut": 1011,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 2476,
+    "calls": 8,
+    "tokensIn": 7527,
+    "tokensOut": 3214,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 8
+    },
+    "verification": {
+      "verified": 33,
+      "needs_confirmation": 0,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

@@ -47,6 +47,4 @@ export function loadPdf(path: string): PageInput[] {
   return pages;
 }
 
-export function pngDataUrl(png: Uint8Array): string {
-  return "data:image/png;base64," + Buffer.from(png).toString("base64");
-}
+export { pngDataUrl } from "./png.ts";

@@ -1,0 +1,81 @@
+import pLimit from "p-limit";
+import { buildSegments, classifyPage } from "./classify.ts";
+import { extractSegment } from "./extract.ts";
+import type { AiEvent, CaseResult, Fact, PageInput, Verification } from "./types.ts";
+import { verifyFact } from "./verify.ts";
+
+export type Progress = (msg: string) => void;
+export type ReadOptions = { concurrency?: number; onProgress?: Progress };
+
+/**
+ * Read one case's pages into facts with proof:
+ * classify each page -> group pages into documents -> extract facts per document -> check each quote
+ * against the page. No file system and no PDF library: this runs on Workers as well as Node.
+ */
+export async function readPages(caseId: string, pages: PageInput[], opts: ReadOptions = {}): Promise<CaseResult> {
+  const t0 = performance.now();
+  const limit = pLimit(opts.concurrency ?? 6);
+  const say = opts.onProgress ?? (() => {});
+  const events: AiEvent[] = [];
+
+  const files = [...new Set(pages.map((p) => p.file))];
+  say(`${files.length} files, ${pages.length} pages (${pages.filter((p) => !p.hasTextLayer).length} scanned)`);
+
+  const classified = await Promise.all(
+    pages.map((p) =>
+      limit(async () => {
+        const r = await classifyPage(p);
+        events.push(r.event);
+        say(`classified ${p.file} p${p.page}: ${r.docType} (${r.event.model})`);
+        return { ...r, model: r.event.model };
+      }),
+    ),
+  );
+  const segments = buildSegments(pages, classified);
+
+  const pageOf = (file: string, page: number) => pages.find((p) => p.file === file && p.page === page);
+  const facts: Fact[] = [];
+  await Promise.all(
+    segments.map((seg) =>
+      limit(async () => {
+        const segPages = seg.pages.map((n) => pageOf(seg.file, n)!);
+        const r = await extractSegment(seg, segPages);
+        if (!r) return;
+        events.push(r.event);
+        say(`read ${seg.file} as ${seg.docType}: ${r.facts.length} facts (${r.event.model})`);
+        for (const f of r.facts) {
+          const page = seg.pages.includes(f.page) ? pageOf(seg.file, f.page) : undefined;
+          facts.push({ ...f, file: seg.file, docType: seg.docType, model: r.event.model, ...verifyFact(f, page) });
+        }
+      }),
+    ),
+  );
+
+  const order = (f: Fact) => `${files.indexOf(f.file).toString().padStart(3, "0")}-${f.page}-${f.group}`;
+  facts.sort((a, b) => order(a).localeCompare(order(b)));
+
+  const verification: Record<Verification, number> = { verified: 0, needs_confirmation: 0, quote_not_found: 0, value_mismatch: 0 };
+  for (const f of facts) verification[f.verification]++;
+  const models: Record<string, number> = {};
+  for (const e of events) models[e.model] = (models[e.model] ?? 0) + 1;
+
+  return {
+    caseId,
+    readAt: new Date().toISOString(),
+    files: files.map((file) => {
+      const ps = pages.filter((p) => p.file === file);
+      return { file, pages: ps.length, scannedPages: ps.filter((p) => !p.hasTextLayer).map((p) => p.page) };
+    }),
+    segments,
+    facts,
+    events,
+    totals: {
+      ms: Math.round(performance.now() - t0),
+      calls: events.length,
+      tokensIn: events.reduce((s, e) => s + e.tokensIn, 0),
+      tokensOut: events.reduce((s, e) => s + e.tokensOut, 0),
+      models,
+      verification,
+    },
+  };
+}

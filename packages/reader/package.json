@@ -8,7 +8,8 @@
     "read": "tsx src/cli.ts",
     "score": "tsx src/score-cli.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "pages": "tsx src/pages-cli.ts"
   },
   "dependencies": {
     "mupdf": "^1.28.6",
@@ -20,5 +21,9 @@
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./core": "./src/core.ts"
   }
 }

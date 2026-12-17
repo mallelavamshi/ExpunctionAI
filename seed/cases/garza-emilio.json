@@ -1,0 +1,344 @@
+{
+  "caseId": "garza-emilio",
+  "readAt": "2026-12-17T20:34:17.478Z",
+  "files": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Emilio Garza",
+      "quote": "Name: GARZA, EMILIO",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "2000-09-25",
+      "quote": "Date of Birth: 09/25/2000",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2023-08-02",
+      "quote": "Arrest Date: 08/02/2023",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Port Arthur Police Department",
+      "quote": "Arresting Agency: Port Arthur Police Department",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-23-0802-205",
+      "quote": "Booking Number: TEST-23-0802-205",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Theft of Property under $100",
+      "quote": "Charge: Theft of Property under $100",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_c",
+      "quote": "Level: Class C Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Emilio Garza",
+      "quote": "Re: Emilio Garza",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2023-08-02",
+      "quote": "Arrest date: August 2, 2023",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Port Arthur Police Department",
+      "quote": "Arresting agency: Port Arthur Police Department",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Jefferson",
+      "quote": "Jefferson County, Texas - Intake Division",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Theft of Property under $100",
+      "quote": "Offense referred: Theft of Property under $100 (Class C Misdemeanor)",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_c",
+      "quote": "Offense referred: Theft of Property under $100 (Class C Misdemeanor)",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "not_filed",
+      "quote": "this office has declined to file charges against Emilio Garza",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified",
+      "note": "read as no_billed; the quote says not_filed"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2023-08-19",
+      "quote": "August 19, 2023",
+      "page": 1,
+      "group": 1,
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex:\nMale",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "Hispanic",
+      "quote": "Race:\nHispanic",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99463018",
+      "quote": "Driver's license (Texas):\n99463018",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-16-7439",
+      "quote": "Social Security No.:\n000-16-7439",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "2715 Bayou Vista Drive, Port Arthur, TX 77642",
+      "quote": "Address at the time of the arrest:\n2715 Bayou Vista Drive, Port Arthur, TX 77642",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 765,
+      "tokensIn": 783,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 841,
+      "tokensIn": 807,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "da-decline-letter.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 932,
+      "tokensIn": 836,
+      "tokensOut": 101,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "booking-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 965,
+      "tokensIn": 976,
+      "tokensOut": 498,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1242,
+      "tokensIn": 934,
+      "tokensOut": 815,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "da-decline-letter.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1534,
+      "tokensIn": 1024,
+      "tokensOut": 1045,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 2530,
+    "calls": 6,
+    "tokensIn": 5360,
+    "tokensOut": 2655,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 6
+    },
+    "verification": {
+      "verified": 20,
+      "needs_confirmation": 0,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

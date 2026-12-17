@@ -1,0 +1,514 @@
+{
+  "caseId": "nguyen-tasha",
+  "readAt": "2026-12-17T20:34:50.317Z",
+  "files": [
+    {
+      "file": "booking.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "court-packet.pdf",
+      "pages": 4,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "booking.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "court-packet.pdf",
+      "docType": "other",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "court-packet.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        2
+      ],
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "court-packet.pdf",
+      "docType": "dismissal_order",
+      "pages": [
+        3
+      ],
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "court-packet.pdf",
+      "docType": "other",
+      "pages": [
+        4
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Tasha Nguyen",
+      "quote": "NAME (LAST, FIRST) NGUYEN, TASHA",
+      "page": 1,
+      "group": 1,
+      "file": "booking.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1995-05-02",
+      "quote": "DOB 05/02/1995",
+      "page": 1,
+      "group": 1,
+      "file": "booking.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2021-09-17",
+      "quote": "ARREST DATE / TIME 09/17/2021 23:40",
+      "page": 1,
+      "group": 1,
+      "file": "booking.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "HOUSTON POLICE DEPT",
+      "quote": "ARRESTING AGENCY HOUSTON POLICE DEPT",
+      "page": 1,
+      "group": 1,
+      "file": "booking.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-21-0917-332",
+      "quote": "BOOKING NO TEST-21-0917-332",
+      "page": 1,
+      "group": 1,
+      "file": "booking.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "CRIMINAL MISCHIEF >=$100<$750",
+      "quote": "CHARGE CRIMINAL MISCHIEF >=$100<$750",
+      "page": 1,
+      "group": 1,
+      "file": "booking.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "LEVEL CLASS B MISDEMEANOR",
+      "page": 1,
+      "group": 1,
+      "file": "booking.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Tasha Nguyen",
+      "quote": "TASHA NGUYEN, hereafter styled the Defendant",
+      "page": 2,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "2398804",
+      "quote": "CAUSE NO. 2398804",
+      "page": 2,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "COUNTY CRIMINAL COURT AT LAW NO. 7",
+      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 7",
+      "page": 2,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Harris",
+      "quote": "HARRIS COUNTY, TEXAS",
+      "page": 2,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Criminal Mischief >=$100<$750",
+      "quote": "Offense: Criminal Mischief >=$100<$750",
+      "page": 2,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 28.03(b)(2)",
+      "quote": "Statute: Penal Code § 28.03(b)(2)",
+      "page": 2,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Degree: Class B Misdemeanor",
+      "page": 2,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2021-09-17",
+      "quote": "on or about September 17, 2021",
+      "page": 2,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2021-09-29",
+      "quote": "Filed: September 29, 2021",
+      "page": 2,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Tasha Nguyen",
+      "quote": "TASHA NGUYEN",
+      "page": 3,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "2398804",
+      "quote": "CAUSE NO. 2398804",
+      "page": 3,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Criminal Court at Law No. 7",
+      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 7",
+      "page": 3,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Harris",
+      "quote": "HARRIS COUNTY, TEXAS",
+      "page": 3,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Criminal Mischief >=$100<$750",
+      "quote": "Offense: Criminal Mischief >=$100<$750",
+      "page": 3,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "dismissed",
+      "quote": "The motion is GRANTED and this cause is DISMISSED.",
+      "page": 3,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2022-03-11",
+      "quote": "SIGNED on March 11, 2022.",
+      "page": 3,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dismissal_reason",
+      "value": "arrest was based on false information provided by the complaining witness, who has recanted",
+      "quote": "because the arrest was based on false information provided by the complaining witness, who has recanted.",
+      "page": 3,
+      "group": 1,
+      "file": "court-packet.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Sex: Female",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "Asian",
+      "quote": "Race: Asian",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99240751",
+      "quote": "Driver's license (Texas): 99240751",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-36-8152",
+      "quote": "Social Security No.: 000-36-8152",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "2615 Saltgrass Way, Houston, TX 77025",
+      "quote": "Address at the time of the arrest: 2615 Saltgrass Way, Houston, TX 77025",
+      "page": 1,
+      "group": 1,
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "court-packet.pdf p4",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 796,
+      "tokensIn": 1172,
+      "tokensOut": 196,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "court-packet.pdf p2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 804,
+      "tokensIn": 1042,
+      "tokensOut": 105,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 901,
+      "tokensIn": 779,
+      "tokensOut": 98,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "court-packet.pdf p3",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1106,
+      "tokensIn": 906,
+      "tokensOut": 116,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "booking.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1154,
+      "tokensIn": 1659,
+      "tokensOut": 100,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "court-packet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1300,
+      "tokensIn": 1015,
+      "tokensOut": 102,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1169,
+      "tokensIn": 930,
+      "tokensOut": 476,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "booking.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1499,
+      "tokensIn": 1832,
+      "tokensOut": 694,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "court-packet.pdf p3",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1503,
+      "tokensIn": 1144,
+      "tokensOut": 897,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "court-packet.pdf p2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1696,
+      "tokensIn": 1232,
+      "tokensOut": 1034,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 3268,
+    "calls": 10,
+    "tokensIn": 11711,
+    "tokensOut": 3818,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 10
+    },
+    "verification": {
+      "verified": 22,
+      "needs_confirmation": 7,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

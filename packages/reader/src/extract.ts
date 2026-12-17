@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { DISPOSITIONS, FIELDS, FIELDS_BY_TYPE, OFFENSE_LEVELS, fieldKind, type FieldName } from "./fields.ts";
 import { record, type ContentPart } from "./nexus.ts";
-import { pngDataUrl } from "./pdf.ts";
+import { pngDataUrl } from "./png.ts";
 import type { AiEvent, PageInput, Segment } from "./types.ts";
 
 const SYSTEM = `You read documents from a Texas criminal defense case file and record facts with proof.

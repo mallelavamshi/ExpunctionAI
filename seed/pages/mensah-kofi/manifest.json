@@ -1,0 +1,36 @@
+{
+  "caseId": "mensah-kofi",
+  "files": [
+    "booking-sheet.pdf",
+    "intake-sheet.pdf",
+    "order-of-deferred-adjudication.pdf",
+    "order-of-discharge.pdf"
+  ],
+  "pages": [
+    {
+      "file": "booking-sheet.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "booking-sheet-p1.png"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "page": 1,
+      "text": "CLIENT INTAKE\n\nQuintavalle Defense Law (fictional)\n\nName:\nKofi Mensah\n\nDate of birth:\n02/27/1994\n\nSex:\nMale\n\nRace:\nBlack\n\nDriver's license (Texas):\n99471358\n\nSocial Security No.:\n000-38-5270\n\nAddress at the time of the arrest:\n6309 Copper Kettle Lane, Houston, TX 77021\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "page": 1,
+      "text": "CAUSE NO. 2412207\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY CRIMINAL COURT AT LAW NO. 11\n§\nV.\n§\nOF\n§\nKOFI MENSAH\n§\nHARRIS COUNTY, TEXAS\n\nORDER OF DEFERRED ADJUDICATION\n\nOffense: Assault - Bodily Injury\nStatute: Penal Code § 22.01(a)(1)\nDegree: Class A Misdemeanor\nDate of Offense: April 2, 2023\nPlea: Guilty\nDate of Order: July 6, 2023\nPeriod of Community Supervision: 18 months\nAffirmative finding of family violence: No\n\nThe Court, having heard the plea of guilty, finds that the evidence substantiates\nthe Defendant's guilt but defers further proceedings without entering an\nadjudication of guilt, and places the Defendant on community supervision for 18\nmonths.\n\nSIGNED on July 6, 2023.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "page": 1,
+      "text": "CAUSE NO. 2412207\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY CRIMINAL COURT AT LAW NO. 11\n§\nV.\n§\nOF\n§\nKOFI MENSAH\n§\nHARRIS COUNTY, TEXAS\n\nORDER OF DISCHARGE AND DISMISSAL\n\nThe Defendant, Kofi Mensah, having satisfactorily completed the period of community\nsupervision imposed on July 6, 2023 for the offense of Assault - Bodily Injury, is\nhereby discharged, and the proceedings against the Defendant are DISMISSED under\nArticle 42A.111, Code of Criminal Procedure.\n\nSIGNED on January 6, 2025.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "hasTextLayer": true
+    }
+  ]
+}
