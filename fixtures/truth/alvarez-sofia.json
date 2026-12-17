@@ -1,0 +1,211 @@
+{
+  "caseId": "alvarez-sofia",
+  "note": "Quintavalle Defense Law (fictional) client Sofia Alvarez (alvarez-sofia): acquitted",
+  "expected": "Expunction eligible since 2024-02-14: acquitted at trial (art. 55A.002).",
+  "documents": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet"
+    },
+    {
+      "file": "information.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "acquittal_judgment"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet"
+    }
+  ],
+  "facts": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Sofia Alvarez"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1993-08-27"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2023-04-09"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Pasadena Police Department"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-23-0409-971"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Assault Causing Bodily Injury"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Sofia Alvarez"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "2417852"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 2"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Assault Causing Bodily Injury"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 22.01(a)(1)"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2023-04-09"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2023-04-24"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "person_name",
+      "value": "Sofia Alvarez"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "cause_number",
+      "value": "2417852"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 2"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "offense",
+      "value": "Assault Causing Bodily Injury"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "disposition",
+      "value": "acquitted"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "disposition_date",
+      "value": "2024-02-14"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Hispanic"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99410275"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-31-8264"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "3311 Saltgrass Way, Pasadena, TX 77502"
+    }
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "expunction",
+    "eligibleOn": "2024-02-14",
+    "rule": "55A.002"
+  }
+}

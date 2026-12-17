@@ -24,6 +24,13 @@
         1
       ],
       "docType": "discharge_order"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet"
     }
   ],
   "facts": [
@@ -182,6 +189,42 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2021-04-14"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Hispanic"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99157264"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-62-4093"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "1124 Gulf Breeze Court, Angleton, TX 77515"
     }
-  ]
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "nondisclosure",
+    "eligibleOn": "2021-04-14",
+    "rule": "411.072"
+  }
 }

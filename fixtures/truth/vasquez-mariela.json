@@ -1,0 +1,211 @@
+{
+  "caseId": "vasquez-mariela",
+  "note": "Quintavalle Defense Law (fictional) client Mariela Vasquez (vasquez-mariela): acquitted",
+  "expected": "Expunction eligible since 2022-05-19: acquitted at trial (art. 55A.002).",
+  "documents": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet"
+    },
+    {
+      "file": "information.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "acquittal_judgment"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet"
+    }
+  ],
+  "facts": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Mariela Vasquez"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1996-07-29"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2021-09-12"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "San Antonio Police Department"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-21-0912-103"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Theft of Property >= $750 < $2,500"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Mariela Vasquez"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "2021CR09231"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Court at Law No. 7"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Bexar"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Theft of Property >= $750 < $2,500"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(3)"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2021-09-12"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2021-09-28"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "person_name",
+      "value": "Mariela Vasquez"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "cause_number",
+      "value": "2021CR09231"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "court",
+      "value": "County Court at Law No. 7"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "county",
+      "value": "Bexar"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "offense",
+      "value": "Theft of Property >= $750 < $2,500"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "disposition",
+      "value": "acquitted"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "disposition_date",
+      "value": "2022-05-19"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Hispanic"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99330481"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-28-7740"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "2119 Ocotillo Trail, San Antonio, TX 78228"
+    }
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "expunction",
+    "eligibleOn": "2022-05-19",
+    "rule": "55A.002"
+  }
+}

@@ -23,6 +23,13 @@
         3
       ],
       "docType": "booking_sheet"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet"
     }
   ],
   "facts": [
@@ -115,6 +122,42 @@
       "docType": "booking_sheet",
       "field": "offense_level",
       "value": "class_a"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "White"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99384510"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-79-5264"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "1520 Mesquite Hollow, Conroe, TX 77301"
     }
-  ]
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "expunction",
+    "eligibleOn": "2026-06-30",
+    "rule": "55A.052"
+  }
 }

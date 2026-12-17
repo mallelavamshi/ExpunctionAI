@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_fixtures import FOOTER, wrap  # noqa: E402
+from make_firm import intake_sheet_pdf, intake_facts  # noqa: E402
 
 import pymupdf as fitz  # noqa: E402
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont  # noqa: E402
@@ -307,9 +308,11 @@ class Typed:
 
 # ---------- answer keys ----------
 
-def truth(case_id, note, expected, documents, facts):
+def truth(case_id, note, expected, documents, facts, expected_result=None):
     os.makedirs(TRUTH, exist_ok=True)
     key = {'caseId': case_id, 'note': note, 'expected': expected, 'documents': documents, 'facts': facts}
+    if expected_result is not None:
+        key['expectedResult'] = expected_result
     with open(os.path.join(TRUTH, case_id + '.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(key, f, indent=2, ensure_ascii=False)
         f.write('\n')
@@ -361,7 +364,7 @@ def case_nguyen():
     t.gap(20)
     t.center('F A X   T R A N S M I S S I O N', 20, 'Helvetica-Bold')
     t.gap(16)
-    for k, v in (('TO:', 'Reyes Defense Law (fictional)'), ('FROM:', 'District Clerk - Criminal Records (fictional)'),
+    for k, v in (('TO:', 'Quintavalle Defense Law (fictional)'), ('FROM:', 'District Clerk - Criminal Records (fictional)'),
                  ('RE:', 'Certified copies requested 03/02/2022'), ('PAGES:', '4 incl. cover'), ('DATE:', '03/14/2022')):
         t.at(54, k, 12, 'Helvetica-Bold')
         t.text(v, 140, 12, 'Helvetica')
@@ -414,6 +417,10 @@ def case_nguyen():
         t.text('%02d  %s' % (i + 1, gibberish(30 + i, 9)), 54, 11, 'Courier')
     t.page()
     t.save()
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), name, '1995-05-02', 'female', 'Asian',
+                     '99240751', '000-36-8152', '2615 Saltgrass Way, Houston, TX 77025')
+    client = {'id': 'nguyen-tasha', 'sex': 'female', 'race': 'Asian', 'dl': '99240751',
+              'ssn': '000-36-8152', 'address': '2615 Saltgrass Way, Houston, TX 77025'}
 
     truth('nguyen-tasha',
           'Faxed 4-page court packet (cover, information, dismissal, scratch notes) + a skewed booking scan with a coffee ring, handwriting and a RECEIVED stamp whose date is not the arrest date.',
@@ -422,7 +429,8 @@ def case_nguyen():
            {'file': 'court-packet.pdf', 'pages': [1], 'docType': 'other'},
            {'file': 'court-packet.pdf', 'pages': [2], 'docType': 'charging_instrument'},
            {'file': 'court-packet.pdf', 'pages': [3], 'docType': 'dismissal_order'},
-           {'file': 'court-packet.pdf', 'pages': [4], 'docType': 'other'}],
+           {'file': 'court-packet.pdf', 'pages': [4], 'docType': 'other'},
+           {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'}],
           facts('booking.pdf', 'booking_sheet', [
               ('person_name', name), ('date_of_birth', '1995-05-02'), ('arrest_date', '2021-09-17'),
               ('arresting_agency', 'Houston Police Dept'), ('booking_number', 'TEST-21-0917-332'),
@@ -434,7 +442,9 @@ def case_nguyen():
           + facts('court-packet.pdf', 'dismissal_order', [
               ('person_name', name), ('cause_number', cause), ('court', court), ('county', county),
               ('offense', 'Criminal Mischief >=$100<$750'), ('disposition', 'dismissed'), ('disposition_date', '2022-03-11'),
-              ('dismissal_reason', 'the arrest was based on false information provided by the complaining witness')]))
+              ('dismissal_reason', 'the arrest was based on false information provided by the complaining witness')])
+          + intake_facts('intake-sheet.pdf', client),
+          expected_result={'status': 'eligible', 'remedy': 'expunction', 'eligibleOn': '2022-03-11', 'rule': '55A.053'})
 
 
 # ---------- 2. Dana Whitfield: two orders back to back + a scan with a garbled OCR layer ----------
@@ -491,6 +501,10 @@ def case_whitfield():
         "~~ ;;; ,,. ' ` ||| " + gibberish(46, 5),
     ])
     image_pdf(os.path.join(d, 'booking-ocr.pdf'), [(page, land, ocr)])
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), name, '1988-08-21', 'female', 'White',
+                     '99462038', '000-57-2946', '908 Live Oak Trace, Baytown, TX 77520')
+    client = {'id': 'whitfield-dana', 'sex': 'female', 'race': 'White', 'dl': '99462038',
+              'ssn': '000-57-2946', 'address': '908 Live Oak Trace, Baytown, TX 77520'}
 
     rows = lambda cause, offense: [  # noqa: E731
         ('person_name', name), ('cause_number', cause), ('court', court), ('county', county), ('offense', offense),
@@ -500,13 +514,16 @@ def case_whitfield():
           'Expunction eligible for both charges: dismissed in the interest of justice (not a 55A.053 reason), and misdemeanor limitations ran in 2023 (art. 55A.054).',
           [{'file': 'dismissals.pdf', 'pages': [1], 'docType': 'dismissal_order'},
            {'file': 'dismissals.pdf', 'pages': [2], 'docType': 'dismissal_order'},
-           {'file': 'booking-ocr.pdf', 'pages': [1], 'docType': 'booking_sheet'}],
+           {'file': 'booking-ocr.pdf', 'pages': [1], 'docType': 'booking_sheet'},
+           {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'}],
           facts('dismissals.pdf', 'dismissal_order', rows('2377120', 'Theft of Property >=$100<$750') + rows('2377121', 'Criminal Trespass'))
           + facts('booking-ocr.pdf', 'booking_sheet', [
               ('person_name', name), ('date_of_birth', '1988-08-21'), ('arrest_date', '2020-11-14'),
               ('arresting_agency', 'Baytown Police Dept'), ('booking_number', 'TEST-20-1114-507'),
               ('offense', 'Theft Prop >=$100<$750'), ('offense_level', 'class_b'),
-              ('offense', 'Criminal Trespass'), ('offense_level', 'class_b')]))
+              ('offense', 'Criminal Trespass'), ('offense_level', 'class_b')])
+          + intake_facts('intake-sheet.pdf', client),
+          expected_result={'status': 'eligible', 'remedy': 'expunction', 'eligibleOn': '2023-06-03', 'rule': '55A.054'})
 
 
 # ---------- 3. Jamal Pryor: phone photo of an acquittal + a 2-page DPS printout ----------
@@ -583,19 +600,26 @@ def case_pryor():
         t.text('%s %s' % (gibberish(70 + i, 1).upper(), gibberish(80 + i, 9)), size=8)
     t.page()
     t.save()
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), name, '1996-11-30', 'male', 'Black',
+                     '99618340', '000-48-7315', '1733 Riverstone Loop, Sugar Land, TX 77478')
+    client = {'id': 'pryor-jamal', 'sex': 'male', 'race': 'Black', 'dl': '99618340',
+              'ssn': '000-48-7315', 'address': '1733 Riverstone Loop, Sugar Land, TX 77478'}
 
     truth('pryor-jamal',
           'Phone photo of a judgment of acquittal: tilted, sheared, shadowed, JPEG, a FILED stamp dated the day after the judgment, handwriting and a signature scrawl. Plus a 2-page DPS printout full of codes whose disposition is on page 2.',
           'Expunction eligible since 2019-04-22: acquitted (art. 55A.002).',
           [{'file': 'acquittal-photo.pdf', 'pages': [1], 'docType': 'acquittal_judgment'},
-           {'file': 'dps-history.pdf', 'pages': [1, 2], 'docType': 'dps_criminal_history'}],
+           {'file': 'dps-history.pdf', 'pages': [1, 2], 'docType': 'dps_criminal_history'},
+           {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'}],
           facts('acquittal-photo.pdf', 'acquittal_judgment', [
               ('person_name', name), ('cause_number', '18-DCR-0457'), ('court', '400th District Court'), ('county', 'Fort Bend'),
               ('offense', 'Burglary of a Habitation'), ('disposition', 'acquitted'), ('disposition_date', '2019-04-22')])
           + facts('dps-history.pdf', 'dps_criminal_history', [
               ('person_name', name), ('date_of_birth', '1996-11-30'), ('arrest_date', '2018-06-09'),
               ('arresting_agency', 'Sugar Land Police Dept'), ('offense', 'Burglary of Habitation'), ('offense_level', 'felony_2'),
-              ('disposition', 'acquitted'), ('disposition_date', '2019-04-22')]))
+              ('disposition', 'acquitted'), ('disposition_date', '2019-04-22')])
+          + intake_facts('intake-sheet.pdf', client),
+          expected_result={'status': 'eligible', 'remedy': 'expunction', 'eligibleOn': '2019-04-22', 'rule': '55A.002'})
 
 
 # ---------- 4. Rhea Castillo: docket full of resets + 2-page deferred order + watermarked discharge scan ----------
@@ -689,6 +713,10 @@ def case_castillo():
     footer(img)
     page, land = finish(img, 163, skew=-1.6, contrast=0.75, brightness=1.04, blur=1.0, noise=4200, lowres=0.75, jpeg=35)
     image_pdf(os.path.join(d, 'discharge-scan.pdf'), [(page, land, None)])
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), name, '1991-07-19', 'female', 'Hispanic',
+                     '99157264', '000-62-4093', '1124 Gulf Breeze Court, Angleton, TX 77515')
+    client = {'id': 'castillo-rhea', 'sex': 'female', 'race': 'Hispanic', 'dl': '99157264',
+              'ssn': '000-62-4093', 'address': '1124 Gulf Breeze Court, Angleton, TX 77515'}
 
     case = [('person_name', name), ('cause_number', cause), ('court', court), ('county', county)]
     truth('castillo-rhea',
@@ -696,14 +724,17 @@ def case_castillo():
           'Nondisclosure eligible since 2021-04-14 (Gov\'t Code \u00a7 411.072): nonviolent misdemeanor on deferred adjudication, discharged after more than 180 days, and no order was issued at discharge. Expunction not eligible.',
           [{'file': 'docket.pdf', 'pages': [1], 'docType': 'docket_sheet'},
            {'file': 'deferred-order.pdf', 'pages': [1, 2], 'docType': 'deferred_adjudication_order'},
-           {'file': 'discharge-scan.pdf', 'pages': [1], 'docType': 'discharge_order'}],
+           {'file': 'discharge-scan.pdf', 'pages': [1], 'docType': 'discharge_order'},
+           {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'}],
           facts('docket.pdf', 'docket_sheet', case + [('offense', 'Theft Prop >=$100<$750'), ('offense_level', 'class_b')])
           + facts('deferred-order.pdf', 'deferred_adjudication_order', case + [
               ('offense', 'Theft of Property >=$100<$750'), ('statute', 'Penal Code \u00a7 31.03(e)(2)(A)'), ('offense_level', 'class_b'),
               ('offense_date', '2020-01-30'), ('plea', 'Guilty'), ('plea_date', '2020-07-14'), ('supervision_period', '9 months'),
               ('disposition', 'deferred_adjudication'), ('disposition_date', '2020-07-14')])
           + facts('discharge-scan.pdf', 'discharge_order', case + [
-              ('offense', 'Theft of Property >=$100<$750'), ('disposition', 'discharged'), ('disposition_date', '2021-04-14')]))
+              ('offense', 'Theft of Property >=$100<$750'), ('disposition', 'discharged'), ('disposition_date', '2021-04-14')])
+          + intake_facts('intake-sheet.pdf', client),
+          expected_result={'status': 'eligible', 'remedy': 'nondisclosure', 'eligibleOn': '2021-04-14', 'rule': '411.072'})
 
 
 # ---------- 5. Skyler Brennan: faxed packet of scans, one page sideways ----------
@@ -718,7 +749,7 @@ def case_brennan():
     dd.text((80, 40), faxline % 1, font=TYPE(28), fill=INK)
     center(dd, 180, 'FAX', SANSB(120))
     y = 380
-    for k, v in (('TO:', 'Reyes Defense Law (fictional)'), ('FROM:', 'DA Intake (fictional)'), ('PAGES:', '3'), ('RE:', '')):
+    for k, v in (('TO:', 'Quintavalle Defense Law (fictional)'), ('FROM:', 'DA Intake (fictional)'), ('PAGES:', '3'), ('RE:', '')):
         dd.text((160, y), k, font=SANSB(36), fill=INK)
         dd.text((420, y), v, font=SANS(36), fill=INK)
         y += 70
@@ -765,13 +796,18 @@ def case_brennan():
     p3 = finish(img, 191, skew=0.8, contrast=0.62, brightness=1.08, blur=1.1, noise=6500, lowres=0.55, jpeg=33)
 
     image_pdf(os.path.join(d, 'fax-packet.pdf'), [(p1[0], p1[1], None), (p2[0], p2[1], None), (p3[0], p3[1], None)])
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), name, '2000-03-30', 'male', 'White',
+                     '99384510', '000-79-5264', '1520 Mesquite Hollow, Conroe, TX 77301')
+    client = {'id': 'brennan-skyler', 'sex': 'male', 'race': 'White', 'dl': '99384510',
+              'ssn': '000-79-5264', 'address': '1520 Mesquite Hollow, Conroe, TX 77301'}
 
     truth('brennan-skyler',
           'One faxed PDF of three scans: a cover sheet of handwriting and gibberish, the DA\'s refusal letter faxed sideways (landscape page, text rotated 90 degrees), and a faded low-contrast booking sheet.',
           'Expunction eligible since 2026-06-30: no charge filed for a Class A misdemeanor, one year after the arrest (art. 55A.052(a)(2)).',
           [{'file': 'fax-packet.pdf', 'pages': [1], 'docType': 'other'},
            {'file': 'fax-packet.pdf', 'pages': [2], 'docType': 'charge_declined'},
-           {'file': 'fax-packet.pdf', 'pages': [3], 'docType': 'booking_sheet'}],
+           {'file': 'fax-packet.pdf', 'pages': [3], 'docType': 'booking_sheet'},
+           {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'}],
           facts('fax-packet.pdf', 'charge_declined', [
               ('person_name', name), ('arrest_date', '2025-06-30'), ('arresting_agency', "Montgomery County Sheriff's Office"),
               ('county', 'Montgomery'), ('offense', 'Possession of Marijuana 2-4 oz'), ('offense_level', 'class_a'),
@@ -779,7 +815,9 @@ def case_brennan():
           + facts('fax-packet.pdf', 'booking_sheet', [
               ('person_name', name), ('date_of_birth', '2000-03-30'), ('arrest_date', '2025-06-30'),
               ('arresting_agency', 'Montgomery County Sheriffs Office'), ('booking_number', 'TEST-25-0630-913'),
-              ('offense', 'Poss Marijuana >2oz<=4oz'), ('offense_level', 'class_a')]))
+              ('offense', 'Poss Marijuana >2oz<=4oz'), ('offense_level', 'class_a')])
+          + intake_facts('intake-sheet.pdf', client),
+          expected_result={'status': 'eligible', 'remedy': 'expunction', 'eligibleOn': '2026-06-30', 'rule': '55A.052'})
 
 
 if __name__ == '__main__':

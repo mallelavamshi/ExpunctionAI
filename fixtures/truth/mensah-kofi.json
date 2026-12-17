@@ -1,0 +1,235 @@
+{
+  "caseId": "mensah-kofi",
+  "note": "Class A assault on deferred adjudication (no family violence finding), discharged: a scanned booking sheet, a typed deferred order and a typed discharge order.",
+  "expected": "Nondisclosure waiting until 2027-01-06: deferred adjudication for a listed-chapter misdemeanor, two years after the discharge on 2025-01-06 (Gov't Code § 411.0725). Expunction not eligible.",
+  "documents": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "deferred_adjudication_order"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "discharge_order"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet"
+    }
+  ],
+  "facts": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Kofi Mensah"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1994-02-27"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2023-04-02"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Houston Police Dept"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-23-0402-207"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Assault - Bodily Injury"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "person_name",
+      "value": "Kofi Mensah"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "cause_number",
+      "value": "2412207"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 11"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense",
+      "value": "Assault - Bodily Injury"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "statute",
+      "value": "Penal Code § 22.01(a)(1)"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense_date",
+      "value": "2023-04-02"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "plea",
+      "value": "Guilty"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "plea_date",
+      "value": "2023-07-06"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "supervision_period",
+      "value": "18 months"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "disposition",
+      "value": "deferred_adjudication"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "disposition_date",
+      "value": "2023-07-06"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "person_name",
+      "value": "Kofi Mensah"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "cause_number",
+      "value": "2412207"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 11"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "offense",
+      "value": "Assault - Bodily Injury"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "disposition",
+      "value": "discharged"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "disposition_date",
+      "value": "2025-01-06"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Black"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99471358"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-38-5270"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "6309 Copper Kettle Lane, Houston, TX 77021"
+    }
+  ],
+  "expectedResult": {
+    "status": "waiting",
+    "remedy": "nondisclosure",
+    "eligibleOn": "2027-01-06",
+    "rule": "411.0725"
+  }
+}

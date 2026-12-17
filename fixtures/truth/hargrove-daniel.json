@@ -1,0 +1,211 @@
+{
+  "caseId": "hargrove-daniel",
+  "note": "Quintavalle Defense Law (fictional) client Daniel Hargrove (hargrove-daniel): acquitted",
+  "expected": "Expunction eligible since 2012-02-16: acquitted at trial (art. 55A.002).",
+  "documents": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet"
+    },
+    {
+      "file": "information.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "acquittal_judgment"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet"
+    }
+  ],
+  "facts": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Daniel Hargrove"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1985-03-14"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2011-06-18"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Houston Police Department"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-11-0618-101"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Assault Causing Bodily Injury"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Daniel Hargrove"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "1204567"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 5"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Assault Causing Bodily Injury"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 22.01(a)(1)"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2011-06-18"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2011-07-05"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "person_name",
+      "value": "Daniel Hargrove"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "cause_number",
+      "value": "1204567"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 5"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "offense",
+      "value": "Assault Causing Bodily Injury"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "disposition",
+      "value": "acquitted"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "disposition_date",
+      "value": "2012-02-16"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "White"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99410273"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-41-8273"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "3418 Saltgrass Way, Houston, TX 77008"
+    }
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "expunction",
+    "eligibleOn": "2012-02-16",
+    "rule": "55A.002"
+  }
+}

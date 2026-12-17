@@ -1,0 +1,241 @@
+{
+  "caseId": "lindqvist-oscar",
+  "note": "Quintavalle Defense Law (fictional) client Oscar Lindqvist (lindqvist-oscar): conviction misdemeanor",
+  "expected": "Nondisclosure eligible on 2027-02-20: misdemeanor conviction on 2025-02-20, two years after the conviction (Gov't Code § 411.0735).",
+  "documents": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet"
+    },
+    {
+      "file": "information.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "judgment_of_conviction"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet"
+    }
+  ],
+  "facts": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Oscar Lindqvist"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1990-05-17"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2024-09-08"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Richmond Police Department"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-24-0908-803"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Unlawful Carry of a Weapon"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Oscar Lindqvist"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "24-CCL-0822"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Court at Law No. 3"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Unlawful Carry of a Weapon"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 46.02"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2024-09-08"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2024-09-23"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "person_name",
+      "value": "Oscar Lindqvist"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "cause_number",
+      "value": "24-CCL-0822"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "court",
+      "value": "County Court at Law No. 3"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "offense",
+      "value": "Unlawful Carry of a Weapon"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "statute",
+      "value": "Penal Code § 46.02"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "offense_date",
+      "value": "2024-09-08"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "plea",
+      "value": "Guilty"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "disposition",
+      "value": "convicted"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "disposition_date",
+      "value": "2025-02-20"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "sentence",
+      "value": "90 days county jail, $1,500 fine"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "White"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99670934"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-42-7165"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "2811 Riverstone Loop, Richmond, TX 77406"
+    }
+  ],
+  "expectedResult": {
+    "status": "waiting",
+    "remedy": "nondisclosure",
+    "eligibleOn": "2027-02-20",
+    "rule": "411.0735"
+  }
+}

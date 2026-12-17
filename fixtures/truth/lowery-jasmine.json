@@ -1,0 +1,241 @@
+{
+  "caseId": "lowery-jasmine",
+  "note": "Quintavalle Defense Law (fictional) client Jasmine Lowery (lowery-jasmine): dismissed grounds",
+  "expected": "Expunction eligible since 2016-06-15: dismissed because the arrest was based on a mistake of identity (art. 55A.053).",
+  "documents": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet"
+    },
+    {
+      "file": "information.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dismissal_order"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet"
+    }
+  ],
+  "facts": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Jasmine Lowery"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1994-04-19"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2016-03-11"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Houston Police Department"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-16-0311-301"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Jasmine Lowery"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "2130458"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 3"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(2)(A)"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2016-03-11"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2016-03-24"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "field": "person_name",
+      "value": "Jasmine Lowery"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "field": "cause_number",
+      "value": "2130458"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 3"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(2)(A)"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "field": "offense_date",
+      "value": "2016-03-11"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "field": "filing_date",
+      "value": "2016-03-24"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition",
+      "value": "dismissed"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition_date",
+      "value": "2016-06-15"
+    },
+    {
+      "file": "order-of-dismissal.pdf",
+      "docType": "dismissal_order",
+      "field": "dismissal_reason",
+      "value": "the arrest was based on a mistake of identity"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Black"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99280041"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-23-5578"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "4920 Copper Kettle Lane, Houston, TX 77016"
+    }
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "expunction",
+    "eligibleOn": "2016-06-15",
+    "rule": "55A.053"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "caseId": "duarte-rosa",
+  "note": "Class C theft arrest with a scanned arrest report and a typed prosecutor declination.",
+  "expected": "Expunction waiting until 2027-01-21: no charge filed for a Class C offense, 180 days after the arrest on 2026-07-25 (art. 55A.052(a)(1)).",
+  "documents": [
+    {
+      "file": "arrest-report.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet"
+    },
+    {
+      "file": "prosecutor-declination.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charge_declined"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet"
+    }
+  ],
+  "facts": [
+    {
+      "file": "arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Rosa Duarte"
+    },
+    {
+      "file": "arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "2001-12-03"
+    },
+    {
+      "file": "arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2026-07-25"
+    },
+    {
+      "file": "arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Pasadena Police Dept"
+    },
+    {
+      "file": "arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-26-0725-019"
+    },
+    {
+      "file": "arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Theft Property < $100"
+    },
+    {
+      "file": "arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_c"
+    },
+    {
+      "file": "prosecutor-declination.pdf",
+      "docType": "charge_declined",
+      "field": "person_name",
+      "value": "Rosa Duarte"
+    },
+    {
+      "file": "prosecutor-declination.pdf",
+      "docType": "charge_declined",
+      "field": "arrest_date",
+      "value": "2026-07-25"
+    },
+    {
+      "file": "prosecutor-declination.pdf",
+      "docType": "charge_declined",
+      "field": "arresting_agency",
+      "value": "Pasadena Police Department"
+    },
+    {
+      "file": "prosecutor-declination.pdf",
+      "docType": "charge_declined",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "prosecutor-declination.pdf",
+      "docType": "charge_declined",
+      "field": "offense",
+      "value": "Theft of Property under $100"
+    },
+    {
+      "file": "prosecutor-declination.pdf",
+      "docType": "charge_declined",
+      "field": "offense_level",
+      "value": "class_c"
+    },
+    {
+      "file": "prosecutor-declination.pdf",
+      "docType": "charge_declined",
+      "field": "disposition",
+      "value": "not_filed"
+    },
+    {
+      "file": "prosecutor-declination.pdf",
+      "docType": "charge_declined",
+      "field": "disposition_date",
+      "value": "2026-08-14"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Hispanic"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99127604"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-55-8031"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "2819 Saltgrass Way, Pasadena, TX 77502"
+    }
+  ],
+  "expectedResult": {
+    "status": "waiting",
+    "remedy": "expunction",
+    "eligibleOn": "2027-01-21",
+    "rule": "55A.052"
+  }
+}

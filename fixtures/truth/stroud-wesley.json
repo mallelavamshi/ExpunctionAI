@@ -1,0 +1,241 @@
+{
+  "caseId": "stroud-wesley",
+  "note": "Quintavalle Defense Law (fictional) client Wesley Stroud (stroud-wesley): felony conviction",
+  "expected": "Not eligible for either remedy: a felony conviction bars expunction and nondisclosure.",
+  "documents": [
+    {
+      "file": "booking-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet"
+    },
+    {
+      "file": "indictment.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "judgment_of_conviction"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet"
+    }
+  ],
+  "facts": [
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Wesley Stroud"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1984-02-18"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2012-01-21"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Dallas Police Department"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-12-0121-951"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Burglary of a Habitation"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "felony_2"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Wesley Stroud"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "F12-04518"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "204th District Court"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Dallas"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Burglary of a Habitation"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 30.02(c)(2)"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "felony_2"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2012-01-21"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2012-02-06"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "person_name",
+      "value": "Wesley Stroud"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "cause_number",
+      "value": "F12-04518"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "court",
+      "value": "204th District Court"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "county",
+      "value": "Dallas"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "offense",
+      "value": "Burglary of a Habitation"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "statute",
+      "value": "Penal Code § 30.02(c)(2)"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "offense_level",
+      "value": "felony_2"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "offense_date",
+      "value": "2012-01-21"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "plea",
+      "value": "Guilty"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "disposition",
+      "value": "convicted"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "disposition_date",
+      "value": "2012-08-14"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "sentence",
+      "value": "5 years, Institutional Division, Texas Department of Criminal Justice"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "White"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99310284"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-76-4139"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "1846 Foxfire Lane, Dallas, TX 75208"
+    }
+  ],
+  "expectedResult": {
+    "status": "not_eligible",
+    "remedy": "expunction",
+    "eligibleOn": null,
+    "rule": "55A.051"
+  }
+}

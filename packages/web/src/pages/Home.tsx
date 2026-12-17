@@ -157,8 +157,8 @@ export function Home() {
   return (
     <>
       <Top
-        title={`${greeting()}, Ana`}
-        sub="Reyes Defense Law · Houston"
+        title={`${greeting()}, ${data?.firm.firm.lawyer.split(" ")[0] ?? ""}`}
+        sub={data ? `${data.firm.firm.name} · ${data.firm.firm.city}` : ""}
         tabs={tabs.map((t) => (
           <button key={t.id} type="button" className={`top-tab${tab === t.id ? " on" : ""}`} onClick={() => scrollTo(t.id)}>
             {t.label}

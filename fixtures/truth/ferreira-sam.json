@@ -1,0 +1,236 @@
+{
+  "caseId": "ferreira-sam",
+  "note": "Marijuana possession on deferred adjudication, discharged: a typed deferred order, a typed discharge order and a typed booking record.",
+  "expected": "Nondisclosure eligible since 2019-11-04: nonviolent misdemeanor on deferred adjudication, discharged after more than 180 days (Gov't Code § 411.072). Expunction not eligible.",
+  "documents": [
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "pages": [
+        1,
+        2
+      ],
+      "docType": "deferred_adjudication_order"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "discharge_order"
+    },
+    {
+      "file": "booking-record.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet"
+    }
+  ],
+  "facts": [
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "person_name",
+      "value": "Sam Ferreira"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "cause_number",
+      "value": "18-331206"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "court",
+      "value": "County Court at Law No. 4"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "county",
+      "value": "Montgomery"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense",
+      "value": "Possession of Marijuana < 2 oz"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "statute",
+      "value": "Health and Safety Code 481.121(b)(1)"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense_date",
+      "value": "2018-08-20"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "plea",
+      "value": "Guilty"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "plea_date",
+      "value": "2018-11-02"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "supervision_period",
+      "value": "12 months"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "disposition",
+      "value": "deferred_adjudication"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "disposition_date",
+      "value": "2018-11-02"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "person_name",
+      "value": "Sam Ferreira"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "cause_number",
+      "value": "18-331206"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "court",
+      "value": "County Court at Law No. 4"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "county",
+      "value": "Montgomery"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "offense",
+      "value": "Possession of Marijuana < 2 oz"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "disposition",
+      "value": "discharged"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "disposition_date",
+      "value": "2019-11-04"
+    },
+    {
+      "file": "booking-record.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Sam Ferreira"
+    },
+    {
+      "file": "booking-record.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1990-01-27"
+    },
+    {
+      "file": "booking-record.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2018-08-20"
+    },
+    {
+      "file": "booking-record.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Conroe Police Department"
+    },
+    {
+      "file": "booking-record.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-18-0820-044"
+    },
+    {
+      "file": "booking-record.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Poss Marij <2oz"
+    },
+    {
+      "file": "booking-record.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "White"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99186402"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-58-3107"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "1408 Magnolia Bend, Conroe, TX 77301"
+    }
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "nondisclosure",
+    "eligibleOn": "2019-11-04",
+    "rule": "411.072"
+  }
+}

@@ -43,5 +43,5 @@ describe("spotting a bad OCR text layer", () => {
     const [page] = loadPdf(join(CASES, "whitfield-dana", "booking-ocr.pdf"));
     expect(page!.hasTextLayer).toBe(false);
     expect(page!.png?.length).toBeGreaterThan(1000);
-  });
+  }, 120_000); // opens every PDF in the sample firm's library
 });

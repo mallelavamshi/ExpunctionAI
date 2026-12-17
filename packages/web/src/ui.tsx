@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import type { Confirmation } from "@expunction/judge";
 import type { CheckResponse, Confirmations } from "./api.ts";
-import { addDays, daysBetween, inLibraryTab, isClosedModel, modelName, type Day, type Tone } from "./lib.ts";
+import { addDays, daysBetween, inLibraryTab, initials, isClosedModel, modelName, type Day, type Tone } from "./lib.ts";
 import { LIBRARY_TABS, libraryHref, libraryTab, sectionOf, SECTIONS, type Section, type SectionId } from "./nav.ts";
 
 export type Route =
@@ -169,9 +169,11 @@ export function Rail({ route, data }: { route: Route; data: CheckResponse | null
       <div className="gap" />
       <div className="sep" aria-hidden="true" />
       {SECTIONS.filter((s) => s.id === "ai").map(link)}
-      <div className="me" title="Ana Reyes · Reyes Defense Law">
-        AR
-      </div>
+      {data && (
+        <div className="me" title={`${data.firm.firm.lawyer} · ${data.firm.firm.name}`}>
+          {initials(data.firm.firm.lawyer)}
+        </div>
+      )}
     </nav>
   );
 }

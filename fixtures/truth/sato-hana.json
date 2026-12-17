@@ -1,0 +1,249 @@
+{
+  "caseId": "sato-hana",
+  "note": "DWI conviction with a companion evading charge dismissed after the conviction; a scanned booking sheet with two charges.",
+  "expected": "Nondisclosure eligible since 2025-02-10: Class B DWI conviction without community supervision, five years after the judgment (Gov't Code § 411.0736). Expunction not eligible.",
+  "documents": [
+    {
+      "file": "judgment-dwi.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "judgment_of_conviction"
+    },
+    {
+      "file": "dismissal-evading.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dismissal_order"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet"
+    }
+  ],
+  "facts": [
+    {
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "person_name",
+      "value": "Hana Sato"
+    },
+    {
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "cause_number",
+      "value": "MD-0412-2019"
+    },
+    {
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "court",
+      "value": "County Court at Law No. 2"
+    },
+    {
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "county",
+      "value": "Galveston"
+    },
+    {
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "offense",
+      "value": "Driving While Intoxicated"
+    },
+    {
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "statute",
+      "value": "Penal Code 49.04"
+    },
+    {
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "offense_date",
+      "value": "2019-10-06"
+    },
+    {
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "plea",
+      "value": "Guilty"
+    },
+    {
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "disposition",
+      "value": "convicted"
+    },
+    {
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "disposition_date",
+      "value": "2020-02-10"
+    },
+    {
+      "file": "judgment-dwi.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "sentence",
+      "value": "3 days county jail, $750 fine"
+    },
+    {
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "field": "person_name",
+      "value": "Hana Sato"
+    },
+    {
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "field": "cause_number",
+      "value": "MD-0413-2019"
+    },
+    {
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "field": "court",
+      "value": "County Court at Law No. 2"
+    },
+    {
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "field": "county",
+      "value": "Galveston"
+    },
+    {
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "field": "offense",
+      "value": "Evading Arrest or Detention"
+    },
+    {
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition",
+      "value": "dismissed"
+    },
+    {
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition_date",
+      "value": "2020-02-10"
+    },
+    {
+      "file": "dismissal-evading.pdf",
+      "docType": "dismissal_order",
+      "field": "dismissal_reason",
+      "value": "the Defendant was convicted in another case, Cause No. MD-0412-2019, arising from the same arrest"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Hana Sato"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1988-11-30"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2019-10-06"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Galveston Police Dept"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-19-1006-207"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Driving While Intoxicated"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Evading Arrest/Detention",
+      "group": 2
+    },
+    {
+      "file": "booking-sheet.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_a",
+      "group": 2
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Asian"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99374126"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-66-4821"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "2814 Harbor Light Lane, Galveston, TX 77550"
+    }
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "nondisclosure",
+    "eligibleOn": "2025-02-10",
+    "rule": "411.0736"
+  }
+}

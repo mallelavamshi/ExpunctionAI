@@ -5,6 +5,9 @@ below were worked out by hand from Texas law as the judge encodes it, before any
 any difference between this sheet and the app as something to look into: either the app is wrong or
 this sheet is.
 
+Two more cases for the hosted firm's sample inbox (**Alvarez, Sofia** and **Holland, Paige**) were added
+on Dec 17, 2026 and left unread for the live import. Their rows are at the bottom of the table.
+
 **Run on Dec 15, 2026 (Import with Nexus Auto):** Bell, Mensah, Cole, Holloway and Ortega's DWI matched
 on the first run. Two results didn't, and both were bugs in our code, not misreads by Nexus Auto:
 
@@ -40,6 +43,8 @@ you confirm it.
 | **Cole, Ethan** | booking-sheet scan, information, dismissal order | **Expunction: eligible** since Nov 3, 2025 (the dismissal date) | Art. 55A.053: dismissed after pretrial intervention |
 | **Holloway, Grace** | judgment of conviction, DPS-history scan | **Not eligible** for either remedy | A felony conviction (state jail forgery) bars both |
 | **Ortega, Luis** | DPS-history scan with **two arrests**, DWI deferred order, DWI discharge order, dismissal of a possession charge | **Arrest 1 (DWI):** nondisclosure eligible since Jan 11, 2023, once you confirm BAC under 0.15, no commercial license and no accident. **Arrest 2 (possession):** expunction under the limitations route, **needs review** | Arrest 1: §411.0726, 2 years after the discharge. Arrest 2: dismissed for insufficient evidence, which is not a 55A.053 reason, so art. 55A.054 applies. That route needs the felony limitations period to run (3 years, plus 171 days tolled while the charge was pending, from Sep 12, 2023 to Mar 1, 2024), so the rules give a date near Feb 7, 2027. Felony limitations always go to the lawyer |
+| **Alvarez, Sofia** | booking-sheet scan, judgment of acquittal | **Expunction: eligible** since Feb 14, 2024 (the acquittal date) | Art. 55A.002: acquitted at trial |
+| **Holland, Paige** | typed booking record, deferred-adjudication order, discharge order | **Nondisclosure: waiting** until Feb 4, 2027. Expunction: not eligible | Gov't Code §411.0725: Class A assault (Penal Code ch. 22, no family violence finding), so the wait is 2 years from the discharge on Feb 4, 2025. Deferred adjudication rules out expunction |
 
 Things these cases test:
 
@@ -49,3 +54,5 @@ Things these cases test:
 - **Cole:** a dismissal reason that has to match one of 55A.053's listed grounds.
 - **Holloway:** a clear "no", so the app has to say so.
 - **Ortega:** one person, two arrests and two different remedies, split from one DPS scan.
+- **Alvarez:** an acquittal whose only arrest record is a scanned booking sheet; eligible the day of the verdict.
+- **Holland:** a listed-chapter misdemeanor on deferred adjudication, still waiting out the 2-year §411.0725 period as of Dec 17, 2026.

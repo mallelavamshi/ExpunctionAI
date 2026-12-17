@@ -11,13 +11,22 @@ Run: python fixtures/make_fixtures.py
 import io
 import os
 import random
+import sys
 
 import pymupdf as fitz
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from make_firm import intake_sheet_pdf, intake_facts, write_truth  # noqa: E402
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases')
+TRUTH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'truth')
+
+
+def _doc_facts(file, doc_type, rows):
+    return [{'file': file, 'docType': doc_type, 'field': k, 'value': v} for k, v in rows]
 FOOTER = 'FICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record'
 W, H = letter
 
@@ -201,6 +210,41 @@ def case_okafor():
         (None, 'END OF RECORD'),
     ], seed=12)
     scanned_pdf(os.path.join(d, 'dps-history.pdf'), [dps])
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), NAME, '1994-06-09', 'male', 'Black',
+                     '99031247', '000-31-7742', '5214 Windmill Run, Houston, TX 77040')
+    c = {'id': 'okafor-malik', 'name': NAME, 'dob': '1994-06-09', 'sex': 'male', 'race': 'Black',
+         'dl': '99031247', 'ssn': '000-31-7742', 'address': '5214 Windmill Run, Houston, TX 77040'}
+    write_truth(os.path.join(TRUTH, 'okafor-malik.json'), {
+        'caseId': 'okafor-malik',
+        'note': 'Theft of property arrest with a typed information and dismissal order, a scanned booking sheet and a scanned DPS history.',
+        'expected': 'Expunction eligible since 2023-08-12: dismissed for insufficient evidence (not a 55A.053 reason), so misdemeanor limitations ran from the offense date, with the pending time left out (art. 55A.054).',
+        'documents': [
+            {'file': 'booking-sheet.pdf', 'pages': [1], 'docType': 'booking_sheet'},
+            {'file': 'information.pdf', 'pages': [1], 'docType': 'charging_instrument'},
+            {'file': 'order-of-dismissal.pdf', 'pages': [1], 'docType': 'dismissal_order'},
+            {'file': 'dps-history.pdf', 'pages': [1], 'docType': 'dps_criminal_history'},
+            {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'},
+        ],
+        'facts': _doc_facts('booking-sheet.pdf', 'booking_sheet', [
+            ('person_name', NAME), ('date_of_birth', '1994-06-09'), ('arrest_date', '2021-03-04'),
+            ('arresting_agency', 'Houston Police Dept'), ('booking_number', 'TEST-21-0304-118'),
+            ('offense', 'Theft Prop >=$100<$750'), ('offense_level', 'class_b')])
+        + _doc_facts('information.pdf', 'charging_instrument', [
+            ('person_name', NAME), ('cause_number', cause), ('court', court), ('county', county),
+            ('offense', 'Theft of Property >=$100 < $750'), ('statute', 'Texas Penal Code Section 31.03(e)(2)(A)'),
+            ('offense_level', 'class_b'), ('offense_date', '2021-03-04'), ('filing_date', '2021-03-05')])
+        + _doc_facts('order-of-dismissal.pdf', 'dismissal_order', [
+            ('person_name', NAME), ('cause_number', cause), ('court', court), ('county', county),
+            ('offense', 'Theft of Property >=$100 < $750'), ('disposition', 'dismissed'),
+            ('disposition_date', '2021-08-12'),
+            ('dismissal_reason', 'The evidence is insufficient to prove the case beyond a reasonable doubt')])
+        + _doc_facts('dps-history.pdf', 'dps_criminal_history', [
+            ('person_name', NAME), ('date_of_birth', '1994-06-09'), ('arrest_date', '2021-03-04'),
+            ('arresting_agency', 'Houston Police Dept'), ('offense', 'Theft Prop >=$100<$750'),
+            ('offense_level', 'class_b'), ('disposition', 'dismissed'), ('disposition_date', '2021-08-12')])
+        + intake_facts('intake-sheet.pdf', c),
+        'expectedResult': {'status': 'eligible', 'remedy': 'expunction', 'eligibleOn': '2023-08-12', 'rule': '55A.054'},
+    })
 
 
 def case_ferreira():
@@ -256,6 +300,37 @@ def case_ferreira():
         ('line', 'Level: Class B Misdemeanor'),
         ('line', 'Release: 08/21/2018, cash bond'),
     ]])
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), NAME, '1990-01-27', 'male', 'White',
+                     '99186402', '000-58-3107', '1408 Magnolia Bend, Conroe, TX 77301')
+    c = {'id': 'ferreira-sam', 'name': NAME, 'dob': '1990-01-27', 'sex': 'male', 'race': 'White',
+         'dl': '99186402', 'ssn': '000-58-3107', 'address': '1408 Magnolia Bend, Conroe, TX 77301'}
+    write_truth(os.path.join(TRUTH, 'ferreira-sam.json'), {
+        'caseId': 'ferreira-sam',
+        'note': 'Marijuana possession on deferred adjudication, discharged: a typed deferred order, a typed discharge order and a typed booking record.',
+        'expected': 'Nondisclosure eligible since 2019-11-04: nonviolent misdemeanor on deferred adjudication, discharged after more than 180 days (Gov\'t Code § 411.072). Expunction not eligible.',
+        'documents': [
+            {'file': 'order-of-deferred-adjudication.pdf', 'pages': [1, 2], 'docType': 'deferred_adjudication_order'},
+            {'file': 'order-of-discharge.pdf', 'pages': [1], 'docType': 'discharge_order'},
+            {'file': 'booking-record.pdf', 'pages': [1], 'docType': 'booking_sheet'},
+            {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'},
+        ],
+        'facts': _doc_facts('order-of-deferred-adjudication.pdf', 'deferred_adjudication_order', [
+            ('person_name', NAME), ('cause_number', cause), ('court', court), ('county', county),
+            ('offense', 'Possession of Marijuana < 2 oz'), ('statute', 'Health and Safety Code 481.121(b)(1)'),
+            ('offense_level', 'class_b'), ('offense_date', '2018-08-20'), ('plea', 'Guilty'),
+            ('plea_date', '2018-11-02'), ('supervision_period', '12 months'),
+            ('disposition', 'deferred_adjudication'), ('disposition_date', '2018-11-02')])
+        + _doc_facts('order-of-discharge.pdf', 'discharge_order', [
+            ('person_name', NAME), ('cause_number', cause), ('court', court), ('county', county),
+            ('offense', 'Possession of Marijuana < 2 oz'), ('disposition', 'discharged'),
+            ('disposition_date', '2019-11-04')])
+        + _doc_facts('booking-record.pdf', 'booking_sheet', [
+            ('person_name', NAME), ('date_of_birth', '1990-01-27'), ('arrest_date', '2018-08-20'),
+            ('arresting_agency', 'Conroe Police Department'), ('booking_number', 'TEST-18-0820-044'),
+            ('offense', 'Poss Marij <2oz'), ('offense_level', 'class_b')])
+        + intake_facts('intake-sheet.pdf', c),
+        'expectedResult': {'status': 'eligible', 'remedy': 'nondisclosure', 'eligibleOn': '2019-11-04', 'rule': '411.072'},
+    })
 
 
 def case_sato():
@@ -299,6 +374,41 @@ def case_sato():
         ('LEVEL 2', 'CLASS A MISDEMEANOR'),
     ], seed=31)
     scanned_pdf(os.path.join(d, 'booking-sheet.pdf'), [booking])
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), NAME, '1988-11-30', 'female', 'Asian',
+                     '99374126', '000-66-4821', '2814 Harbor Light Lane, Galveston, TX 77550')
+    c = {'id': 'sato-hana', 'name': NAME, 'dob': '1988-11-30', 'sex': 'female', 'race': 'Asian',
+         'dl': '99374126', 'ssn': '000-66-4821', 'address': '2814 Harbor Light Lane, Galveston, TX 77550'}
+    write_truth(os.path.join(TRUTH, 'sato-hana.json'), {
+        'caseId': 'sato-hana',
+        'note': 'DWI conviction with a companion evading charge dismissed after the conviction; a scanned booking sheet with two charges.',
+        'expected': 'Nondisclosure eligible since 2025-02-10: Class B DWI conviction without community supervision, five years after the judgment (Gov\'t Code § 411.0736). Expunction not eligible.',
+        'documents': [
+            {'file': 'judgment-dwi.pdf', 'pages': [1], 'docType': 'judgment_of_conviction'},
+            {'file': 'dismissal-evading.pdf', 'pages': [1], 'docType': 'dismissal_order'},
+            {'file': 'booking-sheet.pdf', 'pages': [1], 'docType': 'booking_sheet'},
+            {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'},
+        ],
+        'facts': _doc_facts('judgment-dwi.pdf', 'judgment_of_conviction', [
+            ('person_name', NAME), ('cause_number', 'MD-0412-2019'), ('court', court), ('county', county),
+            ('offense', 'Driving While Intoxicated'), ('statute', 'Penal Code 49.04'), ('offense_level', 'class_b'),
+            ('offense_date', '2019-10-06'), ('plea', 'Guilty'), ('disposition', 'convicted'),
+            ('disposition_date', '2020-02-10'), ('sentence', '3 days county jail, $750 fine')])
+        + _doc_facts('dismissal-evading.pdf', 'dismissal_order', [
+            ('person_name', NAME), ('cause_number', 'MD-0413-2019'), ('court', court), ('county', county),
+            ('offense', 'Evading Arrest or Detention'), ('disposition', 'dismissed'),
+            ('disposition_date', '2020-02-10'),
+            ('dismissal_reason', 'the Defendant was convicted in another case, Cause No. MD-0412-2019, arising from the same arrest')])
+        + _doc_facts('booking-sheet.pdf', 'booking_sheet', [
+            ('person_name', NAME), ('date_of_birth', '1988-11-30'), ('arrest_date', '2019-10-06'),
+            ('arresting_agency', 'Galveston Police Dept'), ('booking_number', 'TEST-19-1006-207'),
+            ('offense', 'Driving While Intoxicated'), ('offense_level', 'class_b')])
+        + [{'file': 'booking-sheet.pdf', 'docType': 'booking_sheet', 'field': 'offense',
+            'value': 'Evading Arrest/Detention', 'group': 2},
+           {'file': 'booking-sheet.pdf', 'docType': 'booking_sheet', 'field': 'offense_level',
+            'value': 'class_a', 'group': 2}]
+        + intake_facts('intake-sheet.pdf', c),
+        'expectedResult': {'status': 'eligible', 'remedy': 'nondisclosure', 'eligibleOn': '2025-02-10', 'rule': '411.0736'},
+    })
 
 
 def case_raman():
@@ -334,6 +444,31 @@ def case_raman():
                  'filed based on this arrest.'),
         ('sign', 'Assistant District Attorney (fictional)'),
     ]])
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), 'Priya Raman', '1997-04-22', 'female', 'Asian',
+                     '99263054', '000-72-5968', '3407 Riverstone Loop, Sugar Land, TX 77479')
+    c = {'id': 'raman-priya', 'name': 'Priya Raman', 'dob': '1997-04-22', 'sex': 'female', 'race': 'Asian',
+         'dl': '99263054', 'ssn': '000-72-5968', 'address': '3407 Riverstone Loop, Sugar Land, TX 77479'}
+    write_truth(os.path.join(TRUTH, 'raman-priya.json'), {
+        'caseId': 'raman-priya',
+        'note': 'Arrested for Class B criminal trespass; the DA declined to file. A scanned booking record and a typed declination letter.',
+        'expected': 'Expunction waiting until 2026-12-18: no charge filed for a Class B misdemeanor, one year after the arrest on 2025-12-18 (art. 55A.052(a)(2)).',
+        'documents': [
+            {'file': 'booking-record.pdf', 'pages': [1], 'docType': 'booking_sheet'},
+            {'file': 'da-decline-letter.pdf', 'pages': [1], 'docType': 'charge_declined'},
+            {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'},
+        ],
+        'facts': _doc_facts('booking-record.pdf', 'booking_sheet', [
+            ('person_name', 'Priya Raman'), ('date_of_birth', '1997-04-22'), ('arrest_date', '2025-12-18'),
+            ('arresting_agency', 'Sugar Land Police Dept'), ('booking_number', 'TEST-25-1218-061'),
+            ('offense', 'Criminal Trespass'), ('offense_level', 'class_b')])
+        + _doc_facts('da-decline-letter.pdf', 'charge_declined', [
+            ('person_name', 'Priya Raman'), ('arrest_date', '2025-12-18'),
+            ('arresting_agency', 'Sugar Land Police Department'), ('county', 'Fort Bend'),
+            ('offense', 'Criminal Trespass'), ('offense_level', 'class_b'),
+            ('disposition', 'not_filed'), ('disposition_date', '2026-01-09')])
+        + intake_facts('intake-sheet.pdf', c),
+        'expectedResult': {'status': 'waiting', 'remedy': 'expunction', 'eligibleOn': '2026-12-18', 'rule': '55A.052'},
+    })
 
 
 if __name__ == '__main__':

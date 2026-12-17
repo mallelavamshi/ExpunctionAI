@@ -9,9 +9,10 @@ const truthOf = (id: string) =>
 
 describe("judging an answer key", () => {
   it("turns every truth fact into a verified fact on its document's first page", () => {
-    const r = resultFromTruth(truthOf("brennan-skyler"));
+    const t = truthOf("brennan-skyler");
+    const r = resultFromTruth(t);
     expect(r.caseId).toBe("brennan-skyler");
-    expect(r.facts.length).toBe(15);
+    expect(r.facts.length).toBe(t.facts.length);
     expect(r.facts.every((f) => f.verification === "verified" && f.group === 1)).toBe(true);
     const declined = r.facts.find((f) => f.docType === "charge_declined" && f.field === "disposition")!;
     expect(declined.page).toBe(2);

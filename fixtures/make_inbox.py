@@ -10,8 +10,14 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_fixtures import typed_pdf, caption, scan_image, scanned_pdf
+from make_firm import intake_sheet_pdf, intake_facts, write_truth
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'inbox')
+TRUTH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'truth')
+
+
+def _doc_facts(file, doc_type, rows):
+    return [{'file': file, 'docType': doc_type, 'field': k, 'value': v} for k, v in rows]
 
 
 def case_bell():
@@ -44,6 +50,30 @@ def case_bell():
             ('sign', 'Judge Presiding (fictional)'),
         ],
     ])
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), 'Marcus Bell', '1990-09-14', 'male', 'Black',
+                     '99510283', '000-44-6192', '1917 Post Oak Bend, Conroe, TX 77302')
+    c = {'id': 'bell-marcus', 'name': 'Marcus Bell', 'dob': '1990-09-14', 'sex': 'male', 'race': 'Black',
+         'dl': '99510283', 'ssn': '000-44-6192', 'address': '1917 Post Oak Bend, Conroe, TX 77302'}
+    write_truth(os.path.join(TRUTH, 'bell-marcus.json'), {
+        'caseId': 'bell-marcus',
+        'note': 'Assault arrest acquitted at trial: a scanned booking sheet and a typed judgment of acquittal.',
+        'expected': 'Expunction eligible since 2016-05-10: acquitted at trial (art. 55A.002).',
+        'documents': [
+            {'file': 'booking-sheet.pdf', 'pages': [1], 'docType': 'booking_sheet'},
+            {'file': 'judgment-of-acquittal.pdf', 'pages': [1], 'docType': 'acquittal_judgment'},
+            {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'},
+        ],
+        'facts': _doc_facts('booking-sheet.pdf', 'booking_sheet', [
+            ('person_name', 'Marcus Bell'), ('date_of_birth', '1990-09-14'), ('arrest_date', '2015-11-03'),
+            ('arresting_agency', 'Conroe Police Dept'), ('booking_number', 'TEST-15-1103-114'),
+            ('offense', 'Assault Causes Bodily Injury'), ('offense_level', 'class_a')])
+        + _doc_facts('judgment-of-acquittal.pdf', 'acquittal_judgment', [
+            ('person_name', 'Marcus Bell'), ('cause_number', '15-08841'), ('court', 'County Court at Law No. 3'),
+            ('county', 'Montgomery'), ('offense', 'Assault Causes Bodily Injury'),
+            ('disposition', 'acquitted'), ('disposition_date', '2016-05-10')])
+        + intake_facts('intake-sheet.pdf', c),
+        'expectedResult': {'status': 'eligible', 'remedy': 'expunction', 'eligibleOn': '2016-05-10', 'rule': '55A.002'},
+    })
 
 
 def case_mensah():
@@ -94,6 +124,37 @@ def case_mensah():
             ('sign', 'Judge Presiding (fictional)'),
         ],
     ])
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), NAME, '1994-02-27', 'male', 'Black',
+                     '99471358', '000-38-5270', '6309 Copper Kettle Lane, Houston, TX 77021')
+    c = {'id': 'mensah-kofi', 'name': NAME, 'dob': '1994-02-27', 'sex': 'male', 'race': 'Black',
+         'dl': '99471358', 'ssn': '000-38-5270', 'address': '6309 Copper Kettle Lane, Houston, TX 77021'}
+    write_truth(os.path.join(TRUTH, 'mensah-kofi.json'), {
+        'caseId': 'mensah-kofi',
+        'note': 'Class A assault on deferred adjudication (no family violence finding), discharged: a scanned booking sheet, a typed deferred order and a typed discharge order.',
+        'expected': 'Nondisclosure waiting until 2027-01-06: deferred adjudication for a listed-chapter misdemeanor, two years after the discharge on 2025-01-06 (Gov\'t Code § 411.0725). Expunction not eligible.',
+        'documents': [
+            {'file': 'booking-sheet.pdf', 'pages': [1], 'docType': 'booking_sheet'},
+            {'file': 'order-of-deferred-adjudication.pdf', 'pages': [1], 'docType': 'deferred_adjudication_order'},
+            {'file': 'order-of-discharge.pdf', 'pages': [1], 'docType': 'discharge_order'},
+            {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'},
+        ],
+        'facts': _doc_facts('booking-sheet.pdf', 'booking_sheet', [
+            ('person_name', NAME), ('date_of_birth', '1994-02-27'), ('arrest_date', '2023-04-02'),
+            ('arresting_agency', 'Houston Police Dept'), ('booking_number', 'TEST-23-0402-207'),
+            ('offense', 'Assault - Bodily Injury'), ('offense_level', 'class_a')])
+        + _doc_facts('order-of-deferred-adjudication.pdf', 'deferred_adjudication_order', [
+            ('person_name', NAME), ('cause_number', cause), ('court', court), ('county', county),
+            ('offense', 'Assault - Bodily Injury'), ('statute', 'Penal Code § 22.01(a)(1)'),
+            ('offense_level', 'class_a'), ('offense_date', '2023-04-02'), ('plea', 'Guilty'),
+            ('plea_date', '2023-07-06'), ('supervision_period', '18 months'),
+            ('disposition', 'deferred_adjudication'), ('disposition_date', '2023-07-06')])
+        + _doc_facts('order-of-discharge.pdf', 'discharge_order', [
+            ('person_name', NAME), ('cause_number', cause), ('court', court), ('county', county),
+            ('offense', 'Assault - Bodily Injury'), ('disposition', 'discharged'),
+            ('disposition_date', '2025-01-06')])
+        + intake_facts('intake-sheet.pdf', c),
+        'expectedResult': {'status': 'waiting', 'remedy': 'nondisclosure', 'eligibleOn': '2027-01-06', 'rule': '411.0725'},
+    })
 
 
 def case_duarte():
@@ -130,6 +191,31 @@ def case_duarte():
                  'based on this arrest.'),
         ('sign', 'Assistant City Attorney (fictional)'),
     ]])
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), 'Rosa Duarte', '2001-12-03', 'female', 'Hispanic',
+                     '99127604', '000-55-8031', '2819 Saltgrass Way, Pasadena, TX 77502')
+    c = {'id': 'duarte-rosa', 'name': 'Rosa Duarte', 'dob': '2001-12-03', 'sex': 'female', 'race': 'Hispanic',
+         'dl': '99127604', 'ssn': '000-55-8031', 'address': '2819 Saltgrass Way, Pasadena, TX 77502'}
+    write_truth(os.path.join(TRUTH, 'duarte-rosa.json'), {
+        'caseId': 'duarte-rosa',
+        'note': 'Class C theft arrest with a scanned arrest report and a typed prosecutor declination.',
+        'expected': 'Expunction waiting until 2027-01-21: no charge filed for a Class C offense, 180 days after the arrest on 2026-07-25 (art. 55A.052(a)(1)).',
+        'documents': [
+            {'file': 'arrest-report.pdf', 'pages': [1], 'docType': 'booking_sheet'},
+            {'file': 'prosecutor-declination.pdf', 'pages': [1], 'docType': 'charge_declined'},
+            {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'},
+        ],
+        'facts': _doc_facts('arrest-report.pdf', 'booking_sheet', [
+            ('person_name', 'Rosa Duarte'), ('date_of_birth', '2001-12-03'), ('arrest_date', '2026-07-25'),
+            ('arresting_agency', 'Pasadena Police Dept'), ('booking_number', 'TEST-26-0725-019'),
+            ('offense', 'Theft Property < $100'), ('offense_level', 'class_c')])
+        + _doc_facts('prosecutor-declination.pdf', 'charge_declined', [
+            ('person_name', 'Rosa Duarte'), ('arrest_date', '2026-07-25'),
+            ('arresting_agency', 'Pasadena Police Department'), ('county', 'Harris'),
+            ('offense', 'Theft of Property under $100'), ('offense_level', 'class_c'),
+            ('disposition', 'not_filed'), ('disposition_date', '2026-08-14')])
+        + intake_facts('intake-sheet.pdf', c),
+        'expectedResult': {'status': 'waiting', 'remedy': 'expunction', 'eligibleOn': '2027-01-21', 'rule': '55A.052'},
+    })
 
 
 def case_cole():
@@ -176,6 +262,35 @@ def case_cole():
             ('sign', 'Judge Presiding (fictional)'),
         ],
     ])
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), NAME, '1998-06-30', 'male', 'White',
+                     '99308274', '000-61-2495', '1502 Live Oak Trace, Houston, TX 77008')
+    c = {'id': 'cole-ethan', 'name': NAME, 'dob': '1998-06-30', 'sex': 'male', 'race': 'White',
+         'dl': '99308274', 'ssn': '000-61-2495', 'address': '1502 Live Oak Trace, Houston, TX 77008'}
+    write_truth(os.path.join(TRUTH, 'cole-ethan.json'), {
+        'caseId': 'cole-ethan',
+        'note': 'Theft arrest dismissed after pretrial intervention: a scanned booking sheet, a typed information and a typed dismissal order.',
+        'expected': 'Expunction eligible since 2025-11-03: dismissed after completing a pretrial intervention program (art. 55A.053).',
+        'documents': [
+            {'file': 'booking-sheet.pdf', 'pages': [1], 'docType': 'booking_sheet'},
+            {'file': 'information.pdf', 'pages': [1], 'docType': 'charging_instrument'},
+            {'file': 'order-of-dismissal.pdf', 'pages': [1], 'docType': 'dismissal_order'},
+            {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'},
+        ],
+        'facts': _doc_facts('booking-sheet.pdf', 'booking_sheet', [
+            ('person_name', NAME), ('date_of_birth', '1998-06-30'), ('arrest_date', '2024-02-02'),
+            ('arresting_agency', 'Harris County Sheriffs Office'), ('booking_number', 'TEST-24-0202-088'),
+            ('offense', 'Theft $750-$2,500'), ('offense_level', 'class_a')])
+        + _doc_facts('information.pdf', 'charging_instrument', [
+            ('person_name', NAME), ('cause_number', cause), ('court', court), ('county', county),
+            ('offense', 'Theft $750-$2,500'), ('statute', 'Penal Code § 31.03(e)(3)'),
+            ('offense_level', 'class_a'), ('offense_date', '2024-02-02'), ('filing_date', '2024-02-20')])
+        + _doc_facts('order-of-dismissal.pdf', 'dismissal_order', [
+            ('person_name', NAME), ('cause_number', cause), ('court', court), ('county', county),
+            ('disposition', 'dismissed'), ('disposition_date', '2025-11-03'),
+            ('dismissal_reason', 'the Defendant successfully completed a pretrial intervention program authorized under Section 76.011, Government Code')])
+        + intake_facts('intake-sheet.pdf', c),
+        'expectedResult': {'status': 'eligible', 'remedy': 'expunction', 'eligibleOn': '2025-11-03', 'rule': '55A.053'},
+    })
 
 
 def case_holloway():
@@ -212,6 +327,33 @@ def case_holloway():
         ('DISPOSITION', 'CONVICTED 03/02/2015'),
     ], seed=55)
     scanned_pdf(os.path.join(d, 'dps-criminal-history.pdf'), [dps])
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), 'Grace Holloway', '1987-01-19', 'female', 'White',
+                     '99684510', '000-29-4673', '1207 Cedar Post Drive, Angleton, TX 77515')
+    c = {'id': 'holloway-grace', 'name': 'Grace Holloway', 'dob': '1987-01-19', 'sex': 'female', 'race': 'White',
+         'dl': '99684510', 'ssn': '000-29-4673', 'address': '1207 Cedar Post Drive, Angleton, TX 77515'}
+    write_truth(os.path.join(TRUTH, 'holloway-grace.json'), {
+        'caseId': 'holloway-grace',
+        'note': 'State jail forgery conviction: a typed judgment of conviction and a scanned DPS criminal history.',
+        'expected': 'Not eligible for either remedy: a felony conviction bars expunction and nondisclosure.',
+        'documents': [
+            {'file': 'judgment-of-conviction.pdf', 'pages': [1], 'docType': 'judgment_of_conviction'},
+            {'file': 'dps-criminal-history.pdf', 'pages': [1], 'docType': 'dps_criminal_history'},
+            {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'},
+        ],
+        'facts': _doc_facts('judgment-of-conviction.pdf', 'judgment_of_conviction', [
+            ('person_name', 'Grace Holloway'), ('cause_number', '14-CR-1187'), ('court', '239th District Court'),
+            ('county', 'Brazoria'), ('offense', 'Forgery of a Government Record'),
+            ('statute', 'Penal Code § 32.21(e)'), ('offense_level', 'state_jail'),
+            ('offense_date', '2014-08-08'), ('plea', 'Guilty'), ('disposition', 'convicted'),
+            ('disposition_date', '2015-03-02'),
+            ('sentence', '1 year, State Jail Division, Texas Department of Criminal Justice')])
+        + _doc_facts('dps-criminal-history.pdf', 'dps_criminal_history', [
+            ('person_name', 'Grace Holloway'), ('date_of_birth', '1987-01-19'), ('arrest_date', '2014-08-08'),
+            ('arresting_agency', 'Angleton Police Dept'), ('offense', 'Forgery Govt Record'),
+            ('offense_level', 'state_jail'), ('disposition', 'convicted'), ('disposition_date', '2015-03-02')])
+        + intake_facts('intake-sheet.pdf', c),
+        'expectedResult': {'status': 'not_eligible', 'remedy': 'expunction', 'eligibleOn': None, 'rule': '55A.051'},
+    })
 
 
 def case_ortega():
@@ -286,6 +428,54 @@ def case_ortega():
             ('sign', 'Judge Presiding (fictional)'),
         ],
     ])
+    intake_sheet_pdf(os.path.join(d, 'intake-sheet.pdf'), 'Luis Ortega', '1992-10-11', 'male', 'Hispanic',
+                     '99250943', '000-84-7361', '3308 Bayou Vista Drive, Texas City, TX 77590')
+    c = {'id': 'ortega-luis', 'name': 'Luis Ortega', 'dob': '1992-10-11', 'sex': 'male', 'race': 'Hispanic',
+         'dl': '99250943', 'ssn': '000-84-7361', 'address': '3308 Bayou Vista Drive, Texas City, TX 77590'}
+    dps_facts = []
+    for field, value, group in [
+        ('person_name', 'Luis Ortega', 1), ('date_of_birth', '1992-10-11', 1),
+        ('arrest_date', '2019-10-05', 1), ('arresting_agency', 'Galveston Police Dept', 1),
+        ('offense', 'Driving While Intoxicated', 1), ('offense_level', 'class_b', 1),
+        ('disposition', 'deferred_adjudication', 1), ('disposition_date', '2020-01-10', 1),
+        ('arrest_date', '2023-08-19', 2), ('arresting_agency', 'Texas City Police Dept', 2),
+        ('offense', 'Poss CS PG 1 < 1G', 2), ('offense_level', 'state_jail', 2),
+        ('disposition', 'dismissed', 2), ('disposition_date', '2024-03-01', 2),
+    ]:
+        dps_facts.append({'file': 'dps-criminal-history.pdf', 'docType': 'dps_criminal_history',
+                          'field': field, 'value': value, 'group': group})
+    write_truth(os.path.join(TRUTH, 'ortega-luis.json'), {
+        'caseId': 'ortega-luis',
+        'note': 'Two arrests in one scanned DPS history: DWI on deferred adjudication discharged, and a later possession charge dismissed for insufficient evidence.',
+        'expected': 'Arrest 1 (DWI): nondisclosure eligible since 2023-01-11, two years after the discharge (Gov\'t Code § 411.0726). Arrest 2 (possession): expunction under the limitations route needs review (art. 55A.054).',
+        'documents': [
+            {'file': 'dps-criminal-history.pdf', 'pages': [1], 'docType': 'dps_criminal_history'},
+            {'file': 'dwi-deferred-order.pdf', 'pages': [1], 'docType': 'deferred_adjudication_order'},
+            {'file': 'dwi-discharge.pdf', 'pages': [1], 'docType': 'discharge_order'},
+            {'file': 'possession-dismissal.pdf', 'pages': [1], 'docType': 'dismissal_order'},
+            {'file': 'intake-sheet.pdf', 'pages': [1], 'docType': 'intake_sheet'},
+        ],
+        'facts': dps_facts
+        + _doc_facts('dwi-deferred-order.pdf', 'deferred_adjudication_order', [
+            ('person_name', 'Luis Ortega'), ('cause_number', cause), ('court', court), ('county', county),
+            ('offense', 'Driving While Intoxicated'), ('statute', 'Penal Code § 49.04'),
+            ('offense_level', 'class_b'), ('offense_date', '2019-10-05'), ('plea', 'Nolo Contendere'),
+            ('plea_date', '2020-01-10'), ('supervision_period', '12 months'),
+            ('disposition', 'deferred_adjudication'), ('disposition_date', '2020-01-10')])
+        + _doc_facts('dwi-discharge.pdf', 'discharge_order', [
+            ('person_name', 'Luis Ortega'), ('cause_number', cause), ('court', court), ('county', county),
+            ('offense', 'Driving While Intoxicated'), ('disposition', 'discharged'),
+            ('disposition_date', '2021-01-11')])
+        + _doc_facts('possession-dismissal.pdf', 'dismissal_order', [
+            ('person_name', 'Luis Ortega'), ('cause_number', '23-CR-2210'), ('court', '56th District Court'),
+            ('county', 'Galveston'), ('offense', 'Possession of a Controlled Substance, Penalty Group 1, less than 1 gram'),
+            ('statute', 'Health and Safety Code § 481.115(b)'), ('offense_level', 'state_jail'),
+            ('offense_date', '2023-08-19'), ('filing_date', '2023-09-12'),
+            ('disposition', 'dismissed'), ('disposition_date', '2024-03-01'),
+            ('dismissal_reason', 'insufficient evidence; the laboratory was unable to confirm the substance')])
+        + intake_facts('intake-sheet.pdf', c),
+        'expectedResult': {'status': 'eligible', 'remedy': 'nondisclosure', 'eligibleOn': '2023-01-11', 'rule': '411.0726'},
+    })
 
 
 if __name__ == '__main__':

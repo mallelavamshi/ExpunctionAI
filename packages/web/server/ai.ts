@@ -11,7 +11,7 @@ import { record, RecordError, type AiEvent, type Message } from "@expunction/rea
 import { allOk, checkExplanation, checkOutreach, monthDayYear, screenReviewIssues, type Check } from "./checks.ts";
 import { newId, now, update, type AppAiEvent, type Draft, type PetitionIssue } from "./store.ts";
 
-export const FIRM = { name: "Reyes Defense Law", lawyer: "Ana Reyes", phone: "(713) 555-0148" };
+export const FIRM = { name: "Quintavalle Defense Law", lawyer: "Ana Quintavalle", phone: "(713) 555-0148", city: "Houston" };
 
 function log(caseId: string, event: AiEvent, checks: Check[], outcome: AppAiEvent["outcome"], note?: string, rejected?: AppAiEvent["rejected"]): AppAiEvent {
   const e: AppAiEvent = { ...event, id: newId("ai"), at: now(), caseId, checks, outcome, ...(note ? { note } : {}), ...(rejected?.length ? { rejected } : {}) };

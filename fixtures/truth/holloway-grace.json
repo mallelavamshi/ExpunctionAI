@@ -1,0 +1,186 @@
+{
+  "caseId": "holloway-grace",
+  "note": "State jail forgery conviction: a typed judgment of conviction and a scanned DPS criminal history.",
+  "expected": "Not eligible for either remedy: a felony conviction bars expunction and nondisclosure.",
+  "documents": [
+    {
+      "file": "judgment-of-conviction.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "judgment_of_conviction"
+    },
+    {
+      "file": "dps-criminal-history.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dps_criminal_history"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet"
+    }
+  ],
+  "facts": [
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "person_name",
+      "value": "Grace Holloway"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "cause_number",
+      "value": "14-CR-1187"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "court",
+      "value": "239th District Court"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "county",
+      "value": "Brazoria"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "offense",
+      "value": "Forgery of a Government Record"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "statute",
+      "value": "Penal Code § 32.21(e)"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "offense_level",
+      "value": "state_jail"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "offense_date",
+      "value": "2014-08-08"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "plea",
+      "value": "Guilty"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "disposition",
+      "value": "convicted"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "disposition_date",
+      "value": "2015-03-02"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "sentence",
+      "value": "1 year, State Jail Division, Texas Department of Criminal Justice"
+    },
+    {
+      "file": "dps-criminal-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "person_name",
+      "value": "Grace Holloway"
+    },
+    {
+      "file": "dps-criminal-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "date_of_birth",
+      "value": "1987-01-19"
+    },
+    {
+      "file": "dps-criminal-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arrest_date",
+      "value": "2014-08-08"
+    },
+    {
+      "file": "dps-criminal-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arresting_agency",
+      "value": "Angleton Police Dept"
+    },
+    {
+      "file": "dps-criminal-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense",
+      "value": "Forgery Govt Record"
+    },
+    {
+      "file": "dps-criminal-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_level",
+      "value": "state_jail"
+    },
+    {
+      "file": "dps-criminal-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "disposition",
+      "value": "convicted"
+    },
+    {
+      "file": "dps-criminal-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "disposition_date",
+      "value": "2015-03-02"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "White"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99684510"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-29-4673"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "1207 Cedar Post Drive, Angleton, TX 77515"
+    }
+  ],
+  "expectedResult": {
+    "status": "not_eligible",
+    "remedy": "expunction",
+    "eligibleOn": null,
+    "rule": "55A.051"
+  }
+}

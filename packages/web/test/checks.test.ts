@@ -169,14 +169,14 @@ describe("checkOutreach", () => {
 
   const ctx = {
     firstName: "Rosa",
-    firmName: "Reyes Defense Law",
-    lawyerName: "Ana Reyes",
+    firmName: "Quintavalle Defense Law",
+    lawyerName: "Ana Quintavalle",
     forbidden,
   };
 
   const good = {
-    subject: "A note from Reyes Defense Law",
-    body: "Hi Rosa,\n\nIt's Ana Reyes from Reyes Defense Law. We have an update that may help you, and checking it is free. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Reyes\nReyes Defense Law",
+    subject: "A note from Quintavalle Defense Law",
+    body: "Hi Rosa,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it is free. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law",
   };
 
   it("passes every check for a good draft", () => {
@@ -274,10 +274,10 @@ describe("checkOutreach", () => {
   });
 
   it("fails signed when the lawyer's name is missing", () => {
-    const draft = { ...good, body: good.body.replaceAll("Ana Reyes", "A. R.") };
+    const draft = { ...good, body: good.body.replaceAll("Ana Quintavalle", "A. R.") };
     const result = byId(checkOutreach(draft, ctx), "signed");
     expect(result.ok).toBe(false);
-    expect(result.detail).toContain("Ana Reyes");
+    expect(result.detail).toContain("Ana Quintavalle");
   });
 
   it("fails no_promises when the body promises an outcome", () => {
@@ -361,13 +361,13 @@ describe("checkExplanation", () => {
   };
 
   const eligibleExpunctionText =
-    "Good news, Rosa. Based on the records we reviewed, you appear eligible for an expunction of your case in Texas. An expunction can clear the arrest record from public view once a judge grants it. A lawyer from Reyes Defense Law will review this determination before anything is filed, and an attorney will go over the details with you.";
+    "Good news, Rosa. Based on the records we reviewed, you appear eligible for an expunction of your case in Texas. An expunction can clear the arrest record from public view once a judge grants it. A lawyer from Quintavalle Defense Law will review this determination before anything is filed, and an attorney will go over the details with you.";
 
   const waitingExpunctionText =
-    "Rosa, based on the records we reviewed, your case looks like a good fit for an expunction, but the waiting period is still running. You should be eligible on January 21, 2027. A lawyer from Reyes Defense Law will review your file, and an attorney can answer questions before then.";
+    "Rosa, based on the records we reviewed, your case looks like a good fit for an expunction, but the waiting period is still running. You should be eligible on January 21, 2027. A lawyer from Quintavalle Defense Law will review your file, and an attorney can answer questions before then.";
 
   const eligibleNondisclosureText =
-    "Rosa, good news: after reviewing your records, you appear eligible to ask a court for an order of nondisclosure. That order seals the case from most public searches, so employers and landlords will not see it. A lawyer at Reyes Defense Law will review the filing, and an attorney will walk you through each step.";
+    "Rosa, good news: after reviewing your records, you appear eligible to ask a court for an order of nondisclosure. That order seals the case from most public searches, so employers and landlords will not see it. A lawyer at Quintavalle Defense Law will review the filing, and an attorney will walk you through each step.";
 
   it("passes a good eligible expunction explanation", () => {
     const checks = checkExplanation(eligibleExpunctionText, eligibleExpunction);
@@ -442,7 +442,7 @@ describe("checkExplanation", () => {
 
   it("fails lawyer_reviews when no lawyer or attorney is mentioned", () => {
     const text = eligibleExpunctionText.replace(
-      "A lawyer from Reyes Defense Law will review this determination before anything is filed, and an attorney will go over the details with you.",
+      "A lawyer from Quintavalle Defense Law will review this determination before anything is filed, and an attorney will go over the details with you.",
       "Our team will review this determination before anything is filed.",
     );
     const result = byId(checkExplanation(text, eligibleExpunction), "lawyer_reviews");
