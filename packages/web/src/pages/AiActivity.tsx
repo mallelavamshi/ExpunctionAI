@@ -134,7 +134,7 @@ export function AiActivity() {
             </div>
           </section>
         </div>
-        <section className="card">
+        <section className="card" data-tour="ai-log">
           <div className="tabs" role="tablist">
             {(
               [

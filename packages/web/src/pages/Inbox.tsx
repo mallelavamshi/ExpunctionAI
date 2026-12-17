@@ -44,7 +44,7 @@ export function InboxPage() {
               Sent (demo outbox) <span className="count num">{data.firm.messages.filter((m) => m.direction === "out").length}</span>
             </button>
           </div>
-          <div className="rows">
+          <div className="rows" data-tour="inbox">
             {shown.map((m) => {
               const c = byCase.get(m.caseId);
               const ic = iconFor(m);

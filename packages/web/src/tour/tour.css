@@ -1,0 +1,242 @@
+/* Guided tour — values copied from mocks/tour.html. */
+.tour-dim {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 37, 35, 0.55);
+  z-index: 9998;
+}
+
+/* Invisible click blocker: the spotlight's shadow does the dimming. */
+.tour-block {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  z-index: 9998;
+}
+
+.tour-ask {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 460px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 28px 22px;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.55);
+  z-index: 10000;
+  font-family: Inter, system-ui, sans-serif;
+  color: #111318;
+}
+
+.tour-ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e3f6f2;
+  color: #087a6a;
+  display: grid;
+  place-items: center;
+}
+
+.tour-ask h2,
+.tour-tip h2 {
+  font-family: "Schibsted Grotesk", Inter, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  color: #111318;
+}
+
+.tour-ask h2 {
+  font-size: 24px;
+  margin: 16px 0 8px;
+}
+
+.tour-ask p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #3a3f4c;
+  margin: 0 0 20px;
+}
+
+.tour-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.tour-b {
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-weight: 600;
+  font-size: 14.5px;
+  border: 1px solid #d8dde6;
+  background: #fff;
+  color: #111318;
+  cursor: pointer;
+}
+
+.tour-b.go {
+  background: #0b9f8a;
+  border-color: #0b9f8a;
+  color: #fff;
+}
+
+.tour-b:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.tour-list {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  color: #3a3f4c;
+}
+
+.tour-list li {
+  display: flex;
+  gap: 8px;
+}
+
+.tour-list li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0b9f8a;
+  margin-top: 7px;
+  flex: none;
+}
+
+.tour-spot {
+  position: fixed;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 9999px rgba(6, 37, 35, 0.55),
+    0 0 0 3px #ff7a63;
+  pointer-events: none;
+  z-index: 9999;
+  transition:
+    left 0.18s ease,
+    top 0.18s ease,
+    width 0.18s ease,
+    height 0.18s ease;
+}
+
+.tour-tip {
+  position: fixed;
+  box-sizing: border-box;
+  width: 360px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px 20px 16px;
+  box-shadow: 0 30px 70px -26px rgba(0, 0, 0, 0.6);
+  z-index: 10000;
+  font-family: Inter, system-ui, sans-serif;
+  color: #111318;
+  transition:
+    left 0.18s ease,
+    top 0.18s ease;
+}
+
+.tour-tip:focus {
+  outline: none;
+}
+
+.tour-tip.centered {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: calc(100vw - 32px);
+}
+
+.tour-tip.arrow-left::before,
+.tour-tip.arrow-right::before,
+.tour-tip.arrow-top::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.tour-tip.arrow-left::before {
+  left: -8px;
+  top: 34px;
+}
+
+.tour-tip.arrow-right::before {
+  right: -8px;
+  top: 34px;
+}
+
+.tour-tip.arrow-top::before {
+  top: -8px;
+  left: 34px;
+}
+
+.tour-tip h2 {
+  font-size: 19px;
+  margin: 6px 0 8px;
+}
+
+.tour-tip p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #3a3f4c;
+  margin: 0 0 16px;
+}
+
+.tour-of {
+  font-size: 12.5px;
+  color: #087a6a;
+  font-weight: 600;
+}
+
+.tour-dots {
+  display: flex;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.tour-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d8dde6;
+  flex: none;
+}
+
+.tour-dots i.on {
+  background: #0b9f8a;
+  width: 18px;
+  border-radius: 4px;
+}
+
+.tour-skip {
+  margin-left: auto;
+  font-size: 13.5px;
+  color: #6b7183;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-spot,
+  .tour-tip {
+    transition: none;
+  }
+}
+
+/* Keep a scrolled-to target clear of the dashboard's sticky top bar. */
+[data-tour] { scroll-margin-top: 96px; }

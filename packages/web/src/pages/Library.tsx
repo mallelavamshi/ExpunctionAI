@@ -52,7 +52,7 @@ export function Library() {
             </div>
           </div>
         )}
-        <section className="card">
+        <section className="card" data-tour="library">
           <div className="card-head">
             <div>
               <h2>{tabLabel}</h2>

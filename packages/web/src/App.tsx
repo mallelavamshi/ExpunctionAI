@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useState } from "react";
 import { LoaderCircle } from "lucide-react";
 import type { Confirmation } from "@expunction/judge";
 import { call, runCheck, type CheckResponse, type Confirmations } from "./api.ts";
@@ -17,6 +17,8 @@ import { Petitions } from "./pages/Petitions.tsx";
 import { Portal } from "./pages/Portal.tsx";
 import { Reports } from "./pages/Reports.tsx";
 import { AppContext, Rail, type AppState, type Route } from "./ui.tsx";
+import { Tour } from "./tour/Tour.tsx";
+import { tourReducer } from "./tour/steps.ts";
 
 const SIMPLE: Record<string, Route["page"]> = {
   "#/library": "library",
@@ -71,6 +73,7 @@ function Firm({ route }: { route: Exclude<Route, { page: "portal" }> }) {
   const [checkedAt, setCheckedAt] = useState(0);
   const [nonce, setNonce] = useState(0);
   const [query, setQuery] = useState("");
+  const [tour, dispatchTour] = useReducer(tourReducer, { open: false, i: 0 });
 
   useEffect(() => {
     let live = true;
@@ -90,6 +93,7 @@ function Firm({ route }: { route: Exclude<Route, { page: "portal" }> }) {
   }, [asOf, nonce]);
 
   const recheck = useCallback(() => setNonce((n) => n + 1), []);
+  const startTour = useCallback(() => dispatchTour("start"), []);
   const answer = useCallback(
     (caseId: string, key: string, a: Confirmation | null) => {
       call("POST", "/api/confirm", { caseId, key, answer: a })
@@ -102,8 +106,8 @@ function Firm({ route }: { route: Exclude<Route, { page: "portal" }> }) {
   const state = useMemo<AppState | null>(() => {
     if (!data) return null;
     const confirmations: Confirmations = Object.fromEntries(data.cases.map((c) => [c.caseId, c.confirmations]));
-    return { data, route, asOf: data.asOf, setAsOf, confirmations, answer, recheck, checking, checkedAt, query, setQuery };
-  }, [data, route, answer, recheck, checking, checkedAt, query]);
+    return { data, route, asOf: data.asOf, setAsOf, confirmations, answer, recheck, checking, checkedAt, query, setQuery, startTour };
+  }, [data, route, answer, recheck, checking, checkedAt, query, startTour]);
 
   let page;
   if (!state) {
@@ -168,6 +172,7 @@ function Firm({ route }: { route: Exclude<Route, { page: "portal" }> }) {
     <div className="app">
       <Rail route={route} data={data} />
       <main className="main">{state ? <AppContext.Provider value={state}>{page}</AppContext.Provider> : page}</main>
+      <Tour state={tour} dispatch={dispatchTour} />
     </div>
   );
 }

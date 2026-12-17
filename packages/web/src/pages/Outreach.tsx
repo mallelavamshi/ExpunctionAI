@@ -33,10 +33,18 @@ export function CheckList({ checks, labels = CHECK_LABEL }: { checks: Check[]; l
 }
 
 type Tab = "ready" | "drafts" | "sent" | "later";
+const TABS: Tab[] = ["ready", "drafts", "sent", "later"];
+
+/** The tab the hash asks for (`#/outreach?tab=drafts`), else Ready to contact. */
+function initialTab(hash: string): Tab {
+  const q = hash.split("?")[1];
+  const wanted = q ? new URLSearchParams(q).get("tab") : null;
+  return TABS.includes(wanted as Tab) ? (wanted as Tab) : "ready";
+}
 
 export function Outreach() {
   const { data } = useApp();
-  const [tab, setTab] = useState<Tab>("ready");
+  const [tab, setTab] = useState<Tab>(() => initialTab(location.hash));
   const inTab = (c: CaseView, t: Tab) => {
     const o = c.lead.outreach;
     if (t === "sent") return !!o?.sentAt;
@@ -225,7 +233,7 @@ function DraftEditor({
           </button>
         </div>
       </div>
-      <div className="box plain" style={{ marginTop: 0 }}>
+      <div className="box plain" style={{ marginTop: 0 }} data-tour="outreach-draft">
         <div className="box-title" style={{ justifyContent: "space-between" }}>
           <span style={{ display: "inline-flex", gap: 7, alignItems: "center" }}>
             <Mail size={15} /> Checks: {passed} of {o.checks.length} passed

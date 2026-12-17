@@ -74,7 +74,7 @@ export function Court() {
           <Kpi label="Decided" icon={<Gavel size={17} color="#047857" />} tint="#E3F8EF" value={granted + denied} sub={`${granted} granted, ${denied} denied`} delay={240} />
         </div>
 
-        <section className="card">
+        <section className="card" data-tour="court">
           <div className="card-head">
             <div>
               <h2>All petitions</h2>

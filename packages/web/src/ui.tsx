@@ -4,6 +4,7 @@ import {
   BriefcaseBusiness,
   CalendarClock,
   ClipboardCheck,
+  Compass,
   CreditCard,
   FileText,
   FileUp,
@@ -52,6 +53,7 @@ export type AppState = {
   checkedAt: number;
   query: string;
   setQuery: (q: string) => void;
+  startTour: () => void;
 };
 
 export const AppContext = createContext<AppState | null>(null);
@@ -259,7 +261,7 @@ function Clock() {
 }
 
 export function Top({ title, sub, back, tabs, children }: { title: ReactNode; sub?: ReactNode; back?: { href: string; label: string }; tabs?: ReactNode; children?: ReactNode }) {
-  const { query, setQuery } = useApp();
+  const { query, setQuery, startTour } = useApp();
   return (
     <header className={tabs ? "top with-tabs" : "top"}>
       <div style={{ minWidth: 0 }}>
@@ -286,6 +288,9 @@ export function Top({ title, sub, back, tabs, children }: { title: ReactNode; su
           />
         </label>
         <Clock />
+        <button className="btn" type="button" onClick={startTour} title="Take the tour of the dashboard">
+          <Compass size={16} /> Tour
+        </button>
         {children}
       </div>
       {tabs && <div className="top-tabs">{tabs}</div>}

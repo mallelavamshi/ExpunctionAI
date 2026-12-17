@@ -46,7 +46,7 @@ export function Import() {
     <>
       <Top title="Import" sub="Read a client's file of PDFs with Nexus Auto, then check it like any other case" />
       <Content>
-        <section className="card">
+        <section className="card" data-tour="import">
           <div className="card-head">
             <div>
               <h2>Folders waiting to be read</h2>

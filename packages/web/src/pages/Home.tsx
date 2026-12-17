@@ -174,7 +174,7 @@ export function Home() {
         </button>
       </Top>
       <Content>
-        <div className="home-grid home-tiles" id="overview">
+        <div className="home-grid home-tiles" id="overview" data-tour="home-tiles">
           <section className="panel tile">
             <h3>
               <i style={{ background: "var(--ok)" }} />
@@ -223,7 +223,7 @@ export function Home() {
         </div>
 
         <div className="home-grid">
-          <section className="panel" id="becoming">
+          <section className="panel" id="becoming" data-tour="home-chart">
             <div className="p-head">
               <h2>Eligible clients, next 90 days</h2>
               <span className="note">From {fmtDay(asOf)}</span>

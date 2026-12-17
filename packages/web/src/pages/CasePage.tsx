@@ -310,7 +310,7 @@ function FactRow({ caseId, fact }: { caseId: string; fact: AnyFact }) {
 function Documents({ c }: { c: CaseView }) {
   const pages = c.files.reduce((n, f) => n + f.pages, 0);
   return (
-    <section className="card" style={{ animationDelay: "80ms" }}>
+    <section className="card" style={{ animationDelay: "80ms" }} data-tour="case-facts">
       <div className="card-head">
         <div>
           <h2>Documents</h2>

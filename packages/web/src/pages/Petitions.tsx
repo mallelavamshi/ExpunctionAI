@@ -188,7 +188,7 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
             </div>
           </section>
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }} className="no-print">
-            <section className="card">
+            <section className="card" data-tour="petition">
               <div className="card-head">
                 <div>
                   <h2>Proofread</h2>
