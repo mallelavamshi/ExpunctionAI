@@ -41,6 +41,9 @@ export type Outreach = {
   approvedAt?: string;
   sentAt?: string;
   token?: string;
+  /** How the email reached the client, and that channel's id for it. */
+  deliveredVia?: "in_app" | "resend";
+  deliveryId?: string;
 };
 
 export type Message = {

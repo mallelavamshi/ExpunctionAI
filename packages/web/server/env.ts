@@ -15,6 +15,13 @@ export type Env = {
   SEED_MODE?: string;
   /** "1" on the public site. */
   HOSTED?: string;
+  /** With EMAIL_FROM, approved emails go out through Resend; without both, to the in-app mailbox. */
+  RESEND_API_KEY?: string;
+  EMAIL_FROM?: string;
+  /** The portal pays through Stripe Checkout; without it, the in-app checkout records the fee. */
+  STRIPE_SECRET_KEY?: string;
+  /** Turns on POST /api/stripe/webhook, which records Checkout payments. */
+  STRIPE_WEBHOOK_SECRET?: string;
   /** The static assets (landing page and dashboard), for paths the API doesn't own. */
   ASSETS?: { fetch(req: Request): Promise<Response> };
 };

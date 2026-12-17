@@ -7,7 +7,8 @@
  *   and makes no AI calls.
  * - Nexus Auto drafts emails and client explanations and proofreads petitions (server/ai.ts);
  *   code checks every draft before anyone sees it. Imports read prepared pages from R2.
- * Nothing is really sent or charged: the outbox and payments are in-app records.
+ * Email and payments use built-in channels (the in-app mailbox and checkout) unless the Resend or
+ * Stripe keys are set (server/channels/).
  */
 import { Hono, type Context } from "hono";
 import { getCookie, setCookie } from "hono/cookie";
@@ -15,6 +16,8 @@ import { addDays, isDay, judgeCase, keyFacts, NOTICE, type Day } from "@expuncti
 import type { CaseJudgment, Confirmation, Finding } from "@expunction/judge";
 import { loadPreparedPages, readPages, type CaseResult, type Fact, type PageManifest } from "@expunction/reader/core";
 import { draftOutreach, explainForClient, FIRM, reviewPetition } from "./ai.ts";
+import { emailTransport } from "./channels/email.ts";
+import { stripeCheckout, verifyStripeSignature } from "./channels/payments.ts";
 import { clockFrom } from "./clock.ts";
 import { agencyKey, type Directory } from "./directory.ts";
 import type { Env } from "./env.ts";
@@ -47,6 +50,7 @@ import {
 /** The cookie that names the visitor's workspace. */
 const WORKSPACE_COOKIE = "xws";
 const BAD_PORTAL_LINK = "This link isn't valid. Please call the office.";
+const STRIPE_WEBHOOK = "/api/stripe/webhook";
 
 export const FLAT_FEE = 1500;
 const MAX_PORTAL_TRIES = 5;
@@ -92,26 +96,28 @@ export type Firm = {
   fee: number;
   firm: typeof FIRM;
   directory: Directory;
+  /** Which channel email and payments use: built in, or the provider whose keys are set. */
+  channels: { email: "in_app" | "resend"; payments: "in_app" | "stripe" };
 };
 export type CheckRequest = { asOf?: string };
 export type CheckResponse = { asOf: string; today: string; notice: string; judgedInMs: number; cases: CaseView[]; firm: Firm };
 export type PublicStats = {
-  clients: number;
-  eligibleNow: number;
-  waiting: number;
-  contacted: number;
-  saidYes: number;
-  paid: number;
   firm: { name: string; city: string };
   /** The day these numbers are judged as of (the firm's day, in Houston). */
   asOf: Day;
-  filed: number;
-  granted: number;
-  feesCollected: number;
+  clients: number;
+  eligibleNow: number;
+  waiting: number;
   /** The days waiting clients become eligible within the next 90 days, soonest first. Days only: the page is public. */
   upcoming: Day[];
   /** Client folders in Import the firm hasn't read yet. */
   unread: number;
+  contacted: number;
+  saidYes: number;
+  paid: number;
+  filed: number;
+  granted: number;
+  feesCollected: number;
   /** Every AI step on record: the calls that read each client's file, plus the firm's drafts, explanations and proofreads. */
   ai: { steps: number; models: { model: string; calls: number }[]; medianReadSeconds: number | null };
 };
@@ -203,6 +209,7 @@ async function firm(): Promise<Firm> {
     fee: FLAT_FEE,
     firm: FIRM,
     directory: s.directory,
+    channels: { email: emailTransport(env).name, payments: env.STRIPE_SECRET_KEY ? "stripe" : "in_app" },
   };
 }
 
@@ -240,6 +247,7 @@ async function updateWorkspace(env: Env, ws: string, fn: (s: Store) => void): Pr
  * - SEED_MODE with x-seed-workspace: that workspace, BASE included (the seeding script).
  * - /api/public/*: BASE, read only.
  * - /api/portal/:token/...: the workspace that sent the link (a client's phone has no cookie).
+ * - the Stripe webhook: none here; it finds the portal's workspace itself.
  * - everything else: the cookie's workspace, or a new copy of the sample firm.
  */
 async function withWorkspace(c: Context<AppEnv>, next: () => Promise<void>) {
@@ -248,6 +256,7 @@ async function withWorkspace(c: Context<AppEnv>, next: () => Promise<void>) {
   const clock = clockFrom(c.req.header("x-seed-clock"), seedMode);
   const seedWs = seedMode ? c.req.header("x-seed-workspace") : undefined;
   const path = c.req.path;
+  if (path === STRIPE_WEBHOOK) return next();
   const readOnly = !seedWs && path.startsWith("/api/public/");
   let ws: string;
   if (seedWs) ws = seedWs;
@@ -327,17 +336,19 @@ app.get("/api/public/stats", async (c) => {
   const petitions = Object.values(s.petitions);
   const portals = Object.values(s.portals);
   const stats: PublicStats = {
+    firm: { name: FIRM.name, city: FIRM.city },
+    asOf,
     clients: best.length,
     eligibleNow: best.filter((b) => b === "eligible").length,
     waiting: best.filter((b) => b === "waiting").length,
+    upcoming,
+    unread,
     contacted: Object.values(s.outreach).filter((o) => o.sentAt).length,
     saidYes: portals.filter((p) => p.saidYesAt).length,
     paid: s.payments.length,
     filed: petitions.filter((p) => p.status === "filed" || p.status === "hearing_set" || p.status === "granted" || p.status === "denied").length,
     granted: petitions.filter((p) => p.status === "granted").length,
     feesCollected: s.payments.reduce((sum, p) => sum + p.amount, 0),
-    firm: { name: FIRM.name, city: FIRM.city },
-    asOf,
     ai: {
       steps: rows.reduce((n, r) => n + r.result.totals.calls, 0) + s.aiEvents.filter((e) => e.model).length,
       models: [...models].map(([model, calls]) => ({ model, calls })).sort((x, y) => y.calls - x.calls || x.model.localeCompare(y.model)),
@@ -345,8 +356,6 @@ app.get("/api/public/stats", async (c) => {
     },
   };
   return c.json(stats);
-    upcoming,
-    unread,
 });
 
 /** Back to the sample firm. Works in D1 directly, so the middleware's save has nothing to write. */
@@ -423,7 +432,10 @@ app.put("/api/outreach/:caseId", async (c) => {
   return c.json(o);
 });
 
-/** The lawyer approves the draft: it is delivered to the client's in-app mailbox, with a private portal link. */
+/**
+ * The lawyer approves the draft: it goes to the client with a private portal link, through the
+ * in-app mailbox or Resend when its key is set. Nothing is recorded if delivery fails.
+ */
 app.post("/api/outreach/:caseId/send", async (c) => {
   const found = await caseFor(c.req.param("caseId"));
   if (!found) return c.json({ error: "not found" }, 404);
@@ -435,11 +447,19 @@ app.post("/api/outreach/:caseId/send", async (c) => {
   const origin = new URL(c.req.url).origin;
   const link = `${origin}/app/#/portal/${token}`;
   const lead = leadOf(caseId, found.judgment);
+  const body = o.draft.body.replace("{{portal_link}}", link);
+  const transport = emailTransport(c.env);
+  let delivery: { id: string };
+  try {
+    delivery = await transport.send({ to: lead.email, subject: o.draft.subject, text: body });
+  } catch (e) {
+    return c.json({ error: `The email couldn't be sent: ${(e as Error).message.slice(0, 300)}` }, 502);
+  }
   const at = now();
   update((s) => {
     s.portals[token] = { token, caseId, createdAt: at, attempts: 0 };
-    s.outreach[caseId] = { ...o, approvedAt: at, sentAt: at, token };
-    s.messages.push({ id: newId("m"), at, caseId, direction: "out", channel: "email", to: lead.email, subject: o.draft.subject, body: o.draft.body.replace("{{portal_link}}", link), read: true });
+    s.outreach[caseId] = { ...o, approvedAt: at, sentAt: at, token, deliveredVia: transport.name, deliveryId: delivery.id };
+    s.messages.push({ id: newId("m"), at, caseId, direction: "out", channel: "email", to: lead.email, subject: o.draft.subject, body, read: true });
   });
   return c.json({ ok: true, token, link });
 });
@@ -563,20 +583,76 @@ app.post("/api/portal/:token/yes", async (c) => {
   return c.json(await details(found));
 });
 
-/** In-app checkout: records the payment; no card details are collected. */
+const paymentSubject = (first: string, amount: number) => `Payment from ${first}: $${amount.toLocaleString("en-US")}`;
+
+/**
+ * In-app checkout: records the payment; no card details are collected. With STRIPE_SECRET_KEY,
+ * answers a Stripe Checkout URL instead, and the webhook records the payment.
+ */
 app.post("/api/portal/:token/pay", async (c) => {
   const found = await authed(c);
   if (!found) return c.json({ error: "Please confirm your identity again." }, 401);
   if (!found.p.saidYesAt) return c.json({ error: "Say yes first." }, 409);
+  const secret = c.env.STRIPE_SECRET_KEY;
+  if (secret && !found.p.paidAt) {
+    const token = found.p.token;
+    const portalUrl = `${new URL(c.req.url).origin}/app/#/portal/${token}`;
+    try {
+      const session = await stripeCheckout(secret).createSession({ amountCents: FLAT_FEE * 100, caseId: found.p.caseId, token, successUrl: `${portalUrl}?paid=1`, cancelUrl: portalUrl });
+      return c.json({ checkoutUrl: session.url });
+    } catch (e) {
+      return c.json({ error: `The checkout couldn't start: ${(e as Error).message.slice(0, 300)}` }, 502);
+    }
+  }
   if (!found.p.paidAt) {
     const at = now();
     update((s) => {
       s.portals[found.p.token]!.paidAt = at;
       s.payments.push({ id: newId("pay"), caseId: found.p.caseId, amount: FLAT_FEE, at, method: "in_app_checkout", note: "Paid through the in-app checkout" });
     });
-    inbox(found.p.caseId, `Payment from ${found.first}: $${FLAT_FEE.toLocaleString("en-US")}`, "Paid through the in-app checkout.");
+    inbox(found.p.caseId, paymentSubject(found.first, FLAT_FEE), "Paid through the in-app checkout.");
   }
   return c.json(await details(found));
+});
+
+/**
+ * Stripe tells us a Checkout session was paid. Outside the workspace middleware: it finds the
+ * portal's workspace from the session's metadata and records the payment there, once.
+ */
+app.post(STRIPE_WEBHOOK, async (c) => {
+  const env = c.env;
+  const secret = env.STRIPE_WEBHOOK_SECRET;
+  if (!secret) return c.json({ error: "not found" }, 404);
+  const payload = await c.req.text();
+  if (!(await verifyStripeSignature(payload, c.req.header("stripe-signature") ?? "", secret))) return c.json({ error: "bad signature" }, 400);
+  let event: { type?: string; data?: { object?: { amount_total?: number; payment_status?: string; metadata?: { token?: string } } } };
+  try {
+    event = JSON.parse(payload);
+  } catch {
+    return c.json({ error: "bad request" }, 400);
+  }
+  // A card payment is settled when the session completes. A delayed method (a bank debit) completes
+  // "unpaid" and settles later with async_payment_succeeded; only a paid session records a payment.
+  if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") return c.json({ ok: true });
+  const session = event.data?.object;
+  if (session?.payment_status !== "paid") return c.json({ ok: true });
+  const token = session?.metadata?.token;
+  if (!token || !TOKEN.test(token)) return c.json({ ok: true });
+  const ws = await findPortalWorkspace(env.DB, token, undefined);
+  if (!ws) return c.json({ ok: true });
+  const cases = await listCases(env.DB, ws);
+  await updateWorkspace(env, ws, (s) => {
+    const p = s.portals[token];
+    if (!p || p.paidAt) return;
+    const at = now();
+    const amount = typeof session?.amount_total === "number" ? session.amount_total / 100 : FLAT_FEE;
+    const person = cases.find((r) => r.result.caseId === p.caseId)?.result;
+    const first = person ? nameParts(judgeCase(person, { asOf: today(), confirmations: s.confirmations[p.caseId] ?? {} }).person.name).first : "the client";
+    p.paidAt = at;
+    s.payments.push({ id: newId("pay"), caseId: p.caseId, amount, at, method: "stripe", note: "Paid with Stripe Checkout" });
+    s.messages.push({ id: newId("m"), at, caseId: p.caseId, direction: "in", channel: "portal", subject: paymentSubject(first, amount), body: "Paid with Stripe Checkout.", read: false });
+  });
+  return c.json({ ok: true });
 });
 
 // ---------- petitions and court tracker ----------
