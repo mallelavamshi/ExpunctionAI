@@ -1471,7 +1471,7 @@
    "caseId": "hargrove-daniel",
    "direction": "out",
    "channel": "email",
-   "to": "daniel.hargrove@example.com",
+   "to": "daniel.hargrove@client-mail.test",
    "subject": "A quick update for you, Daniel",
    "body": "Hi Daniel,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to see if you'd like to take a look.\n\nChecking is free and takes only a minute. To keep everything private, we ask that you confirm your identity on our secure page first. Nothing is shared until you do:\n\nhttp://localhost/app/#/portal/p_mxs42bt5obv9sa\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -1522,7 +1522,7 @@
    "caseId": "thibodeaux-corey",
    "direction": "out",
    "channel": "email",
-   "to": "corey.thibodeaux@example.com",
+   "to": "corey.thibodeaux@client-mail.test",
    "subject": "A quick update from our firm",
    "body": "Hi Corey,\n\nI hope this finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out.\n\nChecking is free, and there is no obligation. To keep things private, we ask that you confirm your identity on our secure page first — nothing is shared until then:\n\nhttp://localhost/app/#/portal/p_mxs42dx3r181m4\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -1573,7 +1573,7 @@
    "caseId": "lowery-jasmine",
    "direction": "out",
    "channel": "email",
-   "to": "jasmine.lowery@example.com",
+   "to": "jasmine.lowery@client-mail.test",
    "subject": "A quick note from our firm",
    "body": "Hi Jasmine,\n\nI hope you're doing well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out.\n\nChecking is free. To keep everything private, please confirm your identity on our secure page first. Nothing is shared until you do.\n\nhttp://localhost/app/#/portal/p_mxs42hvqfl4dc1\n\nIf you'd rather not hear from us again, just reply STOP and we'll close the loop.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law",
    "read": true
@@ -1624,7 +1624,7 @@
    "caseId": "ellison-trevor",
    "direction": "out",
    "channel": "email",
-   "to": "trevor.ellison@example.com",
+   "to": "trevor.ellison@client-mail.test",
    "subject": "A quick update from our office",
    "body": "Hi Trevor,\n\nI hope this finds you well. It's been a while, and I wanted to reach out because our office has an update that may be helpful to you.\n\nChecking is free, and there's no obligation. To keep things private, we ask that you confirm your identity first on our secure page:\n\nhttp://localhost/app/#/portal/p_mxs42lfecp1lp0\n\nOnce you've confirmed who you are, we'll share the details with you there.\n\nIf you'd rather not hear from us again, just reply STOP and we won't reach out further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -1675,7 +1675,7 @@
    "caseId": "hollingsworth-dean",
    "direction": "out",
    "channel": "email",
-   "to": "dean.hollingsworth@example.com",
+   "to": "dean.hollingsworth@client-mail.test",
    "subject": "A quick update for you",
    "body": "Hi Dean,\n\nWe have an update that may be helpful to you. Checking is free, and nothing is shared until you confirm your identity on our private page.\n\nhttp://localhost/app/#/portal/p_mxs42nwda14j3c\n\nIf you'd rather not hear from us again, just reply STOP.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law",
    "read": true
@@ -1726,7 +1726,7 @@
    "caseId": "pryor-jamal",
    "direction": "out",
    "channel": "email",
-   "to": "jamal.pryor@example.com",
+   "to": "jamal.pryor@client-mail.test",
    "subject": "A quick update for you, Jamal",
    "body": "Hi Jamal,\n\nI hope this note finds you well. We have an update that may be helpful to you, and I wanted to make sure you heard about it.\n\nChecking is free, and it takes just a moment. To keep things private, we ask that you confirm your identity on our secure page first — nothing is shared until then:\n\nhttp://localhost/app/#/portal/p_mxs42qy0ukjle4\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -1777,7 +1777,7 @@
    "caseId": "mcallister-devon",
    "direction": "out",
    "channel": "email",
-   "to": "devon.mcallister@example.com",
+   "to": "devon.mcallister@client-mail.test",
    "subject": "A quick update for you, Devon",
    "body": "Hi Devon,\n\nThis is Ana Quintavalle at Quintavalle Defense Law. It's been a while, and I hope you're doing well.\n\nI'm reaching out because the firm has an update that may be helpful to you. I can't share any details by email, since I'd need to confirm I'm writing to the right person first.\n\nChecking is free, and it only takes a minute. You can confirm your identity on our private page here:\n\nhttp://localhost/app/#/portal/p_mxs42twmsteikw\n\nOnce that's done, we can talk about the update and whether it's useful to you.\n\nIf you'd rather not hear from us again, just reply STOP and we won't contact you further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law",
    "read": true
@@ -1828,7 +1828,7 @@
    "caseId": "ferreira-sam",
    "direction": "out",
    "channel": "email",
-   "to": "sam.ferreira@example.com",
+   "to": "sam.ferreira@client-mail.test",
    "subject": "A quick update from our firm",
    "body": "Hi Sam,\n\nI hope this note finds you well. It's been a while, and I wanted to reach out because our firm has an update that may be helpful to you.\n\nChecking it is free, and there's no obligation. To keep things private, we ask that you confirm your identity on our secure page first. Nothing is shared until then:\n\nhttp://localhost/app/#/portal/p_mxs42x1khznv6n\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -1879,7 +1879,7 @@
    "caseId": "nguyen-tasha",
    "direction": "out",
    "channel": "email",
-   "to": "tasha.nguyen@example.com",
+   "to": "tasha.nguyen@client-mail.test",
    "subject": "A quick update from Quintavalle Defense Law",
    "body": "Hi Tasha,\n\nI hope you're doing well. We have an update that may help you, and I wanted to reach out. Checking is free, and you can confirm your identity on a private page before anything is shared.\n\nhttp://localhost/app/#/portal/p_mxs42zi496shj6\n\nIf you'd rather not hear from us again, just reply STOP and we'll close this out.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law",
    "read": true
@@ -1930,7 +1930,7 @@
    "caseId": "vasquez-mariela",
    "direction": "out",
    "channel": "email",
-   "to": "mariela.vasquez@example.com",
+   "to": "mariela.vasquez@client-mail.test",
    "subject": "A quick update for you",
    "body": "Hi Mariela,\n\nI hope this note finds you well. We have an update that may be helpful to you, and I wanted to make sure you heard about it.\n\nChecking is free, and there is no obligation. To keep things private, we ask that you confirm your identity on our secure page first — nothing is shared until then:\n\nhttp://localhost/app/#/portal/p_mxs432ef1uy530\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law",
    "read": true
@@ -1981,7 +1981,7 @@
    "caseId": "doyle-megan",
    "direction": "out",
    "channel": "email",
-   "to": "megan.doyle@example.com",
+   "to": "megan.doyle@client-mail.test",
    "subject": "A quick update for you",
    "body": "Hi Megan,\n\nI hope you're doing well. We have an update that may help you, and checking it is free. To keep everything private, please confirm your identity on our private page first. Nothing is shared until you do.\n\nhttp://localhost/app/#/portal/p_mxs4360yfulbdd\n\nIf you'd rather not hear from us again, just reply STOP and we'll close the loop.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -2032,7 +2032,7 @@
    "caseId": "whitfield-dana",
    "direction": "out",
    "channel": "email",
-   "to": "dana.whitfield@example.com",
+   "to": "dana.whitfield@client-mail.test",
    "subject": "A quick update from our firm",
    "body": "Hi Dana,\n\nI hope this note finds you well. We have an update that may be helpful to you, and I wanted to reach out so you have the chance to hear about it.\n\nChecking is free, and nothing is shared until you confirm your identity on our private page:\n\nhttp://localhost/app/#/portal/p_mxs4385co9l0b1\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -2083,7 +2083,7 @@
    "caseId": "pemberton-claire",
    "direction": "out",
    "channel": "email",
-   "to": "claire.pemberton@example.com",
+   "to": "claire.pemberton@client-mail.test",
    "subject": "A quick update from our firm",
    "body": "Hi Claire,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out.\n\nChecking is free, and nothing is shared until you confirm your identity on our private page:\n\nhttp://localhost/app/#/portal/p_mxs43dcsdxvad8\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -2094,7 +2094,7 @@
    "caseId": "novak-rachel",
    "direction": "out",
    "channel": "email",
-   "to": "rachel.novak@example.com",
+   "to": "rachel.novak@client-mail.test",
    "subject": "A quick note from Ana Quintavalle",
    "body": "Hi Rachel,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out.\n\nChecking is free, and there is no obligation. To keep anything we share private, we ask that you confirm your identity first on our private page:\n\nhttp://localhost/app/#/portal/p_mxs43em4b3inch\n\nOnce you've confirmed who you are, we'll share the details with you there.\n\nIf you'd rather not hear from us again, just reply STOP and we won't contact you further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -2175,7 +2175,7 @@
    "caseId": "bhatt-anish",
    "direction": "out",
    "channel": "email",
-   "to": "anish.bhatt@example.com",
+   "to": "anish.bhatt@client-mail.test",
    "subject": "A quick update from our firm",
    "body": "Hi Anish,\n\nI hope this note finds you well. It's been a while, and I wanted to reach out because our firm has an update that may be helpful to you.\n\nChecking is free, and there's no pressure at all. To keep things private, we ask that you confirm your identity on our secure page first — nothing is shared until then:\n\nhttp://localhost/app/#/portal/p_mxs43j67uh4omy\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -2206,7 +2206,7 @@
    "caseId": "castillo-rhea",
    "direction": "out",
    "channel": "email",
-   "to": "rhea.castillo@example.com",
+   "to": "rhea.castillo@client-mail.test",
    "subject": "A short note from Ana Quintavalle",
    "body": "Hi Rhea,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out.\n\nChecking is free, and there is no obligation. To keep anything we share private, we ask that you confirm your identity first on our secure page:\n\nhttp://localhost/app/#/portal/p_mxs43mo8ko1ix5\n\nOnce you've confirmed who you are, we'll share the details with you there.\n\nIf you'd rather not hear from us again, just reply STOP and we won't contact you further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -2217,7 +2217,7 @@
    "caseId": "mendoza-gabriel",
    "direction": "out",
    "channel": "email",
-   "to": "gabriel.mendoza@example.com",
+   "to": "gabriel.mendoza@client-mail.test",
    "subject": "A quick update from our firm",
    "body": "Hi Gabriel,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to pass it along.\n\nChecking it is free, and nothing is shared until you confirm who you are on our private page:\n\nhttp://localhost/app/#/portal/p_mxs43mocz4mjbp\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out on our end.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law",
    "read": true
@@ -2228,7 +2228,7 @@
    "caseId": "raman-priya",
    "direction": "out",
    "channel": "email",
-   "to": "priya.raman@example.com",
+   "to": "priya.raman@client-mail.test",
    "subject": "A quick note from Ana Quintavalle",
    "body": "Hi Priya,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out in case you'd like to take a look.\n\nChecking is free, and there's no obligation. To keep things private, we ask that you confirm your identity on our secure page first — nothing is shared until you do:\n\nhttp://localhost/app/#/portal/p_mxs43nx28eiau5\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -2269,7 +2269,7 @@
    "caseId": "fletcher-naomi",
    "direction": "out",
    "channel": "email",
-   "to": "naomi.fletcher@example.com",
+   "to": "naomi.fletcher@client-mail.test",
    "subject": "A quick update from our firm",
    "body": "Hi Naomi,\n\nI hope this note finds you well. It's been a while since we last spoke, and I wanted to reach out because our firm has an update that may be helpful to you.\n\nChecking whether it applies to you is free, and there's no obligation. To keep everything private, we ask that you confirm your identity on our secure page first. Nothing is shared until then:\n\nhttp://localhost/app/#/portal/p_mxs43p23c8hvh0\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -2300,7 +2300,7 @@
    "caseId": "cantu-alexis",
    "direction": "out",
    "channel": "email",
-   "to": "alexis.cantu@example.com",
+   "to": "alexis.cantu@client-mail.test",
    "subject": "A quick update from our firm",
    "body": "Hi Alexis,\n\nI hope this note finds you well. It's been a while, and I wanted to reach out because our firm has an update that may be helpful to you.\n\nChecking is free, and there's no obligation. To keep things private, we ask that you confirm your identity on our private page first — nothing is shared until then:\n\nhttp://localhost/app/#/portal/p_mxs43r7un3w4vi\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -2311,7 +2311,7 @@
    "caseId": "garza-emilio",
    "direction": "out",
    "channel": "email",
-   "to": "emilio.garza@example.com",
+   "to": "emilio.garza@client-mail.test",
    "subject": "A quick update from our firm",
    "body": "Hi Emilio,\n\nI hope this note finds you well. We have an update that may be helpful to you, and I wanted to reach out so you have it.\n\nChecking is free, and there is no obligation. To keep things private, we ask that you confirm your identity on our secure page first — nothing is shared until then:\n\nhttp://localhost/app/#/portal/p_mxs43s8uth28f7\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
@@ -2332,7 +2332,7 @@
    "caseId": "kaminski-erin",
    "direction": "out",
    "channel": "email",
-   "to": "erin.kaminski@example.com",
+   "to": "erin.kaminski@client-mail.test",
    "subject": "A quick note for you, Erin",
    "body": "Hi Erin,\n\nI hope you're doing well. It's been some time since we were last in touch, and I wanted to reach out because our firm has an update that may be helpful to you.\n\nChecking whether it applies to you is free, and there's no obligation. To keep things private, we ask that you confirm your identity on our secure page first — nothing is shared until then:\n\nhttp://localhost/app/#/portal/p_mxs43ysa0xoo98\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
