@@ -1,6 +1,15 @@
+import { cloudflare } from "@cloudflare/vite-plugin";
 import react from "@vitejs/plugin-react";
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
+const page = (p: string) => resolve(import.meta.dirname, p);
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), cloudflare()],
+  server: { port: Number(process.env.PORT) || 5173 },
+  // Two pages in the browser build: the landing page at / and the dashboard at /app/.
+  environments: {
+    client: { build: { rollupOptions: { input: { landing: page("index.html"), app: page("app/index.html") } } } },
+  },
 });

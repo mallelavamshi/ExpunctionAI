@@ -15,4 +15,6 @@ export type Env = {
   SEED_MODE?: string;
   /** "1" on the public site. */
   HOSTED?: string;
+  /** The static assets (landing page and dashboard), for paths the API doesn't own. */
+  ASSETS?: { fetch(req: Request): Promise<Response> };
 };

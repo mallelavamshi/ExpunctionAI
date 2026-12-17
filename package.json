@@ -6,11 +6,15 @@
     "read": "pnpm --filter @expunction/reader read",
     "score": "pnpm --filter @expunction/reader score",
     "judge": "pnpm --filter @expunction/judge judge",
-    "web": "pnpm --filter @expunction/web dev",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "fixtures": "python fixtures/make_fixtures.py",
-    "pages": "pnpm --filter @expunction/reader pages"
+    "pages": "pnpm --filter @expunction/reader pages",
+    "predev": "pnpm --filter @expunction/web exec tsx ../../scripts/seed.ts",
+    "dev": "pnpm --filter @expunction/web dev",
+    "seed": "pnpm --filter @expunction/web exec tsx ../../scripts/seed.ts --force",
+    "seed:remote": "pnpm --filter @expunction/web exec tsx ../../scripts/seed.ts --remote",
+    "deploy": "pnpm --filter @expunction/web run deploy"
   },
   "packageManager": "pnpm@11.1.0"
 }

@@ -13,7 +13,8 @@ const app = createApp();
 
 export default {
   fetch(req: Request, env: Env, ctx: WorkerExecutionContext) {
-    return app.fetch(req, env, ctx);
+    if (new URL(req.url).pathname.startsWith("/api/") || !env.ASSETS) return app.fetch(req, env, ctx);
+    return env.ASSETS.fetch(req);
   },
   async scheduled(_event: ScheduledEvent, env: Env) {
     await deleteStale(env.DB, Date.now(), 24 * 3600_000);

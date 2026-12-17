@@ -1,0 +1,4 @@
+# Copy to .dev.vars (git-ignored) for `pnpm dev`. Without a key the app still runs: drafts use
+# their templates and Import says a key is needed.
+# Key for a Nexus service account: nexus.fireworks.ai -> Settings -> API Keys.
+NEXUS_API_KEY=
