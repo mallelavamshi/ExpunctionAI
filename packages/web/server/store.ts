@@ -11,6 +11,7 @@ import { dirname, join, resolve } from "node:path";
 import type { Confirmation } from "@expunction/judge";
 import type { AiEvent } from "@expunction/reader";
 import type { Check } from "./checks.ts";
+import { emptyDirectory, type Directory } from "./directory.ts";
 
 const REPO = resolve(import.meta.dirname, "../../..");
 export const DATA_FILE = resolve(process.env.EXPUNCTION_DATA ?? join(REPO, "data", "store.json"));
@@ -114,6 +115,7 @@ export type Store = {
   petitions: Record<string, Petition>;
   aiEvents: AppAiEvent[];
   imports: ImportJob[];
+  directory: Directory;
 };
 
 const empty = (): Store => ({
@@ -127,6 +129,7 @@ const empty = (): Store => ({
   petitions: {},
   aiEvents: [],
   imports: [],
+  directory: emptyDirectory(),
 });
 
 let cache: Store | null = null;
