@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CircleCheck, CircleX, ExternalLink, LoaderCircle, Mail, RotateCcw, Save, Send, ShieldCheck, Sparkles } from "lucide-react";
 import { call, type AppAiEvent, type CaseView, type Check, type Outreach as OutreachRec } from "../api.ts";
 import { bestOf, fmtDay, initials, nameOf, plural, REMEDY, statusPill } from "../lib.ts";
-import { Content, ModelChip, Pill, Top, useApp } from "../ui.tsx";
+import { Content, ModelChip, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 
 const CHECK_LABEL: Record<string, string> = {
   greets_by_name: "Greets them by first name",
@@ -70,8 +70,8 @@ export function Outreach() {
           </div>
           <p style={{ margin: "6px 0 0", lineHeight: 1.55 }}>
             The AI sees only the client's first name and the firm's name, never the case. Then code checks every draft for the cause number, court, county, dates, offense
-            words and legal terms before you can send it. The email links to a private page where the client confirms who they are first. Sending puts the email in the
-            demo outbox (Inbox): nothing is really emailed.
+            words and legal terms before you can send it. The email links to a private page where the client confirms who they are first. Approving delivers the email to
+            the client's mailbox in this app.
           </p>
         </div>
         <section className="card">
@@ -105,7 +105,7 @@ export function Outreach() {
 }
 
 function ClientRow({ c, onDrafted }: { c: CaseView; onDrafted: () => void }) {
-  const { data, asOf, recheck } = useApp();
+  const { data, asOf, recheck, paused } = useApp();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const best = bestOf(c);
@@ -146,7 +146,7 @@ function ClientRow({ c, onDrafted }: { c: CaseView; onDrafted: () => void }) {
         </div>
         <Pill tone={pill.tone}>{pill.text}</Pill>
         {c.lead.canContact && !o && (
-          <button className="btn primary small" type="button" disabled={!!busy} onClick={draft}>
+          <button className="btn primary small" type="button" disabled={!!busy || paused} title={paused ? PAUSED_REASON : undefined} onClick={draft}>
             {busy === "draft" ? <LoaderCircle size={15} className="spin" /> : <Sparkles size={15} />} Draft with Nexus Auto
           </button>
         )}
@@ -158,7 +158,7 @@ function ClientRow({ c, onDrafted }: { c: CaseView; onDrafted: () => void }) {
   );
 }
 
-function DraftEditor({
+export function DraftEditor({
   c,
   o,
   event,
@@ -173,6 +173,7 @@ function DraftEditor({
   run: (label: string, fn: () => Promise<unknown>) => Promise<void>;
   redraft: () => Promise<void>;
 }) {
+  const { paused } = useApp();
   const [subject, setSubject] = useState(o.draft.subject);
   const [body, setBody] = useState(o.draft.body);
   const [seen, setSeen] = useState(o.draftedAt);
@@ -194,12 +195,12 @@ function DraftEditor({
           {o.draft.body.replace("{{portal_link}}", "[private portal link]")}
         </div>
         <div className="actions" style={{ marginTop: 10 }}>
-          <Pill tone="green">
-            <Send size={12} /> In the demo outbox, {fmtDay(o.sentAt.slice(0, 10))}
-          </Pill>
+          <a className="pill tone-green" href={`#/mailbox/${c.caseId}`} title="Open this client's mailbox">
+            <Send size={12} /> Delivered to the client mailbox, {fmtDay(o.sentAt.slice(0, 10))}
+          </a>
           {o.token && (
             <a className="btn small" href={`#/portal/${o.token}`} target="_blank" rel="noreferrer">
-              <ExternalLink size={14} /> Open the client's page (demo)
+              <ExternalLink size={14} /> Open the client's page
             </a>
           )}
           <span className="muted" style={{ fontSize: 12.5 }}>
@@ -222,15 +223,28 @@ function DraftEditor({
           <textarea className="textarea" rows={11} value={body} onChange={(e) => setBody(e.target.value)} />
         </label>
         <div className="actions">
-          <button className="btn primary small" type="button" disabled={!allOk || dirty || !!busy} onClick={() => run("send", () => call("POST", `/api/outreach/${c.caseId}/send`))} title={!allOk ? "Fix the failed checks first" : dirty ? "Save your edits first" : "Approve and put it in the demo outbox"}>
-            {busy === "send" ? <LoaderCircle size={15} className="spin" /> : <Send size={15} />} Approve and send (demo)
+          <button
+            className="btn primary small"
+            type="button"
+            disabled={!allOk || dirty || !!busy || paused}
+            onClick={() => run("send", () => call("POST", `/api/outreach/${c.caseId}/send`))}
+            title={paused ? PAUSED_REASON : !allOk ? "Fix the failed checks first" : dirty ? "Save your edits first" : "Approve and deliver it to the client's mailbox"}
+          >
+            {busy === "send" ? <LoaderCircle size={15} className="spin" /> : <Send size={15} />} Approve and send
           </button>
-          <button className="btn small" type="button" disabled={!dirty || !!busy} onClick={() => run("save", () => call("PUT", `/api/outreach/${c.caseId}`, { subject, body }))}>
+          <button
+            className="btn small"
+            type="button"
+            disabled={!dirty || !!busy || paused}
+            title={paused ? PAUSED_REASON : undefined}
+            onClick={() => run("save", () => call("PUT", `/api/outreach/${c.caseId}`, { subject, body }))}
+          >
             {busy === "save" ? <LoaderCircle size={15} className="spin" /> : <Save size={15} />} Save and recheck
           </button>
-          <button className="btn ghost small" type="button" disabled={!!busy} onClick={redraft}>
+          <button className="btn ghost small" type="button" disabled={!!busy || paused} title={paused ? PAUSED_REASON : undefined} onClick={redraft}>
             {busy === "draft" ? <LoaderCircle size={15} className="spin" /> : <RotateCcw size={15} />} New draft
           </button>
+          {paused && <PausedReason />}
         </div>
       </div>
       <div className="box plain" style={{ marginTop: 0 }} data-tour="outreach-draft">

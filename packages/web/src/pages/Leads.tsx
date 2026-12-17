@@ -36,7 +36,7 @@ export function Leads() {
     { label: "Emailed", value: contacted, sub: "first emails approved and sent", icon: Mail, bg: "#E3F6F2", fg: "#0B9F8A" },
     { label: "Opened", value: data.cases.filter((c) => c.lead.portal?.openedAt).length, sub: "opened their private link", icon: MousePointerClick, bg: "#E2F3FE", fg: "#0369A1" },
     { label: "Said yes", value: yes, sub: contacted ? `${Math.round((yes / contacted) * 100)}% of emailed` : "nobody emailed yet", icon: Handshake, bg: "#FFF3DC", fg: "#B45309" },
-    { label: "Paid", value: paid, sub: `$${(paid * data.firm.fee).toLocaleString("en-US")} in demo payments`, icon: CircleDollarSign, bg: "#E3F8EF", fg: "#047857" },
+    { label: "Paid", value: paid, sub: `$${(paid * data.firm.fee).toLocaleString("en-US")} collected`, icon: CircleDollarSign, bg: "#E3F8EF", fg: "#047857" },
   ];
 
   return (

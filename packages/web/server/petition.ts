@@ -11,7 +11,9 @@
 import { daysBetween, type ArrestSummary, type CaseJudgment, type ChargeSummary, type Finding } from "@expunction/judge";
 import { monthDayYear } from "./checks.ts";
 import { FIRM } from "./ai.ts";
-import { agencyAddress, withoutOri, type Directory } from "./directory.ts";
+import { agencyAddress, titleCase, withoutOri, type Directory } from "./directory.ts";
+
+export { titleCase };
 import type { Identity } from "./identity.ts";
 
 const LEVEL: Record<string, string> = {
@@ -38,16 +40,6 @@ const ENDED: Record<ChargeSummary["ended"], string> = {
 
 const ASK = (what: string) => `[${what}]`;
 const day = (d: string | null | undefined, what: string) => (d ? monthDayYear(d) : ASK(`${what}: not in the documents`));
-/** "DEVON MCALLISTER" → "Devon McAllister", "SEAN O'BRIEN" → "Sean O'Brien"; a possessive stays lower case ("Sheriff's"). */
-export function titleCase(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/(^|[^a-z'])([a-z])/g, (_, pre: string, ch: string) => pre + ch.toUpperCase())
-    .replace(/\b([OD])'([a-z])/g, (_, o: string, ch: string) => `${o}'${ch.toUpperCase()}`)
-    .replace(/\bMc([a-z])/g, (_, ch: string) => `Mc${ch.toUpperCase()}`)
-    .replace(/\bDept\b/, "Department");
-}
-
 /** How the day a case ended reads after "on <date>, the day of …". */
 const ENDED_DAY: Partial<Record<ChargeSummary["ended"], string>> = {
   acquitted: "the acquittal",

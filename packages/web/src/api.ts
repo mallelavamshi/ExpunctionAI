@@ -3,6 +3,7 @@ import type { CheckResponse } from "../server/api.ts";
 export type { CaseView, CheckResponse, Firm, KeyedFact, Lead, Stage } from "../server/api.ts";
 export type { AppAiEvent, CourtStatus, ImportJob, Message, Outreach, Payment, Petition, PetitionIssue } from "../server/store.ts";
 export type { Check } from "../server/checks.ts";
+export type { AgencyAddress, Directory } from "../server/directory.ts";
 
 /** The lawyer's answers, by case id and then fact key. Saved on the server (data/store.json). */
 export type Confirmations = CheckResponse["cases"][number]["confirmations"] extends infer C ? Record<string, C> : never;

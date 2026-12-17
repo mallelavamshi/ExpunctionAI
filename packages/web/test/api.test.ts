@@ -185,6 +185,17 @@ describe("workspaces", () => {
   });
 });
 
+describe("client addresses", () => {
+  it("uses the client-mail.test domain, which can never be a real address", async () => {
+    const t = await setup();
+    const hargrove = JSON.parse(readFileSync(join(REPO, "seed", "cases", "hargrove-daniel.json"), "utf8")) as CaseResult;
+    await putCase(t.env.DB, BASE, hargrove, "cases");
+    const r = await browser(t).check();
+    expect(r.cases.find((c) => c.caseId === "hargrove-daniel")!.lead.email).toBe("daniel.hargrove@client-mail.test");
+    expect(r.cases.find((c) => c.caseId === "bhatt-anish")!.lead.email).toBe("anish.bhatt@client-mail.test");
+  });
+});
+
 describe("client portal", () => {
   it("opens on a phone with no cookie and records the visit in the workspace that sent it", async () => {
     const t = await setup();

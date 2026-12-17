@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CircleCheck, FilePlus2, LoaderCircle, Printer, Save, Sparkles } from "lucide-react";
 import { call, type CaseView, type Petition } from "../api.ts";
 import { chargesOf, fmtDay, initials, nameOf, offenseLabel, plural, REMEDY } from "../lib.ts";
-import { Content, ModelChip, Pill, Top, useApp } from "../ui.tsx";
+import { Content, ModelChip, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 
 const STATUS: Record<Petition["status"], { tone: "grey" | "violet" | "blue" | "amber" | "green" | "pink"; text: string }> = {
   draft: { tone: "grey", text: "Draft" },
@@ -25,7 +25,7 @@ export function Petitions({ id }: { id?: string }) {
 }
 
 function List() {
-  const { data, recheck } = useApp();
+  const { data, recheck, paused } = useApp();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const petitions = data.cases.flatMap((c) => c.lead.petitions.map((p) => ({ c, p })));
@@ -76,7 +76,7 @@ function List() {
                   </div>
                 </div>
                 {c.lead.payment ? <Pill tone="green">Paid</Pill> : <Pill tone="grey">Not paid yet</Pill>}
-                <button className="btn small" type="button" disabled={!!busy} onClick={() => draft(c, ch.id, f.remedy)}>
+                <button className="btn small" type="button" disabled={!!busy || paused} title={paused ? PAUSED_REASON : undefined} onClick={() => draft(c, ch.id, f.remedy)}>
                   {busy === `${c.caseId}${ch.id}${f.remedy}` ? <LoaderCircle size={15} className="spin" /> : <FilePlus2 size={15} />} Draft petition
                 </button>
               </div>
@@ -116,7 +116,7 @@ function List() {
 }
 
 function Editor({ c, p }: { c: CaseView; p: Petition }) {
-  const { recheck } = useApp();
+  const { recheck, paused } = useApp();
   const [text, setText] = useState(p.text);
   const [seen, setSeen] = useState(p.text);
   const [busy, setBusy] = useState<string | null>(null);
@@ -164,15 +164,21 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
             <div className="card-body">
               <textarea className="textarea doc-text no-print" value={text} onChange={(e) => setText(e.target.value)} readOnly={!editable} aria-label="Petition text" />
               <div className="actions no-print" style={{ marginTop: 10 }}>
-                <button className="btn small" type="button" disabled={!dirty || !!busy} onClick={() => run("save", () => call("PUT", `/api/petitions/${encodeURIComponent(p.id)}`, { text }))}>
+                <button
+                  className="btn small"
+                  type="button"
+                  disabled={!dirty || !!busy || paused}
+                  title={paused ? PAUSED_REASON : undefined}
+                  onClick={() => run("save", () => call("PUT", `/api/petitions/${encodeURIComponent(p.id)}`, { text }))}
+                >
                   {busy === "save" ? <LoaderCircle size={15} className="spin" /> : <Save size={15} />} Save edits
                 </button>
                 {p.status === "draft" && (
                   <button
                     className="btn primary small"
                     type="button"
-                    disabled={dirty || !!busy || blanks.length > 0}
-                    title={blanks.length ? "Fill every [blank] first" : "Move it to the Court tracker"}
+                    disabled={dirty || !!busy || blanks.length > 0 || paused}
+                    title={paused ? PAUSED_REASON : blanks.length ? "Fill every [blank] first" : "Move it to the Court tracker"}
                     onClick={() => run("ready", () => call("POST", `/api/petitions/${encodeURIComponent(p.id)}/status`, { status: "ready" }))}
                   >
                     <CircleCheck size={15} /> Mark ready to file
@@ -183,6 +189,7 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
                     Court tracker
                   </a>
                 )}
+                {paused && <PausedReason />}
               </div>
               {error && <p className="err">{error}</p>}
             </div>
@@ -196,10 +203,17 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
                 </div>
               </div>
               <div className="card-body">
-                <button className="btn primary small" type="button" disabled={dirty || !!busy} onClick={() => run("review", () => call("POST", `/api/petitions/${encodeURIComponent(p.id)}/review`))}>
+                <button
+                  className="btn primary small"
+                  type="button"
+                  disabled={dirty || !!busy || paused}
+                  title={paused ? PAUSED_REASON : undefined}
+                  onClick={() => run("review", () => call("POST", `/api/petitions/${encodeURIComponent(p.id)}/review`))}
+                >
                   {busy === "review" ? <LoaderCircle size={15} className="spin" /> : <Sparkles size={15} />} {p.review ? "Proofread again" : "Proofread with Nexus Auto"}
                 </button>
                 {dirty && <p className="row-sub">Save your edits first.</p>}
+                {paused && <p className="row-sub"><PausedReason /></p>}
                 {p.review && (
                   <div style={{ marginTop: 12 }}>
                     <div className="row-sub" style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>

@@ -21,7 +21,7 @@ import {
   whenText,
   type Tone,
 } from "../lib.ts";
-import { Content, ModelChip, Pill, Top, useApp } from "../ui.tsx";
+import { Content, ModelChip, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 
 const HERO: Record<Tone, { bg: string; fg: string }> = {
   green: { bg: "#E3F8EF", fg: "#047857" },
@@ -165,7 +165,7 @@ export function CasePage({ caseId }: { caseId: string }) {
 }
 
 function FindingBlock({ c, f }: { c: CaseView; f: Finding }) {
-  const { asOf } = useApp();
+  const { asOf, paused } = useApp();
   const pill = statusPill(f.status, f.eligibleOn, asOf, f.unconfirmed.length);
   return (
     <div className="finding">
@@ -188,6 +188,7 @@ function FindingBlock({ c, f }: { c: CaseView; f: Finding }) {
           <div className="box-title">
             <ScanText size={15} /> Read from a scan: check these against the page
           </div>
+          {paused && <PausedReason />}
           {f.unconfirmed.map((fact) => (
             <FactRow key={fact.key} caseId={c.caseId} fact={fact} />
           ))}
@@ -198,6 +199,7 @@ function FindingBlock({ c, f }: { c: CaseView; f: Finding }) {
           <div className="box-title">
             <Scale size={15} /> Your call
           </div>
+          {paused && <PausedReason />}
           <ul>
             {f.review.map((r, i) => (
               <li key={i}>{prettyDates(r)}</li>
@@ -248,14 +250,14 @@ function FindingBlock({ c, f }: { c: CaseView; f: Finding }) {
 type AnyFact = Pick<FactRef, "key" | "field" | "value" | "file" | "page" | "quote" | "verification">;
 
 function FactRow({ caseId, fact }: { caseId: string; fact: AnyFact }) {
-  const { confirmations, answer } = useApp();
+  const { confirmations, answer, paused } = useApp();
   const given = confirmations[caseId]?.[fact.key];
   let actions;
   if (given?.reject) {
     actions = (
       <>
         <Pill tone="grey">Rejected</Pill>
-        <button className="btn ghost small" type="button" onClick={() => answer(caseId, fact.key, null)} title="Undo">
+        <button className="btn ghost small" type="button" disabled={paused} onClick={() => answer(caseId, fact.key, null)} title={paused ? PAUSED_REASON : "Undo"}>
           <Undo2 size={14} />
         </button>
       </>
@@ -266,7 +268,7 @@ function FactRow({ caseId, fact }: { caseId: string; fact: AnyFact }) {
         <Pill tone="green">
           <Check size={13} /> Confirmed
         </Pill>
-        <button className="btn ghost small" type="button" onClick={() => answer(caseId, fact.key, null)} title="Undo">
+        <button className="btn ghost small" type="button" disabled={paused} onClick={() => answer(caseId, fact.key, null)} title={paused ? PAUSED_REASON : "Undo"}>
           <Undo2 size={14} />
         </button>
       </>
@@ -281,10 +283,16 @@ function FactRow({ caseId, fact }: { caseId: string; fact: AnyFact }) {
     actions = (
       <>
         {fact.verification !== "needs_confirmation" && <Pill tone="pink">{fact.verification === "value_mismatch" ? "Value differs" : "Quote not found"}</Pill>}
-        <button className="btn small" type="button" onClick={() => answer(caseId, fact.key, {})}>
+        <button className="btn small" type="button" disabled={paused} title={paused ? PAUSED_REASON : undefined} onClick={() => answer(caseId, fact.key, {})}>
           <Check size={14} /> Confirm
         </button>
-        <button className="btn ghost small" type="button" onClick={() => answer(caseId, fact.key, { reject: true })} title="Reject: the page says something else">
+        <button
+          className="btn ghost small"
+          type="button"
+          disabled={paused}
+          onClick={() => answer(caseId, fact.key, { reject: true })}
+          title={paused ? PAUSED_REASON : "Reject: the page says something else"}
+        >
           <X size={14} />
         </button>
       </>

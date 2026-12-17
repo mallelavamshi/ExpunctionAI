@@ -211,7 +211,7 @@ function Report({ c }: { c: CaseView }) {
             {models.map(([m, n]) => `${m} ×${n}`).join(", ")}). {v.verified} facts checked against the page text, {v.needs_confirmation} read from scans for you to confirm,{" "}
             {v.quote_not_found + v.value_mismatch} left out because their quote didn't check out. Eligibility was decided by code, not AI. {data.notice}
           </p>
-          <p className="muted" style={{ fontSize: 11.5 }}>Fictional demo data.</p>
+          <p className="muted" style={{ fontSize: 11.5 }}>Fictional sample data.</p>
         </article>
       </Content>
     </>

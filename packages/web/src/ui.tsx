@@ -1,4 +1,4 @@
-import { createContext, Fragment, useContext, type ReactNode } from "react";
+import { createContext, Fragment, useContext, useState, type ReactNode } from "react";
 import {
   ArrowLeft,
   BriefcaseBusiness,
@@ -12,17 +12,20 @@ import {
   House,
   Inbox,
   Landmark,
+  Mail,
   Plug,
   Plus,
+  RotateCcw,
   Scale,
   Search,
   Send,
+  Settings,
   Sparkles,
   Users,
 } from "lucide-react";
 import type { Confirmation } from "@expunction/judge";
-import type { CheckResponse, Confirmations } from "./api.ts";
-import { addDays, daysBetween, inLibraryTab, initials, isClosedModel, modelName, type Day, type Tone } from "./lib.ts";
+import { call, type CheckResponse, type Confirmations } from "./api.ts";
+import { addDays, daysBetween, fmtShort, inLibraryTab, initials, isClosedModel, lookingAhead, modelName, type Day, type Tone } from "./lib.ts";
 import { LIBRARY_TABS, libraryHref, libraryTab, sectionOf, SECTIONS, type Section, type SectionId } from "./nav.ts";
 
 export type Route =
@@ -36,9 +39,11 @@ export type Route =
   | { page: "petitions"; id?: string }
   | { page: "court" }
   | { page: "inbox" }
+  | { page: "mailbox"; caseId?: string }
   | { page: "payments" }
   | { page: "ai" }
   | { page: "integrations" }
+  | { page: "firm-settings" }
   | { page: "portal"; token: string };
 
 export type AppState = {
@@ -46,6 +51,8 @@ export type AppState = {
   route: Route;
   asOf: Day;
   setAsOf: (d: Day | null) => void;
+  /** True while the clock is on another day: reading stays free, changing records is paused. */
+  paused: boolean;
   confirmations: Confirmations;
   answer: (caseId: string, key: string, a: Confirmation | null) => void;
   recheck: () => void;
@@ -91,13 +98,22 @@ const PAGE_ICON: Record<Route["page"], Icon> = {
   outreach: Send,
   leads: Users,
   inbox: Inbox,
+  mailbox: Mail,
   petitions: FileText,
   court: Landmark,
   payments: CreditCard,
   integrations: Plug,
+  "firm-settings": Settings,
   ai: Sparkles,
   portal: Scale,
 };
+
+/** Why a button is disabled while the clock is moved; also shown as text where there is room. */
+export const PAUSED_REASON = "Paused while looking ahead. Back to today to act.";
+
+export function PausedReason() {
+  return <span className="paused-reason">{PAUSED_REASON}</span>;
+}
 
 /** Counts on the section menus; zero counts are left out. */
 export function navCounts(data: CheckResponse): Partial<Record<Route["page"], number>> {
@@ -227,16 +243,32 @@ export function Content({ children, className }: { children: ReactNode; classNam
   const section = SECTIONS.find((s) => s.id === sectionOf(route));
   const withMenu = (section?.pages.length ?? 0) > 1;
   const cls = ["content", withMenu ? "with-menu" : "", className ?? ""].filter(Boolean).join(" ");
-  if (!withMenu) return <div className={cls}>{children}</div>;
+  if (!withMenu)
+    return (
+      <div className={cls}>
+        {children}
+        <HostedNote />
+      </div>
+    );
   return (
     <div className={cls}>
       <SectionMenu />
-      <div className="content-body">{children}</div>
+      <div className="content-body">
+        {children}
+        <HostedNote />
+      </div>
     </div>
   );
 }
 
-/** The demo clock: judge every case as of another day, to watch waiting periods end. */
+/** On the public site, one quiet line at the foot of each page says whose copy this is. */
+function HostedNote() {
+  const { data } = useApp();
+  if (!data?.firm.hosted) return null;
+  return <p className="hosted-note">Sample firm · your changes are private to this browser and reset after 24 hours.</p>;
+}
+
+/** The look-ahead clock: judge every case as of another day, to watch waiting periods end. Actions pause until you come back to today. */
 function Clock() {
   const { asOf, data, setAsOf } = useApp();
   const shift = daysBetween(data.today, asOf);
@@ -260,40 +292,108 @@ function Clock() {
   );
 }
 
+/** The banner under the top bar while the clock is off today: reading stays free, actions pause. */
+function LookAheadBanner() {
+  const { data, asOf, setAsOf } = useApp();
+  if (asOf === data.today) return null;
+  return (
+    <div className="banner lookahead" role="status">
+      <span>
+        {lookingAhead(asOf, data.today) ? "Looking ahead" : "Looking back"} to {fmtShort(asOf, data.today)}. Actions are paused.
+      </span>
+      <button className="btn small" type="button" onClick={() => setAsOf(null)}>
+        Back to today
+      </button>
+    </div>
+  );
+}
+
+/** "Start over": copy the sample firm over this browser's changes, after a confirmation. */
+function ResetWorkspace() {
+  const { data, recheck } = useApp();
+  const [ask, setAsk] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  if (data.firm.workspace === "base") return null;
+
+  const reset = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      await call("POST", "/api/workspace/reset");
+      setAsk(false);
+      recheck();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      <button className="btn" type="button" onClick={() => setAsk(true)} title="Discard this browser's changes and start from the sample firm">
+        <RotateCcw size={16} /> Reset workspace
+      </button>
+      {ask && (
+        <div className="dialog-dim" onMouseDown={(e) => e.target === e.currentTarget && setAsk(false)}>
+          <div className="dialog" role="dialog" aria-modal="true" aria-labelledby="reset-workspace-title">
+            <h2 id="reset-workspace-title">Start over?</h2>
+            <p>Start over with the sample firm? Your changes in this browser are discarded.</p>
+            {error && <p className="err">{error}</p>}
+            <div className="dialog-row">
+              <button className="btn primary small" type="button" disabled={busy} onClick={reset}>
+                {busy ? "Resetting…" : "Reset workspace"}
+              </button>
+              <button className="btn small" type="button" disabled={busy} onClick={() => setAsk(false)}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
 export function Top({ title, sub, back, tabs, children }: { title: ReactNode; sub?: ReactNode; back?: { href: string; label: string }; tabs?: ReactNode; children?: ReactNode }) {
   const { query, setQuery, startTour } = useApp();
   return (
-    <header className={tabs ? "top with-tabs" : "top"}>
-      <div style={{ minWidth: 0 }}>
-        {back && (
-          <a className="back" href={back.href}>
-            <ArrowLeft size={14} /> {back.label}
-          </a>
-        )}
-        <h1>{title}</h1>
-        {sub && <p>{sub}</p>}
-      </div>
-      <div className="top-actions">
-        <label className="search">
-          <Search size={16} />
-          <input
-            type="search"
-            aria-label="Search clients"
-            placeholder="Search clients or cases"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              if (e.target.value && !location.hash.startsWith("#/library")) location.hash = "#/library";
-            }}
-          />
-        </label>
-        <Clock />
-        <button className="btn" type="button" onClick={startTour} title="Take the tour of the dashboard">
-          <Compass size={16} /> Tour
-        </button>
-        {children}
-      </div>
-      {tabs && <div className="top-tabs">{tabs}</div>}
-    </header>
+    <>
+      <header className={tabs ? "top with-tabs" : "top"}>
+        <div style={{ minWidth: 0 }}>
+          {back && (
+            <a className="back" href={back.href}>
+              <ArrowLeft size={14} /> {back.label}
+            </a>
+          )}
+          <h1>{title}</h1>
+          {sub && <p>{sub}</p>}
+        </div>
+        <div className="top-actions">
+          <label className="search">
+            <Search size={16} />
+            <input
+              type="search"
+              aria-label="Search clients"
+              placeholder="Search clients or cases"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                if (e.target.value && !location.hash.startsWith("#/library")) location.hash = "#/library";
+              }}
+            />
+          </label>
+          <Clock />
+          <button className="btn" type="button" onClick={startTour} title="Take the tour of the dashboard">
+            <Compass size={16} /> Tour
+          </button>
+          <ResetWorkspace />
+          {children}
+        </div>
+        {tabs && <div className="top-tabs">{tabs}</div>}
+      </header>
+      <LookAheadBanner />
+    </>
   );
 }

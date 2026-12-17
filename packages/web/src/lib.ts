@@ -19,6 +19,9 @@ export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" :
 export const daysBetween = (a: Day, b: Day) => Math.round((utc(b) - utc(a)) / DAY_MS);
 export const addDays = (d: Day, n: number): Day => new Date(utc(d) + n * DAY_MS).toISOString().slice(0, 10);
 
+/** True when asOf is a day after today. Any day other than today (before or after) pauses actions. */
+export const lookingAhead = (asOf: Day, today: Day): boolean => daysBetween(today, asOf) > 0;
+
 export function fmtDay(d: Day | null | undefined): string {
   if (!d) return "—";
   const [y, m, dd] = parts(d);
@@ -263,4 +266,23 @@ export function openItems(c: CaseView): { charge: ChargeSummary; finding: Findin
     const finding = topFinding(charge);
     return finding && (finding.status === "confirm_facts" || finding.status === "needs_review" || finding.status === "missing_facts") ? [{ charge, finding }] : [];
   });
+}
+
+/** A private portal link inside a sent email, whatever site address it was stored with. */
+const PORTAL_LINK = /https?:\/\/\S*?\/app\/#\/portal\/([a-z0-9_]+)/g;
+
+/**
+ * An email body split into text and its private portal links, each pointing at this site
+ * (`origin`), so a link stored by another host (the seed's) still reads and opens correctly.
+ */
+export function withPortalLinks(body: string, origin: string): (string | { token: string; url: string })[] {
+  const out: (string | { token: string; url: string })[] = [];
+  let at = 0;
+  for (const m of body.matchAll(PORTAL_LINK)) {
+    if (m.index > at) out.push(body.slice(at, m.index));
+    out.push({ token: m[1]!, url: `${origin}/app/#/portal/${m[1]}` });
+    at = m.index + m[0].length;
+  }
+  if (at < body.length) out.push(body.slice(at));
+  return out;
 }

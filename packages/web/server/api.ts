@@ -173,7 +173,8 @@ function leadOf(caseId: string, j: CaseJudgment): Lead {
     stage: stageOf(caseId),
     firstName: first,
     lastName: last,
-    email: `${first}.${last}`.toLowerCase().replace(/[^a-z.]/g, "") + "@example.com",
+    // .test can never be a real domain, so a client address can't reach a real inbox.
+    email: `${first}.${last}`.toLowerCase().replace(/[^a-z.]/g, "") + "@client-mail.test",
     canContact: j.best?.status === "eligible" || j.best?.status === "waiting",
     ...(s.outreach[caseId] ? { outreach: s.outreach[caseId] } : {}),
     ...(portal ? { portal: portalView } : {}),
@@ -517,7 +518,8 @@ async function details(found: NonNullable<Awaited<ReturnType<typeof portalFor>>>
     });
   }
   return {
-    offer: { remedy: o.finding.remedy, status, eligibleOn: o.finding.eligibleOn, fee: FLAT_FEE },
+    // Which checkout the Pay button opens, so the portal can say whether card details are asked for.
+    offer: { remedy: o.finding.remedy, status, eligibleOn: o.finding.eligibleOn, fee: FLAT_FEE, checkout: ctx().env.STRIPE_SECRET_KEY ? ("stripe" as const) : ("in_app" as const) },
     explanation: { text: ex.text, source: ex.source, model: ex.model ?? null },
     saidYesAt: p.saidYesAt ?? null,
     paidAt: p.paidAt ?? null,

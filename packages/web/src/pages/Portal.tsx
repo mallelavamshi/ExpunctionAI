@@ -5,7 +5,7 @@ import { fmtFull } from "../lib.ts";
 
 type Hello = { firstName: string; firm: { name: string; lawyer: string; phone: string }; locked: boolean; canVerify: boolean };
 type Details = {
-  offer: { remedy: "expunction" | "nondisclosure"; status: "eligible" | "waiting"; eligibleOn: string | null; fee: number } | null;
+  offer: { remedy: "expunction" | "nondisclosure"; status: "eligible" | "waiting"; eligibleOn: string | null; fee: number; checkout: "in_app" | "stripe" } | null;
   explanation?: { text: string; source: "ai" | "template"; model: string | null };
   saidYesAt?: string | null;
   paidAt?: string | null;
@@ -20,6 +20,9 @@ export function Portal({ token }: { token: string }) {
   const [details, setDetails] = useState<Details | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /** Back from Stripe checkout, before the webhook has recorded the payment. */
+  const [confirming, setConfirming] = useState(false);
+  const returnedFromCheckout = new URLSearchParams(location.hash.split("?")[1] ?? "").get("paid") === "1";
   const session = () => sessionStorage.getItem(key) ?? "";
 
   useEffect(() => {
@@ -34,7 +37,12 @@ export function Portal({ token }: { token: string }) {
     call<Hello>("GET", `/api/portal/${token}`)
       .then((h) => {
         setHello(h);
-        if (session()) return call<Details>("GET", `/api/portal/${token}/details`, undefined, { "x-portal-session": session() }).then(setDetails);
+        if (session()) {
+          return call<Details>("GET", `/api/portal/${token}/details`, undefined, { "x-portal-session": session() }).then((d) => {
+            setDetails(d);
+            if (returnedFromCheckout && !d.paidAt) setConfirming(true);
+          });
+        }
       })
       .catch((e: unknown) => {
         if (!hello) setError(e instanceof Error ? e.message : String(e));
@@ -43,11 +51,32 @@ export function Portal({ token }: { token: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
+  // While a payment is being confirmed, check again until it shows as paid.
+  useEffect(() => {
+    if (!confirming) return;
+    const t = setInterval(() => {
+      if (!session()) return;
+      call<Details>("GET", `/api/portal/${token}/details`, undefined, { "x-portal-session": session() })
+        .then((d) => {
+          setDetails(d);
+          if (d.paidAt) setConfirming(false);
+        })
+        .catch(() => {});
+    }, 3000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [confirming, token]);
+
   const act = async (path: "yes" | "pay") => {
     setBusy(true);
     setError(null);
     try {
-      setDetails(await call<Details>("POST", `/api/portal/${token}/${path}`, {}, { "x-portal-session": session() }));
+      const r = await call<Details & { checkoutUrl?: string }>("POST", `/api/portal/${token}/${path}`, {}, { "x-portal-session": session() });
+      if (r.checkoutUrl) {
+        location.assign(r.checkoutUrl);
+        return;
+      }
+      setDetails(r);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -113,7 +142,13 @@ export function Portal({ token }: { token: string }) {
                 </p>
               </>
             )}
-            {details?.offer && step === 3 && (
+            {details?.offer && step === 3 && confirming && (
+              <>
+                <h1>Thanks. Your payment is being confirmed.</h1>
+                <p>This page updates on its own once the payment clears.</p>
+              </>
+            )}
+            {details?.offer && step === 3 && !confirming && (
               <>
                 <h1>Last step: the fee</h1>
                 <p>
@@ -125,12 +160,16 @@ export function Portal({ token }: { token: string }) {
                 </div>
                 <div className="box amber" style={{ marginTop: 0, marginBottom: 14 }}>
                   <div className="box-title">
-                    <Lock size={15} /> Demo payment
+                    <Lock size={15} /> Checkout
                   </div>
-                  <p style={{ margin: "4px 0 0", fontSize: 13 }}>This demo never asks for card details and nothing is charged. The button records a demo payment.</p>
+                  <p style={{ margin: "4px 0 0", fontSize: 13 }}>
+                    {details.offer.checkout === "stripe"
+                      ? "You'll pay on Stripe's secure checkout page, then come back here."
+                      : "Checkout in this app records your payment. You won't be asked for card details."}
+                  </p>
                 </div>
                 <button className="btn primary" type="button" disabled={busy} onClick={() => act("pay")}>
-                  {busy ? <LoaderCircle size={16} className="spin" /> : <CircleCheck size={16} />} Pay {money(details.offer.fee)} (demo)
+                  {busy ? <LoaderCircle size={16} className="spin" /> : <CircleCheck size={16} />} Pay {money(details.offer.fee)}
                 </button>
               </>
             )}
@@ -149,7 +188,7 @@ export function Portal({ token }: { token: string }) {
         )}
       </div>
       <p className="portal-foot">
-        Fictional demo of Expunction AI. No real people, cases or payments.
+        Expunction AI sample firm. Every person and case here is fictional.
         <br />
         Not interested? Reply STOP to our email and we won't contact you again.
       </p>

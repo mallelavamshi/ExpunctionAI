@@ -41,3 +41,13 @@ export function agencyAddress(dir: Directory, name: string): AgencyAddress | nul
   if (!mail) return null;
   return { mail, email, source: a.source };
 }
+
+/** "DEVON MCALLISTER" → "Devon McAllister", "SEAN O'BRIEN" → "Sean O'Brien"; a possessive stays lower case ("Sheriff's"). */
+export function titleCase(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/(^|[^a-z'])([a-z])/g, (_, pre: string, ch: string) => pre + ch.toUpperCase())
+    .replace(/\b([OD])'([a-z])/g, (_, o: string, ch: string) => `${o}'${ch.toUpperCase()}`)
+    .replace(/\bMc([a-z])/g, (_, ch: string) => `Mc${ch.toUpperCase()}`)
+    .replace(/\bDept\b/, "Department");
+}

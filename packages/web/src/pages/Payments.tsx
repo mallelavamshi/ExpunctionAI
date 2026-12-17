@@ -22,7 +22,9 @@ function Kpi({ label, icon, tint, value, sub }: { label: string; icon: ReactNode
 
 export function Payments() {
   const { data } = useApp();
-  const { payments, fee } = data.firm;
+  const { payments, fee, channels } = data.firm;
+  const viaStripe = channels.payments === "stripe";
+  const methodLabel = (m: string) => (m === "stripe" ? "Stripe" : "In-app checkout");
   const byCase = new Map(data.cases.map((c) => [c.caseId, c]));
   const shown = [...payments].sort((a, b) => b.at.localeCompare(a.at));
   const collected = payments.reduce((n, p) => n + p.amount, 0);
@@ -34,12 +36,16 @@ export function Payments() {
       <Content>
         <div className="box amber" style={{ marginTop: 0 }}>
           <div className="box-title">
-            <TriangleAlert size={16} /> Demo mode
+            <TriangleAlert size={16} /> {viaStripe ? "Stripe" : "In-app checkout"}
           </div>
-          <p style={{ margin: "4px 0 0" }}>The portal never asks for card details and nothing is charged. Each payment here is a demo record.</p>
+          <p style={{ margin: "4px 0 0" }}>
+            {viaStripe
+              ? "The portal sends clients to Stripe Checkout; the payment is recorded here when Stripe confirms it."
+              : "Checkout in the client portal records each payment. Card details are never asked for."}
+          </p>
         </div>
         <div className="grid-kpi">
-          <Kpi label="Collected" icon={<CircleDollarSign size={17} color="#047857" />} tint="#E3F8EF" value={dollars(collected)} sub="All demo payments so far" />
+          <Kpi label="Collected" icon={<CircleDollarSign size={17} color="#047857" />} tint="#E3F8EF" value={dollars(collected)} sub="All payments so far" />
           <Kpi label="Payments" icon={<Receipt size={17} color="#0B9F8A" />} tint="#E3F6F2" value={payments.length} sub={`From ${plural(new Set(payments.map((p) => p.caseId)).size, "client")} in the portal`} />
           <Kpi label="Waiting to pay" icon={<Hourglass size={17} color="#B45309" />} tint="#FFF3DC" value={waiting} sub={`${dollars(waiting * fee)} still to come`} />
           <Kpi label="Flat fee" icon={<BadgeDollarSign size={17} color="#0369A1" />} tint="#E2F3FE" value={dollars(fee)} sub="per petition, set by the firm" />
@@ -77,7 +83,7 @@ export function Payments() {
                       </td>
                       <td className="num">{dollars(p.amount)}</td>
                       <td>
-                        <Pill tone="grey">Demo</Pill>
+                        <Pill tone={p.method === "stripe" ? "violet" : "grey"}>{methodLabel(p.method)}</Pill>
                       </td>
                       <td>{p.note || "—"}</td>
                     </tr>

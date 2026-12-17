@@ -3,7 +3,7 @@ import { CalendarClock, ChevronRight, FileText, Gavel, Send } from "lucide-react
 import { call } from "../api.ts";
 import type { CourtStatus, Petition } from "../api.ts";
 import { daysBetween, fmtDay, initials, nameOf, plural, REMEDY, type Tone } from "../lib.ts";
-import { Content, Pill, Top, useApp } from "../ui.tsx";
+import { Content, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 
 const COURT: Record<CourtStatus, { tone: Tone; text: string }> = {
   draft: { tone: "grey", text: "Draft" },
@@ -24,7 +24,7 @@ function whenHearing(asOf: string, d: string): string {
 }
 
 export function Court() {
-  const { data, asOf, recheck } = useApp();
+  const { data, asOf, recheck, paused } = useApp();
   const [busy, setBusy] = useState<string | null>(null);
   const [form, setForm] = useState<{ id: string; kind: "filed" | "hearing"; date: string; cause: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -80,6 +80,7 @@ export function Court() {
               <h2>All petitions</h2>
               <p>{rows.length ? `${plural(rows.length, "petition")} across ${plural(new Set(rows.map(({ c }) => c.caseId)).size, "client")}` : "Nothing has been drafted yet"}</p>
             </div>
+            {paused && <PausedReason />}
           </div>
           <div className="table-wrap">
             <table className="t">
@@ -168,7 +169,8 @@ export function Court() {
                               <button
                                 className="btn primary small"
                                 type="button"
-                                disabled={saveDisabled}
+                                disabled={saveDisabled || paused}
+                                title={paused ? PAUSED_REASON : undefined}
                                 onClick={() =>
                                   open.kind === "hearing"
                                     ? send(p, "hearing_set", { date: open.date })
@@ -189,35 +191,35 @@ export function Court() {
                                 <a className="btn small" href={`#/petitions/${encodeURIComponent(p.id)}`}>
                                   Open draft
                                 </a>
-                                <button className="btn small" type="button" disabled={rowBusy} onClick={() => send(p, "ready")}>
+                                <button className="btn small" type="button" disabled={rowBusy || paused} title={paused ? PAUSED_REASON : undefined} onClick={() => send(p, "ready")}>
                                   Mark ready
                                 </button>
                               </>
                             )}
                             {p.status === "ready" && (
-                              <button className="btn small" type="button" disabled={rowBusy} onClick={() => openForm(p, "filed")}>
+                              <button className="btn small" type="button" disabled={rowBusy || paused} title={paused ? PAUSED_REASON : undefined} onClick={() => openForm(p, "filed")}>
                                 Mark filed
                               </button>
                             )}
                             {p.status === "filed" && (
                               <>
-                                <button className="btn small" type="button" disabled={rowBusy} onClick={() => openForm(p, "hearing")}>
+                                <button className="btn small" type="button" disabled={rowBusy || paused} title={paused ? PAUSED_REASON : undefined} onClick={() => openForm(p, "hearing")}>
                                   Set hearing
                                 </button>
-                                <button className="btn small" type="button" disabled={rowBusy} onClick={() => send(p, "granted", { date: asOf })}>
+                                <button className="btn small" type="button" disabled={rowBusy || paused} title={paused ? PAUSED_REASON : undefined} onClick={() => send(p, "granted", { date: asOf })}>
                                   Granted
                                 </button>
-                                <button className="btn small" type="button" disabled={rowBusy} onClick={() => send(p, "denied", { date: asOf })}>
+                                <button className="btn small" type="button" disabled={rowBusy || paused} title={paused ? PAUSED_REASON : undefined} onClick={() => send(p, "denied", { date: asOf })}>
                                   Denied
                                 </button>
                               </>
                             )}
                             {p.status === "hearing_set" && (
                               <>
-                                <button className="btn small" type="button" disabled={rowBusy} onClick={() => send(p, "granted", { date: asOf })}>
+                                <button className="btn small" type="button" disabled={rowBusy || paused} title={paused ? PAUSED_REASON : undefined} onClick={() => send(p, "granted", { date: asOf })}>
                                   Granted
                                 </button>
-                                <button className="btn small" type="button" disabled={rowBusy} onClick={() => send(p, "denied", { date: asOf })}>
+                                <button className="btn small" type="button" disabled={rowBusy || paused} title={paused ? PAUSED_REASON : undefined} onClick={() => send(p, "denied", { date: asOf })}>
                                   Denied
                                 </button>
                               </>

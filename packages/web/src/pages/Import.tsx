@@ -2,13 +2,13 @@ import { useCallback, useEffect, useState } from "react";
 import { CircleCheck, CircleX, FileText, FolderOpen, LoaderCircle, ScanText } from "lucide-react";
 import { call } from "../api.ts";
 import { fmtShort, plural } from "../lib.ts";
-import { Content, Pill, Top, useApp } from "../ui.tsx";
+import { Content, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 
 type Folder = { caseId: string; files: string[]; imported: boolean; running: boolean };
 
 /** Read a new client's folder of PDFs with Nexus Auto; the result joins the case library. */
 export function Import() {
-  const { data, asOf, recheck } = useApp();
+  const { data, asOf, recheck, paused } = useApp();
   const [folders, setFolders] = useState<Folder[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const jobs = data.firm.imports;
@@ -55,6 +55,7 @@ export function Import() {
                 quote against the page.
               </p>
             </div>
+            {paused && <PausedReason />}
           </div>
           <div className="rows">
             {folders === null && !error && (
@@ -82,7 +83,13 @@ export function Import() {
                     <LoaderCircle size={12} className="spin" /> Reading…
                   </Pill>
                 ) : (
-                  <button className="btn primary small" type="button" disabled={!data.firm.nexusConfigured} onClick={() => start(f.caseId)} title={data.firm.nexusConfigured ? "" : "NEXUS_API_KEY is not set"}>
+                  <button
+                    className="btn primary small"
+                    type="button"
+                    disabled={!data.firm.nexusConfigured || paused}
+                    onClick={() => start(f.caseId)}
+                    title={paused ? PAUSED_REASON : data.firm.nexusConfigured ? "" : "NEXUS_API_KEY is not set"}
+                  >
                     <ScanText size={15} /> Read with Nexus Auto
                   </button>
                 )}

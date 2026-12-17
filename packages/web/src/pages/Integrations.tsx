@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
-import { CreditCard, Database, FolderOpen, Landmark, Mail, Scale, Sparkles } from "lucide-react";
+import { CreditCard, Database, FileArchive, FolderOpen, Landmark, Mail, Scale, Sparkles } from "lucide-react";
 import type { Tone } from "../lib.ts";
 import { Content, Pill, Top, useApp } from "../ui.tsx";
 
-type Item = { title: string; icon: ReactNode; tint: string; sub: ReactNode; tone: Tone; status: string; connect?: boolean; action?: ReactNode };
+type Item = { title: string; icon: ReactNode; tint: string; sub: ReactNode; tone: Tone; status: string; action?: ReactNode };
 
 export function Integrations() {
   const { data } = useApp();
-  const { nexusConfigured } = data.firm;
+  const { nexusConfigured, channels } = data.firm;
 
   const items: Item[] = [
     {
@@ -30,28 +30,36 @@ export function Integrations() {
       title: "Email",
       icon: <Mail size={16} color="#B45309" />,
       tint: "#FFF3DC",
-      sub: "Approved emails are saved to the Inbox page and never sent. Connect an email provider to send them.",
-      tone: "amber",
-      status: "Demo outbox",
-      connect: true,
+      sub: (
+        <>
+          Approved outreach is delivered to the client's in-app mailbox.{" "}
+          {channels.email === "resend" ? "Real email goes out through Resend." : "To send real email, set RESEND_API_KEY and EMAIL_FROM as Worker secrets."}
+        </>
+      ),
+      tone: channels.email === "resend" ? "green" : "amber",
+      status: channels.email === "resend" ? "Resend" : "Built in · in-app mailbox",
     },
     {
       title: "Payments",
       icon: <CreditCard size={16} color="#B45309" />,
       tint: "#FFF3DC",
-      sub: "No card details are collected. Connect a payment provider to take real payments.",
-      tone: "amber",
-      status: "Demo",
-      connect: true,
+      sub: (
+        <>
+          {channels.payments === "stripe"
+            ? "The portal's checkout runs through Stripe Checkout."
+            : "Checkout in the portal records the flat fee; no card details are collected. To take real payments, set STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET."}
+        </>
+      ),
+      tone: channels.payments === "stripe" ? "green" : "amber",
+      status: channels.payments === "stripe" ? "Stripe" : "Built in · in-app checkout",
     },
     {
       title: "Court e-filing",
       icon: <Landmark size={16} color="#4A5068" />,
       tint: "#F0F1F6",
-      sub: "File petitions with the court yourself, then update the Court tracker.",
+      sub: "The lawyer files the petition through eFileTexas and records the cause number and orders in the Court tracker.",
       tone: "grey",
-      status: "Not connected",
-      connect: true,
+      status: "Filed by the lawyer, tracked here",
     },
     {
       title: "Case files",
@@ -59,7 +67,7 @@ export function Integrations() {
       tint: "#E2F3FE",
       sub: "Reads folders of PDFs; open Import to read a new client's file.",
       tone: "blue",
-      status: "Folder import",
+      status: "Prepared PDFs, read in Import",
       action: (
         <a className="btn small" href="#/import">
           Open Import
@@ -74,17 +82,25 @@ export function Integrations() {
       tone: "blue",
       status: "Cloudflare D1",
     },
+    {
+      title: "Files",
+      icon: <FileArchive size={16} color="#0369A1" />,
+      tint: "#E2F3FE",
+      sub: "Each client's PDFs and the prepared pages for unread clients are kept in Cloudflare R2.",
+      tone: "blue",
+      status: "Cloudflare R2",
+    },
   ];
 
   return (
     <>
-      <Top title="Integrations" sub="What Expunction AI connects to, and what is still a demo" />
+      <Top title="Integrations" sub="What Expunction AI connects to, and how" />
       <Content>
         <section className="card">
           <div className="card-head">
             <div>
               <h2>Connections</h2>
-              <p>Demo items keep everything inside the app</p>
+              <p>Each channel is built in, or switches to its provider when the key is set</p>
             </div>
           </div>
           <div className="rows">
@@ -99,11 +115,6 @@ export function Integrations() {
                 </span>
                 <Pill tone={it.tone}>{it.status}</Pill>
                 {it.action}
-                {it.connect && (
-                  <button className="btn small" type="button" disabled title="Not available in the demo">
-                    Connect
-                  </button>
-                )}
               </div>
             ))}
           </div>

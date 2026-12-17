@@ -225,7 +225,9 @@ describe("channels without keys", () => {
     const session = await sayYes(t, a, token);
     const pay = await t.raw(`/api/portal/${token}/pay`, { method: "POST", headers: { "x-portal-session": session } });
     expect(pay.status).toBe(200);
-    expect(((await pay.json()) as { paidAt: string | null }).paidAt).toBeTruthy();
+    const paid = (await pay.json()) as { paidAt: string | null; offer: { checkout: string } };
+    expect(paid.paidAt).toBeTruthy();
+    expect(paid.offer.checkout).toBe("in_app");
     const after = await a.check();
     expect(after.firm.payments).toHaveLength(1);
     expect(after.firm.payments[0]).toMatchObject({ method: "in_app_checkout", amount: 1500 });
@@ -298,6 +300,8 @@ describe("Stripe, when its keys are set", () => {
     const token = await sendEmail(a);
     const session = await sayYes(t, a, token);
 
+    const offered = await t.raw(`/api/portal/${token}/details`, { headers: { "x-portal-session": session } });
+    expect(((await offered.json()) as { offer: { checkout: string } }).offer.checkout).toBe("stripe");
     const pay = await t.raw(`/api/portal/${token}/pay`, { method: "POST", headers: { "x-portal-session": session } });
     expect(pay.status).toBe(200);
     expect(await pay.json()).toEqual({ checkoutUrl: "https://checkout.stripe.com/c/pay/cs_test_9" });
