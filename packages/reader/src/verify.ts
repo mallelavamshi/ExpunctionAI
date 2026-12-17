@@ -100,11 +100,31 @@ function tokens(s: string): string[] {
     .filter((t) => t.length >= 2);
 }
 
+const SEX_CODE = (s: string): string | null => {
+  const v = s.trim().toLowerCase();
+  return v === "f" || v === "female" ? "female" : v === "m" || v === "male" ? "male" : null;
+};
+
+/** Runs of digits with their internal spaces and dashes, e.g. "TX 99418823" → ["99418823"]. */
+function digitRuns(s: string): string[] {
+  return (s.match(/\d[\d\s-]*\d|\d/g) ?? []).map((r) => r.replace(/\D/g, ""));
+}
+
 /** Does the quote actually back the value? */
 export function valueSupported(field: string, value: string, quote: string): boolean {
   const q = normalizeText(quote);
   const v = normalizeText(value);
   if (!v) return false;
+  if (field === "sex") {
+    const sex = SEX_CODE(v);
+    if (sex === "female") return /\b(f|female)\b/.test(q);
+    if (sex === "male") return /\b(m|male)\b/.test(q);
+    return false;
+  }
+  if (field === "ssn" || field === "dl_number") {
+    const want = value.replace(/\D/g, "");
+    return !!want && digitRuns(quote).includes(want);
+  }
   switch (fieldKind(field)) {
     case "date": {
       const want = datesIn(value)[0];

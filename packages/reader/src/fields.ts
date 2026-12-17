@@ -46,6 +46,11 @@ export const FIELDS = {
   disposition_date: { kind: "date", hint: "date of the outcome (order signed, judgment entered, discharge)" },
   dismissal_reason: { kind: "text", hint: "reason given for dismissal" },
   sentence: { kind: "text", hint: "punishment assessed" },
+  sex: { kind: "text", hint: "sex of the person, as female or male" },
+  race: { kind: "text", hint: "race of the person, as written" },
+  dl_number: { kind: "text", hint: "driver's license number, as printed" },
+  ssn: { kind: "text", hint: "Social Security number, as printed" },
+  address_at_arrest: { kind: "text", hint: "address at the time of the arrest, as written" },
 } as const satisfies Record<string, { kind: FieldKind; hint: string }>;
 
 export type FieldName = keyof typeof FIELDS;
@@ -64,6 +69,8 @@ export const FIELDS_BY_TYPE: Record<DocType, FieldName[]> = {
   charge_declined: ["person_name", "arrest_date", "arresting_agency", "county", "offense", "offense_level", "disposition", "disposition_date"],
   dps_criminal_history: ["person_name", "date_of_birth", "arrest_date", "arresting_agency", "offense", "offense_level", "disposition", "disposition_date"],
   docket_sheet: [...CASE, "offense", "offense_level", "disposition", "disposition_date"],
+  // Identity only: none of these fields starts an arrest or a charge in the judge.
+  intake_sheet: ["sex", "race", "dl_number", "ssn", "address_at_arrest"],
   other: [],
 };
 

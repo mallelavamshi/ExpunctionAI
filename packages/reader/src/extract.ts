@@ -8,7 +8,8 @@ const SYSTEM = `You read documents from a Texas criminal defense case file and r
 Rules:
 - Record only facts printed on these pages. If a field is not on the pages, leave it out. Never guess.
 - value formats: dates as YYYY-MM-DD. offense_level as one of: ${OFFENSE_LEVELS.join(", ")}.
-  disposition as one of: ${DISPOSITIONS.join(", ")} (not_filed = prosecutor refused or declined to file). Names as First Last. Other values as written.
+  disposition as one of: ${DISPOSITIONS.join(", ")} (not_filed = prosecutor refused or declined to file). Names as First Last.
+  sex as female or male. Driver's license, Social Security numbers and addresses as printed. Other values as written.
 - quote: copy the exact words on the page that show the value, including the label on the same line
   (for example "ARREST DATE 03/04/2021"). Keep it under 25 words. Do not reword, reformat or fix it.
 - page: the page number from the "Page N" marker the quote is on.
@@ -39,6 +40,11 @@ function tidyValue(field: FieldName, value: string): string {
     if (m) return `${m[3]}-${m[1]!.padStart(2, "0")}-${m[2]!.padStart(2, "0")}`;
   }
   if (fieldKind(field) === "level" || fieldKind(field) === "disposition") return v.toLowerCase().replace(/[\s-]+/g, "_");
+  if (field === "sex") {
+    const sex = v.toLowerCase();
+    if (sex === "f" || sex === "female") return "female";
+    if (sex === "m" || sex === "male") return "male";
+  }
   return v;
 }
 

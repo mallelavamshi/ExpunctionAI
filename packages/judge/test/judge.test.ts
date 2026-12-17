@@ -177,6 +177,23 @@ describe("the sample cases", () => {
   });
 });
 
+describe("client intake sheet facts", () => {
+  it("leave the judgment's best result and the arrest and charge counts unchanged", () => {
+    const intake = doc("intake-sheet.pdf", "intake_sheet", [
+      ["sex", "female"],
+      ["race", "Black"],
+      ["dl_number", "TX 99418823"],
+      ["ssn", "000-41-2290"],
+      ["address_at_arrest", "123 Main St, Houston, TX 77002"],
+    ]);
+    const before = judgeCase(okafor, { asOf: TODAY });
+    const after = judgeCase({ ...okafor, facts: [...okafor.facts, ...intake] }, { asOf: TODAY });
+    expect(after.best).toEqual(before.best);
+    expect(after.arrests).toHaveLength(before.arrests.length);
+    expect(charges(after)).toHaveLength(charges(before).length);
+  });
+});
+
 describe("which facts count", () => {
   it("never uses a fact whose quote didn't check out", () => {
     const bad: Fact = { ...doc("order-of-dismissal.pdf", "dismissal_order", [["disposition", "convicted"]])[0]!, page: 2, verification: "quote_not_found" };

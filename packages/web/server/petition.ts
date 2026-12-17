@@ -11,6 +11,8 @@
 import type { ArrestSummary, CaseJudgment, ChargeSummary, Finding } from "@expunction/judge";
 import { monthDayYear } from "./checks.ts";
 import { FIRM } from "./ai.ts";
+import { agencyAddress, type Directory } from "./directory.ts";
+import type { Identity } from "./identity.ts";
 
 const LEVEL: Record<string, string> = {
   capital: "capital felony",
@@ -39,6 +41,42 @@ const day = (d: string | null | undefined, what: string) => (d ? monthDayYear(d)
 const titleCase = (s: string) => s.toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase()).replace(/\bDept\b/, "Department");
 const county = (c: string | null) => (c ? `${titleCase(c.replace(/\s+county$/i, ""))} County` : ASK("county of arrest"));
 
+/** The clerk assigns these when the petition is filed; they never block "ready". */
+export const CLERK_BLANKS = ["[assigned by the district clerk]", "[court number, assigned at filing]"];
+
+/** Every [blank] left in a petition that the lawyer must fill before it is ready, ignoring clerk blanks. */
+export function blanksBlockingReady(text: string): string[] {
+  return (text.match(/\[[^\]\n]{2,120}\]/g) ?? []).filter((b) => !CLERK_BLANKS.includes(b));
+}
+
+export const ATTEST_BLANK = "[lawyer to confirm against the client's full criminal history]";
+export const ATTESTATION = "Counsel has reviewed Petitioner's criminal history as reported by the Texas Department of Public Safety.";
+
+/** The attestation route's text change: the lawyer's criminal-history check replaces its blank. */
+export function withAttestation(text: string): string {
+  return text.replace(ATTEST_BLANK, ATTESTATION);
+}
+
+/** Puts the cause number the clerk assigns at filing into the petition caption. */
+export function withCauseNumber(text: string, causeNumber: string): string {
+  return text.replace("[assigned by the district clerk]", causeNumber);
+}
+
+/** The city of arrest when a city's own police department made it ("Houston Police Dept" → "Houston"). */
+export function cityOfArrest(agency: string | null): string | null {
+  const m = agency ? /^(.+?)\s+police\s+(department|dept\.?)$/i.exec(agency.trim()) : null;
+  if (!m || /universit|college|\bisd\b|school|airport|transit|metro|county|state/i.test(m[1]!)) return null;
+  return titleCase(m[1]!);
+}
+
+const provided = (v: string | null | undefined) => (v && v.trim() ? v.trim() : ASK("client to provide"));
+const barNumber = (dir: Directory) => (dir.barNumber.trim() ? dir.barNumber.trim() : ASK("bar number"));
+
+function agencyAddressText(dir: Directory, name: string, alt?: string): string {
+  const addr = agencyAddress(dir, name) ?? (alt ? agencyAddress(dir, alt) : null);
+  return addr ? `${addr.mail}; ${addr.email}` : ASK("mailing and e-mail address");
+}
+
 function factValue(f: Finding, field: string): string | null {
   return f.facts.find((x) => x.field === field)?.value ?? null;
 }
@@ -54,8 +92,10 @@ export function findCharge(j: CaseJudgment, chargeId: string): { arrest: ArrestS
   return null;
 }
 
-export function draftPetition({ judgment, arrest, charge, finding }: PetitionInput): string {
-  return finding.remedy === "expunction" ? expunction(judgment, arrest, charge, finding) : nondisclosure(judgment, charge, finding);
+export function draftPetition({ judgment, arrest, charge, finding, identity, directory }: PetitionInput & { identity: Identity; directory: Directory }): string {
+  return finding.remedy === "expunction"
+    ? expunction(judgment, arrest, charge, finding, identity, directory)
+    : nondisclosure(judgment, charge, finding, identity, directory);
 }
 
 function people(j: CaseJudgment) {
@@ -96,12 +136,14 @@ function nondisclosureGrounds(c: ChargeSummary, f: Finding, who: string): string
   return numbered(out);
 }
 
-function expunction(j: CaseJudgment, a: ArrestSummary, c: ChargeSummary, f: Finding): string {
+function expunction(j: CaseJudgment, a: ArrestSummary, c: ChargeSummary, f: Finding, identity: Identity, directory: Directory): string {
   const { name, upper } = people(j);
   const where = county(c.county);
   const agency = a.agency ? titleCase(a.agency) : ASK("arresting agency");
   const offense = c.offense ? `${c.offense}${c.level ? ` (${LEVEL[c.level] ?? c.level})` : ""}` : ASK("offense charged");
   const offenseDate = factValue(f, "offense_date");
+  const clerk = `${where} ${c.court && /district/i.test(c.court) ? "District Clerk" : "Clerk"}`;
+  const verificationCounty = c.county ? titleCase(c.county.replace(/\s+county$/i, "")).toUpperCase() : ASK("county");
   const lines = [
     "DRAFT - FOR ATTORNEY REVIEW - FICTIONAL DEMO DATA",
     "",
@@ -109,7 +151,7 @@ function expunction(j: CaseJudgment, a: ArrestSummary, c: ChargeSummary, f: Find
     "",
     pad("EX PARTE", "IN THE DISTRICT COURT OF"),
     pad("", `${where.toUpperCase()}, TEXAS`),
-    pad(upper, `${ASK("number")} JUDICIAL DISTRICT`),
+    pad(upper, ASK("court number, assigned at filing")),
     "",
     "VERIFIED PETITION FOR EXPUNCTION OF CRIMINAL RECORDS",
     "",
@@ -119,18 +161,18 @@ function expunction(j: CaseJudgment, a: ArrestSummary, c: ChargeSummary, f: Find
     "",
     "I. PETITIONER (art. 55A.253(a)(1))",
     `   Full name: ${name}`,
-    `   Sex: ${ASK("client to provide")}`,
-    `   Race: ${ASK("client to provide")}`,
+    `   Sex: ${provided(identity.sex)}`,
+    `   Race: ${provided(identity.race)}`,
     `   Date of birth: ${day(j.person.dateOfBirth, "date of birth")}`,
-    `   Driver's license number: ${ASK("client to provide")}`,
-    `   Social security number: ${ASK("client to provide")}`,
-    `   Address at the time of the arrest: ${ASK("client to provide")}`,
+    `   Driver's license number: ${provided(identity.dlNumber)}`,
+    `   Social security number: ${provided(identity.ssn)}`,
+    `   Address at the time of the arrest: ${provided(identity.address)}`,
     "",
     "II. THE ARREST AND CHARGE (art. 55A.253(a)(2)-(7))",
     `   Offense charged: ${offense}`,
     `   Date the offense was alleged to have been committed: ${day(offenseDate, "offense date")}`,
     `   Date of arrest: ${day(a.arrestDate, "arrest date")}`,
-    `   County of arrest: ${where}; municipality: ${ASK("city of arrest, if any")}`,
+    `   County of arrest: ${where}; municipality: ${cityOfArrest(a.agency) ?? ASK("city of arrest, if any")}`,
     `   Arresting agency: ${agency}`,
     `   Case number and court: ${c.causeNumber ? `Cause No. ${c.causeNumber}` : "No case was filed"}${c.court ? `, ${c.court}` : ""}${c.causeNumber || c.court ? `, ${where}` : ""}`,
     "",
@@ -139,13 +181,13 @@ function expunction(j: CaseJudgment, a: ArrestSummary, c: ChargeSummary, f: Find
     ...expunctionGrounds(c, f),
     "",
     "IV. AGENCIES BELIEVED TO HOLD RECORDS (art. 55A.253(a)(8))",
-    `   1. Texas Department of Public Safety, Crime Records Service, ${ASK("mailing and e-mail address")}`,
-    `   2. ${agency}, ${ASK("mailing and e-mail address")}`,
-    `   3. ${where} Sheriff's Office, ${ASK("mailing and e-mail address")}`,
-    `   4. ${where} District Attorney's Office, ${ASK("mailing and e-mail address")}`,
-    `   5. ${where} ${c.court && /district/i.test(c.court) ? "District Clerk" : "Clerk"}, ${ASK("mailing and e-mail address")}`,
-    `   6. Federal Bureau of Investigation, Criminal Justice Information Services Division, ${ASK("mailing and e-mail address")}`,
-    `   7. ${ASK("any other agency or private entity the client has reason to believe holds records")}`,
+    `   1. Texas Department of Public Safety, Crime Records Service, ${agencyAddressText(directory, "Texas Department of Public Safety, Crime Records Service", "Texas Department of Public Safety")}`,
+    `   2. ${agency}, ${agencyAddressText(directory, agency)}`,
+    `   3. ${where} Sheriff's Office, ${agencyAddressText(directory, `${where} Sheriff's Office`)}`,
+    `   4. ${where} District Attorney's Office, ${agencyAddressText(directory, `${where} District Attorney's Office`)}`,
+    `   5. ${clerk}, ${agencyAddressText(directory, clerk)}`,
+    `   6. Federal Bureau of Investigation, Criminal Justice Information Services Division, ${agencyAddressText(directory, "Federal Bureau of Investigation, Criminal Justice Information Services Division")}`,
+    "   7. Any other agency or private entity that holds records relating to this arrest.",
     "",
     "PRAYER",
     "   Petitioner asks the Court to set this petition for hearing, give notice to each agency listed above as the law requires, and, after the hearing, order all records and files relating to this arrest expunged.",
@@ -153,13 +195,13 @@ function expunction(j: CaseJudgment, a: ArrestSummary, c: ChargeSummary, f: Find
     "Respectfully submitted,",
     "",
     `${FIRM.lawyer}`,
-    `State Bar No. ${ASK("bar number")}`,
+    `State Bar No. ${barNumber(directory)}`,
     `${FIRM.name} (fictional)`,
     "Attorney for Petitioner",
     "",
     "VERIFICATION",
     `   STATE OF TEXAS     §`,
-    `   COUNTY OF ${ASK("county")}  §`,
+    `   COUNTY OF ${verificationCounty}  §`,
     `   Before me, the undersigned notary, appeared ${name}, who swore that the facts stated in this petition are true and correct.`,
     "",
     `   ______________________________          ______________________________`,
@@ -168,7 +210,7 @@ function expunction(j: CaseJudgment, a: ArrestSummary, c: ChargeSummary, f: Find
   return lines.join("\n");
 }
 
-function nondisclosure(j: CaseJudgment, c: ChargeSummary, f: Finding): string {
+function nondisclosure(j: CaseJudgment, c: ChargeSummary, f: Finding, identity: Identity, directory: Directory): string {
   const { name, upper } = people(j);
   const where = county(c.county);
   const automatic = /411\.072\b/.test(f.rule.cite);
@@ -195,8 +237,8 @@ function nondisclosure(j: CaseJudgment, c: ChargeSummary, f: Finding): string {
     "I. PERSON",
     `   Full name: ${name}`,
     `   Date of birth: ${day(j.person.dateOfBirth, "date of birth")}`,
-    `   Driver's license number: ${ASK("client to provide")}`,
-    `   Social security number: ${ASK("client to provide")}`,
+    `   Driver's license number: ${provided(identity.dlNumber)}`,
+    `   Social security number: ${provided(identity.ssn)}`,
     "",
     "II. THE OFFENSE",
     `   Offense: ${offense}`,
@@ -205,7 +247,7 @@ function nondisclosure(j: CaseJudgment, c: ChargeSummary, f: Finding): string {
     "",
     `III. GROUNDS (${f.rule.cite})`,
     ...nondisclosureGrounds(c, f, who),
-    `   ${who} has not been convicted of or placed on deferred adjudication for any other offense that would bar this order under Section 411.074, Government Code, except fine-only traffic offenses. ${ASK("lawyer to confirm against the client's full criminal history")}`,
+    `   ${who} has not been convicted of or placed on deferred adjudication for any other offense that would bar this order under Section 411.074, Government Code, except fine-only traffic offenses. ${ATTEST_BLANK}`,
     "",
     "PRAYER",
     `   ${who} asks the Court to issue an order prohibiting criminal justice agencies from disclosing to the public criminal history record information related to this offense.`,
@@ -213,7 +255,7 @@ function nondisclosure(j: CaseJudgment, c: ChargeSummary, f: Finding): string {
     "Respectfully submitted,",
     "",
     `${FIRM.lawyer}`,
-    `State Bar No. ${ASK("bar number")}`,
+    `State Bar No. ${barNumber(directory)}`,
     `${FIRM.name} (fictional)`,
     `Attorney for ${who}`,
   ];

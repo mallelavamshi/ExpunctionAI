@@ -97,6 +97,16 @@ export function sameValue(field: FieldName, expected: string, actual: string): b
     return norm(expected) === norm(actual);
   }
   if (field === "statute") return sameStatute(expected, actual);
+  if (field === "sex") {
+    const sex = (s: string) => {
+      const v = s.trim().toLowerCase();
+      return v === "f" || v === "female" ? "female" : v === "m" || v === "male" ? "male" : v;
+    };
+    return sex(expected) === sex(actual);
+  }
+  if (field === "ssn" || field === "dl_number") {
+    return expected.replace(/\D/g, "") === actual.replace(/\D/g, "");
+  }
 
   switch (FIELDS[field].kind) {
     case "date":

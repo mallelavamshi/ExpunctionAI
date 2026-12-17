@@ -7,4 +7,8 @@ describe("fields asked for each document", () => {
     // (art. 12.05(b)); dismissal orders often give the degree, offense date and filing date.
     expect(FIELDS_BY_TYPE.dismissal_order).toEqual(expect.arrayContaining(["statute", "offense_level", "offense_date", "filing_date"]));
   });
+
+  it("asks a client intake sheet for the five identity fields only", () => {
+    expect(FIELDS_BY_TYPE.intake_sheet).toEqual(["sex", "race", "dl_number", "ssn", "address_at_arrest"]);
+  });
 });

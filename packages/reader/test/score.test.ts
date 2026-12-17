@@ -103,6 +103,16 @@ describe("sameValue", () => {
     expect(sameValue("offense", "theft of property", "assault causing injury")).toBe(false);
   });
 
+  it("treats F and female as the same sex, and compares IDs by digits", () => {
+    expect(sameValue("sex", "F", "female")).toBe(true);
+    expect(sameValue("sex", "M", "male")).toBe(true);
+    expect(sameValue("sex", "F", "male")).toBe(false);
+    expect(sameValue("ssn", "000-41-2290", "000412290")).toBe(true);
+    expect(sameValue("ssn", "000-41-2290", "000-41-2291")).toBe(false);
+    expect(sameValue("dl_number", "99418823", "TX 99418823")).toBe(true);
+    expect(sameValue("dl_number", "99418823", "99418824")).toBe(false);
+  });
+
   it("does not let an empty value match everything", () => {
     expect(sameValue("court", "County Criminal Court", "")).toBe(false);
     expect(sameValue("court", "", "")).toBe(true);

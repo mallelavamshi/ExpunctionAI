@@ -9,6 +9,7 @@ export const DOC_TYPES = [
   "charge_declined",
   "dps_criminal_history",
   "docket_sheet",
+  "intake_sheet",
   "other",
 ] as const;
 export type DocType = (typeof DOC_TYPES)[number];

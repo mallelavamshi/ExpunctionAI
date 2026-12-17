@@ -88,6 +88,27 @@ describe("valueSupported", () => {
     expect(valueSupported("cause_number", "2389117", "CAUSE NO. 2389117")).toBe(true);
     expect(valueSupported("cause_number", "2389118", "CAUSE NO. 2389117")).toBe(false);
   });
+  it("matches sex codes and words, but never female for M", () => {
+    expect(valueSupported("sex", "female", "Sex: F")).toBe(true);
+    expect(valueSupported("sex", "female", "Sex: Female")).toBe(true);
+    expect(valueSupported("sex", "female", "Sex: FEMALE")).toBe(true);
+    expect(valueSupported("sex", "male", "Sex: M")).toBe(true);
+    expect(valueSupported("sex", "male", "Sex: Male")).toBe(true);
+    expect(valueSupported("sex", "male", "Sex: F")).toBe(false);
+    expect(valueSupported("sex", "female", "Sex: M")).toBe(false);
+  });
+  it("matches SSN and driver's license by their digits", () => {
+    expect(valueSupported("ssn", "000-41-2290", "SSN: 000-41-2290")).toBe(true);
+    expect(valueSupported("ssn", "000412290", "SSN: 000-41-2290")).toBe(true);
+    expect(valueSupported("ssn", "000-41-2291", "SSN: 000-41-2290")).toBe(false);
+    expect(valueSupported("dl_number", "99418823", "Driver's license: TX 99418823")).toBe(true);
+    expect(valueSupported("dl_number", "TX 99418823", "Driver's license: TX 99418823")).toBe(true);
+    expect(valueSupported("dl_number", "99418824", "Driver's license: TX 99418823")).toBe(false);
+  });
+  it("matches the address at arrest by normalized text", () => {
+    expect(valueSupported("address_at_arrest", "123 Main St, Houston, TX 77002", "Address at the time of the arrest: 123 Main St., Houston, TX 77002")).toBe(true);
+    expect(valueSupported("address_at_arrest", "999 Oak Ave, Dallas, TX", "Address at the time of the arrest: 123 Main St., Houston, TX 77002")).toBe(false);
+  });
 });
 
 describe("verifyFact", () => {

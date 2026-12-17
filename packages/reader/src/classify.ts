@@ -15,6 +15,7 @@ Document types:
 - charge_declined: prosecutor's notice refusing or declining to file a charge after an arrest
 - dps_criminal_history: Texas DPS computerized criminal history report
 - docket_sheet: court docket or case summary listing events
+- intake_sheet: firm client intake sheet (name, date of birth, sex, race, driver's license, Social Security number, address at arrest)
 - other: anything else
 Set continues_previous_page to true when the page plainly continues the previous page's document
 (e.g. "continued", no new caption or title, conditions or signature pages).`;

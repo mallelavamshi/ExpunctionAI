@@ -15,8 +15,10 @@ import { isDay, judgeCase, keyFacts, NOTICE, today } from "@expunction/judge";
 import type { CaseJudgment, Confirmation, Finding } from "@expunction/judge";
 import { readCase as readFolder, type CaseResult, type Fact } from "@expunction/reader";
 import { draftOutreach, explainForClient, FIRM, reviewPetition } from "./ai.ts";
+import { agencyKey, type Directory } from "./directory.ts";
+import { identityFrom } from "./identity.ts";
 import { checkOutreach, forbiddenFromFacts } from "./checks.ts";
-import { draftPetition, findCharge } from "./petition.ts";
+import { ATTEST_BLANK, blanksBlockingReady, draftPetition, findCharge, withAttestation, withCauseNumber } from "./petition.ts";
 import {
   DATA_FILE,
   load,
@@ -78,6 +80,7 @@ export type Firm = {
   dataFile: string;
   fee: number;
   firm: typeof FIRM;
+  directory: Directory;
 };
 export type CheckRequest = { asOf?: string };
 export type CheckResponse = { asOf: string; today: string; notice: string; judgedInMs: number; cases: CaseView[]; firm: Firm };
@@ -170,6 +173,7 @@ function firm(): Firm {
     dataFile: DATA_FILE.replace(REPO, "").replace(/\\/g, "/").replace(/^\//, ""),
     fee: FLAT_FEE,
     firm: FIRM,
+    directory: s.directory,
   };
 }
 
@@ -436,9 +440,11 @@ app.post("/api/petitions", async (c) => {
   if (!hit || !finding) return c.json({ error: "not found" }, 404);
   if (finding.status !== "eligible") return c.json({ error: "Draft petitions only for results that are eligible today." }, 409);
   const id = `${found.result.caseId}__${chargeId}__${remedy}`.toLowerCase();
-  const prev = load().petitions[id];
+  const s = load();
+  const prev = s.petitions[id];
   if (prev && prev.status !== "draft" && prev.status !== "ready") return c.json({ error: "Already filed." }, 409);
-  const text = draftPetition({ judgment: found.judgment, arrest: hit.arrest, charge: hit.charge, finding });
+  const identity = identityFrom(keyFacts(found.result.facts), s.confirmations[found.result.caseId] ?? {});
+  const text = draftPetition({ judgment: found.judgment, arrest: hit.arrest, charge: hit.charge, finding, identity, directory: s.directory });
   const at = now();
   const p: Petition = { id, caseId: found.result.caseId, chargeId, remedy, cite: finding.rule.cite, text, draftedAt: at, status: "draft", history: [{ at, status: "draft" }] };
   update((s) => {
@@ -494,20 +500,68 @@ app.post("/api/petitions/:id/status", async (c) => {
   if (!status || !NEXT[p.status].includes(status)) return c.json({ error: `Can't go from ${p.status} to ${status}.` }, 409);
   if (date !== undefined && !isDay(date)) return c.json({ error: "bad date" }, 400);
   if (status === "hearing_set" && !date) return c.json({ error: "Give the hearing date." }, 400);
-  const blanks = p.text.match(/\[[^\]\n]{2,120}\]/g) ?? [];
+  const blanks = blanksBlockingReady(p.text);
   if (status === "ready" && blanks.length) return c.json({ error: `Fill every [blank] in the draft first (${blanks.length} left).` }, 409);
   const entry = { at: now(), status, ...(date ? { date } : {}), ...(typeof note === "string" && note.trim() ? { note: note.trim().slice(0, 300) } : {}) };
+  const cleanCause = typeof causeNumber === "string" && causeNumber.trim() ? causeNumber.trim().slice(0, 40) : undefined;
   const next: Petition = {
     ...p,
     status,
     history: [...p.history, entry],
     ...(status === "hearing_set" ? { hearingOn: date } : {}),
-    ...(typeof causeNumber === "string" && causeNumber.trim() ? { causeNumber: causeNumber.trim().slice(0, 40) } : {}),
+    ...(cleanCause ? { causeNumber: cleanCause } : {}),
+    ...(status === "filed" && cleanCause ? { text: withCauseNumber(p.text, cleanCause) } : {}),
   };
   update((s) => {
     s.petitions[id] = next;
   });
   return c.json(next);
+});
+
+/** The lawyer confirms they checked the client's full criminal history: replaces the attestation blank. */
+app.post("/api/petitions/:id/attest", (c) => {
+  const id = c.req.param("id");
+  const p = load().petitions[id];
+  if (!p) return c.json({ error: "not found" }, 404);
+  if (p.status !== "draft" && p.status !== "ready") return c.json({ error: `Can't attest a ${p.status} petition.` }, 409);
+  if (!p.text.includes(ATTEST_BLANK)) return c.json({ error: "This petition has nothing to attest." }, 409);
+  const next: Petition = { ...p, text: withAttestation(p.text) };
+  update((s) => {
+    s.petitions[id] = next;
+  });
+  return c.json(next);
+});
+
+// ---------- firm directory ----------
+
+app.put("/api/directory", async (c) => {
+  const body = (await c.req.json().catch(() => ({}))) as { barNumber?: unknown; agencies?: unknown };
+  if (typeof body.barNumber !== "string" || body.barNumber.length > 20) return c.json({ error: "barNumber must be a string of at most 20 characters." }, 400);
+  if (!body.agencies || typeof body.agencies !== "object" || Array.isArray(body.agencies)) return c.json({ error: "agencies must be an object." }, 400);
+  const entries = Object.entries(body.agencies as Record<string, unknown>);
+  if (entries.length > 200) return c.json({ error: "At most 200 agencies." }, 400);
+  const agencies: Directory["agencies"] = {};
+  for (const [rawKey, raw] of entries) {
+    if (rawKey.length > 120) return c.json({ error: "An agency key is too long." }, 400);
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return c.json({ error: "Each agency must be an object." }, 400);
+    const { mail, email, source } = raw as { mail?: unknown; email?: unknown; source?: unknown };
+    if (
+      typeof mail !== "string" ||
+      mail.length > 300 ||
+      typeof email !== "string" ||
+      email.length > 120 ||
+      typeof source !== "string" ||
+      source.length > 300
+    ) {
+      return c.json({ error: "Each agency needs mail, email and source strings within the limits." }, 400);
+    }
+    agencies[agencyKey(rawKey)] = { mail: mail.trim(), email: email.trim(), source: source.trim() };
+  }
+  const directory: Directory = { barNumber: body.barNumber.trim(), agencies };
+  update((s) => {
+    s.directory = directory;
+  });
+  return c.json(directory);
 });
 
 // ---------- import: read a folder of PDFs with Nexus Auto ----------
