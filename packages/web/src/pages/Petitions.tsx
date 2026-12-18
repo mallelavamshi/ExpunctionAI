@@ -1,9 +1,9 @@
-import { useState } from "react";
-import { CircleCheck, FilePlus2, LoaderCircle, Printer, Save, Sparkles } from "lucide-react";
-import { call, type CaseView, type Petition } from "../api.ts";
+import { useCallback, useEffect, useState } from "react";
+import { CircleCheck, Download, ExternalLink, FilePlus2, LoaderCircle, Save, ShieldCheck, Sparkles } from "lucide-react";
+import { call, type CaseView, type PacketField, type PacketFields, type Petition } from "../api.ts";
 import { dayOf, chargesOf, fmtDay, initials, nameOf, offenseLabel, plural, REMEDY } from "../lib.ts";
 import { Content, ModelChip, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
-import { blanksBlockingReady, clerkBlanksIn } from "../../server/blanks.ts";
+import { ATTEST_BLANK, blanksBlockingReady, CLERK_BLANKS, clerkBlanksIn } from "../../server/blanks.ts";
 
 const STATUS: Record<Petition["status"], { tone: "grey" | "violet" | "blue" | "amber" | "green" | "pink"; text: string }> = {
   draft: { tone: "grey", text: "Draft" },
@@ -117,20 +117,42 @@ function List() {
   );
 }
 
+/** Where each value came from, as the small chip beside it says. */
+const SOURCE: Record<PacketField["source"], { text: string; hint: string }> = {
+  fact: { text: "file", hint: "From a verified or confirmed fact in the case file" },
+  directory: { text: "directory", hint: "From the firm directory (Firm settings)" },
+  firm: { text: "firm", hint: "The firm's own details" },
+  lawyer: { text: "you", hint: "Typed by you" },
+  clerk: { text: "clerk", hint: "The clerk assigns it at filing" },
+  empty: { text: "empty", hint: "Nothing in the file gives this" },
+};
+
+/** "[assigned by the district clerk]" → "cause number", for the summary line. */
+const CLERK_NAMES: Record<string, string> = { [CLERK_BLANKS[0]!]: "cause number", [CLERK_BLANKS[1]!]: "court number" };
+
 function Editor({ c, p }: { c: CaseView; p: Petition }) {
   const { data, recheck, paused } = useApp();
-  const [text, setText] = useState(p.text);
-  const [seen, setSeen] = useState(p.text);
+  const [view, setView] = useState<PacketFields | null>(null);
+  const [edits, setEdits] = useState<Record<string, string>>({});
+  const [showAll, setShowAll] = useState(false);
+  const [version, setVersion] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  if (seen !== p.text) {
-    setSeen(p.text);
-    setText(p.text);
-  }
-  const dirty = text !== p.text;
-  const blanks = placeholders(text);
-  const clerk = clerkBlanksIn(text);
   const editable = p.status === "draft" || p.status === "ready";
+  const url = `/api/petitions/${encodeURIComponent(p.id)}`;
+
+  // The fields load once the page is open; the counts below read the petition's own text until then.
+  const load = useCallback(() => {
+    call<PacketFields>("GET", `${url}/fields`)
+      .then(setView)
+      .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
+  }, [url]);
+  useEffect(load, [load, p.text]);
+
+  const dirty = Object.keys(edits).length > 0;
+  const blanks = placeholders(p.text);
+  const clerk = clerkBlanksIn(p.text).map((b) => CLERK_NAMES[b] ?? b);
+  const attest = p.text.includes(ATTEST_BLANK);
 
   const run = async (label: string, fn: () => Promise<unknown>) => {
     setBusy(label);
@@ -138,71 +160,99 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
     try {
       await fn();
       recheck();
+      setVersion((v) => v + 1);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(null);
     }
   };
+  const save = () =>
+    run("save", async () => {
+      await call("PUT", `${url}/fields`, { fields: edits });
+      setEdits({});
+    });
+
+  const packet = `${url}/packet.pdf?v=${version}-${encodeURIComponent(p.text.length.toString(36))}`;
 
   return (
     <>
       <Top title={`${REMEDY[p.remedy]} petition`} sub={`${nameOf(c)} · ${p.cite}`} back={{ href: "#/petitions", label: "Petitions" }}>
-        <button className="btn" type="button" onClick={() => window.print()}>
-          <Printer size={16} /> Print
-        </button>
+        <a className="btn" href={packet} target="_blank" rel="noreferrer">
+          <ExternalLink size={16} /> Open
+        </a>
+        <a className="btn" href={packet} download={`${p.id}.pdf`}>
+          <Download size={16} /> Download
+        </a>
       </Top>
       <Content>
-        <div className="split" style={{ gridTemplateColumns: "minmax(0, 1.5fr) minmax(0, 1fr)" }}>
+        <div className="split" style={{ gridTemplateColumns: "minmax(0, 1.3fr) minmax(0, 1fr)" }}>
           <section className="card">
-            <div className="card-head no-print">
+            <div className="card-head">
               <div>
-                <h2>Draft</h2>
-                <p>Filled from verified facts only. Anything the documents don't give is left in [brackets] for you.</p>
+                <h2>Filled forms</h2>
+                <p>The official forms, filled from verified facts, the firm directory and the firm. The disposition pages from the case file follow as exhibits.</p>
               </div>
               <span className="right">
                 <Pill tone={STATUS[p.status].tone}>{STATUS[p.status].text}</Pill>
               </span>
             </div>
             <div className="card-body">
-              <textarea className="textarea doc-text no-print" value={text} onChange={(e) => setText(e.target.value)} readOnly={!editable} aria-label="Petition text" />
-              <div className="actions no-print" style={{ marginTop: 10 }}>
-                <button
-                  className="btn small"
-                  type="button"
-                  disabled={!dirty || !!busy || paused}
-                  title={paused ? PAUSED_REASON : undefined}
-                  onClick={() => run("save", () => call("PUT", `/api/petitions/${encodeURIComponent(p.id)}`, { text }))}
-                >
-                  {busy === "save" ? <LoaderCircle size={15} className="spin" /> : <Save size={15} />} Save edits
-                </button>
-                {p.status === "draft" && (
-                  <button
-                    className="btn primary small"
-                    type="button"
-                    disabled={dirty || !!busy || blanks.length > 0 || paused}
-                    title={paused ? PAUSED_REASON : blanks.length ? "Fill every [blank] first" : "Move it to the Court tracker"}
-                    onClick={() => run("ready", () => call("POST", `/api/petitions/${encodeURIComponent(p.id)}/status`, { status: "ready" }))}
-                  >
-                    <CircleCheck size={15} /> Mark ready to file
-                  </button>
-                )}
-                {p.status !== "draft" && (
-                  <a className="btn small" href="#/court">
-                    Court tracker
-                  </a>
-                )}
-                {paused && <PausedReason />}
-              </div>
-              {error && <p className="err">{error}</p>}
+              <iframe className="packet-frame" src={packet} title={`Filled forms for ${nameOf(c)}`} />
             </div>
           </section>
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }} className="no-print">
+          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <section className="card">
+              <div className="card-head">
+                <div>
+                  <h2>Before filing</h2>
+                  <p>
+                    {blanks.length ? `${plural(blanks.length, "field")} for you` : "No fields left for you"}
+                    {clerk.length > 0 && ` · The clerk fills: ${clerk.join(", ")}`}
+                  </p>
+                </div>
+              </div>
+              <div className="card-body">
+                <div className="actions">
+                  {p.status === "draft" && (
+                    <button
+                      className="btn primary small"
+                      type="button"
+                      disabled={dirty || !!busy || blanks.length > 0 || paused}
+                      title={paused ? PAUSED_REASON : blanks.length ? "Fill every [blank] first" : "Move it to the Court tracker"}
+                      onClick={() => run("ready", () => call("POST", `${url}/status`, { status: "ready" }))}
+                    >
+                      <CircleCheck size={15} /> Mark ready to file
+                    </button>
+                  )}
+                  {attest && editable && (
+                    <button
+                      className="btn small"
+                      type="button"
+                      disabled={!!busy || paused}
+                      title={paused ? PAUSED_REASON : "Confirm you checked the client's full criminal history with DPS"}
+                      onClick={() => run("attest", () => call("POST", `${url}/attest`))}
+                    >
+                      <ShieldCheck size={15} /> I checked the criminal history
+                    </button>
+                  )}
+                  {p.status !== "draft" && (
+                    <a className="btn small" href="#/court">
+                      Court tracker
+                    </a>
+                  )}
+                  {paused && <PausedReason />}
+                </div>
+                {dirty && <p className="row-sub">Save your changes first.</p>}
+                {error && <p className="err">{error}</p>}
+              </div>
+            </section>
+
             <section className="card" data-tour="petition">
               <div className="card-head">
                 <div>
                   <h2>Proofread</h2>
-                  <p>Nexus Auto looks for blanks, mismatched names or dates, and wrong citations. Code drops any issue that doesn't quote the draft.</p>
+                  <p>Nexus Auto reads every filled value for blanks, mismatched names or dates, and wrong citations. Code drops any issue that doesn't quote the forms.</p>
                 </div>
               </div>
               <div className="card-body">
@@ -211,11 +261,11 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
                   type="button"
                   disabled={dirty || !!busy || paused}
                   title={paused ? PAUSED_REASON : undefined}
-                  onClick={() => run("review", () => call("POST", `/api/petitions/${encodeURIComponent(p.id)}/review`))}
+                  onClick={() => run("review", () => call("POST", `${url}/review`))}
                 >
                   {busy === "review" ? <LoaderCircle size={15} className="spin" /> : <Sparkles size={15} />} {p.review ? "Proofread again" : "Proofread with Nexus Auto"}
                 </button>
-                {dirty && <p className="row-sub">Save your edits first.</p>}
+                {dirty && <p className="row-sub">Save your changes first.</p>}
                 {paused && <p className="row-sub"><PausedReason /></p>}
                 {p.review && (
                   <div style={{ marginTop: 12 }}>
@@ -251,32 +301,95 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
                 )}
               </div>
             </section>
-            <section className="card">
-              <div className="card-head">
-                <div>
-                  <h2>Blanks to fill</h2>
-                  <p>{blanks.length ? "These need the client or you. The draft can't be marked ready until they're gone." : "None left for you."}</p>
-                </div>
-              </div>
-              <div className="card-body" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                {blanks.map((b) => (
-                  <span key={b} className="mark">
-                    {b}
-                  </span>
-                ))}
-                {clerk.length > 0 && (
-                  <p className="row-sub" style={{ margin: blanks.length ? "6px 0 0" : 0, flexBasis: "100%" }}>
-                    The clerk fills these at filing: {clerk.join(" ")}
-                  </p>
-                )}
-              </div>
-            </section>
           </div>
         </div>
-        <div className="doc-print print-only" aria-hidden="true">
-          {text}
-        </div>
+
+        <section className="card">
+          <div className="card-head">
+            <div>
+              <h2>Fields</h2>
+              <p>Every field the forms hold, by form and section. Change any of them; saving draws the forms again. Empty fields marked for you block "ready".</p>
+            </div>
+            <span className="right" style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <label className="row-sub" style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Show fields that don't apply
+              </label>
+              <button className="btn primary small" type="button" disabled={!dirty || !!busy || paused || !editable} title={paused ? PAUSED_REASON : undefined} onClick={save}>
+                {busy === "save" ? <LoaderCircle size={15} className="spin" /> : <Save size={15} />} Save changes
+              </button>
+            </span>
+          </div>
+          <div className="card-body">
+            {!view && !error && <p className="empty">Loading the fields…</p>}
+            {view && <FieldGroups view={view} edits={edits} setEdit={(key, value) => setEdits((e) => ({ ...e, [key]: value }))} showAll={showAll} editable={editable && !paused} />}
+          </div>
+        </section>
       </Content>
     </>
+  );
+}
+
+/** The fields, grouped by form and then section, each with its value, a source chip and, for facts, the quote on hover. */
+function FieldGroups({ view, edits, setEdit, showAll, editable }: { view: PacketFields; edits: Record<string, string>; setEdit: (key: string, value: string) => void; showAll: boolean; editable: boolean }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      {view.forms.map(({ form, title }) => {
+        const fields = view.fields.filter((f) => f.form === form && (showAll || !f.optional || f.value || edits[f.key] !== undefined));
+        const sections = [...new Set(fields.map((f) => f.section))];
+        return (
+          <div key={form}>
+            <h3 style={{ margin: "0 0 8px", fontSize: 14 }}>{title}</h3>
+            {sections.map((section) => (
+              <div key={section} style={{ marginBottom: 10 }}>
+                <div className="row-sub" style={{ fontWeight: 600, margin: "6px 0" }}>
+                  {section}
+                </div>
+                <div className="field-grid">
+                  {fields
+                    .filter((f) => f.section === section)
+                    .map((f) => (
+                      <FieldRow key={f.key} f={f} value={edits[f.key] ?? f.value} changed={edits[f.key] !== undefined} setEdit={setEdit} editable={editable} />
+                    ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function FieldRow({ f, value, changed, setEdit, editable }: { f: PacketField; value: string; changed: boolean; setEdit: (key: string, value: string) => void; editable: boolean }) {
+  const source = changed ? SOURCE.lawyer : SOURCE[f.source];
+  const chip = (
+    <span className="chip" title={f.quote ? `${source.hint}: "${f.quote}"` : source.hint}>
+      {source.text}
+    </span>
+  );
+  if (f.kind === "check") {
+    return (
+      <label className="field-row" title={f.quote}>
+        <input type="checkbox" checked={value === "Yes"} disabled={!editable} onChange={(e) => setEdit(f.key, e.target.checked ? "Yes" : "Off")} />
+        <span>{f.label}</span>
+        {chip}
+      </label>
+    );
+  }
+  const waiting = f.blank && !changed;
+  return (
+    <label className="field-row">
+      <span className={waiting ? "mark" : undefined}>{f.label}</span>
+      <input
+        className="input"
+        value={value}
+        placeholder={f.clerk ? "The clerk fills this at filing" : f.kind === "radio" ? "Option number, in printed order" : waiting ? "For you" : ""}
+        readOnly={!editable}
+        onChange={(e) => setEdit(f.key, e.target.value)}
+        title={f.quote ? `"${f.quote}"` : undefined}
+        aria-label={f.label}
+      />
+      {chip}
+    </label>
   );
 }

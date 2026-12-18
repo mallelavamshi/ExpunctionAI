@@ -1,0 +1,143 @@
+import { readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { PDFCheckBox, PDFDocument, PDFTextField } from "pdf-lib";
+import { describe, expect, it } from "vitest";
+import { judgeCase, keyFacts } from "@expunction/judge";
+import type { CaseResult } from "@expunction/reader/core";
+import type { Directory } from "../server/directory.ts";
+import { filingData, type FilingInput } from "../server/forms/data.ts";
+import { FORM } from "../server/forms/maps.ts";
+import { resolveFields } from "../server/forms/fields.ts";
+import { buildPacket, fillForm, formsFor } from "../server/forms/packet.ts";
+import { identityFrom } from "../server/identity.ts";
+
+const REPO = resolve(import.meta.dirname, "../../..");
+const AS_OF = "2026-12-17";
+const DIRECTORY: Directory = JSON.parse(readFileSync(join(REPO, "seed", "directory.json"), "utf8")) as Directory;
+const ready = (id: string) => new Uint8Array(readFileSync(join(REPO, "forms", "ready", `${id}.pdf`)));
+
+function input(caseId: string, remedy: "expunction" | "nondisclosure" = "expunction"): FilingInput {
+  const r = JSON.parse(readFileSync(join(REPO, "seed", "cases", `${caseId}.json`), "utf8")) as CaseResult;
+  const judgment = judgeCase(r, { asOf: AS_OF });
+  const facts = keyFacts(r.facts);
+  for (const arrest of judgment.arrests)
+    for (const charge of arrest.charges) {
+      const finding = charge.findings.find((f) => f.remedy === remedy && f.status === "eligible");
+      if (finding) return { judgment, arrest, charge, finding, identity: identityFrom(facts, {}), facts, confirmations: {}, segments: r.segments ?? [], directory: DIRECTORY };
+    }
+  throw new Error(`${caseId} has no eligible ${remedy} finding`);
+}
+
+const text = (doc: PDFDocument, name: string) => doc.getForm().getTextField(name).getText() ?? "";
+const checked = (doc: PDFDocument, name: string) => doc.getForm().getCheckBox(name).isChecked();
+
+describe("filling CRT-ACR-101 for a dismissed case (mcallister-devon)", async () => {
+  const data = filingData(input("mcallister-devon"));
+  const doc = await PDFDocument.load(await fillForm(ready(FORM.petitionDismissed), FORM.petitionDismissed, data, {}));
+
+  it("writes the name, the date-of-birth parts and the charge's cause number into the official fields", () => {
+    expect(text(doc, "Text5")).toBe("Devon McAllister");
+    expect([text(doc, "Text13"), text(doc, "Text14"), text(doc, "Text15")]).toEqual(["1", "24", "1990"]);
+    expect(text(doc, "Text30")).toBe("17-CC-0419");
+    expect(text(doc, "Text3")).toBe("D.M.");
+  });
+
+  it("writes the court's county once, since the form prints \"County, Texas\" after it", () => {
+    expect(text(doc, "Text33")).toBe("1");
+    expect(text(doc, "Text34")).toBe("Brazoria");
+  });
+
+  it("ticks the limitations ground for this 55A.054 dismissal and no other ground", () => {
+    expect(checked(doc, "Check Box AAQ 1")).toBe(true);
+    expect(checked(doc, "Check Box AAQ 2")).toBe(false);
+    expect(checked(doc, "Check Box AAQ 3")).toBe(false);
+  });
+
+  it("never ticks an \"I do not have a ...\" box by guess", () => {
+    expect(checked(doc, "Check Box7")).toBe(false);
+    expect(checked(doc, "Check Box8")).toBe(false);
+    expect(checked(doc, "Check Box9")).toBe(false);
+  });
+
+  it("leaves the clerk's cause number empty and keeps the fields editable", () => {
+    expect(text(doc, "Text1")).toBe("");
+    expect(doc.getForm().getFields().length).toBeGreaterThan(200);
+    expect(doc.getForm().getField("Text5")).toBeInstanceOf(PDFTextField);
+    expect(doc.getForm().getField("Check Box AAQ 1")).toBeInstanceOf(PDFCheckBox);
+  });
+
+  it("puts the lawyer's change over the filled value, and the cause number at filing", async () => {
+    const edited = await PDFDocument.load(await fillForm(ready(FORM.petitionDismissed), FORM.petitionDismissed, data, { [`${FORM.petitionDismissed}/Text12`]: "White (DPS: W)" }, "2026-CV-0042"));
+    expect(text(edited, "Text12")).toBe("White (DPS: W)");
+    expect(text(edited, "Text1")).toBe("2026-CV-0042");
+  });
+});
+
+describe("the forms a packet uses", () => {
+  it("uses the not-filed petition and order for a not-filed case", () => {
+    expect(formsFor(filingData(input("garza-emilio")))).toEqual([FORM.petitionNotFiled, FORM.notice, FORM.orderNotFiled]);
+  });
+
+  it("uses the firm's own acquittal petition and order for an acquittal", () => {
+    expect(formsFor(filingData(input("bhatt-anish")))).toEqual([FORM.petitionAcquitted, FORM.notice, FORM.orderAcquitted]);
+  });
+
+  it("uses the dismissal petition, notice and order for a dismissal", () => {
+    expect(formsFor(filingData(input("mcallister-devon")))).toEqual([FORM.petitionDismissed, FORM.notice, FORM.orderDismissed]);
+  });
+
+  it("uses the 411.072 letter and order for an automatic nondisclosure", () => {
+    expect(formsFor(filingData(input("adewale-tobi", "nondisclosure")))).toEqual([FORM.letter411072, FORM.order411072]);
+  });
+
+  it("uses the OCA petition and shared order for 411.0725 and 411.0735, and the DWI pair for 411.0726", () => {
+    expect(formsFor(filingData(input("hollingsworth-dean", "nondisclosure")))).toEqual([FORM.petition4110725, FORM.orderShared]);
+    expect(formsFor(filingData(input("fletcher-naomi", "nondisclosure")))).toEqual([FORM.petition4110735, FORM.orderShared]);
+    expect(formsFor(filingData(input("kaminski-erin", "nondisclosure")))).toEqual([FORM.petition4110726, FORM.order4110726]);
+  });
+});
+
+describe("buildPacket", async () => {
+  const files = new Map<string, Uint8Array>();
+  const read = async (key: string) => {
+    if (key.startsWith("forms/")) return ready(key.slice("forms/".length, -".pdf".length));
+    const [, caseId, file] = /^pdf\/([^/]+)\/(.+)$/.exec(key) ?? [];
+    return files.get(`${caseId}/${file}`) ?? new Uint8Array(readFileSync(join(REPO, "fixtures", "cases", caseId!, file!)));
+  };
+
+  it("joins the 411.072 letter and order and the discharge pages into one PDF, every form's fields kept and named per form", async () => {
+    const data = filingData(input("adewale-tobi", "nondisclosure"));
+    const pdf = await PDFDocument.load(await buildPacket({ data, caseId: "adewale-tobi", fields: {}, read }));
+    const names = pdf.getForm().getFields().map((f) => f.getName());
+    expect(names).toContain(`${FORM.letter411072}.Current Name`);
+    expect(names).toContain(`${FORM.order411072}.Petitioner Name`);
+    expect(pdf.getForm().getTextField(`${FORM.letter411072}.Current Name`).getText()).toBe("Tobi Adewale");
+    // letter (3 pages) + order (3 pages) + the exhibit pages from the case file
+    expect(pdf.getPageCount()).toBeGreaterThan(6);
+  });
+
+  it("fills the firm's acquittal petition for an acquitted case", async () => {
+    const data = filingData(input("bhatt-anish"));
+    const pdf = await PDFDocument.load(await buildPacket({ data, caseId: "bhatt-anish", fields: {}, read }));
+    expect(pdf.getForm().getTextField(`${FORM.petitionAcquitted}.Full Legal Name`).getText()).toBe("Anish Bhatt");
+    expect(pdf.getForm().getCheckBox(`${FORM.petitionAcquitted}.Ground Acquitted`).isChecked()).toBe(true);
+  });
+});
+
+describe("charge slots a case doesn't use", () => {
+  const blocking = (caseId: string) => {
+    const data = filingData(input(caseId));
+    return formsFor(data).flatMap((formId) => resolveFields({ form: formId, formId, copy: 1 }, data, {}).filter((f) => f.blank).map((f) => f.label));
+  };
+
+  it("never ask the lawyer for a 2nd, 3rd or 4th offense when the case has one charge", () => {
+    for (const caseId of ["mcallister-devon", "novak-rachel", "bhatt-anish"]) {
+      expect(blocking(caseId).filter((l) => /^(2nd|3rd|4th) offense/.test(l))).toEqual([]);
+    }
+  });
+
+  it("still ask for the 1st offense's missing date", () => {
+    // Novak's offense date is on an unconfirmed scan, so the lawyer types it or confirms it.
+    expect(blocking("novak-rachel")).toContain("1st offense: date alleged, month");
+  });
+});

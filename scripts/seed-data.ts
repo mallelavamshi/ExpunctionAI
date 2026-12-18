@@ -93,10 +93,13 @@ const foldersIn = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter((f
 
 /**
  * R2 objects: every client's PDFs (pdf/<id>/<file>), the prepared pages of clients waiting to be
- * read (pages/<id>/...), and pages/index.json listing those folders for the Import page.
+ * read (pages/<id>/...), pages/index.json listing those folders for the Import page, and the
+ * fillable court forms the petitions are filled into (forms/<id>.pdf, built by `pnpm forms` into
+ * forms/ready/).
  */
-export function seedObjects(seedDir: string, fixturesDir: string): SeedObject[] {
+export function seedObjects(seedDir: string, fixturesDir: string, formsDir = join(seedDir, "..", "forms", "ready")): SeedObject[] {
   const out: SeedObject[] = [];
+  if (existsSync(formsDir)) for (const f of pdfsIn(formsDir)) out.push({ key: `forms/${f}`, file: join(formsDir, f) });
   for (const group of ["cases", "inbox"]) {
     for (const id of foldersIn(join(fixturesDir, group))) {
       for (const f of pdfsIn(join(fixturesDir, group, id))) out.push({ key: `pdf/${id}/${f}`, file: join(fixturesDir, group, id, f) });

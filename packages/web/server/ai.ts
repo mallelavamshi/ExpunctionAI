@@ -32,7 +32,15 @@ async function draftKey(): Promise<{ apiKey: string } | { apiKey: null; note: st
 
 const noCall = (step: AiEvent["step"], target: string): AiEvent => ({ step, target, model: "", ms: 0, tokensIn: 0, tokensOut: 0, attempts: 0 });
 
-export const FIRM = { name: "Quintavalle Defense Law", lawyer: "Ana Quintavalle", phone: "(713) 555-0148", city: "Houston" };
+export const FIRM = {
+  name: "Quintavalle Defense Law",
+  lawyer: "Ana Quintavalle",
+  phone: "(713) 555-0148",
+  city: "Houston",
+  /** The office's mailing address and e-mail, as the forms' contact blocks ask for them. */
+  address: "1 Quintavalle Plaza, Suite 400, Houston, TX 77002",
+  email: "office@quintavalle-law.test",
+};
 
 function log(caseId: string, event: AiEvent, checks: Check[], outcome: AppAiEvent["outcome"], note?: string, rejected?: AppAiEvent["rejected"]): AppAiEvent {
   const e: AppAiEvent = { ...event, id: newId("ai"), at: now(), caseId, checks, outcome, ...(note ? { note } : {}), ...(rejected?.length ? { rejected } : {}) };

@@ -68,4 +68,11 @@ describe("seedObjects", () => {
     expect(index.folders.find((f: { caseId: string }) => f.caseId === "bell-marcus").files).toContain("booking-sheet.pdf");
     for (const o of objects) expect(!!o.file !== !!o.body).toBe(true);
   });
+
+  it("names every ready court form as forms/<id>.pdf", () => {
+    const keys = new Set(seedObjects(SEED, join(ROOT, "fixtures"), join(ROOT, "forms", "ready")).map((o) => o.key));
+    expect(keys.has("forms/crt-acr-101.pdf")).toBe(true);
+    expect(keys.has("forms/firm-acquittal-petition.pdf")).toBe(true);
+    expect(keys.has("forms/index.json")).toBe(false);
+  });
 });

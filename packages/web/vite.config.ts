@@ -11,5 +11,8 @@ export default defineConfig({
   // Two pages in the browser build: the landing page at / and the dashboard at /app/.
   environments: {
     client: { build: { rollupOptions: { input: { landing: page("index.html"), app: page("app/index.html") } } } },
+    // The Worker (wrangler.jsonc "expunction-ai") fills the court forms with pdf-lib, whose pako is
+    // CommonJS: pre-bundle it so the dev Worker can load it (workerd has no require).
+    expunction_ai: { optimizeDeps: { include: ["pdf-lib"] } },
   },
 });

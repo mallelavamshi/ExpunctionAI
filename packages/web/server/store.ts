@@ -88,6 +88,17 @@ export type Petition = {
   chargeId: string;
   remedy: "expunction" | "nondisclosure";
   cite: string;
+  /**
+   * The official forms in the packet, in filing order ("crt-acr-101", "crt-acr-104#2" for a second
+   * exhibit copy). Missing on petitions drafted before the forms: those get theirs from the case
+   * data when opened (server/api.ts).
+   */
+  forms?: string[];
+  /** The lawyer's changes to the forms, keyed "<form>/<field name>". */
+  fields?: Record<string, string>;
+  /** When the lawyer attested to checking the client's full criminal history (nondisclosure). */
+  attestedAt?: string;
+  /** A plain-text rendering of every filled value (server/forms/render.ts), regenerated on each change; what "ready" and the proofread read. */
   text: string;
   draftedAt: string;
   /** The proofread. `limited`: today's AI budget was used up, so only the code checks ran. */

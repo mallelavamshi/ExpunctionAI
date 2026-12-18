@@ -24,7 +24,10 @@ import type { Env } from "./env.ts";
 import { identityFrom } from "./identity.ts";
 import { checkOutreach, forbiddenFromFacts } from "./checks.ts";
 import { leftToday, networkKey, takeAi, takeCopy, TOO_MANY_COPIES } from "./limits.ts";
-import { ATTEST_BLANK, blanksBlockingReady, draftPetition, findCharge, withAttestation, withCauseNumber } from "./petition.ts";
+import { formTitle } from "./forms/catalog.ts";
+import { filingData, type FilingInput } from "./forms/data.ts";
+import type { ResolvedField } from "./forms/fields.ts";
+import { ATTEST_BLANK, ATTESTATION, blanksBlockingReady, findCharge, petitionPacket, withAttestation, withCauseNumber, type PetitionPacket, type PetitionState } from "./petition.ts";
 import { BASE, countPortalTry, createWorkspace, findPortalWorkspace, listCases, loadStore, lockPortal, putCase, resetWorkspace, saveStore, touchWorkspace } from "./repo.ts";
 import {
   ctx,
@@ -672,36 +675,175 @@ app.post(STRIPE_WEBHOOK, async (c) => {
 
 // ---------- petitions and court tracker ----------
 
-app.post("/api/petitions", async (c) => {
-  const { caseId, chargeId, remedy } = (await c.req.json().catch(() => ({}))) as { caseId?: string; chargeId?: string; remedy?: string };
-  const found = caseId ? await caseFor(caseId) : null;
-  if (!found || typeof chargeId !== "string" || (remedy !== "expunction" && remedy !== "nondisclosure")) return c.json({ error: "bad request" }, 400);
+/**
+ * The filing input for a charge's finding: the judgment, the identity and trusted facts, the
+ * directory. For a petition already on file the finding needn't be eligible any more (the packet
+ * of a filed petition still opens).
+ */
+async function filingInputFor(caseId: string, chargeId: string, remedy: string): Promise<{ input: FilingInput; finding: Finding; caseId: string } | null> {
+  const found = await caseFor(caseId);
+  if (!found) return null;
   const hit = findCharge(found.judgment, chargeId);
   const finding = hit?.charge.findings.find((f) => f.remedy === remedy);
-  if (!hit || !finding) return c.json({ error: "not found" }, 404);
-  if (finding.status !== "eligible") return c.json({ error: "Draft petitions only for results that are eligible today." }, 409);
-  const id = `${found.result.caseId}__${chargeId}__${remedy}`.toLowerCase();
+  if (!hit || !finding) return null;
   const s = load();
-  const prev = s.petitions[id];
+  const confirmations = s.confirmations[found.result.caseId] ?? {};
+  const facts = keyFacts(found.result.facts);
+  const input: FilingInput = {
+    judgment: found.judgment,
+    arrest: hit.arrest,
+    charge: hit.charge,
+    finding,
+    identity: identityFrom(facts, confirmations),
+    facts,
+    confirmations,
+    segments: found.result.segments ?? [],
+    directory: s.directory,
+  };
+  return { input, finding, caseId: found.result.caseId };
+}
+
+/** What a stored petition holds that shapes its packet. A petition drafted before the forms counts as attested when its text was. */
+const stateOf = (p: Petition): PetitionState => ({
+  fields: p.fields ?? {},
+  attested: !!p.attestedAt || (!p.forms && p.text.includes(ATTESTATION)),
+  ...(p.causeNumber ? { causeNumber: p.causeNumber } : {}),
+});
+
+/** A petition's packet, worked out from the case data now; null when its case or charge is gone. */
+async function packetOf(p: Petition, state: PetitionState = stateOf(p)): Promise<PetitionPacket | null> {
+  const found = await filingInputFor(p.caseId, p.chargeId, p.remedy);
+  return found ? petitionPacket(found.input, state) : null;
+}
+
+/** The petition with its forms, fields and text brought up to date (a petition drafted before the forms gets them here). */
+function withPacket(p: Petition, packet: PetitionPacket, state: PetitionState): Petition {
+  return { ...p, forms: packet.forms, fields: state.fields, text: packet.text, ...(state.attested && !p.attestedAt ? { attestedAt: now() } : {}) };
+}
+
+const PETITION_NOT_FOUND = "This petition's case or charge is no longer in the file.";
+
+export type PacketField = Omit<ResolvedField, "formId" | "name"> & { formTitle: string };
+export type PacketFields = {
+  forms: { form: string; title: string }[];
+  fields: PacketField[];
+  /** Fields waiting for the lawyer (each shows as a [blank] and blocks "ready"). */
+  forLawyer: number;
+  /** What the clerk fills at filing, e.g. ["cause number", "court number"]. */
+  clerk: string[];
+};
+
+function fieldsView(packet: PetitionPacket): PacketFields {
+  const fields = packet.fields.map(({ formId: _id, name: _name, ...f }) => ({ ...f, formTitle: formTitle(f.form) }));
+  const clerkKinds = new Set(packet.fields.filter((f) => f.clerk && !f.value).map((f) => f.clerk!));
+  return {
+    forms: packet.forms.map((form) => ({ form, title: formTitle(form) })),
+    fields,
+    forLawyer: packet.fields.filter((f) => f.blank).length,
+    clerk: [...(clerkKinds.has("cause") ? ["cause number"] : []), ...(clerkKinds.has("court") ? ["court number"] : [])],
+  };
+}
+
+app.post("/api/petitions", async (c) => {
+  const { caseId, chargeId, remedy } = (await c.req.json().catch(() => ({}))) as { caseId?: string; chargeId?: string; remedy?: string };
+  if (typeof caseId !== "string" || !CASE_ID.test(caseId) || typeof chargeId !== "string" || (remedy !== "expunction" && remedy !== "nondisclosure")) return c.json({ error: "bad request" }, 400);
+  const found = await filingInputFor(caseId, chargeId, remedy);
+  if (!found) return c.json({ error: "not found" }, 404);
+  if (found.finding.status !== "eligible") return c.json({ error: "Draft petitions only for results that are eligible today." }, 409);
+  const id = `${found.caseId}__${chargeId}__${remedy}`.toLowerCase();
+  const prev = load().petitions[id];
   if (prev && prev.status !== "draft" && prev.status !== "ready") return c.json({ error: "Already filed." }, 409);
-  const identity = identityFrom(keyFacts(found.result.facts), s.confirmations[found.result.caseId] ?? {});
-  const text = draftPetition({ judgment: found.judgment, arrest: hit.arrest, charge: hit.charge, finding, identity, directory: s.directory });
+  const state: PetitionState = { fields: {}, attested: false };
+  const packet = petitionPacket(found.input, state);
   const at = now();
-  const p: Petition = { id, caseId: found.result.caseId, chargeId, remedy, cite: finding.rule.cite, text, draftedAt: at, status: "draft", history: [{ at, status: "draft" }] };
+  const p: Petition = {
+    id,
+    caseId: found.caseId,
+    chargeId,
+    remedy,
+    cite: found.finding.rule.cite,
+    forms: packet.forms,
+    fields: {},
+    text: packet.text,
+    draftedAt: at,
+    status: "draft",
+    history: [{ at, status: "draft" }],
+  };
   update((s) => {
     s.petitions[id] = p;
   });
   return c.json(p);
 });
 
-app.put("/api/petitions/:id", async (c) => {
+/** The filled packet as one PDF, the way the clerk will get it. */
+app.get("/api/petitions/:id/packet.pdf", async (c) => {
+  const p = load().petitions[c.req.param("id")];
+  if (!p) return c.text("Not found", 404);
+  const found = await filingInputFor(p.caseId, p.chargeId, p.remedy);
+  if (!found) return c.text(PETITION_NOT_FOUND, 404);
+  const state = stateOf(p);
+  const data = filingData(found.input);
+  const read = async (key: string) => {
+    const obj = await c.env.FILES.get(key);
+    return obj ? new Uint8Array(await obj.arrayBuffer()) : null;
+  };
+  let pdf: Uint8Array;
+  try {
+    // pdf-lib loads only when a packet is drawn.
+    const { buildPacket } = await import("./forms/packet.ts");
+    pdf = await buildPacket({ data, caseId: p.caseId, fields: state.fields, ...(state.causeNumber ? { causeNumber: state.causeNumber } : {}), read });
+  } catch (e) {
+    return c.text(`The packet couldn't be built: ${(e as Error).message.slice(0, 200)}`, 500);
+  }
+  return c.body(new Uint8Array(pdf), 200, {
+    "Content-Type": "application/pdf",
+    "Content-Disposition": `inline; filename="${p.id}.pdf"`,
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "no-store",
+  });
+});
+
+/** Every field of the packet: form, section, label, value, where the value came from and, for facts, the quote. */
+app.get("/api/petitions/:id/fields", async (c) => {
+  const p = load().petitions[c.req.param("id")];
+  if (!p) return c.json({ error: "not found" }, 404);
+  const packet = await packetOf(p);
+  if (!packet) return c.json({ error: PETITION_NOT_FOUND }, 404);
+  return c.json(fieldsView(packet));
+});
+
+/** The lawyer's changes to the forms; names are checked against the packet's forms. An empty value goes back to what the case gives. */
+app.put("/api/petitions/:id/fields", async (c) => {
   const id = c.req.param("id");
   const p = load().petitions[id];
   if (!p) return c.json({ error: "not found" }, 404);
-  const { text } = (await c.req.json().catch(() => ({}))) as { text?: unknown };
-  if (typeof text !== "string" || text.length > 40000) return c.json({ error: "bad request" }, 400);
+  if (p.status !== "draft" && p.status !== "ready") return c.json({ error: `Can't change a ${p.status} petition.` }, 409);
+  const body = (await c.req.json().catch(() => ({}))) as { fields?: unknown };
+  if (!body.fields || typeof body.fields !== "object" || Array.isArray(body.fields)) return c.json({ error: "fields must be an object." }, 400);
+  const entries = Object.entries(body.fields as Record<string, unknown>);
+  if (entries.length > 500) return c.json({ error: "At most 500 fields at a time." }, 400);
+  const current = await packetOf(p);
+  if (!current) return c.json({ error: PETITION_NOT_FOUND }, 404);
+  const known = new Map(current.fields.map((f) => [f.key, f]));
+  const fields = { ...(p.fields ?? {}) };
+  for (const [key, value] of entries) {
+    const field = known.get(key);
+    if (!field) return c.json({ error: `The packet has no field ${key.slice(0, 120)}.` }, 400);
+    if (typeof value !== "string" || value.length > 500) return c.json({ error: `${field.label}: the value must be text of at most 500 characters.` }, 400);
+    if (field.kind === "check" && value !== "Yes" && value !== "Off") return c.json({ error: `${field.label}: a box is "Yes" or "Off".` }, 400);
+    if (value.trim() === "" && field.kind === "text") delete fields[key];
+    else fields[key] = value;
+  }
+  const state = { ...stateOf(p), fields };
+  const packet = await packetOf(p, state);
+  if (!packet) return c.json({ error: PETITION_NOT_FOUND }, 404);
+  // A changed packet needs a new proofread; a "ready" petition that now has a blank goes back to draft.
   const { review: _old, ...rest } = p;
-  const next: Petition = { ...rest, text };
+  const back = p.status === "ready" && blanksBlockingReady(packet.text).length > 0;
+  const next: Petition = {
+    ...withPacket(rest, packet, state),
+    ...(back ? { status: "draft" as const, history: [...p.history, { at: now(), status: "draft" as const, note: "A field was emptied" }] } : {}),
+  };
   update((s) => {
     s.petitions[id] = next;
   });
@@ -745,28 +887,35 @@ app.post("/api/petitions/:id/status", async (c) => {
   if (status === "ready" && blanks.length) return c.json({ error: `Fill every [blank] in the draft first (${blanks.length} left).` }, 409);
   const entry = { at: now(), status, ...(date ? { date } : {}), ...(typeof note === "string" && note.trim() ? { note: note.trim().slice(0, 300) } : {}) };
   const cleanCause = typeof causeNumber === "string" && causeNumber.trim() ? causeNumber.trim().slice(0, 40) : undefined;
-  const next: Petition = {
+  let next: Petition = {
     ...p,
     status,
     history: [...p.history, entry],
     ...(status === "hearing_set" ? { hearingOn: date } : {}),
     ...(cleanCause ? { causeNumber: cleanCause } : {}),
-    ...(status === "filed" && cleanCause ? { text: withCauseNumber(p.text, cleanCause) } : {}),
   };
+  // Filing with the clerk's cause number puts it on every form in the packet.
+  if (status === "filed" && cleanCause) {
+    const state = stateOf(next);
+    const packet = await packetOf(next, state);
+    next = packet ? withPacket(next, packet, state) : { ...next, text: withCauseNumber(p.text, cleanCause) };
+  }
   update((s) => {
     s.petitions[id] = next;
   });
   return c.json(next);
 });
 
-/** The lawyer confirms they checked the client's full criminal history: replaces the attestation blank. */
-app.post("/api/petitions/:id/attest", (c) => {
+/** The lawyer confirms they checked the client's full criminal history: the attestation replaces its blank. */
+app.post("/api/petitions/:id/attest", async (c) => {
   const id = c.req.param("id");
   const p = load().petitions[id];
   if (!p) return c.json({ error: "not found" }, 404);
   if (p.status !== "draft" && p.status !== "ready") return c.json({ error: `Can't attest a ${p.status} petition.` }, 409);
   if (!p.text.includes(ATTEST_BLANK)) return c.json({ error: "This petition has nothing to attest." }, 409);
-  const next: Petition = { ...p, text: withAttestation(p.text) };
+  const state = { ...stateOf(p), attested: true };
+  const packet = await packetOf(p, state);
+  const next: Petition = packet ? { ...withPacket(p, packet, state), attestedAt: now() } : { ...p, text: withAttestation(p.text), attestedAt: now() };
   update((s) => {
     s.petitions[id] = next;
   });

@@ -266,6 +266,12 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 
 .textarea.doc-text { font-family: var(--mono); font-size: 12.5px; line-height: 1.55; min-height: 560px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .err { color: var(--bad); font-size: 13px; font-weight: 500; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* A petition's filled court forms, and the editor of their fields */
+.packet-frame { width: 100%; height: 760px; border: 1px solid var(--line); border-radius: 9px; background: var(--head); }
+.field-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px 16px; }
+.field-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 8px; align-items: center; font-size: 12.5px; color: var(--label); }
+.field-row .input { padding: 6px 9px; font-size: 13px; }
+.field-row input[type="checkbox"] { justify-self: start; }
 
 /* Checks on AI drafts */
 .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 14px; margin: 0; padding: 0; list-style: none; }

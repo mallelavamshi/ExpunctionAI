@@ -192,12 +192,21 @@ describe("petition blanks", () => {
   it("can be marked ready when only the clerk's blanks are left, since the clerk fills them at filing", () => {
     const html = editor(petitionText());
     expect(readyButton(html)).not.toContain("disabled");
-    expect(html).toContain("The clerk fills these at filing");
+    expect(html).toContain("No fields left for you · The clerk fills: cause number, court number");
   });
 
-  it("can't be marked ready while a blank for the lawyer is left", () => {
+  it("can't be marked ready while a blank for the lawyer is left, and offers the attestation that clears it", () => {
     const html = editor(petitionText("\n[lawyer to confirm against the client's full criminal history]"));
     expect(readyButton(html)).toContain("disabled");
     expect(readyButton(html)).toContain("Fill every [blank] first");
+    expect(html).toContain("1 field for you");
+    expect(html).toContain("I checked the criminal history");
+  });
+
+  it("shows the filled forms in the page, with Open and Download links", () => {
+    const html = editor(petitionText());
+    expect(html).toMatch(/<iframe[^>]+src="\/api\/petitions\/tanaka-kevin__c1__expunction\/packet\.pdf/);
+    expect(html).toMatch(/<a[^>]+target="_blank"[^>]*>.*Open/s);
+    expect(html).toMatch(/<a[^>]+download="tanaka-kevin__c1__expunction\.pdf"[^>]*>.*Download/s);
   });
 });

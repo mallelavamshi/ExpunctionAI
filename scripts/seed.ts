@@ -1,7 +1,8 @@
 /**
  * Load the sample firm into D1 and its documents into R2.
  *
- *   pnpm dev            runs this first: seeds the local D1 and R2 once (again only when seed/ changes)
+ *   pnpm dev            runs this first (after `pnpm forms --if-missing`): seeds the local D1 and R2
+ *                       once (again only when seed/ or the forms change)
  *   pnpm seed           seeds the local copies again, now
  *   pnpm seed:remote    seeds the Cloudflare account wrangler is logged in to
  *
@@ -42,7 +43,10 @@ function wranglerAsync(args: string[]): Promise<void> {
 }
 
 const statements = await buildSeedSql(SEED);
-const objects = seedObjects(SEED, FIXTURES);
+// The court forms go up as forms/<id>.pdf with the case PDFs; the Worker fills them from R2.
+const FORMS = join(ROOT, "forms", "ready");
+if (!existsSync(join(FORMS, "index.json"))) throw new Error("forms/ready isn't built: run pnpm forms first (it needs forms/blank, or the network to download them).");
+const objects = seedObjects(SEED, FIXTURES, FORMS);
 
 const hash = createHash("sha256");
 for (const s of statements) hash.update(s);

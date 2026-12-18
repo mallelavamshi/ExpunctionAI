@@ -20,6 +20,8 @@
     "@fontsource/schibsted-grotesk": "^5.3.1",
     "hono": "^5.0.2",
     "lucide-react": "^1.91.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
@@ -30,6 +32,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "mupdf": "^1.28.6",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",

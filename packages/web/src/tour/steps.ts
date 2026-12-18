@@ -55,7 +55,7 @@ export const STEPS: TourStep[] = [
     route: "#/petitions/whitfield-dana__c1__expunction",
     target: "petition",
     title: "A petition from verified facts",
-    body: "The draft fills each blank from the verified facts and the firm's agency directory. Nexus Auto proofreads it, and anything still in brackets keeps it from being marked ready to file.",
+    body: "The official court forms are filled field by field from the verified facts and the firm's agency directory, with the dismissal order attached as an exhibit. Nexus Auto proofreads the filled values, and any field still waiting for you keeps it from being marked ready to file.",
   },
   {
     id: "court",
