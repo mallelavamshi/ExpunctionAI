@@ -24,7 +24,13 @@ export type PageInput = {
   hasTextLayer: boolean;
   /** The page had a text layer, but it was bad OCR, so it is read from the image like a scan. */
   garbledText?: boolean;
-  /** Rendered page image, only for pages without a text layer. */
+  /**
+   * The page has a text layer and also something drawn as an image (a signature, a handwritten
+   * entry, a stamp, a pasted scan) that the text layer doesn't hold. It is read from its text and
+   * its image together; what only the image shows is confirmed by the lawyer, like a scan.
+   */
+  imageContent?: true;
+  /** Rendered page image, for pages without a text layer and pages with image content. */
   png?: Uint8Array;
 };
 

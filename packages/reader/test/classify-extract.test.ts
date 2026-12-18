@@ -239,3 +239,25 @@ describe("legibility and turned pages", () => {
     }
   });
 });
+
+describe("a typed page with handwriting or signatures on it", () => {
+  const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3, 4]);
+  const page: PageInput = { file: "order.pdf", page: 1, text: "ORDER OF DISMISSAL\nCause No. 17-CC-0419\nJudge Presiding", hasTextLayer: true, imageContent: true, png };
+
+  it("is sorted from its text and its image together", async () => {
+    const calls = stubNexus(() => ({ doc_type: "dismissal_order", title: "Order of Dismissal", rotation: 0, continues_previous_page: false, confidence: 0.9 }));
+    await classifyPage(page, { apiKey: "k" });
+    expect(textOf(calls[0]!.body)).toContain("Cause No. 17-CC-0419");
+    expect(imagesOf(calls[0]!.body)).toHaveLength(1);
+  });
+
+  it("is read from its text and its image together, told what each holds", async () => {
+    const calls = stubNexus(() => ({ facts: [] }));
+    const segment = { file: "order.pdf", docType: "dismissal_order" as const, pages: [1], confidence: 0.9, model: "stub-model", title: "Order of Dismissal", rotation: 0 as const };
+    await extractSegment(segment, [page], { apiKey: "k" });
+    const prompt = textOf(calls[0]!.body);
+    expect(prompt).toContain("Cause No. 17-CC-0419");
+    expect(prompt).toMatch(/handwriting|signature/i);
+    expect(imagesOf(calls[0]!.body)).toHaveLength(1);
+  });
+});

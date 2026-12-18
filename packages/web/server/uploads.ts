@@ -127,15 +127,19 @@ export async function parseUpload(form: FormData): Promise<{ ok: true; upload: U
     if (p.hasTextLayer) {
       // The same rule the reader applies: a short or badly OCR'd text layer is read from the image instead.
       if (!textLayerOf(p.text).hasTextLayer) return fail(`The text of ${where} is too short or too garbled to read as text. ${AGAIN}`);
-      pages.push({ file: file.name, page: p.page, text: p.text, hasTextLayer: true });
-      continue;
+      // A typed page with signatures, handwriting or stamps drawn on it comes with its image too.
+      if (p.imageContent !== true) {
+        pages.push({ file: file.name, page: p.page, text: p.text, hasTextLayer: true });
+        continue;
+      }
     }
     const png = p.png;
     if (typeof png !== "string" || !PAGE_NAME.test(png)) return fail(`${where} has no image to read. ${AGAIN}`);
     if (!images.has(png)) return fail(`The page image ${png} for ${where} wasn't sent. ${AGAIN}`);
     if (used.has(png)) return fail(`The page image ${png} is listed for two pages. ${AGAIN}`);
     used.add(png);
-    pages.push({ file: file.name, page: p.page, text: "", hasTextLayer: false, ...(p.garbledText === true ? { garbledText: true } : {}), png });
+    if (p.hasTextLayer) pages.push({ file: file.name, page: p.page, text: p.text, hasTextLayer: true, imageContent: true, png });
+    else pages.push({ file: file.name, page: p.page, text: "", hasTextLayer: false, ...(p.garbledText === true ? { garbledText: true } : {}), png });
   }
   for (const f of files) if (!pages.some((p) => p.file === f.name)) return fail(`No pages are listed for ${f.name}. ${AGAIN}`);
 

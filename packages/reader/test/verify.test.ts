@@ -195,3 +195,59 @@ describe("numbers and names with a known shape", () => {
     expect(verifyFact({ field: "trn", value: "9775985192", quote: "INCIDENT NO./TRN: 9775985192" }, page).verification).toBe("verified");
   });
 });
+
+describe("the formats court and police forms use", () => {
+  it("reads a CR-43 date written YYYYMMDD", () => {
+    expect(valueSupported("arrest_date", "2023-03-05", "DATE OF ARREST (DOA) 20230305")).toBe(true);
+    expect(valueSupported("date_of_birth", "1988-08-21", "DATE OF BIRTH (DOB) 19880821")).toBe(true);
+    expect(valueSupported("arrest_date", "2023-03-06", "DATE OF ARREST (DOA) 20230305")).toBe(false);
+  });
+
+  it("reads a year typed into the blank after a printed A.D. 20", () => {
+    expect(valueSupported("disposition_date", "2017-11-30", "this the 30th day of November , A.D. 20 17")).toBe(true);
+    expect(valueSupported("disposition_date", "2020-01-23", "23rd day of January, A.D. 2020")).toBe(true);
+    expect(valueSupported("disposition_date", "2017-11-30", "this the 30th day of November , A.D. 20")).toBe(false);
+  });
+
+  it("reads the level letter written after a CR-43's printed choices", () => {
+    expect(valueSupported("offense_level", "class_b", "MISDEMEANOR (A, B or C) B")).toBe(true);
+    expect(valueSupported("offense_level", "class_a", "LEVEL FELONY (X,1,2,3 or S) MISDEMEANOR (A, B or C) A")).toBe(true);
+    expect(valueSupported("offense_level", "state_jail", "LEVEL & DEGREE FELONY (X,1,2,3 or S) S")).toBe(true);
+    expect(valueSupported("offense_level", "felony_2", "LEVEL & DEGREE FELONY (X,1,2,3 or S) 2")).toBe(true);
+    expect(valueSupported("offense_level", "class_b", "LEVEL & DEGREE FELONY (X,1,2,3 or S) MISDEMEANOR (A, B or C)")).toBe(false);
+    expect(valueSupported("offense_level", "class_b", "a misdemeanor.")).toBe(false);
+  });
+
+  it("takes a judge's name beside Judicial Officer", () => {
+    expect(valueSupported("judge", "Vera Hensley", "Judicial Officer: Vera Hensley")).toBe(true);
+  });
+
+  it("finds a caption quote across the section marks between its columns", () => {
+    const caption = "THE STATE OF TEXAS  §  IN THE COUNTY CRIMINAL COURT\n§  AT LAW NO. 6 OF\nV.  §  HARRIS COUNTY, TEXAS";
+    expect(findQuote("IN THE COUNTY CRIMINAL COURT AT LAW NO. 6 OF", caption)).toBe("exact");
+  });
+});
+
+describe("a typed page that also carries handwriting, signatures or stamps", () => {
+  const text = "ORDER\nThe foregoing motion having been presented to me on this the 30th day of November\nJudge of the County Court at Law No. 1";
+  const mixed: PageInput = { file: "order.pdf", page: 1, text, hasTextLayer: true, imageContent: true };
+
+  it("verifies what its text layer shows", () => {
+    expect(verifyFact({ field: "disposition_date", value: "2017-11-30", quote: "this the 30th day of November" }, mixed).verification).not.toBe("verified");
+    expect(verifyFact({ field: "court", value: "County Court at Law No. 1", quote: "Judge of the County Court at Law No. 1" }, mixed).verification).toBe("verified");
+  });
+
+  it("asks the lawyer to confirm what was read from its image, like a scan", () => {
+    const r = verifyFact({ field: "judge", value: "K. Crowder", quote: "K. Crowder, Judge of the County Court at Law No. 1" }, mixed);
+    expect(r.verification).toBe("needs_confirmation");
+    expect(r.note).toMatch(/image|handwrit|signature/i);
+  });
+
+  it("still marks a value its quote doesn't show", () => {
+    expect(verifyFact({ field: "disposition_date", value: "2017-12-01", quote: "signed November 30, 2017" }, mixed).verification).toBe("value_mismatch");
+  });
+
+  it("leaves a quote missing from a page with no image content unfound", () => {
+    expect(verifyFact({ field: "judge", value: "K. Crowder", quote: "K. Crowder, Judge" }, { ...mixed, imageContent: undefined }).verification).toBe("quote_not_found");
+  });
+});

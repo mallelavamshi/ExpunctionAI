@@ -45,3 +45,27 @@ describe("spotting a bad OCR text layer", () => {
     expect(page!.png?.length).toBeGreaterThan(1000);
   }, 120_000); // opens every PDF in the sample firm's library
 });
+
+describe("a typed form with entries, signatures and stamps", () => {
+  const [page] = loadPdf(join(CASES, "mcallister-devon", "motion-and-order-to-dismiss.pdf"));
+
+  it("gives each typed entry beside its label", () => {
+    const lines = page!.text.split("\n");
+    expect(lines).toContain("11/30/2017 Date Signed");
+    expect(lines.find((l) => l.includes("Cause No."))).toMatch(/Cause No\. 17-CC-0419/);
+    expect(lines.find((l) => l.startsWith("The foregoing motion"))).toMatch(/this the 30th day of November/);
+  });
+
+  it("keeps the text layer and also renders the page, because signatures sit on it as images", () => {
+    expect(page!.hasTextLayer).toBe(true);
+    expect(page!.imageContent).toBe(true);
+    expect(page!.png?.length).toBeGreaterThan(1000);
+  });
+
+  it("renders no image for a typed page that has none", () => {
+    const [info] = loadPdf(join(CASES, "castillo-rhea", "case-summary.pdf"));
+    expect(info!.hasTextLayer).toBe(true);
+    expect(info!.imageContent).toBeUndefined();
+    expect(info!.png).toBeUndefined();
+  });
+});

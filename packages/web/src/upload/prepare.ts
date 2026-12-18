@@ -1,7 +1,7 @@
 /**
  * Prepares a new client's papers in the browser, so the Worker never opens a PDF: each page's text
- * layer (pdf.js), and for a page without a usable one a grayscale PNG to read from its image, in the
- * reader's prepared-page shape (PageManifest). The reader's own rules decide which pages are text
+ * layer (pdf.js), and a grayscale PNG for a page without a usable one or with images drawn on it
+ * (signatures, handwriting, stamps), in the reader's prepared-page shape (PageManifest). The reader's own rules decide which pages are text
  * (@expunction/reader/page-text); the upload limits are the Worker's (server/upload-rules.ts).
  * pdf.js loads only when the first PDF is opened.
  */
@@ -45,6 +45,17 @@ async function openPdf(file: File, bytes: Uint8Array): Promise<OpenPdf> {
     }
     throw new Error(`${file.name} couldn't be opened as a PDF; it may be damaged. Save or scan it again, then add it.`);
   }
+}
+
+/**
+ * Whether a page draws any image: a signature, a handwritten entry, a stamp or a pasted scan on a
+ * typed page. Such a page is sent with its image as well as its text, as the reader does (pdf.ts).
+ */
+async function drawsImages(page: { getOperatorList: () => Promise<{ fnArray: number[] }> }): Promise<boolean> {
+  const { OPS } = await loadPdfJs();
+  const image = new Set([OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintImageMaskXObject, OPS.paintSolidColorImageMask]);
+  const { fnArray } = await page.getOperatorList();
+  return fnArray.some((fn) => image.has(fn));
 }
 
 async function openImage(file: File): Promise<ImageBitmap> {
@@ -124,7 +135,8 @@ export async function prepareFiles(chosen: Chosen[], onPage: (msg: string) => vo
         const page = await doc.getPage(n);
         const content = await page.getTextContent();
         const layer = textLayerOf(joinLines(content.items.filter((it): it is TextPiece & typeof it => "str" in it)));
-        if (layer.hasTextLayer) pages.push({ file: name, page: n, ...layer });
+        const imageContent = layer.hasTextLayer && (await drawsImages(page));
+        if (layer.hasTextLayer && !imageContent) pages.push({ file: name, page: n, ...layer });
         else {
           const base = page.getViewport({ scale: 1 });
           const viewport = page.getViewport({ scale: Math.min(SCAN_SCALE, SCAN_MAX_PX / Math.max(base.width, base.height)) });
@@ -132,7 +144,8 @@ export async function prepareFiles(chosen: Chosen[], onPage: (msg: string) => vo
           await page.render({ canvas, viewport }).promise;
           const png = pageImageName(name, n);
           images.set(png, await pngOf(canvas));
-          pages.push({ file: name, page: n, text: "", hasTextLayer: false, ...(layer.garbledText ? { garbledText: true } : {}), png });
+          if (imageContent) pages.push({ file: name, page: n, ...layer, imageContent: true, png });
+          else pages.push({ file: name, page: n, text: "", hasTextLayer: false, ...(layer.garbledText ? { garbledText: true } : {}), png });
         }
         page.cleanup();
         onPage(`${c.file.name} p.${n}`);

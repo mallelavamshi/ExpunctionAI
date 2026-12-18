@@ -29,8 +29,9 @@ export function normalizeText(s: string): string {
 
 /** Where a quote sits on a page: whole, in pieces (table rows, captions), or not at all. */
 export function findQuote(quote: string, pageText: string): "exact" | "parts" | "none" {
-  const page = normalizeText(pageText);
-  const q = normalizeText(quote);
+  // A caption's columns are divided by section marks; a quote may run down one column across them.
+  const page = normalizeText(pageText.replace(/§/g, " "));
+  const q = normalizeText(quote.replace(/§/g, " "));
   if (!q) return "none";
   if (page.includes(q)) return "exact";
   const parts = decodeEntities(quote)
@@ -58,14 +59,18 @@ function monthIndex(word: string): number {
 
 /** Every date written in the text, as YYYY-MM-DD. */
 export function datesIn(text: string): string[] {
-  const s = normalizeText(text);
+  // A form's "A.D. 20__" with the year's last two digits typed into the blank: "A.D. 20 17".
+  const s = normalizeText(text).replace(/\b(a\.?\s?d\.?\s*)(19|20) (\d{2})\b/g, "$1$2$3");
   const out = new Set<string>();
   const add = (v: string | null) => v && out.add(v);
   for (const m of s.matchAll(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g)) add(iso(+m[1]!, +m[2]!, +m[3]!));
   for (const m of s.matchAll(/\b(\d{1,2})[/-](\d{1,2})[/-](\d{4}|\d{2})\b/g)) add(iso(+m[3]!, +m[1]!, +m[2]!));
+  // The DPS CR-43 writes dates as YYYYMMDD: "DATE OF ARREST (DOA) 20230305".
+  for (const m of s.matchAll(/\b(19\d{2}|20\d{2})(\d{2})(\d{2})\b/g)) add(iso(+m[1]!, +m[2]!, +m[3]!));
   const mon = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?";
-  for (const m of s.matchAll(new RegExp(`\\b${mon}\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\\b`, "g"))) add(iso(+m[3]!, monthIndex(m[1]!), +m[2]!));
-  for (const m of s.matchAll(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:day\\s+of\\s+)?${mon},?\\s+(\\d{4})\\b`, "g"))) add(iso(+m[3]!, monthIndex(m[2]!), +m[1]!));
+  const year = "\\s*,?\\s*(?:a\\.?\\s?d\\.?\\s*)?(\\d{4})\\b";
+  for (const m of s.matchAll(new RegExp(`\\b${mon}\\s+(\\d{1,2})(?:st|nd|rd|th)?${year}`, "g"))) add(iso(+m[3]!, monthIndex(m[1]!), +m[2]!));
+  for (const m of s.matchAll(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:day\\s+of\\s+)?${mon}${year}`, "g"))) add(iso(+m[3]!, monthIndex(m[2]!), +m[1]!));
   return [...out];
 }
 
@@ -78,6 +83,21 @@ const LEVEL_PATTERNS: Record<string, RegExp> = {
   class_a: /class a\b|\bma\b/,
   class_b: /class b\b|\bmb\b/,
   class_c: /class c\b|\bmc\b/,
+};
+
+/**
+ * A checkbox form (the DPS CR-43) prints the choices, then the code written in:
+ * "MISDEMEANOR (A, B or C) B", "FELONY (X,1,2,3 or S) S". Read once the printed choices are gone.
+ */
+const WRITTEN_LEVEL: Record<string, RegExp> = {
+  capital: /felony\s+x(?![a-z0-9])/,
+  felony_1: /felony\s+1(?![a-z0-9])/,
+  felony_2: /felony\s+2(?![a-z0-9])/,
+  felony_3: /felony\s+3(?![a-z0-9])/,
+  state_jail: /felony\s+s(?![a-z0-9])/,
+  class_a: /misdemeanor\s+a(?![a-z0-9])/,
+  class_b: /misdemeanor\s+b(?![a-z0-9])/,
+  class_c: /misdemeanor\s+c(?![a-z0-9])/,
 };
 
 const DISPOSITION_PATTERNS: Record<string, RegExp> = {
@@ -138,15 +158,18 @@ export function valueSupported(field: string, value: string, quote: string): boo
   // A judge's name is taken only where the page shows them as the judge, not the clerk or a lawyer.
   if (field === "judge") {
     const t = tokens(value).filter((x) => x !== "hon");
-    return t.length > 0 && t.every((x) => q.includes(x)) && /\b(hon|honorable|judge|presiding|magistrate)\b/.test(q);
+    return t.length > 0 && t.every((x) => q.includes(x)) && /\b(hon|honorable|judge|presiding|magistrate|judicial)\b/.test(q);
   }
   switch (fieldKind(field)) {
     case "date": {
       const want = datesIn(value)[0];
       return !!want && datesIn(quote).includes(want);
     }
-    case "level":
-      return LEVEL_PATTERNS[v]?.test(q) ?? false;
+    case "level": {
+      if (LEVEL_PATTERNS[v]?.test(q)) return true;
+      const written = q.replace(/\([^)]*\bor\b[^)]*\)/g, " ").replace(/\s+/g, " ");
+      return WRITTEN_LEVEL[v]?.test(written) ?? false;
+    }
     case "disposition":
       return DISPOSITION_PATTERNS[v]?.test(q) ?? false;
     case "name": {
@@ -194,20 +217,26 @@ export function verifyFact(
   return result;
 }
 
+/** A fact read from a page image: confirmed by the lawyer, and only if its own quote backs it. */
+function readFromImage(fact: Pick<Fact, "field" | "value" | "quote">, how: string): { verification: Verification; note?: string; value?: string } {
+  if (!valueSupported(fact.field, fact.value, fact.quote)) {
+    const fixed = onlyDisposition(fact.field, fact.quote);
+    if (fixed) return { verification: "needs_confirmation", value: fixed, note: `${how} as ${fact.value}; the quote says ${fixed}; confirm against the page` };
+    return { verification: "value_mismatch", note: `${how}; the quote does not show this value` };
+  }
+  return { verification: "needs_confirmation", note: `${how}; confirm against the page` };
+}
+
 function verifyReadable(
   fact: Pick<Fact, "field" | "value" | "quote">,
   page: PageInput,
 ): { verification: Verification; note?: string; value?: string } {
   // A scan has no text to find the quote in, but the model's own quote must still back its value.
-  if (!page.hasTextLayer) {
-    if (!valueSupported(fact.field, fact.value, fact.quote)) {
-      const fixed = onlyDisposition(fact.field, fact.quote);
-      if (fixed) return { verification: "needs_confirmation", value: fixed, note: `read from a scan as ${fact.value}; the quote says ${fixed}; confirm against the page` };
-      return { verification: "value_mismatch", note: "read from a scan; the quote does not show this value" };
-    }
-    return { verification: "needs_confirmation", note: "read from a scan; confirm against the page" };
-  }
+  if (!page.hasTextLayer) return readFromImage(fact, "read from a scan");
   const where = findQuote(fact.quote, page.text);
+  // On a typed page with a signature, handwriting or a stamp drawn on it, a quote the text layer
+  // lacks was read from that image: the lawyer confirms it, as for a scan.
+  if (where === "none" && page.imageContent) return readFromImage(fact, "read from handwriting, a signature or a stamp on the page image");
   if (where === "none") return { verification: "quote_not_found", note: "quote is not on the page" };
   const pieces = where === "parts" ? "quote found in pieces on the page" : null;
   if (!valueSupported(fact.field, fact.value, fact.quote)) {

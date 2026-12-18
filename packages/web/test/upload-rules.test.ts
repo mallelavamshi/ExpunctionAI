@@ -23,6 +23,11 @@ describe("joining pdf.js text items into lines", () => {
     expect(joinLines(items)).toBe("Order of Dismissal\nsigned");
   });
 
+  it("puts an entry typed onto a form beside its label and into its blank, though pdf.js lists it last", () => {
+    const items = [at("Date Signed", 450, 160), at("A.D. 20", 50, 120, 35), at(", and the same", 120, 120), at("11/30/2017", 342, 161), at("17", 92, 121, 10)];
+    expect(joinLines(items)).toBe("11/30/2017 Date Signed\nA.D. 20 17 , and the same");
+  });
+
   it("skips empty items and doesn't double spaces an item already carries", () => {
     const items = [at("Judge ", 72, 300, 30), at("", 102, 300, 0), at("Presiding", 105, 300), { str: "", transform: [10, 0, 0, 10, 0, 0], width: 0, height: 0, hasEOL: true }];
     expect(joinLines(items)).toBe("Judge Presiding");

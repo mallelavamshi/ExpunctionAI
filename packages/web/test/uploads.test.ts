@@ -168,6 +168,24 @@ describe("uploading a client's papers", () => {
     expect(seen.calls).toBeGreaterThan(0);
   });
 
+  it("keeps a typed page's image when signatures or handwriting sit on it, and refuses one sent without", async () => {
+    const t = await setup({ NEXUS_API_KEY: "test-key" });
+    stubNexus();
+    const a = browser(t);
+    await a.check();
+    const files = [{ name: "order-of-dismissal.pdf", bytes: await pdf(1) }];
+    const page = { file: "order-of-dismissal.pdf", page: 1, text: TEXT, hasTextLayer: true, imageContent: true as const };
+    const ok = await a.upload(form("Rosa Quintero", files, { files: ["order-of-dismissal.pdf"], pages: [{ ...page, png: "order-of-dismissal-p1.png" }] }, [{ name: "order-of-dismissal-p1.png", bytes: PNG }]));
+    expect(ok.status).toBe(200);
+    const stored = JSON.parse(new TextDecoder().decode(await (await t.files.get(`uploads/${a.ws}/quintero-rosa/manifest.json`))!.arrayBuffer())) as PageManifest;
+    expect(stored.pages[0]).toEqual({ ...page, png: "order-of-dismissal-p1.png" });
+
+    const missing = await a.upload(form("Rosa Quintero", files, { files: ["order-of-dismissal.pdf"], pages: [page] }, []));
+    expect(missing.status).toBe(400);
+    expect(((await missing.json()) as { error: string }).error).toMatch(/page 1 of order-of-dismissal\.pdf has no image/);
+    await t.settle();
+  });
+
   it("gives a second client with the same name the next free id", async () => {
     const t = await setup({ NEXUS_API_KEY: "test-key" });
     stubNexus();

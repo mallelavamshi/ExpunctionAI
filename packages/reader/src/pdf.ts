@@ -1,13 +1,50 @@
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import * as mupdf from "mupdf";
-import { textLayerOf } from "./page-text.ts";
+import { layoutText, textLayerOf, type TextRun } from "./page-text.ts";
 import type { PageInput } from "./types.ts";
 
-export { looksGarbled, MIN_TEXT_CHARS, textLayerOf } from "./page-text.ts";
+export { layoutText, looksGarbled, MIN_TEXT_CHARS, textLayerOf } from "./page-text.ts";
 
 /** Scans are rendered at 150 dpi in grayscale: legible for a vision model, small to send. */
 const SCAN_SCALE = 150 / 72;
+
+/** A page's text in reading order (see layoutText), and whether anything on it is drawn as an image. */
+function readPage(page: mupdf.Page): { text: string; images: number } {
+  const st = page.toStructuredText("preserve-whitespace,preserve-images");
+  const runs: TextRun[] = [];
+  let images = 0;
+  let run: TextRun | null = null;
+  let baselines: number[] = [];
+  try {
+    st.walk({
+      onImageBlock: () => {
+        images++;
+      },
+      beginLine: (_bbox, _wmode, dir) => {
+        run = { chars: [], y: 0, size: 0, horizontal: dir[0] > 0 && Math.abs(dir[1]) <= 0.1 };
+        baselines = [];
+      },
+      onChar: (c, origin, _font, size, quad) => {
+        if (!run) return;
+        run.chars.push({ c, x0: Math.min(quad[0], quad[4]), x1: Math.max(quad[2], quad[6]) });
+        baselines.push(origin[1]);
+        run.size = Math.max(run.size, size);
+      },
+      endLine: () => {
+        if (run && run.chars.length) {
+          const sorted = [...baselines].sort((a, b) => a - b);
+          run.y = sorted[Math.floor(sorted.length / 2)]!;
+          runs.push(run);
+        }
+        run = null;
+      },
+    });
+  } finally {
+    st.destroy();
+  }
+  return { text: layoutText(runs), images };
+}
 
 export function loadPdf(path: string): PageInput[] {
   const doc = mupdf.Document.openDocument(readFileSync(path), "application/pdf");
@@ -16,8 +53,11 @@ export function loadPdf(path: string): PageInput[] {
   try {
     for (let i = 0; i < doc.countPages(); i++) {
       const page = doc.loadPage(i);
-      const input: PageInput = { file, page: i + 1, ...textLayerOf(page.toStructuredText("preserve-whitespace").asText()) };
-      if (!input.hasTextLayer) {
+      const { text, images } = readPage(page);
+      const input: PageInput = { file, page: i + 1, ...textLayerOf(text) };
+      // A typed page with signatures, handwriting or a stamp drawn as an image is read from both.
+      if (input.hasTextLayer && images > 0) input.imageContent = true;
+      if (!input.hasTextLayer || input.imageContent) {
         const pix = page.toPixmap(mupdf.Matrix.scale(SCAN_SCALE, SCAN_SCALE), mupdf.ColorSpace.DeviceGray, false, true);
         input.png = pix.asPNG();
         pix.destroy();

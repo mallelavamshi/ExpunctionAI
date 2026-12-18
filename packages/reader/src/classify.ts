@@ -40,7 +40,15 @@ export async function classifyPage(
   opts: { apiKey?: string } = {},
 ): Promise<{ docType: DocType; title: string; rotation: Rotation; continues: boolean; confidence: number; event: AiEvent }> {
   const content: ContentPart[] = page.hasTextLayer
-    ? [{ type: "text", text: `Page ${page.page} of ${page.file}. Page text:\n\n${page.text.slice(0, 6000)}` }]
+    ? [
+        { type: "text", text: `Page ${page.page} of ${page.file}. Page text:\n\n${page.text.slice(0, 6000)}` },
+        ...(page.imageContent && page.png
+          ? [
+              { type: "text" as const, text: "The page image, with the signatures, handwriting or stamps the text doesn't hold:" },
+              { type: "image_url" as const, image_url: { url: pngDataUrl(page.png) } },
+            ]
+          : []),
+      ]
     : [
         { type: "text", text: `Page ${page.page} of ${page.file}, a scanned image:` },
         { type: "image_url", image_url: { url: pngDataUrl(page.png!) } },

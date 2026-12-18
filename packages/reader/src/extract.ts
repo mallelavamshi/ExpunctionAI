@@ -20,6 +20,8 @@ Rules:
   sex as female or male. Driver's license, Social Security numbers, SID, TRN and addresses as printed. Other values as written.
 - quote: copy the exact words on the page that show the value, including the label on the same line
   (for example "ARREST DATE 03/04/2021"). Keep it under 25 words. Do not reword, reformat or fix it.
+  When a page comes as text and image, quote typed words as the text gives them, and a signature,
+  handwriting or stamp the text lacks as it appears in the image.
   For an illegible fact, quote the label or nearby words if any are readable; otherwise leave the quote empty.
 - page: the page number from the "Page N" marker the quote is on.
 - group: 1, unless the document lists more than one arrest or charge; then number each arrest or
@@ -74,7 +76,10 @@ export async function extractSegment(segment: Segment, pages: PageInput[], opts:
     },
   ];
   for (const p of pages) {
-    if (p.hasTextLayer) content.push({ type: "text", text: `--- Page ${p.page} ---\n${p.text.slice(0, 12000)}` });
+    if (p.hasTextLayer && p.imageContent && p.png) {
+      content.push({ type: "text", text: `--- Page ${p.page} (its text, then its image: the image also shows signatures, handwriting or stamps the text doesn't hold) ---\n${p.text.slice(0, 12000)}` });
+      content.push({ type: "image_url", image_url: { url: pngDataUrl(p.png) } });
+    } else if (p.hasTextLayer) content.push({ type: "text", text: `--- Page ${p.page} ---\n${p.text.slice(0, 12000)}` });
     else {
       content.push({ type: "text", text: `--- Page ${p.page} (scanned image) ---` });
       content.push({ type: "image_url", image_url: { url: pngDataUrl(p.png!) } });
