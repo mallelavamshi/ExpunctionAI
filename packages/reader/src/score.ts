@@ -6,7 +6,8 @@ export type Truth = {
   caseId: string;
   note?: string;
   documents: { file: string; pages: number[]; docType: DocType }[];
-  facts: { file: string; docType: DocType; field: FieldName; value: string }[];
+  /** `illegible`: the paper states this field but it can't be read; its value is "". */
+  facts: { file: string; docType: DocType; field: FieldName; value: string; illegible?: boolean }[];
 };
 
 export type FactOutcome =
@@ -87,11 +88,16 @@ function sameStatute(expected: string, actual: string): boolean {
   return sameText(expected, actual);
 }
 
-/** A discharge order both discharges the person and dismisses the proceedings, so either word reads it right. */
-function sameFact(expected: Truth["facts"][number], actual: string): boolean {
-  if (sameValue(expected.field, expected.value, actual)) return true;
+/**
+ * An unreadable value is read right only when the reader says it can't read it.
+ * A discharge order both discharges the person and dismisses the proceedings, so either word reads it right.
+ */
+function sameFact(expected: Truth["facts"][number], actual: { value: string; verification: string }): boolean {
+  if (expected.illegible) return actual.verification === "illegible";
+  if (actual.verification === "illegible") return false;
+  if (sameValue(expected.field, expected.value, actual.value)) return true;
   const both = new Set(["discharged", "dismissed"]);
-  return expected.docType === "discharge_order" && expected.field === "disposition" && both.has(expected.value) && both.has(actual.trim().toLowerCase());
+  return expected.docType === "discharge_order" && expected.field === "disposition" && both.has(expected.value) && both.has(actual.value.trim().toLowerCase());
 }
 
 /** Does the reader's value say the same thing as the hand-written answer key? */
@@ -161,7 +167,7 @@ export function scoreCase(result: CaseResult, truth: Truth): CaseScore {
   // First pass: every truth fact gets a chance at an unused candidate that actually matches.
   const pending: number[] = [];
   truth.facts.forEach((expected, ti) => {
-    const hit = candidatesFor(expected).find(({ f }) => sameFact(expected, f.value));
+    const hit = candidatesFor(expected).find(({ f }) => sameFact(expected, f));
     if (!hit) {
       pending.push(ti);
       return;
@@ -223,9 +229,10 @@ function docLine(o: DocOutcome): string {
 function factLine(o: FactOutcome): string {
   const e = o.expected;
   const field = `${e.docType}.${e.field}`;
-  if (o.status === "missing") return `  FACT missing      ${field}  expected "${e.value}"  ${e.file}`;
+  const want = e.illegible ? "illegible" : `"${e.value}"`;
+  if (o.status === "missing") return `  FACT missing      ${field}  expected ${want}  ${e.file}`;
   if (o.status === "wrong") {
-    return `  FACT wrong        ${field}  expected "${e.value}" got "${o.got.value}"  ${e.file} p${o.got.page}  ${o.got.verification}`;
+    return `  FACT wrong        ${field}  expected ${want} got "${o.got.value}"  ${e.file} p${o.got.page}  ${o.got.verification}`;
   }
   return "";
 }

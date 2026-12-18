@@ -1,39 +1,209 @@
 {
   "caseId": "ferreira-sam",
-  "note": "Marijuana possession on deferred adjudication, discharged: a typed deferred order, a typed discharge order and a typed booking record.",
+  "note": "Papers: cr-43-arrest-report.pdf, jail-screening.pdf, magistrates-warning.pdf, order-of-deferred-adjudication.pdf, order-of-discharge.pdf, intake-sheet.pdf.",
   "expected": "Nondisclosure eligible since 2019-11-04: nonviolent misdemeanor on deferred adjudication, discharged after more than 180 days (Gov't Code § 411.072). Expunction not eligible.",
   "documents": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
+    },
     {
       "file": "order-of-deferred-adjudication.pdf",
       "pages": [
         1,
         2
       ],
-      "docType": "deferred_adjudication_order"
+      "docType": "deferred_adjudication_order",
+      "title": "Order of Deferred Adjudication"
     },
     {
       "file": "order-of-discharge.pdf",
       "pages": [
         1
       ],
-      "docType": "discharge_order"
-    },
-    {
-      "file": "booking-record.pdf",
-      "pages": [
-        1
-      ],
-      "docType": "booking_sheet"
+      "docType": "discharge_order",
+      "title": "Order of Discharge from Community Supervision (Probation)"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Sam Ferreira"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1990-01-27"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "W"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-58-3107"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99186402"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "1408 Magnolia Bend, Conroe, TX 77301"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX38633202"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9368323577"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2018-08-20"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Conroe Police Department"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-18-0820-044"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "POSS MARIJ <2OZ"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "HSC 481.121(b)(1)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2018-08-20"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Montgomery"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Sam Ferreira"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1990-01-27"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Sam Ferreira"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2018-08-20"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Conroe Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "POSS MARIJ <2OZ"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Montgomery"
+    },
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
@@ -61,6 +231,18 @@
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
+      "field": "trn",
+      "value": "9368323577"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "sid",
+      "value": "TX38633202"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
       "field": "offense",
       "value": "Possession of Marijuana < 2 oz"
     },
@@ -68,7 +250,7 @@
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "statute",
-      "value": "Health and Safety Code 481.121(b)(1)"
+      "value": "Health and Safety Code § 481.121(b)(1)"
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
@@ -153,48 +335,6 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2019-11-04"
-    },
-    {
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
-      "field": "person_name",
-      "value": "Sam Ferreira"
-    },
-    {
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
-      "field": "date_of_birth",
-      "value": "1990-01-27"
-    },
-    {
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
-      "field": "arrest_date",
-      "value": "2018-08-20"
-    },
-    {
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
-      "field": "arresting_agency",
-      "value": "Conroe Police Department"
-    },
-    {
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
-      "field": "booking_number",
-      "value": "TEST-18-0820-044"
-    },
-    {
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
-      "field": "offense",
-      "value": "Poss Marij <2oz"
-    },
-    {
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
-      "field": "offense_level",
-      "value": "class_b"
     },
     {
       "file": "intake-sheet.pdf",

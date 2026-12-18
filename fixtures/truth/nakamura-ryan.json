@@ -1,86 +1,193 @@
 {
   "caseId": "nakamura-ryan",
-  "note": "Quintavalle Defense Law (fictional) client Ryan Nakamura (nakamura-ryan): deferred misdemeanor",
+  "note": "Papers: cr-43-arrest-report.pdf, magistrates-warning.pdf, information.pdf, order-of-deferred-adjudication.pdf, order-of-discharge.pdf, case-summary.pdf, intake-sheet.pdf. Unreadable by hand: statute on the cr43.",
   "expected": "Nondisclosure eligible since 2023-05-07: nonviolent misdemeanor on deferred adjudication, discharged 2023-05-07 (Gov't Code § 411.072).",
   "documents": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
     },
     {
       "file": "information.pdf",
       "pages": [
         1
       ],
-      "docType": "charging_instrument"
+      "docType": "charging_instrument",
+      "title": "Information"
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
       "pages": [
-        1
+        1,
+        2
       ],
-      "docType": "deferred_adjudication_order"
+      "docType": "deferred_adjudication_order",
+      "title": "Order of Deferred Adjudication"
     },
     {
       "file": "order-of-discharge.pdf",
       "pages": [
         1
       ],
-      "docType": "discharge_order"
+      "docType": "discharge_order",
+      "title": "Order of Discharge from Community Supervision (Probation)"
+    },
+    {
+      "file": "case-summary.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "docket_sheet",
+      "title": "Register of Actions"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Ryan Nakamura"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "1994-11-27"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "A"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-58-2146"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99630175"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "1543 Bluebonnet Ridge, Sugar Land, TX 77478"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX77554926"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9346843838"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2021-07-04"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
       "value": "Sugar Land Police Department"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-21-0704-502"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense",
-      "value": "Criminal Mischief >= $100 < $750"
+      "value": "CRIM MISCHIEF >=$100<$750"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "",
+      "illegible": true
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense_level",
       "value": "class_b"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2021-07-04"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Ryan Nakamura"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2021-07-04"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Sugar Land Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "CRIM MISCHIEF >=$100<$750"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Fort Bend"
     },
     {
       "file": "information.pdf",
@@ -137,6 +244,18 @@
       "value": "2021-07-19"
     },
     {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX77554926"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9346843838"
+    },
+    {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "person_name",
@@ -159,6 +278,18 @@
       "docType": "deferred_adjudication_order",
       "field": "county",
       "value": "Fort Bend"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "trn",
+      "value": "9346843838"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "sid",
+      "value": "TX77554926"
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
@@ -253,6 +384,102 @@
     {
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
+      "field": "disposition_date",
+      "value": "2023-05-07"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "person_name",
+      "value": "Ryan Nakamura"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "cause_number",
+      "value": "21-CCL-0632"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "court",
+      "value": "County Court at Law No. 2"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "date_of_birth",
+      "value": "1994-11-27"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "sid",
+      "value": "TX77554926"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense",
+      "value": "Criminal Mischief >= $100 < $750"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "statute",
+      "value": "PC 28.03(b)(2)"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense_date",
+      "value": "2021-07-04"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "filing_date",
+      "value": "2021-07-19"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "plea",
+      "value": "Guilty"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "plea_date",
+      "value": "2021-11-08"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "supervision_period",
+      "value": "18 months"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "disposition",
+      "value": "discharged"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
       "field": "disposition_date",
       "value": "2023-05-07"
     },

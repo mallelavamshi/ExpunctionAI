@@ -1,86 +1,216 @@
 {
   "caseId": "grissom-tara",
-  "note": "Quintavalle Defense Law (fictional) client Tara Grissom (grissom-tara): barred nondisclosure",
+  "note": "Papers: cr-43-arrest-report.pdf, jail-screening.pdf, magistrates-warning.pdf, information.pdf, order-of-deferred-adjudication.pdf, order-of-discharge.pdf, intake-sheet.pdf.",
   "expected": "Not eligible for either remedy: deferred adjudication bars expunction, and the offense is on the § 411.074(b) list that bars nondisclosure.",
   "documents": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
     },
     {
       "file": "information.pdf",
       "pages": [
         1
       ],
-      "docType": "charging_instrument"
+      "docType": "charging_instrument",
+      "title": "Information"
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
       "pages": [
-        1
+        1,
+        2
       ],
-      "docType": "deferred_adjudication_order"
+      "docType": "deferred_adjudication_order",
+      "title": "Order of Deferred Adjudication"
     },
     {
       "file": "order-of-discharge.pdf",
       "pages": [
         1
       ],
-      "docType": "discharge_order"
+      "docType": "discharge_order",
+      "title": "Order of Discharge from Community Supervision (Probation)"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Tara Grissom"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "1986-06-25"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "W"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-88-3209"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99104473"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "9127 Longhorn Creek, Houston, TX 77040"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX54505272"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9226619818"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2019-04-02"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
       "value": "Houston Police Department"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-19-0402-901"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense",
-      "value": "Violation of Protective Order"
+      "value": "VIOL PROTECTIVE ORDER"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 25.07"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense_level",
       "value": "class_a"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2019-04-02"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Tara Grissom"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1986-06-25"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Tara Grissom"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2019-04-02"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Houston Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "VIOL PROTECTIVE ORDER"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Harris"
     },
     {
       "file": "information.pdf",
@@ -137,6 +267,18 @@
       "value": "2019-04-16"
     },
     {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX54505272"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9226619818"
+    },
+    {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "person_name",
@@ -159,6 +301,18 @@
       "docType": "deferred_adjudication_order",
       "field": "county",
       "value": "Harris"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "trn",
+      "value": "9226619818"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "sid",
+      "value": "TX54505272"
     },
     {
       "file": "order-of-deferred-adjudication.pdf",

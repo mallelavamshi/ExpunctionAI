@@ -1,86 +1,185 @@
 {
   "caseId": "kaminski-erin",
-  "note": "Quintavalle Defense Law (fictional) client Erin Kaminski (kaminski-erin): deferred dwi",
+  "note": "Papers: cr-43-arrest-report.pdf, magistrates-warning.pdf, information.pdf, order-of-deferred-adjudication.pdf, order-of-discharge.pdf, intake-sheet.pdf. Unreadable by hand: offense date on the cr43.",
   "expected": "Nondisclosure eligible since 2025-05-15: DWI deferred adjudication discharged 2023-05-15, two years after discharge (Gov't Code § 411.0726).",
   "documents": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
     },
     {
       "file": "information.pdf",
       "pages": [
         1
       ],
-      "docType": "charging_instrument"
+      "docType": "charging_instrument",
+      "title": "Information"
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
       "pages": [
-        1
+        1,
+        2
       ],
-      "docType": "deferred_adjudication_order"
+      "docType": "deferred_adjudication_order",
+      "title": "Order of Deferred Adjudication"
     },
     {
       "file": "order-of-discharge.pdf",
       "pages": [
         1
       ],
-      "docType": "discharge_order"
+      "docType": "discharge_order",
+      "title": "Order of Discharge from Community Supervision (Probation)"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Erin Kaminski"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "1989-02-14"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "W"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-91-4563"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99766205"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "1209 Harbor Light Lane, Galveston, TX 77550"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX14832519"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9253803544"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2022-01-08"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
       "value": "Galveston Police Department"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-22-0108-701"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense",
-      "value": "Driving While Intoxicated"
+      "value": "DWI"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 49.04"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense_level",
       "value": "class_b"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "",
+      "illegible": true
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Erin Kaminski"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2022-01-08"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Galveston Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "DWI"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Galveston"
     },
     {
       "file": "information.pdf",
@@ -137,6 +236,18 @@
       "value": "2022-01-21"
     },
     {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX14832519"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9253803544"
+    },
+    {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "person_name",
@@ -159,6 +270,18 @@
       "docType": "deferred_adjudication_order",
       "field": "county",
       "value": "Galveston"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "trn",
+      "value": "9253803544"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "sid",
+      "value": "TX14832519"
     },
     {
       "file": "order-of-deferred-adjudication.pdf",

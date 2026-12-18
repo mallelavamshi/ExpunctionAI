@@ -1,79 +1,283 @@
 {
   "caseId": "lindqvist-oscar",
-  "note": "Quintavalle Defense Law (fictional) client Oscar Lindqvist (lindqvist-oscar): conviction misdemeanor",
+  "note": "Papers: cr-43-arrest-report.pdf, jail-screening.pdf, magistrates-warning.pdf, complaint.pdf, information.pdf, judgment-of-conviction.pdf, intake-sheet.pdf.",
   "expected": "Nondisclosure eligible on 2027-02-20: misdemeanor conviction on 2025-02-20, two years after the conviction (Gov't Code § 411.0735).",
   "documents": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
+    },
+    {
+      "file": "complaint.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument",
+      "title": "Complaint"
     },
     {
       "file": "information.pdf",
       "pages": [
         1
       ],
-      "docType": "charging_instrument"
+      "docType": "charging_instrument",
+      "title": "Information"
     },
     {
       "file": "judgment-of-conviction.pdf",
       "pages": [
-        1
+        1,
+        2,
+        3
       ],
-      "docType": "judgment_of_conviction"
+      "docType": "judgment_of_conviction",
+      "title": "Judgment of Conviction by Court—Waiver of Jury Trial"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Oscar Lindqvist"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "1990-05-17"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "W"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-42-7165"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99670934"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "2811 Riverstone Loop, Richmond, TX 77406"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX31446017"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9743746990"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2024-09-08"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
       "value": "Richmond Police Department"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-24-0908-803"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
+      "field": "offense",
+      "value": "UNL CARRY WEAPON"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 46.02"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2024-09-08"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Oscar Lindqvist"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1990-05-17"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Oscar Lindqvist"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2024-09-08"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Richmond Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "UNL CARRY WEAPON"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Oscar Lindqvist"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "24-CCL-0822"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Court at Law No. 3"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "field": "offense",
       "value": "Unlawful Carry of a Weapon"
     },
     {
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 46.02"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "field": "offense_level",
       "value": "class_a"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2024-09-08"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2024-09-23"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX31446017"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9743746990"
     },
     {
       "file": "information.pdf",
@@ -130,6 +334,18 @@
       "value": "2024-09-23"
     },
     {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX31446017"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9743746990"
+    },
+    {
       "file": "judgment-of-conviction.pdf",
       "docType": "judgment_of_conviction",
       "field": "person_name",
@@ -152,6 +368,18 @@
       "docType": "judgment_of_conviction",
       "field": "county",
       "value": "Fort Bend"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "trn",
+      "value": "9743746990"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "sid",
+      "value": "TX31446017"
     },
     {
       "file": "judgment-of-conviction.pdf",

@@ -1,79 +1,176 @@
 {
   "caseId": "mensah-kofi",
-  "note": "Class A assault on deferred adjudication (no family violence finding), discharged: a scanned booking sheet, a typed deferred order and a typed discharge order.",
+  "note": "Papers: cr-43-arrest-report.pdf, magistrates-warning.pdf, order-of-deferred-adjudication.pdf, order-of-discharge.pdf, intake-sheet.pdf.",
   "expected": "Nondisclosure waiting until 2027-01-06: deferred adjudication for a listed-chapter misdemeanor, two years after the discharge on 2025-01-06 (Gov't Code § 411.0725). Expunction not eligible.",
   "documents": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
       "pages": [
-        1
+        1,
+        2
       ],
-      "docType": "deferred_adjudication_order"
+      "docType": "deferred_adjudication_order",
+      "title": "Order of Deferred Adjudication"
     },
     {
       "file": "order-of-discharge.pdf",
       "pages": [
         1
       ],
-      "docType": "discharge_order"
+      "docType": "discharge_order",
+      "title": "Order of Discharge from Community Supervision (Probation)"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Kofi Mensah"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "1994-02-27"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "B"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-38-5270"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99471358"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "6309 Copper Kettle Lane, Houston, TX 77021"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX43867884"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9882417065"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2023-04-02"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
-      "value": "Houston Police Dept"
+      "value": "Houston Police Department"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-23-0402-207"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense",
-      "value": "Assault - Bodily Injury"
+      "value": "ASSAULT - BODILY INJURY"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 22.01(a)(1)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense_level",
       "value": "class_a"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2023-04-02"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Kofi Mensah"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2023-04-02"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Houston Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "ASSAULT - BODILY INJURY"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Harris"
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
@@ -98,6 +195,18 @@
       "docType": "deferred_adjudication_order",
       "field": "county",
       "value": "Harris"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "trn",
+      "value": "9882417065"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "sid",
+      "value": "TX43867884"
     },
     {
       "file": "order-of-deferred-adjudication.pdf",

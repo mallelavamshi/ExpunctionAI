@@ -1,79 +1,215 @@
 {
   "caseId": "thibodeaux-corey",
-  "note": "Quintavalle Defense Law (fictional) client Corey Thibodeaux (thibodeaux-corey): acquitted",
+  "note": "Papers: cr-43-arrest-report.pdf, jail-screening.pdf, magistrates-warning.pdf, information.pdf, judgment-of-acquittal.pdf, dps-history.pdf, intake-sheet.pdf.",
   "expected": "Expunction eligible since 2010-06-03: acquitted at trial (art. 55A.002).",
   "documents": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
     },
     {
       "file": "information.pdf",
       "pages": [
         1
       ],
-      "docType": "charging_instrument"
+      "docType": "charging_instrument",
+      "title": "Information"
     },
     {
       "file": "judgment-of-acquittal.pdf",
       "pages": [
         1
       ],
-      "docType": "acquittal_judgment"
+      "docType": "acquittal_judgment",
+      "title": "Judgment of Acquittal by Jury"
+    },
+    {
+      "file": "dps-history.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dps_criminal_history",
+      "title": "Computerized Criminal History"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Corey Thibodeaux"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "1989-05-08"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "W"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-73-1928"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99218466"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "1187 Piney Point Lane, Beaumont, TX 77706"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX72081970"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9475667925"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2009-10-17"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
       "value": "Beaumont Police Department"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-09-1017-104"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense",
-      "value": "Driving While Intoxicated"
+      "value": "DWI"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 49.04"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense_level",
       "value": "class_b"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2009-10-17"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Jefferson"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Corey Thibodeaux"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1989-05-08"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Corey Thibodeaux"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2009-10-17"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Beaumont Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "DWI"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Jefferson"
     },
     {
       "file": "information.pdf",
@@ -130,6 +266,18 @@
       "value": "2009-11-02"
     },
     {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX72081970"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9475667925"
+    },
+    {
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "field": "person_name",
@@ -156,8 +304,26 @@
     {
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
+      "field": "trn",
+      "value": "9475667925"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "sid",
+      "value": "TX72081970"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
       "field": "offense",
       "value": "Driving While Intoxicated"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "statute",
+      "value": "Penal Code § 49.04"
     },
     {
       "file": "judgment-of-acquittal.pdf",
@@ -168,6 +334,90 @@
     {
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
+      "field": "disposition_date",
+      "value": "2010-06-03"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "person_name",
+      "value": "Corey Thibodeaux"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "date_of_birth",
+      "value": "1989-05-08"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "sid",
+      "value": "TX72081970"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "trn",
+      "value": "9475667925"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arrest_date",
+      "value": "2009-10-17"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arresting_agency",
+      "value": "Beaumont Police Department"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense",
+      "value": "DWI"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "statute",
+      "value": "PC 49.04"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_date",
+      "value": "2009-10-17"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "cause_number",
+      "value": "09-CC-11842"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "court",
+      "value": "County Court at Law No. 2"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "disposition",
+      "value": "acquitted"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
       "field": "disposition_date",
       "value": "2010-06-03"
     },

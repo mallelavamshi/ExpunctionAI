@@ -17,7 +17,7 @@ describe("prepared pages", () => {
     const direct = manifest.files.flatMap((f) => loadPdf(join(BELL, f)));
     expect(loaded).toEqual(direct);
     expect(loaded.some((p) => p.png)).toBe(true);
-  });
+  }, 60_000); // renders every page of the folder twice, the scanned CR-43 and warning included
 
   it("name each image after its file and page, and keep text out of the images", () => {
     const { manifest, images } = preparePages(BELL);
@@ -30,7 +30,7 @@ describe("prepared pages", () => {
 
 describe("pngDataUrl", () => {
   it("encodes like Node's base64, without Buffer, for an image of any size", () => {
-    const png = loadPdf(join(BELL, "booking-sheet.pdf"))[0]!.png!;
+    const png = loadPdf(join(BELL, "cr-43-arrest-report.pdf"))[0]!.png!;
     expect(png.length).toBeGreaterThan(2 * 0x8000); // spans several of the encoder's chunks
     expect(pngDataUrl(png)).toBe("data:image/png;base64," + Buffer.from(png).toString("base64"));
   });

@@ -28,7 +28,7 @@ function result(facts: Fact[], segments: Segment[] = []): CaseResult {
     segments,
     facts,
     events: [],
-    totals: { ms: 0, calls: 0, tokensIn: 0, tokensOut: 0, models: {}, verification: { verified: 0, needs_confirmation: 0, quote_not_found: 0, value_mismatch: 0 } },
+    totals: { ms: 0, calls: 0, tokensIn: 0, tokensOut: 0, models: {}, verification: { verified: 0, needs_confirmation: 0, illegible: 0, quote_not_found: 0, value_mismatch: 0 } },
   };
 }
 
@@ -234,6 +234,16 @@ describe("scoreCase facts", () => {
     const facts = [fact({ field: "disposition", value: "dismissed" }), fact({ field: "plea", value: "guilty" })];
     const score = scoreCase(result(facts), truth([], [tfact({ field: "disposition", value: "dismissed" })]));
     expect(score.facts.extra).toEqual([{ file: "a.pdf", docType: "dismissal_order", field: "plea", value: "guilty", verification: "verified" }]);
+  });
+
+  it("counts an unreadable value as read right only when the reader marks it illegible", () => {
+    const key = truth([], [tfact({ docType: "booking_sheet", field: "person_name", value: "", illegible: true })]);
+    const at = (over: Partial<Fact>) => scoreCase(result([fact({ docType: "booking_sheet", field: "person_name", value: "", ...over })]), key).facts;
+    expect(at({ verification: "illegible" })).toMatchObject({ correct: 1, wrong: 0, missing: 0 });
+    expect(at({ value: "Ann Lee", verification: "needs_confirmation" })).toMatchObject({ correct: 0, wrong: 1, wrongButTrusted: 1 });
+    expect(at({ verification: "quote_not_found" })).toMatchObject({ correct: 0, wrong: 1 });
+    expect(at({ file: "b.pdf", verification: "illegible" })).toMatchObject({ correct: 0, missing: 1 });
+    expect(at({ docType: "dps_criminal_history", verification: "illegible" })).toMatchObject({ correct: 0, missing: 1 });
   });
 });
 

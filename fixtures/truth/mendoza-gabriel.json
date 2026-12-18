@@ -1,79 +1,218 @@
 {
   "caseId": "mendoza-gabriel",
-  "note": "Quintavalle Defense Law (fictional) client Gabriel Mendoza (mendoza-gabriel): conviction misdemeanor",
+  "note": "Papers: cr-43-arrest-report.pdf, jail-screening.pdf, magistrates-warning.pdf, information.pdf, judgment-of-conviction.pdf, case-summary.pdf, intake-sheet.pdf. Unreadable by hand: person name on the screening.",
   "expected": "Nondisclosure eligible since 2023-02-08: misdemeanor conviction on 2021-02-08, two years after the conviction (Gov't Code § 411.0735).",
   "documents": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
     },
     {
       "file": "information.pdf",
       "pages": [
         1
       ],
-      "docType": "charging_instrument"
+      "docType": "charging_instrument",
+      "title": "Information"
     },
     {
       "file": "judgment-of-conviction.pdf",
       "pages": [
+        1,
+        2,
+        3
+      ],
+      "docType": "judgment_of_conviction",
+      "title": "Judgment of Conviction by Court—Waiver of Jury Trial"
+    },
+    {
+      "file": "case-summary.pdf",
+      "pages": [
         1
       ],
-      "docType": "judgment_of_conviction"
+      "docType": "docket_sheet",
+      "title": "Register of Actions"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Gabriel Mendoza"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "1988-09-12"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "H"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-24-8371"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99410269"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "4033 Canyon Rim Drive, San Antonio, TX 78230"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX05224791"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9458833286"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2020-07-19"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
       "value": "San Antonio Police Department"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-20-0719-801"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense",
-      "value": "Assault Causing Bodily Injury"
+      "value": "ASSAULT CAUSES BODILY INJ"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 22.01(a)(1)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense_level",
       "value": "class_a"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2020-07-19"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Bexar"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "",
+      "illegible": true
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1988-09-12"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Gabriel Mendoza"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2020-07-19"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "San Antonio Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "ASSAULT CAUSES BODILY INJ"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Bexar"
     },
     {
       "file": "information.pdf",
@@ -130,6 +269,18 @@
       "value": "2020-08-03"
     },
     {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX05224791"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9458833286"
+    },
+    {
       "file": "judgment-of-conviction.pdf",
       "docType": "judgment_of_conviction",
       "field": "person_name",
@@ -152,6 +303,18 @@
       "docType": "judgment_of_conviction",
       "field": "county",
       "value": "Bexar"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "trn",
+      "value": "9458833286"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "sid",
+      "value": "TX05224791"
     },
     {
       "file": "judgment-of-conviction.pdf",
@@ -200,6 +363,96 @@
       "docType": "judgment_of_conviction",
       "field": "sentence",
       "value": "180 days county jail, $1,000 fine"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "person_name",
+      "value": "Gabriel Mendoza"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "cause_number",
+      "value": "2020CR07912"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "court",
+      "value": "County Court at Law No. 5"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "county",
+      "value": "Bexar"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "date_of_birth",
+      "value": "1988-09-12"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "sid",
+      "value": "TX05224791"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense",
+      "value": "Assault Causing Bodily Injury"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "statute",
+      "value": "PC 22.01(a)(1)"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense_date",
+      "value": "2020-07-19"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "filing_date",
+      "value": "2020-08-03"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "plea",
+      "value": "Guilty"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "sentence",
+      "value": "180 days county jail, $1,000 fine"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "disposition",
+      "value": "convicted"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "disposition_date",
+      "value": "2021-02-08"
     },
     {
       "file": "intake-sheet.pdf",

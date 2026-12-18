@@ -1,86 +1,160 @@
 {
   "caseId": "tolliver-marcus",
-  "note": "Quintavalle Defense Law (fictional) client Marcus Tolliver (tolliver-marcus): barred nondisclosure",
+  "note": "Papers: cr-43-arrest-report.pdf, indictment.pdf, order-of-deferred-adjudication.pdf, order-of-discharge.pdf, dps-history.pdf, intake-sheet.pdf.",
   "expected": "Not eligible for either remedy: deferred adjudication bars expunction, and the offense is on the § 411.074(b) list that bars nondisclosure.",
   "documents": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
     },
     {
       "file": "indictment.pdf",
       "pages": [
         1
       ],
-      "docType": "charging_instrument"
+      "docType": "charging_instrument",
+      "title": "Indictment"
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
       "pages": [
-        1
+        1,
+        2
       ],
-      "docType": "deferred_adjudication_order"
+      "docType": "deferred_adjudication_order",
+      "title": "Order of Deferred Adjudication"
     },
     {
       "file": "order-of-discharge.pdf",
       "pages": [
         1
       ],
-      "docType": "discharge_order"
+      "docType": "discharge_order",
+      "title": "Order of Discharge from Community Supervision (Probation)"
+    },
+    {
+      "file": "dps-history.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dps_criminal_history",
+      "title": "Computerized Criminal History"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Marcus Tolliver"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "1989-10-04"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "B"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-19-5524"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99843062"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "2704 Cedar Post Drive, Dallas, TX 75216"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX32747594"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9775066713"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "aliases",
+      "value": "Marc Tolliver, Marcus D. Tolliver"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2018-08-11"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
       "value": "Dallas Police Department"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-18-0811-902"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense",
-      "value": "Injury to a Child"
+      "value": "INJURY TO CHILD"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 22.04"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense_level",
       "value": "felony_3"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2018-08-11"
     },
     {
       "file": "indictment.pdf",
@@ -137,6 +211,18 @@
       "value": "2018-08-27"
     },
     {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX32747594"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9775066713"
+    },
+    {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "person_name",
@@ -159,6 +245,18 @@
       "docType": "deferred_adjudication_order",
       "field": "county",
       "value": "Dallas"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "trn",
+      "value": "9775066713"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "sid",
+      "value": "TX32747594"
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
@@ -255,6 +353,96 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2022-01-13"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "person_name",
+      "value": "Marcus Tolliver"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "date_of_birth",
+      "value": "1989-10-04"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "sid",
+      "value": "TX32747594"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "aliases",
+      "value": "Marc Tolliver, Marcus D. Tolliver"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "trn",
+      "value": "9775066713"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arrest_date",
+      "value": "2018-08-11"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arresting_agency",
+      "value": "Dallas Police Department"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense",
+      "value": "INJURY TO CHILD"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "statute",
+      "value": "PC 22.04"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_level",
+      "value": "felony_3"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_date",
+      "value": "2018-08-11"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "cause_number",
+      "value": "F18-20114"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "court",
+      "value": "203rd District Court"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "disposition",
+      "value": "deferred_adjudication"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "disposition_date",
+      "value": "2019-01-14"
     },
     {
       "file": "intake-sheet.pdf",

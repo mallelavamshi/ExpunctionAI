@@ -1,334 +1,717 @@
 {
   "caseId": "ortega-luis",
-  "note": "Two arrests in one scanned DPS history: DWI on deferred adjudication discharged, and a later possession charge dismissed for insufficient evidence.",
+  "note": "Papers: cr-43-arrest-report.pdf, magistrates-warning.pdf, cr-43-arrest-report-2.pdf, order-of-deferred-adjudication.pdf, order-of-discharge.pdf, indictment.pdf, motion-and-order-to-dismiss.pdf, dps-history.pdf, intake-sheet.pdf.",
   "expected": "Arrest 1 (DWI): nondisclosure eligible since 2023-01-11, two years after the discharge (Gov't Code § 411.0726). Arrest 2 (possession): expunction under the limitations route needs review (art. 55A.054).",
   "documents": [
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "dps_criminal_history"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
     },
     {
-      "file": "dwi-deferred-order.pdf",
+      "file": "magistrates-warning.pdf",
       "pages": [
         1
       ],
-      "docType": "deferred_adjudication_order"
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
     },
     {
-      "file": "dwi-discharge.pdf",
+      "file": "cr-43-arrest-report-2.pdf",
       "pages": [
         1
       ],
-      "docType": "discharge_order"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
     },
     {
-      "file": "possession-dismissal.pdf",
+      "file": "order-of-deferred-adjudication.pdf",
+      "pages": [
+        1,
+        2
+      ],
+      "docType": "deferred_adjudication_order",
+      "title": "Order of Deferred Adjudication"
+    },
+    {
+      "file": "order-of-discharge.pdf",
       "pages": [
         1
       ],
-      "docType": "dismissal_order"
+      "docType": "discharge_order",
+      "title": "Order of Discharge from Community Supervision (Probation)"
+    },
+    {
+      "file": "indictment.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument",
+      "title": "Indictment"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dismissal_order",
+      "title": "Motion to Dismiss"
+    },
+    {
+      "file": "dps-history.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dps_criminal_history",
+      "title": "Computerized Criminal History"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Luis Ortega"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1992-10-11"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "H"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-84-7361"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99250943"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "3308 Bayou Vista Drive, Texas City, TX 77590"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX90807391"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9429408583"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "aliases",
+      "value": "Luis A. Ortega, Luis Ortega-Ramos"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2019-10-05"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Galveston Police Department"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "DWI"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 49.04"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2019-10-05"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Luis Ortega"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2019-10-05"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Galveston Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "DWI"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Galveston"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Luis Ortega"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1992-10-11"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "H"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-84-7361"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99250943"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "3308 Bayou Vista Drive, Texas City, TX 77590"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX90807391"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9557749622"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "aliases",
+      "value": "Luis A. Ortega, Luis Ortega-Ramos"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2023-08-19"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Texas City Police Department"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "POSS CS PG 1 < 1G"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "HSC 481.115(b)"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "state_jail"
+    },
+    {
+      "file": "cr-43-arrest-report-2.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2023-08-19"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "person_name",
+      "value": "Luis Ortega"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "cause_number",
+      "value": "MD-0091-2020"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "court",
+      "value": "County Court at Law No. 1"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "county",
+      "value": "Galveston"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "trn",
+      "value": "9429408583"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "sid",
+      "value": "TX90807391"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense",
+      "value": "Driving While Intoxicated"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "statute",
+      "value": "Penal Code § 49.04"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense_date",
+      "value": "2019-10-05"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "plea",
+      "value": "Nolo Contendere"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "plea_date",
+      "value": "2020-01-10"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "supervision_period",
+      "value": "12 months"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "disposition",
+      "value": "deferred_adjudication"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "disposition_date",
+      "value": "2020-01-10"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "person_name",
+      "value": "Luis Ortega"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "cause_number",
+      "value": "MD-0091-2020"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "court",
+      "value": "County Court at Law No. 1"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "county",
+      "value": "Galveston"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "offense",
+      "value": "Driving While Intoxicated"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "disposition",
+      "value": "discharged"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "disposition_date",
+      "value": "2021-01-11"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Luis Ortega"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "23-CR-2210"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "56th District Court"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Galveston"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Possession of a Controlled Substance, Penalty Group 1, less than 1 gram"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Health and Safety Code § 481.115(b)"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "state_jail"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2023-08-19"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2023-09-12"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX90807391"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9557749622"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "person_name",
+      "value": "Luis Ortega"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "cause_number",
+      "value": "23-CR-2210"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "court",
+      "value": "56th District Court"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "county",
+      "value": "Galveston"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "offense",
+      "value": "Possession of a Controlled Substance, Penalty Group 1, less than 1 gram"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition",
+      "value": "dismissed"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition_date",
+      "value": "2024-03-01"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "dismissal_reason",
+      "value": "insufficient evidence; the laboratory was unable to confirm the substance"
+    },
+    {
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "person_name",
-      "value": "Luis Ortega",
-      "group": 1
+      "value": "Luis Ortega"
     },
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "date_of_birth",
-      "value": "1992-10-11",
-      "group": 1
+      "value": "1992-10-11"
     },
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "sid",
+      "value": "TX90807391"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "aliases",
+      "value": "Luis A. Ortega, Luis Ortega-Ramos"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "trn",
+      "value": "9429408583"
+    },
+    {
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "arrest_date",
-      "value": "2019-10-05",
-      "group": 1
+      "value": "2019-10-05"
     },
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "arresting_agency",
-      "value": "Galveston Police Dept",
-      "group": 1
+      "value": "Galveston Police Department"
     },
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "offense",
-      "value": "Driving While Intoxicated",
-      "group": 1
+      "value": "DWI"
     },
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "statute",
+      "value": "PC 49.04"
+    },
+    {
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "offense_level",
-      "value": "class_b",
-      "group": 1
+      "value": "class_b"
     },
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_date",
+      "value": "2019-10-05"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "cause_number",
+      "value": "MD-0091-2020"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "court",
+      "value": "County Court at Law No. 1"
+    },
+    {
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "disposition",
-      "value": "deferred_adjudication",
-      "group": 1
+      "value": "deferred_adjudication"
     },
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "disposition_date",
-      "value": "2020-01-10",
-      "group": 1
+      "value": "2020-01-10"
     },
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "trn",
+      "value": "9557749622",
+      "group": 2
+    },
+    {
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "arrest_date",
       "value": "2023-08-19",
       "group": 2
     },
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "arresting_agency",
-      "value": "Texas City Police Dept",
+      "value": "Texas City Police Department",
       "group": 2
     },
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "offense",
-      "value": "Poss CS PG 1 < 1G",
+      "value": "POSS CS PG 1 < 1G",
       "group": 2
     },
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "statute",
+      "value": "HSC 481.115(b)",
+      "group": 2
+    },
+    {
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "offense_level",
       "value": "state_jail",
       "group": 2
     },
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_date",
+      "value": "2023-08-19",
+      "group": 2
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "cause_number",
+      "value": "23-CR-2210",
+      "group": 2
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "court",
+      "value": "56th District Court",
+      "group": 2
+    },
+    {
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "disposition",
       "value": "dismissed",
       "group": 2
     },
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "disposition_date",
       "value": "2024-03-01",
       "group": 2
-    },
-    {
-      "file": "dwi-deferred-order.pdf",
-      "docType": "deferred_adjudication_order",
-      "field": "person_name",
-      "value": "Luis Ortega"
-    },
-    {
-      "file": "dwi-deferred-order.pdf",
-      "docType": "deferred_adjudication_order",
-      "field": "cause_number",
-      "value": "MD-0091-2020"
-    },
-    {
-      "file": "dwi-deferred-order.pdf",
-      "docType": "deferred_adjudication_order",
-      "field": "court",
-      "value": "County Court at Law No. 1"
-    },
-    {
-      "file": "dwi-deferred-order.pdf",
-      "docType": "deferred_adjudication_order",
-      "field": "county",
-      "value": "Galveston"
-    },
-    {
-      "file": "dwi-deferred-order.pdf",
-      "docType": "deferred_adjudication_order",
-      "field": "offense",
-      "value": "Driving While Intoxicated"
-    },
-    {
-      "file": "dwi-deferred-order.pdf",
-      "docType": "deferred_adjudication_order",
-      "field": "statute",
-      "value": "Penal Code § 49.04"
-    },
-    {
-      "file": "dwi-deferred-order.pdf",
-      "docType": "deferred_adjudication_order",
-      "field": "offense_level",
-      "value": "class_b"
-    },
-    {
-      "file": "dwi-deferred-order.pdf",
-      "docType": "deferred_adjudication_order",
-      "field": "offense_date",
-      "value": "2019-10-05"
-    },
-    {
-      "file": "dwi-deferred-order.pdf",
-      "docType": "deferred_adjudication_order",
-      "field": "plea",
-      "value": "Nolo Contendere"
-    },
-    {
-      "file": "dwi-deferred-order.pdf",
-      "docType": "deferred_adjudication_order",
-      "field": "plea_date",
-      "value": "2020-01-10"
-    },
-    {
-      "file": "dwi-deferred-order.pdf",
-      "docType": "deferred_adjudication_order",
-      "field": "supervision_period",
-      "value": "12 months"
-    },
-    {
-      "file": "dwi-deferred-order.pdf",
-      "docType": "deferred_adjudication_order",
-      "field": "disposition",
-      "value": "deferred_adjudication"
-    },
-    {
-      "file": "dwi-deferred-order.pdf",
-      "docType": "deferred_adjudication_order",
-      "field": "disposition_date",
-      "value": "2020-01-10"
-    },
-    {
-      "file": "dwi-discharge.pdf",
-      "docType": "discharge_order",
-      "field": "person_name",
-      "value": "Luis Ortega"
-    },
-    {
-      "file": "dwi-discharge.pdf",
-      "docType": "discharge_order",
-      "field": "cause_number",
-      "value": "MD-0091-2020"
-    },
-    {
-      "file": "dwi-discharge.pdf",
-      "docType": "discharge_order",
-      "field": "court",
-      "value": "County Court at Law No. 1"
-    },
-    {
-      "file": "dwi-discharge.pdf",
-      "docType": "discharge_order",
-      "field": "county",
-      "value": "Galveston"
-    },
-    {
-      "file": "dwi-discharge.pdf",
-      "docType": "discharge_order",
-      "field": "offense",
-      "value": "Driving While Intoxicated"
-    },
-    {
-      "file": "dwi-discharge.pdf",
-      "docType": "discharge_order",
-      "field": "disposition",
-      "value": "discharged"
-    },
-    {
-      "file": "dwi-discharge.pdf",
-      "docType": "discharge_order",
-      "field": "disposition_date",
-      "value": "2021-01-11"
-    },
-    {
-      "file": "possession-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "person_name",
-      "value": "Luis Ortega"
-    },
-    {
-      "file": "possession-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "cause_number",
-      "value": "23-CR-2210"
-    },
-    {
-      "file": "possession-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "court",
-      "value": "56th District Court"
-    },
-    {
-      "file": "possession-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "county",
-      "value": "Galveston"
-    },
-    {
-      "file": "possession-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "offense",
-      "value": "Possession of a Controlled Substance, Penalty Group 1, less than 1 gram"
-    },
-    {
-      "file": "possession-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "statute",
-      "value": "Health and Safety Code § 481.115(b)"
-    },
-    {
-      "file": "possession-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "offense_level",
-      "value": "state_jail"
-    },
-    {
-      "file": "possession-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "offense_date",
-      "value": "2023-08-19"
-    },
-    {
-      "file": "possession-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "filing_date",
-      "value": "2023-09-12"
-    },
-    {
-      "file": "possession-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "disposition",
-      "value": "dismissed"
-    },
-    {
-      "file": "possession-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "disposition_date",
-      "value": "2024-03-01"
-    },
-    {
-      "file": "possession-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "dismissal_reason",
-      "value": "insufficient evidence; the laboratory was unable to confirm the substance"
     },
     {
       "file": "intake-sheet.pdf",

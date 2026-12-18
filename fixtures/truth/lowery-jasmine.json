@@ -1,79 +1,258 @@
 {
   "caseId": "lowery-jasmine",
-  "note": "Quintavalle Defense Law (fictional) client Jasmine Lowery (lowery-jasmine): dismissed grounds",
+  "note": "Papers: cr-43-arrest-report.pdf, magistrates-warning.pdf, complaint.pdf, information.pdf, motion-and-order-to-dismiss.pdf, case-summary.pdf, intake-sheet.pdf. Unreadable by hand: offense date on the cr43.",
   "expected": "Expunction eligible since 2016-06-15: dismissed because the arrest was based on a mistake of identity (art. 55A.053).",
   "documents": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
+    },
+    {
+      "file": "complaint.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument",
+      "title": "Complaint"
     },
     {
       "file": "information.pdf",
       "pages": [
         1
       ],
-      "docType": "charging_instrument"
+      "docType": "charging_instrument",
+      "title": "Information"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "pages": [
         1
       ],
-      "docType": "dismissal_order"
+      "docType": "dismissal_order",
+      "title": "Motion to Dismiss"
+    },
+    {
+      "file": "case-summary.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "docket_sheet",
+      "title": "Register of Actions"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Jasmine Lowery"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "1994-04-19"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "B"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-23-5578"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99280041"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "4920 Copper Kettle Lane, Houston, TX 77016"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX33685557"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9619674412"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2016-03-11"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
       "value": "Houston Police Department"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-16-0311-301"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
+      "field": "offense",
+      "value": "THEFT PROP >=$100<$750"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 31.03(e)(2)(A)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "",
+      "illegible": true
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Jasmine Lowery"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2016-03-11"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Houston Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "THEFT PROP >=$100<$750"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Jasmine Lowery"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "2130458"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 3"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "field": "offense",
       "value": "Theft of Property >= $100 < $750"
     },
     {
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(2)(A)"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "field": "offense_level",
       "value": "class_b"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2016-03-11"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2016-03-24"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX33685557"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9619674412"
     },
     {
       "file": "information.pdf",
@@ -130,76 +309,142 @@
       "value": "2016-03-24"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX33685557"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9619674412"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "person_name",
       "value": "Jasmine Lowery"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "cause_number",
       "value": "2130458"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "court",
       "value": "County Criminal Court at Law No. 3"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "county",
       "value": "Harris"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "offense",
       "value": "Theft of Property >= $100 < $750"
     },
     {
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "statute",
-      "value": "Penal Code § 31.03(e)(2)(A)"
-    },
-    {
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "offense_level",
-      "value": "class_b"
-    },
-    {
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "offense_date",
-      "value": "2016-03-11"
-    },
-    {
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "filing_date",
-      "value": "2016-03-24"
-    },
-    {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "disposition",
       "value": "dismissed"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "disposition_date",
       "value": "2016-06-15"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "dismissal_reason",
       "value": "the arrest was based on a mistake of identity"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "person_name",
+      "value": "Jasmine Lowery"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "cause_number",
+      "value": "2130458"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 3"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "date_of_birth",
+      "value": "1994-04-19"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "sid",
+      "value": "TX33685557"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "statute",
+      "value": "PC 31.03(e)(2)(A)"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense_date",
+      "value": "2016-03-11"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "filing_date",
+      "value": "2016-03-24"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "disposition",
+      "value": "dismissed"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "disposition_date",
+      "value": "2016-06-15"
     },
     {
       "file": "intake-sheet.pdf",

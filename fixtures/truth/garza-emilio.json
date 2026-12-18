@@ -1,72 +1,213 @@
 {
   "caseId": "garza-emilio",
-  "note": "Quintavalle Defense Law (fictional) client Emilio Garza (garza-emilio): no charge",
+  "note": "Papers: cr-43-arrest-report.pdf, jail-screening.pdf, magistrates-warning.jpg, da-decline-letter.pdf, dps-history.pdf, intake-sheet.pdf. The magistrate's warning is a phone photo.",
   "expected": "Expunction eligible since 2024-01-29: no charge was filed after the arrest on 2023-08-02 (art. 55A.052).",
   "documents": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments"
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
     },
     {
       "file": "da-decline-letter.pdf",
       "pages": [
         1
       ],
-      "docType": "charge_declined"
+      "docType": "charge_declined",
+      "title": "Notice Of Charge Refusal"
+    },
+    {
+      "file": "dps-history.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dps_criminal_history",
+      "title": "Computerized Criminal History"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Emilio Garza"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "2000-09-25"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "H"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-16-7439"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99463018"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "2715 Bayou Vista Drive, Port Arthur, TX 77642"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX61694564"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9771055082"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "aliases",
+      "value": "Emilio Garza Jr., Milo Garza"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2023-08-02"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
       "value": "Port Arthur Police Department"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-23-0802-205"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense",
-      "value": "Theft of Property under $100"
+      "value": "THEFT PROP <$100"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 31.03(e)(1)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense_level",
       "value": "class_c"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2023-08-02"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Jefferson"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Emilio Garza"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "2000-09-25"
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Emilio Garza"
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2023-08-02"
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Port Arthur Police Department"
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "THEFT PROP <$100"
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Jefferson"
     },
     {
       "file": "da-decline-letter.pdf",
@@ -113,6 +254,84 @@
     {
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
+      "field": "disposition_date",
+      "value": "2023-08-19"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "person_name",
+      "value": "Emilio Garza"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "date_of_birth",
+      "value": "2000-09-25"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "sid",
+      "value": "TX61694564"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "aliases",
+      "value": "Emilio Garza Jr., Milo Garza"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "trn",
+      "value": "9771055082"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arrest_date",
+      "value": "2023-08-02"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arresting_agency",
+      "value": "Port Arthur Police Department"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense",
+      "value": "THEFT PROP <$100"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "statute",
+      "value": "PC 31.03(e)(1)"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_level",
+      "value": "class_c"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_date",
+      "value": "2023-08-02"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "disposition",
+      "value": "not_filed"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
       "field": "disposition_date",
       "value": "2023-08-19"
     },

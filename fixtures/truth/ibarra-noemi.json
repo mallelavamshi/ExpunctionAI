@@ -1,79 +1,281 @@
 {
   "caseId": "ibarra-noemi",
-  "note": "Quintavalle Defense Law (fictional) client Noemi Ibarra (ibarra-noemi): dismissed grounds",
+  "note": "Papers: cr-43-arrest-report.pdf, jail-screening.pdf, magistrates-warning.pdf, complaint.pdf, information.pdf, motion-and-order-to-dismiss.pdf, intake-sheet.pdf.",
   "expected": "Expunction eligible since 2022-09-14: dismissed because there was no probable cause for the arrest (art. 55A.053).",
   "documents": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
+    },
+    {
+      "file": "complaint.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument",
+      "title": "Complaint"
     },
     {
       "file": "information.pdf",
       "pages": [
         1
       ],
-      "docType": "charging_instrument"
+      "docType": "charging_instrument",
+      "title": "Information"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "pages": [
         1
       ],
-      "docType": "dismissal_order"
+      "docType": "dismissal_order",
+      "title": "Motion to Dismiss"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Noemi Ibarra"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "1997-12-05"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "H"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-38-6052"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99744018"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "6903 Silver Sage Court, San Antonio, TX 78250"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX94103851"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9691798849"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2022-05-08"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
       "value": "Bexar County Sheriff's Office"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-22-0508-303"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
+      "field": "offense",
+      "value": "ASSAULT CAUSES BODILY INJ"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 22.01(a)(1)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2022-05-08"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Bexar"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Noemi Ibarra"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1997-12-05"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Noemi Ibarra"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2022-05-08"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Bexar County Sheriff's Office"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "ASSAULT CAUSES BODILY INJ"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Bexar"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Noemi Ibarra"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "2022CR04817"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Court at Law No. 3"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Bexar"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "field": "offense",
       "value": "Assault Causing Bodily Injury"
     },
     {
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 22.01(a)(1)"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "field": "offense_level",
       "value": "class_a"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2022-05-08"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2022-05-20"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX94103851"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9691798849"
     },
     {
       "file": "information.pdf",
@@ -130,73 +332,61 @@
       "value": "2022-05-20"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX94103851"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9691798849"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "person_name",
       "value": "Noemi Ibarra"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "cause_number",
       "value": "2022CR04817"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "court",
       "value": "County Court at Law No. 3"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "county",
       "value": "Bexar"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "offense",
       "value": "Assault Causing Bodily Injury"
     },
     {
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "statute",
-      "value": "Penal Code § 22.01(a)(1)"
-    },
-    {
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "offense_level",
-      "value": "class_a"
-    },
-    {
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "offense_date",
-      "value": "2022-05-08"
-    },
-    {
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "field": "filing_date",
-      "value": "2022-05-20"
-    },
-    {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "disposition",
       "value": "dismissed"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "disposition_date",
       "value": "2022-09-14"
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "dismissal_reason",
       "value": "there was no probable cause for the arrest"

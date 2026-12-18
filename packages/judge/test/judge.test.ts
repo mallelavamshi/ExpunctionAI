@@ -199,6 +199,37 @@ describe("client intake sheet facts", () => {
   });
 });
 
+describe("papers that state only who the person is", () => {
+  it("belong to no arrest: a jail screening form with a name, sex, birth date and county adds no arrest or charge", () => {
+    const screening = doc("jail-screening.pdf", "booking_sheet", [
+      ["person_name", "Malik Okafor"],
+      ["date_of_birth", "1994-06-09"],
+      ["sex", "M"],
+      ["county", "Harris"],
+      ["sid", "TX01234567"],
+      ["aliases", "Malik K. Okafor"],
+    ]);
+    const before = judgeCase(okafor, { asOf: TODAY });
+    const after = judgeCase({ ...okafor, facts: [...okafor.facts, ...screening] }, { asOf: TODAY });
+    expect(after.best).toEqual(before.best);
+    expect(after.arrests).toHaveLength(1);
+    expect(charges(after)).toHaveLength(1);
+    expect(charges(after)[0]!.files).not.toContain("jail-screening.pdf");
+  });
+
+  it("still joins a magistrate's warning that gives an arrest date and offense", () => {
+    const warning = doc("magistrates-warning.pdf", "booking_sheet", [
+      ["person_name", "Malik Okafor"],
+      ["arrest_date", "2021-03-04"],
+      ["offense", "Theft $100-$750"],
+      ["county", "Harris"],
+    ]);
+    const j = judgeCase({ ...okafor, facts: [...okafor.facts, ...warning] }, { asOf: TODAY });
+    expect(charges(j)).toHaveLength(1);
+    expect(charges(j)[0]!.files).toContain("magistrates-warning.pdf");
+  });
+});
+
 describe("which facts count", () => {
   it("never uses a fact whose quote didn't check out", () => {
     const bad: Fact = { ...doc("order-of-dismissal.pdf", "dismissal_order", [["disposition", "convicted"]])[0]!, page: 2, verification: "quote_not_found" };

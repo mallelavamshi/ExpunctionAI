@@ -158,7 +158,7 @@ describe("legibility and turned pages", () => {
       }
       return { facts: [] };
     });
-    const scan = loadPdf(resolve(import.meta.dirname, "../../../fixtures/inbox/bell-marcus/booking-sheet.pdf")).find((p) => p.png)!;
+    const scan = loadPdf(resolve(import.meta.dirname, "../../../fixtures/inbox/bell-marcus/cr-43-arrest-report.pdf")).find((p) => p.png)!;
     expect(scan.png).toBeTruthy();
     const r = await readPages("case-rotated", [{ ...scan }], { apiKey: "k" });
     expect(classifyCalls).toBe(2);
@@ -171,12 +171,12 @@ describe("legibility and turned pages", () => {
     expect(second).not.toBe(first);
     expect(imagesOf(extract[0]!.body)[0]).toBe(second);
     expect(r.segments[0]?.rotation).toBe(180);
-  });
+  }, 30_000); // turns a full-page scan
 
   it("reads a .jpg in a case folder as a one-page scan", async () => {
     const dir = mkdtempSync(join(tmpdir(), "case-jpg-"));
     try {
-      const pdf = readFileSync(resolve(import.meta.dirname, "../../../fixtures/cases/whitfield-dana/booking-ocr.pdf"));
+      const pdf = readFileSync(resolve(import.meta.dirname, "../../../fixtures/cases/whitfield-dana/cr-43-arrest-report.pdf"));
       const doc = mupdf.Document.openDocument(pdf, "application/pdf");
       const pdfPage = doc.loadPage(0);
       const pix = pdfPage.toPixmap(mupdf.Matrix.scale(1, 1), mupdf.ColorSpace.DeviceGray, false, true);

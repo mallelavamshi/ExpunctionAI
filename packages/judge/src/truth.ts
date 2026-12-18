@@ -9,7 +9,8 @@ export type TruthFile = {
   caseId: string;
   note?: string;
   documents: { file: string; pages: number[]; docType: string }[];
-  facts: { file: string; docType: string; field: string; value: string; group?: number }[];
+  /** `illegible`: the paper states this field but it can't be read (value is ""). */
+  facts: { file: string; docType: string; field: string; value: string; group?: number; illegible?: boolean }[];
   /** What the case should come to, checked against the rules by `pnpm --filter @expunction/judge truth`. */
   expectedResult?: ExpectedResult;
 };
@@ -19,7 +20,8 @@ export type ExpectedResult = { status: Status | "none"; remedy: Remedy | null; e
 export function resultFromTruth(t: TruthFile): CaseResult {
   const firstPage = (file: string, docType: string) =>
     t.documents.find((d) => d.file === file && d.docType === docType)?.pages[0] ?? 1;
-  const facts: Fact[] = t.facts.map((f) => ({
+  // An unreadable value is something the lawyer types in from the page; the rules never see it.
+  const facts: Fact[] = t.facts.filter((f) => !f.illegible).map((f) => ({
     field: f.field,
     value: f.value,
     group: f.group ?? 1,
@@ -48,7 +50,7 @@ export function resultFromTruth(t: TruthFile): CaseResult {
       tokensIn: 0,
       tokensOut: 0,
       models: {},
-      verification: { verified: facts.length, needs_confirmation: 0, quote_not_found: 0, value_mismatch: 0 },
+      verification: { verified: facts.length, needs_confirmation: 0, illegible: 0, quote_not_found: 0, value_mismatch: 0 },
     },
   };
 }

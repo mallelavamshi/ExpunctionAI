@@ -39,8 +39,8 @@ describe("spotting a bad OCR text layer", () => {
         for (const p of loadPdf(join(CASES, c, f))) if (p.garbledText) flagged.push(`${c}/${f} p${p.page}`);
       }
     }
-    expect(flagged).toEqual(["whitfield-dana/booking-ocr.pdf p1"]);
-    const [page] = loadPdf(join(CASES, "whitfield-dana", "booking-ocr.pdf"));
+    expect(flagged).toEqual(["whitfield-dana/cr-43-arrest-report.pdf p1"]);
+    const [page] = loadPdf(join(CASES, "whitfield-dana", "cr-43-arrest-report.pdf"));
     expect(page!.hasTextLayer).toBe(false);
     expect(page!.png?.length).toBeGreaterThan(1000);
   }, 120_000); // opens every PDF in the sample firm's library

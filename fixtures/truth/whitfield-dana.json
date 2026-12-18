@@ -1,223 +1,448 @@
 {
   "caseId": "whitfield-dana",
-  "note": "Two orders of dismissal of the same type back to back in one PDF (two causes, one arrest), and a booking scan whose invisible OCR text layer is garbled (0 for O, 1 for I, l for 1).",
+  "note": "Papers: cr-43-arrest-report.pdf, magistrates-warning.pdf, information.pdf, motion-and-order-to-dismiss.pdf, information-2.pdf, motion-and-order-to-dismiss-2.pdf, intake-sheet.pdf. The CR-43 scan carries a garbled OCR text layer.",
   "expected": "Expunction eligible for both charges: dismissed in the interest of justice (not a 55A.053 reason), and misdemeanor limitations ran in 2023 (art. 55A.054).",
   "documents": [
     {
-      "file": "dismissals.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
-        1
-      ],
-      "docType": "dismissal_order"
-    },
-    {
-      "file": "dismissals.pdf",
-      "pages": [
+        1,
         2
       ],
-      "docType": "dismissal_order"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
     },
     {
-      "file": "booking-ocr.pdf",
+      "file": "magistrates-warning.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
+    },
+    {
+      "file": "information.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument",
+      "title": "Information"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dismissal_order",
+      "title": "Motion to Dismiss"
+    },
+    {
+      "file": "information-2.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument",
+      "title": "Information"
+    },
+    {
+      "file": "motion-and-order-to-dismiss-2.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dismissal_order",
+      "title": "Motion to Dismiss"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "person_name",
-      "value": "Dana Whitfield"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "cause_number",
-      "value": "2377120"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "court",
-      "value": "County Criminal Court at Law No. 2"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "county",
-      "value": "Harris"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "offense",
-      "value": "Theft of Property >=$100<$750"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "offense_level",
-      "value": "class_b"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "offense_date",
-      "value": "2020-11-14"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "filing_date",
-      "value": "2020-11-20"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "disposition",
-      "value": "dismissed"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "disposition_date",
-      "value": "2021-06-02"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "dismissal_reason",
-      "value": "in the interest of justice"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "person_name",
-      "value": "Dana Whitfield"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "cause_number",
-      "value": "2377121"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "court",
-      "value": "County Criminal Court at Law No. 2"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "county",
-      "value": "Harris"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "offense",
-      "value": "Criminal Trespass"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "offense_level",
-      "value": "class_b"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "offense_date",
-      "value": "2020-11-14"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "filing_date",
-      "value": "2020-11-20"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "disposition",
-      "value": "dismissed"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "disposition_date",
-      "value": "2021-06-02"
-    },
-    {
-      "file": "dismissals.pdf",
-      "docType": "dismissal_order",
-      "field": "dismissal_reason",
-      "value": "in the interest of justice"
-    },
-    {
-      "file": "booking-ocr.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Dana Whitfield"
     },
     {
-      "file": "booking-ocr.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "1988-08-21"
     },
     {
-      "file": "booking-ocr.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "W"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-57-2946"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99462038"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "908 Live Oak Trace, Baytown, TX 77520"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX18934063"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9272353978"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2020-11-14"
     },
     {
-      "file": "booking-ocr.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
-      "value": "Baytown Police Dept"
+      "value": "Baytown Police Department"
     },
     {
-      "file": "booking-ocr.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-20-1114-507"
     },
     {
-      "file": "booking-ocr.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense",
-      "value": "Theft Prop >=$100<$750"
+      "value": "THEFT PROP >=$100<$750"
     },
     {
-      "file": "booking-ocr.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 31.03(e)(2)(A)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense_level",
       "value": "class_b"
     },
     {
-      "file": "booking-ocr.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2020-11-14"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "CRIMINAL TRESPASS",
+      "group": 2
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 30.05",
+      "group": 2
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_b",
+      "group": 2
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2020-11-14",
+      "group": 2
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Dana Whitfield"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2020-11-14"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Baytown Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "THEFT PROP >=$100<$750 / CRIMINAL TRESPASS"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Dana Whitfield"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "2377120"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 2"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(2)(A)"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2020-11-14"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2020-11-20"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX18934063"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9272353978"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "person_name",
+      "value": "Dana Whitfield"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "cause_number",
+      "value": "2377120"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 2"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition",
+      "value": "dismissed"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition_date",
+      "value": "2021-06-02"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "dismissal_reason",
+      "value": "in the interest of justice"
+    },
+    {
+      "file": "information-2.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Dana Whitfield"
+    },
+    {
+      "file": "information-2.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "2377121"
+    },
+    {
+      "file": "information-2.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 2"
+    },
+    {
+      "file": "information-2.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "information-2.pdf",
+      "docType": "charging_instrument",
       "field": "offense",
       "value": "Criminal Trespass"
     },
     {
-      "file": "booking-ocr.pdf",
-      "docType": "booking_sheet",
+      "file": "information-2.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 30.05"
+    },
+    {
+      "file": "information-2.pdf",
+      "docType": "charging_instrument",
       "field": "offense_level",
       "value": "class_b"
+    },
+    {
+      "file": "information-2.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2020-11-14"
+    },
+    {
+      "file": "information-2.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2020-11-20"
+    },
+    {
+      "file": "information-2.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX18934063"
+    },
+    {
+      "file": "information-2.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9272353978"
+    },
+    {
+      "file": "motion-and-order-to-dismiss-2.pdf",
+      "docType": "dismissal_order",
+      "field": "person_name",
+      "value": "Dana Whitfield"
+    },
+    {
+      "file": "motion-and-order-to-dismiss-2.pdf",
+      "docType": "dismissal_order",
+      "field": "cause_number",
+      "value": "2377121"
+    },
+    {
+      "file": "motion-and-order-to-dismiss-2.pdf",
+      "docType": "dismissal_order",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 2"
+    },
+    {
+      "file": "motion-and-order-to-dismiss-2.pdf",
+      "docType": "dismissal_order",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "motion-and-order-to-dismiss-2.pdf",
+      "docType": "dismissal_order",
+      "field": "offense",
+      "value": "Criminal Trespass"
+    },
+    {
+      "file": "motion-and-order-to-dismiss-2.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition",
+      "value": "dismissed"
+    },
+    {
+      "file": "motion-and-order-to-dismiss-2.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition_date",
+      "value": "2021-06-02"
+    },
+    {
+      "file": "motion-and-order-to-dismiss-2.pdf",
+      "docType": "dismissal_order",
+      "field": "dismissal_reason",
+      "value": "in the interest of justice"
     },
     {
       "file": "intake-sheet.pdf",

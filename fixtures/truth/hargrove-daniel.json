@@ -1,79 +1,197 @@
 {
   "caseId": "hargrove-daniel",
-  "note": "Quintavalle Defense Law (fictional) client Daniel Hargrove (hargrove-daniel): acquitted",
+  "note": "Papers: cr-43-arrest-report.pdf, magistrates-warning.pdf, information.pdf, judgment-of-acquittal.pdf, case-summary.pdf, dps-history.pdf, intake-sheet.pdf.",
   "expected": "Expunction eligible since 2012-02-16: acquitted at trial (art. 55A.002).",
   "documents": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
     },
     {
       "file": "information.pdf",
       "pages": [
         1
       ],
-      "docType": "charging_instrument"
+      "docType": "charging_instrument",
+      "title": "Information"
     },
     {
       "file": "judgment-of-acquittal.pdf",
       "pages": [
         1
       ],
-      "docType": "acquittal_judgment"
+      "docType": "acquittal_judgment",
+      "title": "Judgment of Acquittal by Jury"
+    },
+    {
+      "file": "case-summary.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "docket_sheet",
+      "title": "Register of Actions"
+    },
+    {
+      "file": "dps-history.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dps_criminal_history",
+      "title": "Computerized Criminal History"
     },
     {
       "file": "intake-sheet.pdf",
       "pages": [
         1
       ],
-      "docType": "intake_sheet"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Daniel Hargrove"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "1985-03-14"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "W"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-41-8273"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99410273"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "3418 Saltgrass Way, Houston, TX 77008"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX96747042"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9054938992"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "aliases",
+      "value": "Danny Hargrove"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2011-06-18"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
       "value": "Houston Police Department"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-11-0618-101"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense",
-      "value": "Assault Causing Bodily Injury"
+      "value": "ASSAULT CAUSES BODILY INJ"
     },
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 22.01(a)(1)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense_level",
       "value": "class_a"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2011-06-18"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Daniel Hargrove"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2011-06-18"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Houston Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "ASSAULT CAUSES BODILY INJ"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Harris"
     },
     {
       "file": "information.pdf",
@@ -130,6 +248,18 @@
       "value": "2011-07-05"
     },
     {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX96747042"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9054938992"
+    },
+    {
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "field": "person_name",
@@ -156,8 +286,26 @@
     {
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
+      "field": "trn",
+      "value": "9054938992"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "sid",
+      "value": "TX96747042"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
       "field": "offense",
       "value": "Assault Causing Bodily Injury"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "statute",
+      "value": "Penal Code § 22.01(a)(1)"
     },
     {
       "file": "judgment-of-acquittal.pdf",
@@ -168,6 +316,174 @@
     {
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
+      "field": "disposition_date",
+      "value": "2012-02-16"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "person_name",
+      "value": "Daniel Hargrove"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "cause_number",
+      "value": "1204567"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 5"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "date_of_birth",
+      "value": "1985-03-14"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "sid",
+      "value": "TX96747042"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense",
+      "value": "Assault Causing Bodily Injury"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "statute",
+      "value": "PC 22.01(a)(1)"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense_date",
+      "value": "2011-06-18"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "filing_date",
+      "value": "2011-07-05"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "disposition",
+      "value": "acquitted"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "disposition_date",
+      "value": "2012-02-16"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "person_name",
+      "value": "Daniel Hargrove"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "date_of_birth",
+      "value": "1985-03-14"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "sid",
+      "value": "TX96747042"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "aliases",
+      "value": "Danny Hargrove"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "trn",
+      "value": "9054938992"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arrest_date",
+      "value": "2011-06-18"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arresting_agency",
+      "value": "Houston Police Department"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense",
+      "value": "ASSAULT CAUSES BODILY INJ"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "statute",
+      "value": "PC 22.01(a)(1)"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_date",
+      "value": "2011-06-18"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "cause_number",
+      "value": "1204567"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 5"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "disposition",
+      "value": "acquitted"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
       "field": "disposition_date",
       "value": "2012-02-16"
     },

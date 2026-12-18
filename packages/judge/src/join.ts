@@ -20,6 +20,26 @@ const COURT = new Set<DocType>([
 const ARREST = new Set<DocType>(["booking_sheet", "dps_criminal_history", "charge_declined"]);
 const PERSON = new Set(["person_name", "date_of_birth"]);
 const ARREST_FIELDS = new Set(["arrest_date", "arresting_agency", "booking_number"]);
+/**
+ * Fields that tie a paper to an arrest or a charge. A paper with none of them (a jail screening form
+ * gives a name, sex, birth date and county) says who the person is, and belongs to no arrest.
+ */
+const ANCHORS = new Set([
+  ...ARREST_FIELDS,
+  "cause_number",
+  "offense",
+  "statute",
+  "offense_level",
+  "offense_date",
+  "filing_date",
+  "plea",
+  "plea_date",
+  "supervision_period",
+  "disposition",
+  "disposition_date",
+  "dismissal_reason",
+  "sentence",
+]);
 /** Printed once at the top of a list; later entries in the list inherit them. */
 const SHARED = [...ARREST_FIELDS, "county", "court"];
 /** Fields where two trusted documents disagreeing matters. */
@@ -110,7 +130,9 @@ function records(facts: readonly CaseFact[], segments: readonly Segment[]): Rec[
     if (!rec) byKey.set(key, (rec = { file: f.file, docType: f.docType, doc, group: f.group, facts: [] }));
     rec.facts.push(f);
   }
-  const list = [...byKey.values()].sort((a, b) => a.file.localeCompare(b.file) || a.doc - b.doc || a.group - b.group);
+  const list = [...byKey.values()]
+    .filter((rec) => rec.facts.some((f) => ANCHORS.has(f.field)))
+    .sort((a, b) => a.file.localeCompare(b.file) || a.doc - b.doc || a.group - b.group);
   for (const rec of list) {
     if (rec.group === 1) continue;
     const earlier = list.filter((e) => e.file === rec.file && e.docType === rec.docType && e.doc === rec.doc && e.group < rec.group).reverse();
