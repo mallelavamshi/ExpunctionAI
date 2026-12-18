@@ -72,10 +72,21 @@ export type Picked = { value: string; trusted: boolean; facts: CaseFact[]; other
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 
 /** Trusted facts beat scans; then the more authoritative document wins. */
+/**
+ * Where a charge's filing date comes from: the charging paper itself, or a record listing it.
+ * A FILED stamp on a motion, order or judgment dates that paper, not the charge; taking it would
+ * shorten the time the charge was pending and bring a limitations date too early.
+ */
+const CHARGE_FILED_RANK: Partial<Record<DocType, number>> = {
+  charging_instrument: 9,
+  docket_sheet: 8,
+  dps_criminal_history: 7,
+};
+
 export function pick(facts: readonly CaseFact[], field: string): Picked | undefined {
-  const candidates = facts.filter((f) => f.field === field && f.value.trim());
+  const candidates = facts.filter((f) => f.field === field && f.value.trim() && (field !== "filing_date" || f.docType in CHARGE_FILED_RANK));
   if (!candidates.length) return undefined;
-  const rank = ARREST_FIELDS.has(field) ? ARREST_RANK : COURT_RANK;
+  const rank = field === "filing_date" ? CHARGE_FILED_RANK : ARREST_FIELDS.has(field) ? ARREST_RANK : COURT_RANK;
   const sorted = [...candidates].sort(
     (a, b) => Number(b.trusted) - Number(a.trusted) || (rank[b.docType] ?? 0) - (rank[a.docType] ?? 0),
   );

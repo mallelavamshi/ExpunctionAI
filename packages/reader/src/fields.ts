@@ -38,7 +38,7 @@ export const FIELDS = {
   statute: { kind: "text", hint: "statute or code section" },
   offense_level: { kind: "level", hint: "offense level code" },
   offense_date: { kind: "date", hint: "date the offense happened" },
-  filing_date: { kind: "date", hint: "date the charge was filed" },
+  filing_date: { kind: "date", hint: "date the charge (complaint, information or indictment) was filed; not a FILED stamp on a motion, order or judgment" },
   plea: { kind: "text", hint: "plea entered" },
   plea_date: { kind: "date", hint: "date of the plea or order placing on supervision" },
   supervision_period: { kind: "text", hint: "length of community supervision" },

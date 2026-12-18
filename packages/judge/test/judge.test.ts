@@ -91,25 +91,34 @@ describe("a DPS history with two arrests and a court paper for one of them", () 
   });
 
   it("counts limitations from the offense date and leaves out only the time the indictment was pending", () => {
-    const facts = [
-      ...dps,
-      ...doc("possession-dismissal.pdf", "dismissal_order", [
-        ...order,
-        ["offense_level", "state_jail"],
-        ["offense_date", "2023-08-19"],
-        ["filing_date", "2023-09-12"],
-      ]),
-    ];
-    const j = judgeCase({ caseId: "ortega-luis", facts }, { asOf: TODAY });
+    const dismissal = doc("possession-dismissal.pdf", "dismissal_order", [...order, ["offense_level", "state_jail"], ["offense_date", "2023-08-19"]]);
+    const indictment = doc("indictment.pdf", "charging_instrument", [["cause_number", order.find(([f]) => f === "cause_number")![1]], ["filing_date", "2023-09-12"]]);
+    const j = judgeCase({ caseId: "ortega-luis", facts: [...dps, ...dismissal, ...indictment] }, { asOf: TODAY });
     expect(possession(j)).toHaveLength(1);
     const f = possession(j)[0]!.findings.find((x) => x.remedy === "expunction")!;
     expect(f.rule.id).toBe("55A.054");
     // 3 years from 2023-08-19, plus the 171 days from filing (2023-09-12) to dismissal (2024-03-01), plus one day.
     expect(f.eligibleOn).toBe("2027-02-07");
   });
+
+  it("with no charging paper's filing date, leaves out every day up to the dismissal, never fewer", () => {
+    const stamped = doc("possession-dismissal.pdf", "dismissal_order", [...order, ["offense_level", "state_jail"], ["offense_date", "2023-08-19"], ["filing_date", "2024-03-01"]]);
+    const f = possession(judgeCase({ caseId: "ortega-luis", facts: [...dps, ...stamped] }, { asOf: TODAY }))[0]!.findings.find((x) => x.remedy === "expunction")!;
+    // 3 years from 2023-08-19, plus all 195 days to the dismissal (2024-03-01), plus one day.
+    expect(f.eligibleOn).toBe("2027-03-03");
+    expect(f.why.join(" ")).toContain("No filing date was found");
+  });
 });
 
 describe("the sample cases", () => {
+  it("counts the time pending from the charge's own filing, not the FILED stamp on the motion to dismiss", () => {
+    const stamped = { ...okafor, facts: [...okafor.facts, ...doc("motion-and-order-to-dismiss.pdf", "dismissal_order", [["cause_number", "2389117"], ["offense", "Theft of Property >= $100 < $750"], ["filing_date", "2021-08-12"]])] };
+    const f = finding(judgeCase(stamped, { asOf: TODAY }), /Theft/, "expunction");
+    expect(f.status).toBe("eligible");
+    expect(f.eligibleOn).toBe("2023-08-12");
+    expect(f.why.join(" ")).toContain("filed 2021-03-05");
+  });
+
   it("Okafor: dismissed misdemeanor, eligible once limitations ran", () => {
     const j = judgeCase(okafor, { asOf: TODAY });
     const f = finding(j, /Theft/, "expunction");
