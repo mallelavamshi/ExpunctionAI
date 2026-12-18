@@ -542,6 +542,24 @@ describe("screenReviewIssues", () => {
     expect(r.kept).toHaveLength(0);
   });
 
+  it("sets aside an issue the proofreader itself says needs no change", () => {
+    const r = screenReviewIssues(
+      [
+        issue("The evidence is insufficent.", "The limitations period has indeed passed, so both are consistent. No issue.", "No change needed."),
+        issue("The evidence is insufficent.", "The two dates agree.", "No correction is required."),
+      ],
+      draft,
+    );
+    expect(r.cleared).toHaveLength(2);
+    expect(r.kept).toHaveLength(0);
+  });
+
+  it("keeps an issue that only mentions \"no issue\" on the way to a real fix", () => {
+    const r = screenReviewIssues([issue("The evidence is insufficent.", "The date is no issue, but insufficent is misspelled.", "Spell it insufficient.")], draft);
+    expect(r.kept).toHaveLength(1);
+    expect(r.cleared).toHaveLength(0);
+  });
+
   it("keeps real issues that mention Chapter 55A", () => {
     const r = screenReviewIssues([issue("The evidence is insufficent.", "Misspelled: insufficent.", "Spell it insufficient; Chapter 55A is right.")], draft);
     expect(r.kept).toHaveLength(1);

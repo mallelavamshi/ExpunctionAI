@@ -7,7 +7,7 @@
  */
 import type { Confirmation } from "@expunction/judge";
 import type { Fact } from "@expunction/reader/core";
-import { parseAddress } from "./forms/data.ts";
+import { parseAddress } from "./address.ts";
 
 export type Identity = {
   sex: string | null;

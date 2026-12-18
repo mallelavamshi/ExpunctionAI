@@ -186,7 +186,7 @@ describe("the packet's text, as the proofread and the ready check read it", () =
   it("says a copy is attached, as the form's sentence reads", () => {
     const t = textOf("hollingsworth-dean", "nondisclosure");
     expect(t).toContain("A copy of the deferred-adjudication order is attached");
-    expect(t).toContain("Exhibit B: order-of-discharge.pdf, page 1");
+    expect(t).toContain("Exhibit B: Order of discharge and dismissal (order-of-discharge.pdf, page 1)");
   });
 
   it("writes the county once where the form prints \"County, Texas\" after the blank", () => {
@@ -195,6 +195,17 @@ describe("the packet's text, as the proofread and the ready check read it", () =
 
   it("writes a district court's number as the ordinal the form's sentence needs", () => {
     expect(textOf("pryor-jamal")).toContain("Hearing before the 400th District Court\n");
+  });
+
+  it("sends the order to the district clerk, where the petition is filed, even for a county-court charge", () => {
+    const text = textOf("mcallister-devon");
+    expect(text).toContain("Clerk's address: Criminal Division, 237 E. Locust Street, Suite 206, Angleton, TX 77515");
+    // The court clerk served as a respondent is still the clerk of the court that heard the charge.
+    expect(text).toContain("Court clerk: mailing address: 237 E. Locust, Ste 102, Angleton, TX 77515");
+  });
+
+  it("says what each exhibit is, not just its file", () => {
+    expect(textOf("mcallister-devon")).toContain("Exhibit A: Order of dismissal (motion-and-order-to-dismiss.pdf, page 1)");
   });
 
   it("makes ordinals the usual way, teens included", () => {

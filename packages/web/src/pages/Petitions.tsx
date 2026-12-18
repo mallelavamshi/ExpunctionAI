@@ -287,6 +287,7 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
                       {p.review.droppedWhy?.notInDraft ? <Pill tone="amber">{p.review.droppedWhy.notInDraft} not quoting the draft dropped</Pill> : null}
                       {!p.review.droppedWhy && p.review.dropped > 0 && <Pill tone="amber">{p.review.dropped} dropped</Pill>}
                       {p.review.droppedWhy?.blanks ? <Pill tone="grey">{p.review.droppedWhy.blanks} about blanks, listed below</Pill> : null}
+                      {p.review.droppedWhy?.cleared ? <Pill tone="grey">{p.review.droppedWhy.cleared} checked and found right, hidden</Pill> : null}
                     </div>
                     <div style={{ marginTop: 6 }}>
                       {p.review.issues.map((i, n) => (

@@ -104,7 +104,7 @@ export type Petition = {
   text: string;
   draftedAt: string;
   /** The proofread. `limited`: today's AI budget was used up, so only the code checks ran. */
-  review?: { at: string; model: string; issues: PetitionIssue[]; dropped: number; droppedWhy?: { notInDraft: number; outdatedLaw: number; blanks: number }; limited?: string };
+  review?: { at: string; model: string; issues: PetitionIssue[]; dropped: number; droppedWhy?: { notInDraft: number; outdatedLaw: number; blanks: number; cleared?: number }; limited?: string };
   status: CourtStatus;
   history: { at: string; status: CourtStatus; note?: string; date?: string }[];
   hearingOn?: string;

@@ -4,7 +4,7 @@
  * the quote) or null when no trusted source gives it.
  */
 import { agencyKey } from "../../directory.ts";
-import type { AgencyCategory, ChargeGround, CourtInfo, CourtKind, Dated, FilingData, Sourced } from "../data.ts";
+import type { AgencyCategory, AgencyLine, ChargeGround, CourtInfo, CourtKind, Dated, FilingData, Sourced } from "../data.ts";
 
 /** A value the app derives from the facts but no document prints as such (initials, dates in boxes). */
 export const derived = (value: string | null): Sourced | null => (value ? { value, origin: "fact" } : null);
@@ -84,8 +84,10 @@ export const officeEmail = (d: FilingData, category: AgencyCategory): Sourced | 
  * part when that part is just the office's name ("Harris County Clerk, P.O. Box 1525, …"). A first
  * part that adds a unit ("… Open Records Unit") stays: it's part of where the mail goes.
  */
-export const mailWithoutName = (d: FilingData, category: AgencyCategory): Sourced | null => {
-  const a = office(d, category);
+export const mailWithoutName = (d: FilingData, category: AgencyCategory): Sourced | null => addressOf(office(d, category));
+
+/** An office's envelope address without its leading name (see mailWithoutName). */
+export const addressOf = (a: AgencyLine | null): Sourced | null => {
   if (!a?.mail) return null;
   const [first, ...rest] = a.mail.value.split(/,\s*/);
   const sameOffice = rest.length > 0 && agencyKey(first!) === agencyKey(a.name);

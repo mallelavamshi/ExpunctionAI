@@ -10,6 +10,8 @@ import type { Fact, Segment } from "@expunction/reader/core";
 import { agencyAddress, agencyKey, titleCase, withoutOri, type Directory } from "../directory.ts";
 import { FIRM } from "../ai.ts";
 import type { Identity } from "../identity.ts";
+import { parseAddress, type Address } from "../address.ts";
+export { parseAddress, type Address };
 
 export { FIRM };
 
@@ -37,7 +39,6 @@ export type DateParts = { month: string; day: string; year: string };
 export type Dated = { parts: DateParts; fact: Sourced | null };
 
 /** An address split the way the forms ask for it; null parts stay blank. */
-export type Address = { street: string | null; city: string | null; state: string | null; zip: string | null };
 
 export type CourtKind = "district" | "county" | "municipal" | "justice";
 
@@ -162,6 +163,8 @@ export type FilingData = {
   /** The charges of the petition's own arrest (arrests[0].charges), in the judgment's order. */
   charges: FilingCharge[];
   agencies: AgencyLine[];
+  /** The district clerk of the county, where an expunction petition is filed and whom its order directs; not always the court clerk served above. */
+  districtClerk: AgencyLine | null;
   firm: FirmInfo;
   /** The deferral details the OCA nondisclosure forms ask for. */
   /** `judge`: who signed the deferred-adjudication order (the letter to the court names them). */
@@ -245,25 +248,6 @@ export function initialsOf(name: string | null): string | null {
   const parts = name.trim().split(/\s+/).filter((w) => /[a-z]/i.test(w));
   if (parts.length < 2) return null;
   return `${parts.map((p) => p[0]!.toUpperCase()).join(".")}.`;
-}
-
-/** "507 Pecan Crossing, Lake Jackson, TX 77566" → its parts; null when it doesn't parse (the parts stay blank). */
-/** The street types an address without commas is split after, as USPS abbreviates them and in full. */
-const STREET_TYPE =
-  "ST|STREET|AVE?|AVENUE|DR|DRIVE|RD|ROAD|LN|LANE|BLVD|BOULEVARD|CT|COURT|WAY|TRL|TRAIL|PKWY|PARKWAY|HWY|HIGHWAY|FWY|FREEWAY|LOOP|CIR|CIRCLE|PL|PLACE|XING|CROSSING|TER|TERRACE|PATH|RUN|ROW|SQ|SQUARE|PT|POINT|COVE|CV|BND|BEND|PASS|WALK|ALY|ALLEY|EXPY|EXPRESSWAY|PIKE|PLZ|PLAZA";
-const NO_COMMAS = new RegExp(`^(\\d.*\\b(?:${STREET_TYPE})\\.?(?:\\s+(?:APT|UNIT|STE|SUITE|LOT|BLDG|#)\\s*#?[A-Z0-9-]+)?)\\s+([A-Z][A-Z .'-]*?)\\s+(TX|TEXAS|[A-Z]{2})\\s+(\\d{5}(?:-\\d{4})?)$`, "i");
-
-/** Capitals as the forms print a name: "1209 W 34TH ST APT 4B" → "1209 W 34th St Apt 4B". */
-const capitalized = (s: string) => (s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s.'-])([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase()).replace(/\b(\d+[a-z]?)\b/gi, (w) => (/^\d+[a-z]$/i.test(w) && !/^\d+(st|nd|rd|th)$/i.test(w) ? w.toUpperCase() : w)) : s);
-
-export function parseAddress(s: string): Address | null {
-  const state = (v: string) => (v.toUpperCase() === "TEXAS" ? "TX" : v.toUpperCase());
-  const m = /^(.+),\s*([^,]+),\s*(TX|Texas|[A-Z]{2})\.?\s+(\d{5}(?:-\d{4})?)\s*$/i.exec(s.trim());
-  if (m) return { street: capitalized(m[1]!.trim()), city: capitalized(m[2]!.trim()), state: state(m[3]!), zip: m[4]! };
-  // An arrest report's address, often in capitals and without commas: the street ends at its type.
-  const n = NO_COMMAS.exec(s.trim().replace(/\s+/g, " "));
-  if (!n) return null;
-  return { street: capitalized(n[1]!), city: capitalized(n[2]!), state: state(n[3]!), zip: n[4]! };
 }
 
 /** The court's kind and number, read from its name as the documents wrote it. */
@@ -449,7 +433,8 @@ export function filingData(input: FilingInput): FilingData {
   const arrestAgencyName = arrests[0]!.agency?.value ?? null;
   // The county's own offices are named from the county; with no county in the file, the lawyer names them.
   const inCounty = (office: string, also: string[] = []) => (countyName ? { name: `${countyName} ${office}`, also: also.map((a) => `${countyName} ${a}`) } : { name: null, also: [] });
-  const clerk = court?.kind === "district" ? inCounty("District Clerk", ["District Clerk's Office"]) : inCounty("Clerk", ["Clerk's Office"]);
+  const districtClerk = inCounty("District Clerk", ["District Clerk's Office"]);
+  const clerk = court?.kind === "district" ? districtClerk : inCounty("Clerk", ["Clerk's Office"]);
   const jail = inCounty("Sheriff's Office", ["Jail"]);
   const prosecutor = inCounty("District Attorney's Office", ["Criminal District Attorney's Office", "Attorney's Office"]);
   // A court is looked up by its own name, then as one of the county's criminal courts of its kind.
@@ -498,6 +483,7 @@ export function filingData(input: FilingInput): FilingData {
     arrests,
     charges: arrests[0]!.charges,
     agencies,
+    districtClerk: agency(directory, "clerk", districtClerk.name, districtClerk.also),
     firm: firmInfo(directory),
     nondisclosure:
       finding.remedy === "nondisclosure"

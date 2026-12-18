@@ -6,8 +6,18 @@
  */
 import { ATTEST_BLANK, ATTESTATION } from "../blanks.ts";
 import { formTitle } from "./catalog.ts";
-import type { FilingData } from "./data.ts";
+import type { Exhibit, FilingData } from "./data.ts";
 import { CLERK_TEXT, type ResolvedField } from "./fields.ts";
+
+/** What each kind of exhibit is, as the exhibit list names it. */
+const EXHIBIT_NAME: Partial<Record<Exhibit["docType"], string>> = {
+  dismissal_order: "Order of dismissal",
+  acquittal_judgment: "Judgment of acquittal",
+  charge_declined: "Refusal to file charges",
+  deferred_adjudication_order: "Order of deferred adjudication",
+  discharge_order: "Order of discharge and dismissal",
+  judgment_of_conviction: "Judgment of conviction",
+};
 
 export function renderPacketText(d: FilingData, fields: ResolvedField[], opts: { attested: boolean }): string {
   const lines: string[] = [
@@ -37,7 +47,11 @@ export function renderPacketText(d: FilingData, fields: ResolvedField[], opts: {
   const unique = [...new Map(exhibits.map((e) => [`${e.file}:${e.pages.join(",")}`, e])).values()];
   if (unique.length) {
     lines.push("", "=== Exhibits (copied from the case file) ===");
-    unique.forEach((e, i) => lines.push(`Exhibit ${String.fromCharCode(65 + i)}: ${e.file}, page${e.pages.length > 1 ? "s" : ""} ${e.pages.join(", ")}`));
+    unique.forEach((e, i) => {
+      const where = `${e.file}, page${e.pages.length > 1 ? "s" : ""} ${e.pages.join(", ")}`;
+      const what = EXHIBIT_NAME[e.docType];
+      lines.push(`Exhibit ${String.fromCharCode(65 + i)}: ${what ? `${what} (${where})` : where}`);
+    });
   }
 
   // A nondisclosure also rests on the client's whole criminal history (Gov't Code 411.074), which

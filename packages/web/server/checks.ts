@@ -368,18 +368,24 @@ const BLANK = /\[[^\]\n]{2,120}\]/;
  * Sort a proofreader's issues: keep the real ones; drop those that don't quote the draft and
  * those that push the repealed Chapter 55; set aside those about [blanks] the page already lists.
  */
+/** The proofreader sometimes reports a line, checks it and finds it right: its own fix says so. */
+const NO_CHANGE = /\bno (?:change|changes|correction|action|fix)(?: is)? (?:needed|required|necessary)\b|\bnothing (?:to (?:change|fix|correct)|needs changing)\b/i;
+const ENDS_NO_ISSUE = /\bno (?:issue|problem)\.?\s*$/i;
+
 export function screenReviewIssues<T extends { quote: string; problem: string; suggestion?: string }>(
   issues: T[],
   draft: string,
-): { kept: T[]; notInDraft: T[]; outdatedLaw: T[]; blanks: T[] } {
+): { kept: T[]; notInDraft: T[]; outdatedLaw: T[]; blanks: T[]; cleared: T[] } {
   const { kept: quoted, dropped: notInDraft } = checkReviewIssues(issues, draft);
   const kept: T[] = [];
   const outdatedLaw: T[] = [];
   const blanks: T[] = [];
+  const cleared: T[] = [];
   for (const i of quoted) {
     if (OLD_CHAPTER_55.test(`${i.problem} ${i.suggestion ?? ""}`)) outdatedLaw.push(i);
     else if (BLANK.test(i.quote)) blanks.push(i);
+    else if (NO_CHANGE.test(i.suggestion ?? "") || ENDS_NO_ISSUE.test(i.problem)) cleared.push(i);
     else kept.push(i);
   }
-  return { kept, notInDraft, outdatedLaw, blanks };
+  return { kept, notInDraft, outdatedLaw, blanks, cleared };
 }

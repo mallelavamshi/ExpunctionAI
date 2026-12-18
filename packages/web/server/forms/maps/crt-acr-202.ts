@@ -1,7 +1,7 @@
 /** CRT-ACR-202: Order Granting Expunction (Dismissed or quashed). The judge signs; the clerk's cause number goes in at filing. */
 import type { FilingData, Sourced } from "../data.ts";
 import type { FormMap } from "../maps.ts";
-import { arrestPlace, chargeAt, clerkTitle, derived, mailWithoutName, officeEmail, officeName, part, never } from "./helpers.ts";
+import { addressOf, arrestPlace, chargeAt, clerkTitle, derived, mailWithoutName, officeEmail, officeName, part, never } from "./helpers.ts";
 
 const FINDINGS = "1. The Court finds (Petitioner)";
 const RESPONDENTS = "2. Respondents (agencies to serve)";
@@ -121,7 +121,7 @@ export default {
     "Check Box Exhibit 3": { label: "Additional Arrest Exhibit C is incorporated", section: EXHIBITS, check: (d) => d.arrests.length >= 4 },
 
     District_Clerk_County: { label: "District Clerk of ___ County, Texas", section: ORDERS, fill: (d) => d.county },
-    District_Clerk_Address: { label: "Clerk's address", section: ORDERS, fill: (d) => mailWithoutName(d, "clerk") },
+    District_Clerk_Address: { label: "Clerk's address", section: ORDERS, fill: (d) => addressOf(d.districtClerk) },
   },
   unmapped: {
     "Check Box Properly Served": "the court's finding that the respondents were served",

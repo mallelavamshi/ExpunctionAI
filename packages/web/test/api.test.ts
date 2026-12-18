@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { CaseResult } from "@expunction/reader/core";
-import { templateEmail } from "../server/ai.ts";
+import { reviewMessages, templateEmail } from "../server/ai.ts";
 import { createApp, type CheckResponse, type PublicStats } from "../server/api.ts";
 import type { Env, R2Like } from "../server/env.ts";
 import { BASE, loadStore, putCase, saveStore } from "../server/repo.ts";
@@ -282,6 +282,13 @@ describe("AI limits", () => {
   });
 });
 
+describe("the proofread", () => {
+  it("tells the proofreader the day the petition is filed, which the limitations box counts to", () => {
+    const system = reviewMessages("=== CRT-ACR-101 ===", "2026-12-18")[0]!.content;
+    expect(system).toContain("files this petition on 12/18/2026");
+  });
+});
+
 describe("seed mode", () => {
   const SEED_AT = "2026-03-02T15:00:00.000Z";
 
@@ -410,6 +417,26 @@ describe("worker-safe imports", () => {
     const offenders = readdirSync(SERVER)
       .filter((f) => f.endsWith(".ts") && f !== "sqlite-d1.ts")
       .filter((f) => bad.test(readFileSync(join(SERVER, f), "utf8")));
+    expect(offenders).toEqual([]);
+  });
+});
+
+describe("browser-safe imports", () => {
+  it("no browser file reaches, through its relative value imports, a module that needs Node", () => {
+    const SRC = resolve(import.meta.dirname, "../src");
+    const NODE_ONLY = /from\s+["'](node:[a-z_]+)["']/;
+    const seen = new Set<string>();
+    const offenders: string[] = [];
+    const walk = (file: string, via: string[]) => {
+      if (seen.has(file)) return;
+      seen.add(file);
+      const text = readFileSync(file, "utf8");
+      if (NODE_ONLY.test(text)) offenders.push([...via, file].map((f) => f.slice(f.indexOf("web") + 4)).join(" -> "));
+      // Value imports only: "import type" lines vanish from the bundle.
+      for (const m of text.matchAll(/^import\s+(?!type\b)[^;]*?from\s+["'](\.{1,2}\/[^"'?]+\.tsx?)["']/gm)) walk(resolve(file, "..", m[1]!), [...via, file]);
+    };
+    const all = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? all(join(dir, e.name)) : /\.tsx?$/.test(e.name) ? [join(dir, e.name)] : []));
+    for (const f of all(SRC)) walk(f, []);
     expect(offenders).toEqual([]);
   });
 });

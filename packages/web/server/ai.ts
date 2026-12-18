@@ -242,7 +242,7 @@ export const ReviewSchema = z.object({
 export type PetitionReview = {
   issues: PetitionIssue[];
   dropped: number;
-  droppedWhy?: { notInDraft: number; outdatedLaw: number; blanks: number };
+  droppedWhy?: { notInDraft: number; outdatedLaw: number; blanks: number; cleared: number };
   model: string;
   /** Set when today's budget is used, so only the code check ran. */
   limited?: string;
@@ -255,7 +255,9 @@ function codeReview(text: string): PetitionReview {
 }
 
 /** What the proofreader is told, and the packet's text it reads. */
-export function reviewMessages(text: string): Message[] {
+export function reviewMessages(text: string, filedOn: string): Message[] {
+  const [y, m, d] = filedOn.split("-");
+  const filed = `${Number(m)}/${Number(d)}/${y}`;
   return [
     {
       role: "system",
@@ -263,6 +265,8 @@ export function reviewMessages(text: string): Message[] {
         "You proofread a draft Texas petition (expunction under Code of Criminal Procedure Chapter 55A, or nondisclosure under Government Code Chapter 411, Subchapter E-1) before a lawyer files it.",
         "Texas moved its expunction law from Chapter 55 to Chapter 55A on January 1, 2025, so the draft cites Chapter 55A articles such as 55A.002, 55A.052, 55A.053, 55A.054 and 55A.253. Never suggest Chapter 55, art. 55.01 or art. 55.02: they were repealed.",
         "The draft is the packet of official court forms as text: each filled field on its own line, the form's printed label then its value, grouped by form (=== ... ===) and section (-- ... --); a line starting [x] is a ticked box. The labels are the forms' own wording, so don't report their style, and sections with nothing to fill are left out, so section numbers can skip.",
+        `The lawyer files this petition on ${filed}. A wait or limitations period the forms say has passed "before the filing of this petition" runs from the offense or the disposition to ${filed}: it usually runs out years after a dismissal, which is not a contradiction.`,
+        "The forms name a charge's court by kind and number (County Court # 1 for County Court at Law No. 1), and the current address is the one the client confirmed, which can be the address at arrest: neither is an issue.",
         "The firm's rules engine already decided which law applies, and the page already lists every [bracketed blank], so skip both.",
         "Report only: names, dates or cause numbers that disagree with each other inside the draft; text that is garbled, cut off or misspelled; a section that contradicts another; and wording that would confuse the court.",
         "For each issue copy the exact words from the draft that it is about into quote. If there are no problems, return an empty list. Do not invent facts.",
@@ -273,14 +277,14 @@ export function reviewMessages(text: string): Message[] {
 }
 
 /** Issues whose quote isn't in the draft are dropped: the model made them up. */
-export async function reviewPetition(caseId: string, petitionId: string, text: string): Promise<PetitionReview> {
+export async function reviewPetition(caseId: string, petitionId: string, text: string, filedOn: string = today()): Promise<PetitionReview> {
   const key = await draftKey();
   if (key.apiKey === null) {
     const review = codeReview(text);
     log(caseId, noCall("review", petitionId), [], "fallback", key.note);
     return { ...review, ...(key.limited ? { limited: key.limited } : {}) };
   }
-  const messages = reviewMessages(text);
+  const messages = reviewMessages(text, filedOn);
   let reply;
   try {
     reply = await record({
@@ -300,14 +304,15 @@ export async function reviewPetition(caseId: string, petitionId: string, text: s
     throw err;
   }
   const { data, event } = reply;
-  const { kept, notInDraft, outdatedLaw, blanks } = screenReviewIssues<PetitionIssue>(data.issues, text);
+  const { kept, notInDraft, outdatedLaw, blanks, cleared } = screenReviewIssues<PetitionIssue>(data.issues, text);
   const checks: Check[] = [
     { id: "quotes_in_draft", ok: notInDraft.length === 0, detail: notInDraft.length ? `${notInDraft.length} issue(s) quoted text that is not in the draft` : "every issue quotes the draft" },
     { id: "current_law", ok: outdatedLaw.length === 0, detail: outdatedLaw.length ? `${outdatedLaw.length} issue(s) pushed the repealed Chapter 55` : "no repealed citations suggested" },
     { id: "not_a_blank", ok: true, detail: blanks.length ? `${blanks.length} issue(s) only repeated a [blank] the page already lists` : "no repeated blanks" },
+    { id: "something_to_fix", ok: true, detail: cleared.length ? `${cleared.length} issue(s) said themselves that nothing needs changing` : "every issue asks for a change" },
   ];
   const bad = [...notInDraft.map((i) => ({ i, why: "quotes_in_draft" })), ...outdatedLaw.map((i) => ({ i, why: "current_law" }))];
   const rejected = bad.length ? bad.map(({ i, why }) => ({ text: `"${i.quote}": ${i.problem} ${i.suggestion}`, failed: [why] })) : undefined;
   log(caseId, event, checks, bad.length ? "dropped_some" : "used", undefined, rejected);
-  return { issues: kept, dropped: bad.length, droppedWhy: { notInDraft: notInDraft.length, outdatedLaw: outdatedLaw.length, blanks: blanks.length }, model: event.model };
+  return { issues: kept, dropped: bad.length, droppedWhy: { notInDraft: notInDraft.length, outdatedLaw: outdatedLaw.length, blanks: blanks.length, cleared: cleared.length }, model: event.model };
 }
