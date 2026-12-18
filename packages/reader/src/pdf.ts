@@ -111,3 +111,24 @@ export function loadImage(path: string): PageInput[] {
 export function loadCaseFile(path: string): PageInput[] {
   return isImageFile(path) ? loadImage(path) : loadPdf(path);
 }
+
+/**
+ * Where text sits on a PDF page: the boxes of the first of `texts` found there, each [x0, y0, x1, y1]
+ * as shares of the page's width and height (one box per line the text runs over); null when none is.
+ */
+export function findOnPage(path: string, pageIndex: number, texts: string[]): [number, number, number, number][] | null {
+  const doc = mupdf.Document.openDocument(readFileSync(path), "application/pdf");
+  const page = doc.loadPage(pageIndex);
+  const [bx0, by0, bx1, by1] = page.getBounds();
+  const share = (n: number, from: number, size: number) => Math.round(((n - from) / size) * 10000) / 10000;
+  for (const text of texts) {
+    const hit = page.search(text, undefined)[0];
+    if (!hit?.length) continue;
+    return hit.map((q) => {
+      const xs = [q[0], q[2], q[4], q[6]];
+      const ys = [q[1], q[3], q[5], q[7]];
+      return [share(Math.min(...xs), bx0, bx1 - bx0), share(Math.min(...ys), by0, by1 - by0), share(Math.max(...xs), bx0, bx1 - bx0), share(Math.max(...ys), by0, by1 - by0)];
+    });
+  }
+  return null;
+}

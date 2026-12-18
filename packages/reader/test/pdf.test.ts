@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { loadPdf, looksGarbled } from "../src/pdf.ts";
+import { findOnPage, loadPdf, looksGarbled } from "../src/pdf.ts";
 
 const CASES = resolve(import.meta.dirname, "../../../fixtures/cases");
 
@@ -67,5 +67,22 @@ describe("a typed form with entries, signatures and stamps", () => {
     expect(info!.hasTextLayer).toBe(true);
     expect(info!.imageContent).toBeUndefined();
     expect(info!.png).toBeUndefined();
+  });
+});
+
+describe("finding words on a PDF page", () => {
+  const judgment = resolve(import.meta.dirname, "../../../fixtures/inbox/bell-marcus/judgment-of-acquittal.pdf");
+
+  it("boxes the first text it finds, as shares of the page, trying each text in turn", () => {
+    const rects = findOnPage(judgment, 0, ["NOT ON THIS PAGE AT ALL", "MARCUS BELL"]);
+    expect(rects?.length).toBeGreaterThan(0);
+    for (const [x0, y0, x1, y1] of rects!) {
+      expect(0 <= x0 && x0 < x1 && x1 <= 1).toBe(true);
+      expect(0 <= y0 && y0 < y1 && y1 <= 1).toBe(true);
+    }
+  });
+
+  it("gives null when none of the texts is on the page", () => {
+    expect(findOnPage(judgment, 0, ["NOT ON THIS PAGE AT ALL"])).toBeNull();
   });
 });

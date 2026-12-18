@@ -50,18 +50,16 @@ h1 { font-family: var(--head); font-weight: 700; font-size: clamp(40px, 4.6vw, 6
 /* the court order */
 .proof { position: relative; padding-bottom: 92px; }
 .paper { position: relative; background: var(--paper); color: #1d1f24; border-radius: 3px; padding: 34px 40px 30px; width: 420px; transform: rotate(-1.6deg); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6), 0 2px 0 rgba(0, 0, 0, 0.06); font-family: var(--serif); font-size: 13.2px; line-height: 1.62; }
-.paper .cause { display: flex; justify-content: space-between; font-size: 11.5px; color: #4a4d55; }
-.paper .cols { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 12px; margin-top: 12px; font-size: 11.5px; line-height: 1.5; color: #33363d; }
-.paper .sec { color: #8b8e96; }
-.paper .title { text-align: center; font-weight: 600; letter-spacing: 0.04em; margin: 14px 0 12px; font-size: 14px; }
-.paper p { margin: 0 0 10px; text-align: justify; hyphens: auto; }
-.paper .sig { margin-top: 16px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #4a4d55; }
 .paper .foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid #e7e3da; font-family: var(--body); font-size: 9.5px; letter-spacing: 0.02em; color: var(--muted); text-align: center; }
-mark { background: linear-gradient(transparent 12%, var(--mark) 12%, var(--mark) 88%, transparent 88%); color: inherit; padding: 0 1px; border-radius: 2px; animation: ink 0.5s ease-out both; background-repeat: no-repeat; }
-mark[data-n="1"] { animation-delay: 0.5s; }
-mark[data-n="2"] { animation-delay: 0.9s; }
-mark[data-n="3"] { animation-delay: 1.3s; }
-mark[data-n="4"] { animation-delay: 1.7s; }
+.paper.page { margin: 0; padding: 0; overflow: hidden; }
+.paper .sheet { position: relative; }
+.paper .sheet img { display: block; width: 100%; height: auto; }
+.paper.page .foot { margin: 0; padding: 7px 12px 9px; }
+.hl { position: absolute; margin: -1px 0 0 -2px; padding: 1px 2px; background-image: linear-gradient(var(--mark), var(--mark)); background-repeat: no-repeat; border-radius: 2px; mix-blend-mode: multiply; animation: ink 0.5s ease-out both; }
+.hl[data-n="1"] { animation-delay: 0.5s; }
+.hl[data-n="2"] { animation-delay: 0.9s; }
+.hl[data-n="3"] { animation-delay: 1.3s; }
+.hl[data-n="4"] { animation-delay: 1.7s; }
 @keyframes ink { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
 
 .facts { position: absolute; top: 58px; left: 396px; display: grid; gap: 12px; width: 200px; }
@@ -132,6 +130,13 @@ mark[data-n="4"] { animation-delay: 1.7s; }
 .end h2 { font-family: var(--head); font-size: 30px; margin: 0; flex: 1 1 420px; letter-spacing: -0.015em; }
 footer { max-width: 1240px; margin: 0 auto; padding: 22px 40px 40px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 
+/* Two columns, but too narrow for the page and its cards side by side at full size: the page gives way. */
+@media (min-width: 981px) and (max-width: 1279px) {
+  .proof { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 16px; padding-bottom: 0; align-items: start; }
+  .paper { width: 100%; }
+  .facts { position: static; width: auto; margin-top: 24px; }
+  .verdict { position: static; grid-column: 1 / -1; width: auto; margin-top: 4px; }
+}
 @media (max-width: 980px) {
   .stage, .firm, .safe-in, .nexus { grid-template-columns: minmax(0, 1fr); }
   .proof { padding-bottom: 0; }
@@ -146,7 +151,6 @@ footer { max-width: 1240px; margin: 0 auto; padding: 22px 40px 40px; font-size: 
 @media (max-width: 560px) {
   .bar, .stage, .firm, .steps, .safe-in, .nexus, .end-in, footer { padding-left: 20px; padding-right: 20px; }
   .facts, .rail { grid-template-columns: 1fr; }
-  .paper { padding: 24px 22px; font-size: 12.5px; }
   .firm h2, .steps h2, .safe h2, .nexus h2 { font-size: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } html { scroll-behavior: auto; } }

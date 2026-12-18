@@ -1,13 +1,13 @@
 {
  "caseId": "bell-marcus",
- "readAt": "2026-12-17T22:15:11.403Z",
- "seconds": 3,
- "calls": 6,
+ "readAt": "2026-12-18T22:09:56.254Z",
+ "seconds": 7.2,
+ "calls": 10,
  "models": {
-  "deepseek-v4p1-flash-1214-ultrafast": 6
+  "deepseek-v4p1-flash-1214": 10
  },
  "file": "judgment-of-acquittal.pdf",
- "text": "CAUSE NO. 15-08841\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY COURT AT LAW NO. 3\n§\nV.\n§\nOF\n§\nMARCUS BELL\n§\nMONTGOMERY COUNTY, TEXAS\n\nJUDGMENT OF ACQUITTAL\n\nOn May 10, 2016, this cause was called for trial. The State appeared by her\nAssistant District Attorney and the Defendant, Marcus Bell, appeared in person with\ncounsel. The Defendant was charged by information filed November 20, 2015 with the\noffense of Assault Causes Bodily Injury, a Class A misdemeanor, alleged to have been\ncommitted on or about November 3, 2015. A jury was selected, heard the evidence and\nreturned a verdict of NOT GUILTY.\n\nIT IS THEREFORE ORDERED, ADJUDGED AND DECREED that the Defendant is ACQUITTED of the\noffense charged and is discharged.\n\nSIGNED on May 10, 2016.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+ "text": "CASE NO. 15-08841 INCIDENT NO. 9804690619\nCOUNT 1\nTHE STATE OF TEXAS § IN THE COUNTY COURT\n§\nv. § AT LAW NO. 3\n§\nMARCUS BELL § MONTGOMERY COUNTY, TEXAS\n§\nSTATE ID NO. TX09317093 §\nJUDGMENT OF ACQUITTAL BY JURY\nDate Judgment 05/10/2016\nJudge Presiding: HON. ORVILLE WHITCOMBE\nEntered:\nAttorney for\nAttorney for State: Irving Fairbanks Stuart Eckhart\nDefendant:\nCharged Offense:\nASSAULT CAUSES BODILY INJURY\nCharging Instrument: Statute for Offense:\nINFORMATION Penal Code § 22.01(a)(1)\nPlea to Offense:\nNOT GUILTY\nAll pertinent information, names and assessments indicated above are incorporated into the language of the judgment below by reference.\nThis cause was called for trial in Montgomery County, Texas. The State appeared by her District Attorney.\nCounsel / Waiver of Counsel (select one)\nX The Defendant appeared in person with Counsel.\nThe Defendant knowingly, intelligently, and voluntarily waived the right to representation by counsel in writing in open court.\nIt appeared to the Court that the Defendant was mentally competent and had pleaded as shown above to the charging\ninstrument. Both parties announced ready for trial. A jury was selected, impaneled, and sworn. The INFORMATION was read to the\njury, and the Defendant entered a plea of NOT GUILTY to the charged offense. The Court received the plea and entered it of record.\nThe jury heard the evidence submitted and the argument of counsel. The Court charged the jury as to its duty to determine\nthe guilt or innocence of the Defendant, and the jury retired to consider the evidence. Upon returning to open court, the jury\ndelivered its verdict. The Court received the jury’s verdict and ordered the verdict entered of record upon the minutes of the Court as\nfollows:\n“We the Jury find the defendant NOT GUILTY.”\nThe Court ORDERS, ADJUDGES, AND DECREES that the Defendant is NOT GUILTY of the charged offense as\nFOUND BY THE VERDICT OF THE JURY. The Court FURTHER ORDERS that the Defendant be immediately discharged.\nSigned and entered on May 10, 2016\nX\nJUDGE PRESIDING\nClerk: Thea Iverson\nFILED\nMAY 10 2016\nAT 11:34 O'CLOCK A.M.\nEVERETT RUTLEDGE\nCOUNTY CLERK, MONTGOMERY CO., TEXAS\nBY DEPUTY\nOCA Standard Judgment Form – Judgment of Acquittal by Jury\n(02/23/2023)\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
  "facts": [
   {
    "field": "person_name",
@@ -19,51 +19,208 @@
   {
    "field": "cause_number",
    "value": "15-08841",
-   "quote": "CAUSE NO. 15-08841",
+   "quote": "CASE NO. 15-08841",
    "page": 1,
    "verification": "verified"
   },
   {
    "field": "court",
-   "value": "COUNTY COURT AT LAW NO. 3",
+   "value": "County Court at Law No. 3",
    "quote": "IN THE COUNTY COURT AT LAW NO. 3",
    "page": 1,
-   "verification": "verified"
+   "verification": "needs_confirmation"
   },
   {
    "field": "county",
-   "value": "MONTGOMERY",
+   "value": "Montgomery",
    "quote": "MONTGOMERY COUNTY, TEXAS",
    "page": 1,
    "verification": "verified"
   },
   {
    "field": "offense",
-   "value": "Assault Causes Bodily Injury",
-   "quote": "offense of Assault Causes Bodily Injury, a Class A misdemeanor",
+   "value": "ASSAULT CAUSES BODILY INJURY",
+   "quote": "Charged Offense: ASSAULT CAUSES BODILY INJURY",
+   "page": 1,
+   "verification": "verified"
+  },
+  {
+   "field": "statute",
+   "value": "Penal Code § 22.01(a)(1)",
+   "quote": "Statute for Offense: Penal Code § 22.01(a)(1)",
+   "page": 1,
+   "verification": "verified"
+  },
+  {
+   "field": "plea",
+   "value": "NOT GUILTY",
+   "quote": "Plea to Offense: NOT GUILTY",
    "page": 1,
    "verification": "verified"
   },
   {
    "field": "disposition",
    "value": "acquitted",
-   "quote": "returned a verdict of NOT GUILTY.",
+   "quote": "We the Jury find the defendant NOT GUILTY.",
    "page": 1,
    "verification": "verified"
   },
   {
    "field": "disposition_date",
    "value": "2016-05-10",
-   "quote": "SIGNED on May 10, 2016.",
+   "quote": "Date Judgment Entered: 05/10/2016",
+   "page": 1,
+   "verification": "needs_confirmation"
+  },
+  {
+   "field": "judge",
+   "value": "Orville Whitcombe",
+   "quote": "Judge Presiding: HON. ORVILLE WHITCOMBE",
+   "page": 1,
+   "verification": "verified"
+  },
+  {
+   "field": "sid",
+   "value": "TX09317093",
+   "quote": "STATE ID NO. TX09317093",
    "page": 1,
    "verification": "verified"
   }
  ],
+ "image": {
+  "width": 1275,
+  "height": 1650
+ },
+ "marks": [
+  {
+   "field": "person_name",
+   "rects": [
+    [
+     0.0539,
+     0.1801,
+     0.1852,
+     0.1994
+    ]
+   ]
+  },
+  {
+   "field": "cause_number",
+   "rects": [
+    [
+     0.3911,
+     0.0618,
+     0.4538,
+     0.0793
+    ]
+   ]
+  },
+  {
+   "field": "court",
+   "rects": [
+    [
+     0.5772,
+     0.1095,
+     0.8011,
+     0.1296
+    ],
+    [
+     0.5772,
+     0.1445,
+     0.7046,
+     0.1646
+    ]
+   ]
+  },
+  {
+   "field": "county",
+   "rects": [
+    [
+     0.5772,
+     0.1795,
+     0.8805,
+     0.1996
+    ]
+   ]
+  },
+  {
+   "field": "offense",
+   "rects": [
+    [
+     0.0537,
+     0.3438,
+     0.3319,
+     0.3613
+    ]
+   ]
+  },
+  {
+   "field": "statute",
+   "rects": [
+    [
+     0.5036,
+     0.3809,
+     0.6742,
+     0.3984
+    ]
+   ]
+  },
+  {
+   "field": "plea",
+   "rects": [
+    [
+     0.0537,
+     0.3983,
+     0.1648,
+     0.4119
+    ],
+    [
+     0.0537,
+     0.4126,
+     0.1785,
+     0.4293
+    ]
+   ]
+  },
+  {
+   "field": "disposition",
+   "rects": [
+    [
+     0.1699,
+     0.6289,
+     0.595,
+     0.6471
+    ]
+   ]
+  },
+  {
+   "field": "disposition_date",
+   "rects": [
+    [
+     0.6699,
+     0.2744,
+     0.7444,
+     0.2919
+    ]
+   ]
+  },
+  {
+   "field": "sid",
+   "rects": [
+    [
+     0.1598,
+     0.2146,
+     0.2479,
+     0.2321
+    ]
+   ]
+  }
+ ],
  "result": {
-  "status": "eligible",
+  "status": "confirm_facts",
   "remedy": "expunction",
   "eligibleOn": "2016-05-10",
   "cite": "Tex. Code Crim. Proc. art. 55A.002",
-  "title": "Acquitted at trial"
+  "title": "Acquitted at trial",
+  "unconfirmed": 1
  }
 }

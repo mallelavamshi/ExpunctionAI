@@ -1,5 +1,5 @@
-// Pure helpers for the landing page: dates, model names, the court paper and
-// quote highlighting. No imports beyond types, so they test directly.
+// Pure helpers for the landing page: dates, model names, the result and
+// where a quote sits on the page. No imports beyond types, so they test directly.
 
 /** The reader's real output for the hero file, `seed/hero.json`. */
 export type HeroFact = {
@@ -18,7 +18,11 @@ export type Hero = {
   file: string;
   text: string;
   facts: HeroFact[];
-  result: { status: string; remedy: string; eligibleOn: string; cite: string; title: string };
+  /** Where each fact's words sit on the page image, as fractions of its width and height: [x0, y0, x1, y1]. */
+  image: { width: number; height: number };
+  marks: { field: string; rects: [number, number, number, number][] }[];
+  /** `unconfirmed`: how many facts the result waits on a lawyer to confirm. */
+  result: { status: string; remedy: string; eligibleOn: string; cite: string; title: string; unconfirmed: number };
 };
 
 // ---------- dates ----------
@@ -99,63 +103,7 @@ export function modelLabel(id: string): string {
   return extra.length ? `${main.join(" ")}, ${extra.join("-")}` : main.join(" ");
 }
 
-// ---------- the court paper ----------
-
-export type Paper = {
-  causeNo: string;
-  /** "THE STATE OF TEXAS", "V.", "MARCUS BELL". */
-  left: string[];
-  /** "IN THE COUNTY COURT AT LAW NO. 3", "OF", "MONTGOMERY COUNTY, TEXAS". */
-  right: string[];
-  title: string;
-  paragraphs: string[];
-  signed: string | null;
-  judge: string | null;
-};
-
-/** Split the judgment's page text into its caption, body paragraphs and signature. */
-export function parsePaper(text: string): Paper {
-  const blocks: string[][] = [];
-  let current: string[] = [];
-  for (const line of text.split("\n")) {
-    const trimmed = line.trim();
-    if (!trimmed) {
-      if (current.length) blocks.push(current);
-      current = [];
-    } else current.push(trimmed);
-  }
-  if (current.length) blocks.push(current);
-  const flat = (lines: string[]) => lines.join(" ");
-
-  const paper: Paper = { causeNo: "", left: [], right: [], title: "", paragraphs: [], signed: null, judge: null };
-  for (const block of blocks) {
-    if (!paper.causeNo) {
-      paper.causeNo = flat(block);
-      continue;
-    }
-    if (!paper.title && !paper.left.length) {
-      // The caption: content lines alternate between the two § columns.
-      const lines = block.filter((l) => l !== "§");
-      for (const [i, line] of lines.entries()) (i % 2 === 0 ? paper.left : paper.right).push(line);
-      continue;
-    }
-    if (!paper.title) {
-      paper.title = flat(block);
-      continue;
-    }
-    if (/^SIGNED\b/i.test(block[0] ?? "")) {
-      paper.signed = flat(block);
-      continue;
-    }
-    if (paper.signed && !paper.judge) {
-      paper.judge = flat(block);
-      continue;
-    }
-    if (/FICTIONAL TEST DOCUMENT/i.test(block[0] ?? "")) continue;
-    paper.paragraphs.push(flat(block));
-  }
-  return paper;
-}
+// ---------- the result ----------
 
 /** "Acquitted by a jury" when the judgment says jury, "Acquitted" when it doesn't. */
 export function dispositionLabel(value: string, text: string): string {
@@ -168,38 +116,14 @@ export function shortCite(cite: string): string {
   return cite.match(/art\.\s*[\w.]+/)?.[0] ?? cite;
 }
 
-// ---------- quote highlighting ----------
+// ---------- where a quote sits on the page ----------
 
-/** A quote as a matcher: case-insensitive, whitespace runs match any whitespace. */
-export function quoteRegex(quote: string): RegExp {
-  const pattern = quote
-    .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-    .replace(/\s+/g, "\\s+");
-  return new RegExp(pattern, "gi");
-}
-
-/** One highlighted span of `text`. */
-export type MarkPart = { hit: string; fact: number };
-
-/** Splits `text` into plain runs and the spans where the quotes occur. Overlaps keep the earlier match. */
-export function withMarks(text: string, quotes: string[]): (string | MarkPart)[] {
-  const hits: { start: number; end: number; fact: number }[] = [];
-  for (const [fact, quote] of quotes.entries()) {
-    for (const m of text.matchAll(quoteRegex(quote))) {
-      hits.push({ start: m.index, end: m.index + m[0].length, fact });
-    }
-  }
-  hits.sort((a, b) => a.start - b.start || b.end - a.end);
-  const kept: typeof hits = [];
-  for (const h of hits) if (!kept.length || h.start >= kept[kept.length - 1]!.end) kept.push(h);
-
-  const out: (string | MarkPart)[] = [];
-  let at = 0;
-  for (const h of kept) {
-    if (h.start > at) out.push(text.slice(at, h.start));
-    out.push({ hit: text.slice(h.start, h.end), fact: h.fact });
-    at = h.end;
-  }
-  if (at < text.length) out.push(text.slice(at));
-  return out;
+/**
+ * What to look for on the page to mark a fact, best first: the quote itself, then the part after
+ * its printed label ("Charged Offense: ASSAULT…" → "ASSAULT…"), where a form prints the label and
+ * the entry apart, then the value as the reader wrote it.
+ */
+export function searchTexts(quote: string, value: string): string[] {
+  const afterLabel = quote.includes(": ") ? quote.slice(quote.lastIndexOf(": ") + 2).trim() : "";
+  return [...new Set([quote.trim(), afterLabel, value.trim()].filter(Boolean))];
 }

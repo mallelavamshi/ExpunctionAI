@@ -1,5 +1,6 @@
 import type { PublicStats } from "../../server/api.ts";
 import heroRaw from "../../../../seed/hero.json?raw";
+import pageImage from "../../../../seed/pages/bell-marcus/judgment-of-acquittal-p1.png";
 import { isClosedModel } from "../lib.ts";
 import {
   addDay,
@@ -8,9 +9,7 @@ import {
   fmtDate,
   fmtMonthDay,
   modelLabel,
-  parsePaper,
   shortCite,
-  withMarks,
   type Hero,
   type HeroFact,
 } from "./format.ts";
@@ -19,8 +18,6 @@ import {
 export const hero: Hero = JSON.parse(heroRaw) as Hero;
 
 const GITHUB = "https://github.com/mallelavamshi/ExpunctionAI";
-const QUOTES = hero.facts.map((f) => f.quote);
-const PAPER = parsePaper(hero.text);
 const RESULT = hero.result;
 
 const factOf = (field: string) => hero.facts.find((f) => f.field === field);
@@ -40,22 +37,9 @@ const FACT_ROWS = [
   { label: "Date", fact: factOf("disposition_date") },
 ].filter((row): row is { label: string; fact: HeroFact } => Boolean(row.fact));
 
-/** Text with every fact quote that occurs in it wrapped in a <mark>. */
-function Marked({ text }: { text: string }) {
-  return (
-    <>
-      {withMarks(text, QUOTES).map((part, i) =>
-        typeof part === "string" ? (
-          part
-        ) : (
-          <mark key={i} data-n={String(Math.min(part.fact + 1, 4))}>
-            {part.hit}
-          </mark>
-        ),
-      )}
-    </>
-  );
-}
+/** Where the reader found each fact the card shows, boxed on the page in the cards' order. */
+const MARKS = FACT_ROWS.flatMap(({ fact }, n) => (hero.marks.find((m) => m.field === fact.field)?.rects ?? []).map((r) => ({ n: n + 1, r })));
+const pct = (v: number) => `${Math.round(v * 10000) / 100}%`;
 
 // ---------- the 90-day chart ----------
 
@@ -170,7 +154,9 @@ function Models({ stats }: { stats: PublicStats }) {
 export function Landing({ stats }: { stats: PublicStats | null }) {
   const median = stats?.ai.medianReadSeconds ?? null;
   const remedy = RESULT.remedy.charAt(0).toUpperCase() + RESULT.remedy.slice(1);
-  const statusText = RESULT.status === "eligible" ? "Eligible now" : RESULT.title;
+  const waitsOn = RESULT.unconfirmed === 1 ? "1 fact is" : `${RESULT.unconfirmed} facts are`;
+  const statusText = RESULT.status === "eligible" ? "Eligible now" : RESULT.status === "confirm_facts" ? `Eligible once ${waitsOn} confirmed` : RESULT.title;
+  const available = RESULT.status === "eligible" || RESULT.status === "confirm_facts";
 
   const nexusCopy = [
     "Each call asks Nexus Auto for the best model for that step and records which one answered.",
@@ -229,56 +215,22 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
           </div>
 
           <div className="proof" aria-label="A sample court order read by Expunction AI">
-            <article className="paper">
-              <div className="cause">
-                <span>
-                  <Marked text={PAPER.causeNo} />
-                </span>
+            <figure className="paper page">
+              <div className="sheet">
+                <img src={pageImage} width={hero.image.width} height={hero.image.height} alt="The judgment of acquittal by jury in Marcus Bell's file, on the Texas courts' standard judgment form" />
+                {MARKS.map(({ n, r }, i) => (
+                  <span key={i} className="hl" data-n={String(n)} style={{ left: pct(r[0]), top: pct(r[1]), width: pct(r[2] - r[0]), height: pct(r[3] - r[1]) }} />
+                ))}
               </div>
-              <div className="cols">
-                <div>
-                  {PAPER.left.map((line, i) => (
-                    <div key={i}>
-                      <Marked text={line} />
-                    </div>
-                  ))}
-                </div>
-                <div className="sec" aria-hidden="true">
-                  {PAPER.left.map((_, i) => (
-                    <div key={i}>§</div>
-                  ))}
-                </div>
-                <div>
-                  {PAPER.right.map((line, i) => (
-                    <div key={i}>
-                      <Marked text={line} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="title">
-                <Marked text={PAPER.title} />
-              </div>
-              {PAPER.paragraphs.map((p, i) => (
-                <p key={i}>
-                  <Marked text={p} />
-                </p>
-              ))}
-              {(PAPER.signed || PAPER.judge) && (
-                <div className="sig">
-                  <span>{PAPER.signed && <Marked text={PAPER.signed} />}</span>
-                  <span>{PAPER.judge && <Marked text={PAPER.judge} />}</span>
-                </div>
-              )}
-              <div className="foot">Fictional test document. No real person or case.</div>
-            </article>
+              <figcaption className="foot">Fictional test document. No real person or case.</figcaption>
+            </figure>
 
             <div className="facts">
               {FACT_ROWS.map(({ label, fact }) => (
                 <div className="fact" key={label}>
                   <div className="k">{label}</div>
                   <div className="v">{factValue(fact)}</div>
-                  {fact.verification === "verified" && <div className="q">✓ Quote found on page {fact.page}</div>}
+                  {fact.verification === "verified" ? <div className="q">✓ Quote found on page {fact.page}</div> : <div className="q">A lawyer confirms it on page {fact.page}</div>}
                 </div>
               ))}
             </div>
@@ -286,7 +238,7 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
             <div className="verdict">
               <span className="st">● {statusText}</span>
               <div className="big">
-                {RESULT.status === "eligible" ? `${remedy}, available since ${fmtDate(RESULT.eligibleOn)}` : RESULT.title}
+                {available ? `${remedy}, available since ${fmtDate(RESULT.eligibleOn)}` : RESULT.title}
               </div>
               <div className="rule">
                 {RESULT.cite}, {RESULT.title}

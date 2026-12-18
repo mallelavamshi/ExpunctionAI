@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { PublicStats } from "../server/api.ts";
 import { hero, Landing } from "../src/landing/Landing.tsx";
-import { modelLabel, quoteRegex } from "../src/landing/format.ts";
+import { modelLabel, searchTexts } from "../src/landing/format.ts";
 
 const STATS: PublicStats = {
   firm: { name: "Quintavalle Defense", city: "Houston" },
@@ -75,14 +75,29 @@ describe("the landing page before the numbers load", () => {
 describe("the court paper", () => {
   const html = renderToStaticMarkup(<Landing stats={STATS} />);
 
-  it("wraps every hero quote that occurs in the judgment in a mark", () => {
-    let marked = 0;
-    for (const fact of hero.facts) {
-      if (!quoteRegex(fact.quote).test(hero.text)) continue;
-      marked++;
-      expect(html).toContain(`>${fact.quote}</mark>`);
-    }
-    expect(marked).toBeGreaterThan(0);
+  it("shows the judgment's own page, not a retyped copy", () => {
+    expect(html).toMatch(/<img[^>]+src="[^"]*judgment-of-acquittal[^"]*"/);
+  });
+
+  it("marks where the reader found each fact it shows, on the page itself", () => {
+    const shown = ["person_name", "offense", "disposition", "disposition_date"];
+    const boxes = hero.marks.filter((m) => shown.includes(m.field)).reduce((n, m) => n + m.rects.length, 0);
+    expect(boxes).toBeGreaterThanOrEqual(4);
+    expect(html.match(/class="hl"/g)?.length).toBe(boxes);
+  });
+
+  it("says what is left when the file needs a lawyer to confirm facts", () => {
+    if (hero.result.status !== "confirm_facts") return;
+    const n = hero.result.unconfirmed;
+    expect(html).toContain(`Eligible once ${n === 1 ? "1 fact is" : `${n} facts are`} confirmed`);
+  });
+});
+
+describe("searchTexts", () => {
+  it("looks for the whole quote, then the part after its label, then the value", () => {
+    expect(searchTexts("Charged Offense: ASSAULT CAUSES BODILY INJURY", "ASSAULT CAUSES BODILY INJURY")).toEqual(["Charged Offense: ASSAULT CAUSES BODILY INJURY", "ASSAULT CAUSES BODILY INJURY"]);
+    expect(searchTexts("Date Judgment Entered: 05/10/2016", "2016-05-10")).toEqual(["Date Judgment Entered: 05/10/2016", "05/10/2016", "2016-05-10"]);
+    expect(searchTexts("MARCUS BELL", "Marcus Bell")).toEqual(["MARCUS BELL", "Marcus Bell"]);
   });
 });
 
