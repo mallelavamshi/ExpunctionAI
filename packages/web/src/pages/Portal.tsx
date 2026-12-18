@@ -9,6 +9,10 @@ type Details = {
   explanation?: { text: string; source: "ai" | "template"; model: string | null };
   saidYesAt?: string | null;
   paidAt?: string | null;
+  /** The address at arrest from the papers, offered for the client to confirm or change. */
+  addressOnFile?: string | null;
+  /** The mailing address the client gave when they said yes. */
+  address?: string | null;
 };
 
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
@@ -20,6 +24,8 @@ export function Portal({ token }: { token: string }) {
   const [details, setDetails] = useState<Details | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /** The mailing address the client confirms on the yes step; starts from the one on file. */
+  const [address, setAddress] = useState<string | null>(null);
   /** Back from Stripe checkout, before the webhook has recorded the payment. */
   const [confirming, setConfirming] = useState(false);
   const returnedFromCheckout = new URLSearchParams(location.hash.split("?")[1] ?? "").get("paid") === "1";
@@ -71,7 +77,8 @@ export function Portal({ token }: { token: string }) {
     setBusy(true);
     setError(null);
     try {
-      const r = await call<Details & { checkoutUrl?: string }>("POST", `/api/portal/${token}/${path}`, {}, { "x-portal-session": session() });
+      const body = path === "yes" ? { address: (address ?? details?.addressOnFile ?? "").trim() } : {};
+      const r = await call<Details & { checkoutUrl?: string }>("POST", `/api/portal/${token}/${path}`, body, { "x-portal-session": session() });
       if (r.checkoutUrl) {
         location.assign(r.checkoutUrl);
         return;
@@ -128,8 +135,20 @@ export function Portal({ token }: { token: string }) {
                   <span>Flat fee, everything included</span>
                   <b>{money(details.offer.fee)}</b>
                 </div>
+                <label className="portal-address">
+                  <span>Your mailing address</span>
+                  <input
+                    className="input"
+                    autoComplete="street-address"
+                    maxLength={200}
+                    value={address ?? details.addressOnFile ?? ""}
+                    onChange={(e) => setAddress(e.target.value)}
+                    placeholder="Street, city, state and ZIP"
+                  />
+                  <small>The court mails its order here. Change it if you've moved.</small>
+                </label>
                 <div className="actions">
-                  <button className="btn primary" type="button" disabled={busy} onClick={() => act("yes")}>
+                  <button className="btn primary" type="button" disabled={busy || !(address ?? details.addressOnFile ?? "").trim()} onClick={() => act("yes")}>
                     {busy ? <LoaderCircle size={16} className="spin" /> : <CircleCheck size={16} />} Yes, go ahead
                   </button>
                   <a className="btn ghost" href={`tel:${hello.firm.phone.replace(/[^0-9]/g, "")}`}>

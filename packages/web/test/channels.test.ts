@@ -203,8 +203,17 @@ async function sayYes(t: Setup, a: ReturnType<typeof browser>, token: string) {
   });
   expect(v.status).toBe(200);
   const { session } = (await v.json()) as { session: string };
-  expect((await t.raw(`/api/portal/${token}/yes`, { method: "POST", headers: { "x-portal-session": session } })).status).toBe(200);
+  expect((await yes(t, token, session, "4410 Westheimer Rd., Apt. 12, Houston, TX 77027")).status).toBe(200);
   return session;
+}
+
+/** The client says yes on their page, giving the mailing address the court should use. */
+function yes(t: Setup, token: string, session: string, address?: string) {
+  return t.raw(`/api/portal/${token}/yes`, {
+    method: "POST",
+    headers: { "x-portal-session": session, "content-type": "application/json" },
+    body: JSON.stringify(address === undefined ? {} : { address }),
+  });
 }
 
 function noNetwork() {
@@ -214,6 +223,35 @@ function noNetwork() {
   vi.stubGlobal("fetch", f);
   return f;
 }
+
+describe("the client's mailing address", () => {
+  it("is asked for when they say yes, prefilled from the file, and kept for the petition", async () => {
+    const t = await setup();
+    noNetwork();
+    const a = browser(t);
+    const token = await sendEmail(a);
+    const c = anish(await a.check());
+    const v = await t.raw(`/api/portal/${token}/verify`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ lastName: c.lead.lastName, dob: c.judgment.person.dateOfBirth }),
+    });
+    const { session, addressOnFile } = (await v.json()) as { session: string; addressOnFile: string | null };
+    expect(addressOnFile).toBeTruthy(); // the address at arrest from the intake sheet, to confirm or change
+
+    for (const bad of [undefined, "", "   ", "x".repeat(201)]) {
+      const r = await yes(t, token, session, bad);
+      expect(r.status).toBe(400);
+      expect(((await r.json()) as { error: string }).error).toBe("Give the mailing address where the court can reach you.");
+    }
+    const ok = await yes(t, token, session, "  4410 Westheimer Rd., Apt. 12, Houston, TX 77027 ");
+    expect(ok.status).toBe(200);
+    expect(((await ok.json()) as { address: string }).address).toBe("4410 Westheimer Rd., Apt. 12, Houston, TX 77027");
+    const store = await loadStore(t.env.DB, a.ws);
+    expect(store.portals[token]!.address).toBe("4410 Westheimer Rd., Apt. 12, Houston, TX 77027");
+    expect(store.messages.at(-1)!.body).toContain("4410 Westheimer Rd., Apt. 12, Houston, TX 77027");
+  });
+});
 
 describe("channels without keys", () => {
   it("delivers to the in-app mailbox and records the in-app checkout", async () => {

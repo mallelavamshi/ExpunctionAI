@@ -8,8 +8,8 @@ import { CLERK_BLANKS } from "../blanks.ts";
 import type { FilingData } from "./data.ts";
 import { MAPS, type MapEntry } from "./maps.ts";
 
-/** fact / directory / firm: from the case, the firm directory or the firm. lawyer: the lawyer typed it. clerk: assigned at filing. empty: nothing yet. */
-export type FieldSource = "fact" | "directory" | "firm" | "lawyer" | "clerk" | "empty";
+/** fact / directory / firm / client: from the case, the firm directory, the firm or the client's page. lawyer: the lawyer typed it. clerk: assigned at filing. empty: nothing yet. */
+export type FieldSource = "fact" | "directory" | "firm" | "client" | "lawyer" | "clerk" | "empty";
 
 export type ResolvedField = {
   /** The form instance: the form id, or "<id>#2", "#3" for further copies of an exhibit form. */

@@ -70,6 +70,8 @@ export type Portal = {
   verifiedAt?: string;
   saidYesAt?: string;
   paidAt?: string;
+  /** The mailing address the client gave when they said yes; the court mails its order there. */
+  address?: string;
   /** Set when the client confirms who they are; the portal page sends it back with each request. */
   session?: string;
 };

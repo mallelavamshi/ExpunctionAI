@@ -124,6 +124,19 @@ describe("buildPacket", async () => {
   });
 });
 
+describe("the client's current address", () => {
+  it("fills the declaration from the address the client gave on their page, marked as the client's", () => {
+    const data = filingData({ ...input("mcallister-devon"), currentAddress: "4410 Westheimer Rd., Apt. 12, Houston, TX 77027" });
+    const field = resolveFields({ form: FORM.petitionDismissed, formId: FORM.petitionDismissed, copy: 1 }, data, {}).find((f) => f.label === "Declaration: Petitioner's current address")!;
+    expect(field).toMatchObject({ value: "4410 Westheimer Rd., Apt. 12, Houston, TX 77027", source: "client", blank: false });
+  });
+
+  it("stays blank for the lawyer until the client gives it", () => {
+    const field = resolveFields({ form: FORM.petitionDismissed, formId: FORM.petitionDismissed, copy: 1 }, filingData(input("mcallister-devon")), {}).find((f) => f.label === "Declaration: Petitioner's current address")!;
+    expect(field).toMatchObject({ value: "", source: "empty", blank: true });
+  });
+});
+
 describe("charge slots a case doesn't use", () => {
   const blocking = (caseId: string) => {
     const data = filingData(input(caseId));

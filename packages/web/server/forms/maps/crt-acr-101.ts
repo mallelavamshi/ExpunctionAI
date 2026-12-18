@@ -193,7 +193,7 @@ export default {
     Text108: { label: "Declaration: date of birth, month", section: DECL, fill: (d) => part(d.petitioner.dob, "month") },
     Text109: { label: "Declaration: date of birth, day", section: DECL, fill: (d) => part(d.petitioner.dob, "day") },
     Text110: { label: "Declaration: date of birth, year", section: DECL, fill: (d) => part(d.petitioner.dob, "year") },
-    Text111: { label: "Declaration: Petitioner's current address", section: DECL, fill: () => null },
+    Text111: { label: "Declaration: Petitioner's current address", section: DECL, fill: (d) => d.petitioner.currentAddress },
   },
   unmapped: {
     Text112: "the county the client is in when signing, written at signing",

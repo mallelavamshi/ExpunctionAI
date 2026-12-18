@@ -122,6 +122,7 @@ const SOURCE: Record<PacketField["source"], { text: string; hint: string }> = {
   fact: { text: "file", hint: "From a verified or confirmed fact in the case file" },
   directory: { text: "directory", hint: "From the firm directory (Firm settings)" },
   firm: { text: "firm", hint: "The firm's own details" },
+  client: { text: "client", hint: "Given by the client on their page" },
   lawyer: { text: "you", hint: "Typed by you" },
   clerk: { text: "clerk", hint: "The clerk assigns it at filing" },
   empty: { text: "empty", hint: "Nothing in the file gives this" },

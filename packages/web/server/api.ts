@@ -537,6 +537,9 @@ async function details(found: NonNullable<Awaited<ReturnType<typeof portalFor>>>
     explanation: { text: ex.text, source: ex.source, model: ex.model ?? null },
     saidYesAt: p.saidYesAt ?? null,
     paidAt: p.paidAt ?? null,
+    // The address at arrest from the papers, for the client to confirm or change when they say yes.
+    addressOnFile: identityFrom(keyFacts(found.result.facts), s.confirmations[found.result.caseId] ?? {}).address,
+    address: p.address ?? null,
   };
 }
 
@@ -596,13 +599,19 @@ app.post("/api/portal/:token/yes", async (c) => {
   const found = await authed(c);
   if (!found) return c.json({ error: "Please confirm your identity again." }, 401);
   if (!offer(found.judgment)) return c.json({ error: "Nothing to agree to yet." }, 409);
-  if (!found.p.saidYesAt) {
-    update((s) => {
-      s.portals[found.p.token]!.saidYesAt = now();
-    });
-    inbox(found.p.caseId, `${found.first} said yes`, `They want the firm to go ahead, at the flat fee of $${FLAT_FEE.toLocaleString("en-US")}.`);
-  }
-  return c.json(await details(found));
+  const { address: given } = (await c.req.json().catch(() => ({}))) as { address?: unknown };
+  const address = typeof given === "string" ? given.trim().replace(/\s+/g, " ") : "";
+  if (!address || address.length > 200) return c.json({ error: "Give the mailing address where the court can reach you." }, 400);
+  const first = !found.p.saidYesAt;
+  const moved = !first && found.p.address !== address;
+  update((s) => {
+    const q = s.portals[found.p.token]!;
+    q.saidYesAt ??= now();
+    q.address = address;
+  });
+  if (first) inbox(found.p.caseId, `${found.first} said yes`, `They want the firm to go ahead, at the flat fee of $${FLAT_FEE.toLocaleString("en-US")}. Mailing address: ${address}.`);
+  else if (moved) inbox(found.p.caseId, `${found.first} changed their mailing address`, `New mailing address: ${address}.`);
+  return c.json(await details({ ...found, p: { ...found.p, address } }));
 });
 
 const paymentSubject = (first: string, amount: number) => `Payment from ${first}: $${amount.toLocaleString("en-US")}`;
@@ -704,6 +713,8 @@ async function filingInputFor(caseId: string, chargeId: string, remedy: string):
     segments: found.result.segments ?? [],
     directory: s.directory,
   };
+  const address = Object.values(s.portals).find((p) => p.caseId === found.result.caseId && p.address)?.address;
+  if (address) input.currentAddress = address;
   return { input, finding, caseId: found.result.caseId };
 }
 

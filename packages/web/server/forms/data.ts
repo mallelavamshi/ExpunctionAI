@@ -25,8 +25,8 @@ export const LEVEL: Record<string, string> = {
   class_c: "Class C misdemeanor",
 };
 
-/** Where a value on a form came from: a document fact, the firm directory, or the firm itself. */
-export type Origin = "fact" | "directory" | "firm";
+/** Where a value on a form came from: a document fact, the firm directory, the firm itself, or the client on their page. */
+export type Origin = "fact" | "directory" | "firm" | "client";
 
 /** A value with its origin; `quote` is the document's own words when a fact gave it. */
 export type Sourced = { value: string; origin: Origin; quote?: string };
@@ -138,6 +138,8 @@ export type FilingData = {
     sid: Sourced | null;
     ssn: Sourced | null;
     address: { fact: Sourced | null; parsed: Address | null };
+    /** Where the client lives now, as they gave it on their page; the court mails its order there. */
+    currentAddress: Sourced | null;
   };
   /** Every arrest, the petition's own arrest first; further arrests go on the exhibit form. */
   arrests: {
@@ -173,6 +175,8 @@ export type FilingInput = {
   confirmations: Record<string, Confirmation>;
   segments: Segment[];
   directory: Directory;
+  /** The mailing address the client gave on their page when they said yes. */
+  currentAddress?: string;
 };
 
 /** Documents with a text layer; their verified facts outrank verified facts read from scans. */
@@ -430,6 +434,7 @@ export function filingData(input: FilingInput): FilingData {
       sid: factValue(input, "sid"),
       ssn: factValue(input, "ssn"),
       address: { fact: addressFact, parsed: addressFact ? parseAddress(addressFact.value) : null },
+      currentAddress: input.currentAddress?.trim() ? { value: input.currentAddress.trim(), origin: "client" } : null,
     },
     arrests,
     charges: arrests[0]!.charges,
