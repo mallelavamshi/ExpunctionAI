@@ -1,6 +1,6 @@
 import { CircleDollarSign, Handshake, Mail, MousePointerClick } from "lucide-react";
 import type { CaseView, Stage } from "../api.ts";
-import { bestOf, fmtShort, nameOf, plural, REMEDY } from "../lib.ts";
+import { dayOf, bestOf, fmtShort, nameOf, plural, REMEDY } from "../lib.ts";
 import { Content, Top, useApp } from "../ui.tsx";
 
 const LANES: { id: string; label: string; stages: Stage[]; next: string }[] = [
@@ -85,7 +85,7 @@ export function Leads() {
                           <b>{nameOf(c)}</b>
                           <small>
                             {best ? REMEDY[best.finding.remedy] : "No result"}
-                            {when && ` · ${fmtShort(when.slice(0, 10), asOf)}`}
+                            {when && ` · ${fmtShort(dayOf(when), asOf)}`}
                           </small>
                           <small style={{ color: "#087A6A", fontWeight: 600 }}>{lane.id === "court" ? COURT_TEXT[c.lead.stage] : lane.next}</small>
                         </a>

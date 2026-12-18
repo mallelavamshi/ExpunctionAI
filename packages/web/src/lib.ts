@@ -23,6 +23,11 @@ export const addDays = (d: Day, n: number): Day => new Date(utc(d) + n * DAY_MS)
 /** True when asOf is a day after today. Any day other than today (before or after) pauses actions. */
 export const lookingAhead = (asOf: Day, today: Day): boolean => daysBetween(today, asOf) > 0;
 
+const HOUSTON = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" });
+
+/** A timestamp's day where the firm is (America/Chicago), as YYYY-MM-DD. */
+export const dayOf = (at: string): Day => HOUSTON.format(new Date(at));
+
 export function fmtDay(d: Day | null | undefined): string {
   if (!d) return "—";
   const [y, m, dd] = parts(d);

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CircleCheck, FilePlus2, LoaderCircle, Printer, Save, Sparkles } from "lucide-react";
 import { call, type CaseView, type Petition } from "../api.ts";
-import { chargesOf, fmtDay, initials, nameOf, offenseLabel, plural, REMEDY } from "../lib.ts";
+import { dayOf, chargesOf, fmtDay, initials, nameOf, offenseLabel, plural, REMEDY } from "../lib.ts";
 import { Content, ModelChip, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 import { blanksBlockingReady, clerkBlanksIn } from "../../server/blanks.ts";
 
@@ -101,7 +101,7 @@ function List() {
                 <div className="row-main">
                   <div className="row-title">{nameOf(c)}</div>
                   <div className="row-sub">
-                    {REMEDY[p.remedy]} · {p.cite} · drafted {fmtDay(p.draftedAt.slice(0, 10))}
+                    {REMEDY[p.remedy]} · {p.cite} · drafted {fmtDay(dayOf(p.draftedAt))}
                     {p.review ? ` · proofread, ${plural(p.review.issues.length, "issue")}` : " · not proofread yet"}
                     {` · ${plural(placeholders(p.text).length, "blank")} to fill`}
                   </div>

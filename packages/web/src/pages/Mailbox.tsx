@@ -1,5 +1,5 @@
 import { Mail } from "lucide-react";
-import { fmtShort, initials, nameOf, plural, withPortalLinks } from "../lib.ts";
+import { dayOf, fmtShort, initials, plural, nameOf, withPortalLinks } from "../lib.ts";
 import { Content, Top, useApp } from "../ui.tsx";
 
 /** The body with its private link as a real link, opening the client's portal page. */
@@ -68,7 +68,7 @@ export function Mailbox({ caseId }: { caseId?: string }) {
                   <article key={m.id} className="mail-msg">
                     <div className="email-subject">{m.subject}</div>
                     <div className="row-sub">
-                      From {data.firm.firm.name} to {open!.lead.email} · {fmtShort(m.at.slice(0, 10), asOf)}{" "}
+                      From {data.firm.firm.name} to {open!.lead.email} · {fmtShort(dayOf(m.at), asOf)}{" "}
                       {new Date(m.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
                     </div>
                     <EmailBody text={m.body} />

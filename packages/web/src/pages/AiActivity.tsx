@@ -1,7 +1,7 @@
 import { Fragment, useState } from "react";
 import { Cpu, FileSearch, Gauge, Mail, MessageSquareText, ScanText, ShieldCheck, SpellCheck } from "lucide-react";
 import type { AppAiEvent } from "../api.ts";
-import { fmtShort, isClosedModel, nameOf, plural } from "../lib.ts";
+import { dayOf, fmtShort, isClosedModel, plural, nameOf } from "../lib.ts";
 import { Content, ModelChip, Pill, Top, useApp } from "../ui.tsx";
 
 type Row = {
@@ -169,7 +169,7 @@ export function AiActivity() {
                   return (
                     <Fragment key={r.id}>
                       <tr onClick={() => r.app?.rejected && setOpen(isOpen ? null : r.id)} style={{ cursor: r.app?.rejected ? "pointer" : "default" }}>
-                        <td className="num">{fmtShort(r.at.slice(0, 10), asOf)}</td>
+                        <td className="num">{fmtShort(dayOf(r.at), asOf)}</td>
                         <td>
                           {st.label}
                           <span className="cell-sub">{r.target}</span>

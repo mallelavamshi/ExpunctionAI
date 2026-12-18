@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CircleCheck, CircleX, ExternalLink, LoaderCircle, Mail, RotateCcw, Save, Send, ShieldCheck, Sparkles } from "lucide-react";
 import { call, type AppAiEvent, type CaseView, type Check, type Outreach as OutreachRec } from "../api.ts";
-import { bestOf, fmtDay, initials, nameOf, plural, REMEDY, statusPill } from "../lib.ts";
+import { dayOf, bestOf, fmtDay, initials, nameOf, plural, REMEDY, statusPill } from "../lib.ts";
 import { Content, ModelChip, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 
 const CHECK_LABEL: Record<string, string> = {
@@ -141,7 +141,7 @@ function ClientRow({ c, onDrafted }: { c: CaseView; onDrafted: () => void }) {
           </a>
           <div className="row-sub">
             {best ? REMEDY[best.finding.remedy] : "No result"} · {c.lead.email}
-            {o?.sentAt && ` · sent ${fmtDay(o.sentAt.slice(0, 10))}`}
+            {o?.sentAt && ` · sent ${fmtDay(dayOf(o.sentAt))}`}
           </div>
         </div>
         <Pill tone={pill.tone}>{pill.text}</Pill>
@@ -211,7 +211,7 @@ export function DraftEditor({
         </div>
         <div className="actions" style={{ marginTop: 10 }}>
           <a className="pill tone-green" href={`#/mailbox/${c.caseId}`} title="Open this client's mailbox">
-            <Send size={12} /> Delivered to the client mailbox, {fmtDay(o.sentAt.slice(0, 10))}
+            <Send size={12} /> Delivered to the client mailbox, {fmtDay(dayOf(o.sentAt))}
           </a>
           {o.token && (
             <a className="btn small" href={`#/portal/${o.token}`} target="_blank" rel="noreferrer">

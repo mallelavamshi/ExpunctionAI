@@ -1,27 +1,7 @@
 import { Check, ChevronRight, CircleCheck, ClipboardList, Clock, ExternalLink, FileText, Info, ListChecks, Scale, ScanText, TriangleAlert, Undo2, X } from "lucide-react";
 import type { FactRef, Finding } from "@expunction/judge";
 import { fileUrl, type CaseView, type KeyedFact } from "../api.ts";
-import {
-  bestOf,
-  chargesOf,
-  DOC,
-  FIELD,
-  fieldValue,
-  fmtDay,
-  maskQuote,
-  modelName,
-  nameOf,
-  offenseLabel,
-  plural,
-  prettyDates,
-  relative,
-  REMEDY,
-  sentence,
-  statusPill,
-  TRACK,
-  whenText,
-  type Tone,
-} from "../lib.ts";
+import { dayOf, bestOf, chargesOf, DOC, FIELD, fieldValue, fmtDay, maskQuote, modelName, nameOf, offenseLabel, plural, prettyDates, relative, REMEDY, sentence, statusPill, TRACK, whenText, type Tone } from "../lib.ts";
 import { Content, ModelChip, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 
 const HERO: Record<Tone, { bg: string; fg: string }> = {
@@ -324,7 +304,7 @@ function Documents({ c }: { c: CaseView }) {
         <div>
           <h2>Documents</h2>
           <p>
-            {plural(c.files.length, "file")} · {plural(pages, "page")} · read in {(c.totals.ms / 1000).toFixed(1)} s on {fmtDay(c.readAt.slice(0, 10))}
+            {plural(c.files.length, "file")} · {plural(pages, "page")} · read in {(c.totals.ms / 1000).toFixed(1)} s on {fmtDay(dayOf(c.readAt))}
           </p>
         </div>
       </div>

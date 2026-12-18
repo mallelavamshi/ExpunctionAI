@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CalendarClock, ChevronRight, FileText, Gavel, Send } from "lucide-react";
 import { call } from "../api.ts";
 import type { CourtStatus, Petition } from "../api.ts";
-import { daysBetween, fmtDay, initials, nameOf, plural, REMEDY, type Tone } from "../lib.ts";
+import { dayOf, daysBetween, fmtDay, initials, plural, nameOf, type Tone, REMEDY } from "../lib.ts";
 import { Content, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 
 const COURT: Record<CourtStatus, { tone: Tone; text: string }> = {
@@ -117,7 +117,7 @@ export function Court() {
                       <td>
                         <Pill tone={COURT[p.status].tone}>{COURT[p.status].text}</Pill>
                         {(p.status === "granted" || p.status === "denied") && decidedOn && (
-                          <span className="cell-sub">Decided {fmtDay(decidedOn.date ?? decidedOn.at.slice(0, 10))}</span>
+                          <span className="cell-sub">Decided {fmtDay(decidedOn.date ?? dayOf(decidedOn.at))}</span>
                         )}
                         <details className="details">
                           <summary>
@@ -126,7 +126,7 @@ export function Court() {
                           <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: 12.5, color: "var(--muted)", lineHeight: 1.6, fontWeight: 400 }}>
                             {p.history.map((h, i) => (
                               <li key={i}>
-                                {fmtDay(h.at.slice(0, 10))} · {COURT[h.status].text}
+                                {fmtDay(dayOf(h.at))} · {COURT[h.status].text}
                                 {h.date && ` · ${fmtDay(h.date)}`}
                                 {h.note && ` · ${h.note}`}
                               </li>

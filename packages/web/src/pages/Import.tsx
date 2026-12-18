@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { CircleCheck, CircleX, FileText, FolderOpen, LoaderCircle, ScanText } from "lucide-react";
 import { call } from "../api.ts";
-import { fmtShort, plural } from "../lib.ts";
+import { dayOf, fmtShort, plural } from "../lib.ts";
 import { Content, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 
 type Folder = { caseId: string; files: string[]; imported: boolean; running: boolean };
@@ -130,7 +130,7 @@ export function Import() {
                     {j.status === "done" ? <a href={`#/cases/${j.caseId}`}>{j.caseId}</a> : j.caseId}
                   </div>
                   <div className="row-sub">
-                    Started {fmtShort(j.startedAt.slice(0, 10), asOf)} · {j.status === "running" ? "reading" : j.status}
+                    Started {fmtShort(dayOf(j.startedAt), asOf)} · {j.status === "running" ? "reading" : j.status}
                     {j.error && ` · ${j.error}`}
                   </div>
                   <ol className="mono" style={{ margin: "8px 0 0", paddingLeft: 18, color: "var(--muted)", lineHeight: 1.6 }}>

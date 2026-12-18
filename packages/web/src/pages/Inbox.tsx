@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CircleDollarSign, Handshake, Lock, Mail, MousePointerClick, ShieldCheck } from "lucide-react";
 import { call, type Message } from "../api.ts";
-import { fmtShort, nameOf } from "../lib.ts";
+import { dayOf, fmtShort, nameOf } from "../lib.ts";
 import { Content, Pill, Top, useApp } from "../ui.tsx";
 import { EmailBody } from "./Mailbox.tsx";
 
@@ -70,7 +70,7 @@ export function InboxPage() {
                       </span>
                       <span className="row-sub" style={{ display: "block" }}>
                         {c ? nameOf(c) : m.caseId}
-                        {m.to && ` · to ${m.to}`} · {fmtShort(m.at.slice(0, 10), asOf)} {new Date(m.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
+                        {m.to && ` · to ${m.to}`} · {fmtShort(dayOf(m.at), asOf)} {new Date(m.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
                       </span>
                     </span>
                     {!m.read && <Pill tone="violet">New</Pill>}

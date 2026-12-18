@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { BadgeDollarSign, CircleDollarSign, Hourglass, Receipt, TriangleAlert } from "lucide-react";
-import { fmtDay, initials, nameOf, plural } from "../lib.ts";
+import { dayOf, fmtDay, initials, plural, nameOf } from "../lib.ts";
 import { Content, Pill, Top, useApp } from "../ui.tsx";
 
 const dollars = (n: number) => `$${n.toLocaleString("en-US")}`;
@@ -74,7 +74,7 @@ export function Payments() {
                   const name = c ? nameOf(c) : p.caseId;
                   return (
                     <tr key={p.id}>
-                      <td className="num">{fmtDay(p.at.slice(0, 10))}</td>
+                      <td className="num">{fmtDay(dayOf(p.at))}</td>
                       <td>
                         <a className="who" href={`#/cases/${p.caseId}`}>
                           <span className="avatar">{initials(name)}</span>
