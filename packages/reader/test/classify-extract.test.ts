@@ -134,8 +134,11 @@ describe("a paper the model can't finish", () => {
       tool === "classify_page" ? { doc_type: "booking_sheet", title: "CR-43", rotation: 0, continues_previous_page: false, confidence: 0.9 } : { facts: [] },
     );
     await readPages("case-long", [{ file: "cr-43.pdf", page: 1, text: "Texas Peace Officer's Arrest Report", hasTextLayer: true }], { apiKey: "k" });
-    const extract = calls.find((c) => c.tool === "record_facts")!.body as unknown as { max_tokens: number };
+    const extract = calls.find((c) => c.tool === "record_facts")!.body as unknown as { max_tokens: number; reasoning_effort?: string };
     expect(extract.max_tokens).toBeGreaterThanOrEqual(6000);
+    // A routed reasoning model otherwise spends the budget thinking: on the sample papers, no reasoning
+    // read as many facts right with an eighth of the tokens, and left no paper unread.
+    expect(extract.reasoning_effort).toBe("none");
   });
 
   it("marks the paper unread for the lawyer and goes on reading the others", async () => {
