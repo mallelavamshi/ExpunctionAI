@@ -125,6 +125,21 @@ export function valueSupported(field: string, value: string, quote: string): boo
     const want = value.replace(/\D/g, "");
     return !!want && digitRuns(quote).includes(want);
   }
+  // A DPS tracking incident number is 10 digits, sometimes with a charge suffix (A001); the State ID
+  // printed beside it on court captions is 8. Anything else is the wrong number.
+  if (field === "trn") {
+    const want = value.replace(/[\s-]/g, "").toUpperCase();
+    return /^\d{10}([A-Z]\d{3})?$/.test(want) && quote.replace(/[\s-]/g, "").toUpperCase().includes(want);
+  }
+  if (field === "sid") {
+    const want = value.replace(/[\s-]/g, "").toUpperCase().replace(/^TX/, "");
+    return /^\d{8}$/.test(want) && digitRuns(quote).includes(want);
+  }
+  // A judge's name is taken only where the page shows them as the judge, not the clerk or a lawyer.
+  if (field === "judge") {
+    const t = tokens(value).filter((x) => x !== "hon");
+    return t.length > 0 && t.every((x) => q.includes(x)) && /\b(hon|honorable|judge|presiding|magistrate)\b/.test(q);
+  }
   switch (fieldKind(field)) {
     case "date": {
       const want = datesIn(value)[0];

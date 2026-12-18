@@ -168,3 +168,30 @@ describe("verifyFact", () => {
     expect(verifyFact({ field: "disposition", value: "not_filed", quote }, scanPage).verification).toBe("needs_confirmation");
   });
 });
+
+describe("numbers and names with a known shape", () => {
+  it("takes a TRN only as a 10-digit number, so a State ID beside it isn't read as the TRN", () => {
+    expect(valueSupported("trn", "9775985192", "INCIDENT NO./TRN: 9775985192")).toBe(true);
+    expect(valueSupported("trn", "9775985192A001", "TRN 9775985192A001")).toBe(true);
+    expect(valueSupported("trn", "55137388", "STATE ID NO.: TX55137388")).toBe(false);
+    expect(valueSupported("trn", "TX96949052", "ID NO. TX96949052")).toBe(false);
+  });
+
+  it("takes a SID only as 8 digits, with or without TX", () => {
+    expect(valueSupported("sid", "TX55137388", "STATE ID NO.: TX55137388")).toBe(true);
+    expect(valueSupported("sid", "55137388", "SID 55137388")).toBe(true);
+    expect(valueSupported("sid", "TX9775985192", "TRN: 9775985192")).toBe(false);
+  });
+
+  it("takes a judge's name only from a quote that shows them as the judge", () => {
+    expect(valueSupported("judge", "Irving Whitcombe", "HON. IRVING WHITCOMBE")).toBe(true);
+    expect(valueSupported("judge", "Irving Whitcombe", "Irving Whitcombe, Judge Presiding")).toBe(true);
+    expect(valueSupported("judge", "Dolores Valdivia", "Clerk: Dolores Valdivia")).toBe(false);
+  });
+
+  it("marks such a value a mismatch even when its quote is on the page", () => {
+    const page = { file: "order.pdf", page: 1, text: "INCIDENT NO./TRN: 9775985192   STATE ID NO.: TX55137388", hasTextLayer: true };
+    expect(verifyFact({ field: "trn", value: "55137388", quote: "STATE ID NO.: TX55137388" }, page).verification).toBe("value_mismatch");
+    expect(verifyFact({ field: "trn", value: "9775985192", quote: "INCIDENT NO./TRN: 9775985192" }, page).verification).toBe("verified");
+  });
+});
