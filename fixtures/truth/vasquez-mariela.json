@@ -298,6 +298,12 @@
       "value": "2022-05-19"
     },
     {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "judge",
+      "value": "Thea Crowder"
+    },
+    {
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "field": "sex",

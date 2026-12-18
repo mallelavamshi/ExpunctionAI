@@ -290,6 +290,12 @@
       "value": "1 year, State Jail Division, Texas Department of Criminal Justice"
     },
     {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "judge",
+      "value": "Mirela Gallardo"
+    },
+    {
       "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "person_name",

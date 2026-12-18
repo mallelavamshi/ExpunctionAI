@@ -387,6 +387,12 @@
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
+      "field": "judge",
+      "value": "Dashiell Lindgren"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
       "field": "disposition_date",
       "value": "2020-01-10"
     },
@@ -431,6 +437,12 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2021-01-11"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "judge",
+      "value": "Dashiell Lindgren"
     },
     {
       "file": "indictment.pdf",

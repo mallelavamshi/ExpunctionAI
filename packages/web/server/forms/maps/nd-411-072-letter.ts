@@ -13,7 +13,7 @@ const SIGN = "Signature";
 
 export default {
   fields: {
-    "Judge Name": { label: "(2) The judge who placed you on deferred adjudication", section: LETTER, fill: () => null },
+    "Judge Name": { label: "(2) The judge who placed you on deferred adjudication", section: LETTER, fill: (d) => d.nondisclosure?.judge ?? null },
     "Court Name": { label: "(3) The court that placed you on deferred adjudication", section: LETTER, fill: (d) => d.court?.name ?? null },
     "Court Address": { label: "(4)-(5) The court's address", section: LETTER, fill: (d) => mailWithoutName(d, "court") },
     "Criminal Cause No": { label: "(6) Re: Criminal Cause No.", section: LETTER, fill: (d) => chargeAt(d, 0)?.causeNumber ?? null },

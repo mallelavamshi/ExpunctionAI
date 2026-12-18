@@ -365,6 +365,12 @@
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
+      "field": "judge",
+      "value": "Dolores Elmendorf"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
       "field": "disposition_date",
       "value": "2019-08-19"
     },
@@ -409,6 +415,12 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2021-02-18"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "judge",
+      "value": "Dolores Elmendorf"
     },
     {
       "file": "intake-sheet.pdf",

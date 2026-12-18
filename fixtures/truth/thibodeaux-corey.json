@@ -338,6 +338,12 @@
       "value": "2010-06-03"
     },
     {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "judge",
+      "value": "Zane Prewitt"
+    },
+    {
       "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "person_name",

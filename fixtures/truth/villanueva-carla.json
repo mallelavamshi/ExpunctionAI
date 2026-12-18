@@ -407,6 +407,12 @@
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
+      "field": "judge",
+      "value": "Warren Rutledge"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
       "field": "disposition_date",
       "value": "2023-10-20"
     },
@@ -451,6 +457,12 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2024-10-19"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "judge",
+      "value": "Warren Rutledge"
     },
     {
       "file": "intake-sheet.pdf",

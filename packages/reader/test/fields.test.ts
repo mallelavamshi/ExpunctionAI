@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FIELDS_BY_TYPE } from "../src/fields.ts";
+import { FIELDS, FIELDS_BY_TYPE } from "../src/fields.ts";
 
 describe("fields asked for each document", () => {
   it("asks a dismissal order for the facts limitations are counted from", () => {
@@ -10,5 +10,12 @@ describe("fields asked for each document", () => {
 
   it("asks a client intake sheet for the five identity fields only", () => {
     expect(FIELDS_BY_TYPE.intake_sheet).toEqual(["sex", "race", "dl_number", "ssn", "address_at_arrest"]);
+  });
+
+  it("asks the judge's orders and judgments for the judge who signed them", () => {
+    // The nondisclosure letter to the court names the judge who placed the client on deferred adjudication.
+    expect(FIELDS.judge.kind).toBe("name");
+    for (const t of ["deferred_adjudication_order", "discharge_order", "acquittal_judgment", "judgment_of_conviction", "dismissal_order"] as const)
+      expect(FIELDS_BY_TYPE[t]).toContain("judge");
   });
 });

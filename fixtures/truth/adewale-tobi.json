@@ -439,6 +439,12 @@
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
+      "field": "judge",
+      "value": "Kendall Rutledge"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
       "field": "disposition_date",
       "value": "2022-08-15"
     },
@@ -483,6 +489,12 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2023-05-14"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "judge",
+      "value": "Kendall Rutledge"
     },
     {
       "file": "intake-sheet.pdf",

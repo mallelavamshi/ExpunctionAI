@@ -291,6 +291,12 @@
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
+      "field": "judge",
+      "value": "Everett Gallardo"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
       "field": "disposition_date",
       "value": "2018-11-02"
     },
@@ -335,6 +341,12 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2019-11-04"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "judge",
+      "value": "Everett Gallardo"
     },
     {
       "file": "intake-sheet.pdf",

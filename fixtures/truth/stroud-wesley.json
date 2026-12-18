@@ -346,6 +346,12 @@
       "value": "5 years, Institutional Division, Texas Department of Criminal Justice"
     },
     {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "judge",
+      "value": "Rosalind Calloway"
+    },
+    {
       "file": "case-summary.pdf",
       "docType": "docket_sheet",
       "field": "person_name",

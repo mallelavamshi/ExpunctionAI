@@ -409,6 +409,12 @@
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
+      "field": "judge",
+      "value": "Vera Hensley"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
       "field": "disposition_date",
       "value": "2020-07-14"
     },
@@ -453,6 +459,12 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2021-04-14"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "judge",
+      "value": "Vera Hensley"
     },
     {
       "file": "case-summary.pdf",

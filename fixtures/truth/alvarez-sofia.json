@@ -366,6 +366,12 @@
       "value": "2024-02-14"
     },
     {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "judge",
+      "value": "Mirela Crowder"
+    },
+    {
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "field": "sex",

@@ -401,6 +401,12 @@
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
+      "field": "judge",
+      "value": "Gordon Thackeray"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
       "field": "disposition_date",
       "value": "2020-06-18"
     },
@@ -445,6 +451,12 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2021-06-17"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "judge",
+      "value": "Gordon Thackeray"
     },
     {
       "file": "intake-sheet.pdf",

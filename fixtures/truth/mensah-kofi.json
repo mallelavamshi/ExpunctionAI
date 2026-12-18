@@ -259,6 +259,12 @@
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
+      "field": "judge",
+      "value": "Dolores Jessup"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
       "field": "disposition_date",
       "value": "2023-07-06"
     },
@@ -303,6 +309,12 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2025-01-06"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "judge",
+      "value": "Dolores Jessup"
     },
     {
       "file": "intake-sheet.pdf",

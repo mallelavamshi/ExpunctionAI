@@ -249,6 +249,12 @@
       "value": "3 days county jail, $750 fine"
     },
     {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "judge",
+      "value": "Warren Underhill"
+    },
+    {
       "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "person_name",

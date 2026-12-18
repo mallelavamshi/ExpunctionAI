@@ -82,7 +82,15 @@ describe("filingData for a dismissed case (mcallister-devon, all facts verified)
     expect(by("prosecutor")?.name).toBe("Brazoria County District Attorney's Office");
     expect(by("clerk")?.name).toBe("Brazoria County Clerk");
     expect(by("clerk")?.email?.value).toBe("N/A"); // known office, no published e-mail → N/A, as the form instructs
-    expect(by("county_it")?.mail).toBeNull(); // the directory doesn't know the county IT office
+  });
+
+  it("addresses the county's IT office, treasurer and criminal courts from the county's own published addresses", () => {
+    const by = (c: string) => d.agencies.find((a) => a.category === c);
+    expect(by("county_it")?.mail?.value).toContain("237 E. Locust");
+    expect(by("county_treasurer")?.mail?.value).toBe("Brazoria County Treasurer's Office, 237 East Locust, Suite 404, Angleton, TX 77515-4654");
+    expect(by("county_treasurer")?.email?.value).toBe("N/A");
+    // The court is looked up by its own name first, then as the county's county-level criminal courts.
+    expect(by("court")?.mail?.value).toBe("Brazoria County Courthouse, 111 E. Locust St., Angleton, TX 77515");
   });
 
   it("carries the firm's contact block, with its own mailing address and e-mail", () => {
@@ -128,6 +136,17 @@ describe("filingData across the other seeded results", () => {
     expect(d.nondisclosure?.plea?.value).toMatch(/guilty|nolo/i);
     expect(d.nondisclosure?.pleaDate?.parts).toEqual({ month: "8", day: "15", year: "2022" });
     expect(d.nondisclosure?.discharge?.parts).toEqual({ month: "5", day: "14", year: "2023" });
+  });
+
+  it("names the judge from the deferred-adjudication order, ahead of a judge read from another paper", () => {
+    const base = input("adewale-tobi", "C1", "nondisclosure");
+    const judgeFact = (value: string, docType: string, key: string) => ({
+      key,
+      fact: { file: "x.pdf", docType, field: "judge", value, quote: `HON. ${value.toUpperCase()}`, page: 1, group: 1, verification: "verified" },
+    }) as FilingInput["facts"][number];
+    const d = filingData({ ...base, facts: [...base.facts, judgeFact("Ruth Abernathy", "discharge_order", "j2"), judgeFact("Margaret Ellis", "deferred_adjudication_order", "j1")] });
+    expect(d.nondisclosure?.judge).toEqual({ value: "Margaret Ellis", origin: "fact", quote: "HON. MARGARET ELLIS" });
+    expect(filingData(base).nondisclosure?.judge ?? null).toBeNull();
   });
 
   it("derives a district court's number from its name", () => {

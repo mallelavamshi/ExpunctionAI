@@ -295,6 +295,12 @@
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
+      "field": "judge",
+      "value": "Beatriz Dunleavy"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
       "field": "disposition_date",
       "value": "2018-09-20"
     },
@@ -339,6 +345,12 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2020-09-19"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "judge",
+      "value": "Beatriz Dunleavy"
     },
     {
       "file": "intake-sheet.pdf",

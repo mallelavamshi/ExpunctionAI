@@ -333,6 +333,12 @@
       "value": "2019-04-22"
     },
     {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "judge",
+      "value": "Carl Calloway"
+    },
+    {
       "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "person_name",

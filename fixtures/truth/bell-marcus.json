@@ -299,6 +299,12 @@
       "value": "2016-05-10"
     },
     {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "judge",
+      "value": "Orville Whitcombe"
+    },
+    {
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "field": "sex",

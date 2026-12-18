@@ -330,6 +330,12 @@
       "value": "2019-01-24"
     },
     {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "judge",
+      "value": "Irving Whitcombe"
+    },
+    {
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "field": "sex",

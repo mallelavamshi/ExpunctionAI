@@ -158,7 +158,8 @@ export type FilingData = {
   agencies: AgencyLine[];
   firm: FirmInfo;
   /** The deferral details the OCA nondisclosure forms ask for. */
-  nondisclosure: { plea: Sourced | null; pleaDate: Dated | null; supervisionStart: Dated | null; discharge: Dated | null } | null;
+  /** `judge`: who signed the deferred-adjudication order (the letter to the court names them). */
+  nondisclosure: { plea: Sourced | null; pleaDate: Dated | null; supervisionStart: Dated | null; discharge: Dated | null; judge: Sourced | null } | null;
 };
 
 export type FilingInput = {
@@ -392,6 +393,8 @@ export function filingData(input: FilingInput): FilingData {
   const clerk = court?.kind === "district" ? inCounty("District Clerk", ["District Clerk's Office"]) : inCounty("Clerk", ["Clerk's Office"]);
   const jail = inCounty("Sheriff's Office", ["Jail"]);
   const prosecutor = inCounty("District Attorney's Office", ["Criminal District Attorney's Office", "Attorney's Office"]);
+  // A court is looked up by its own name, then as one of the county's criminal courts of its kind.
+  const courtsOfKind = court?.kind === "district" ? inCounty("District Courts").name : court?.kind === "county" ? inCounty("County Courts at Law").name : null;
   const it = inCounty("Information Technology Services Department", ["Information Technology Services", "IT Services", "Information Technology Department"]);
   const agencies: AgencyLine[] = [
     agency(directory, "dps", "Texas Department of Public Safety, Crime Records Service"),
@@ -399,7 +402,7 @@ export function filingData(input: FilingInput): FilingData {
     agency(directory, "arresting_agency", arrestAgencyName),
     agency(directory, "jail", jail.name, jail.also),
     agency(directory, "prosecutor", prosecutor.name, prosecutor.also),
-    agency(directory, "court", court?.name?.value ?? null),
+    agency(directory, "court", court?.name?.value ?? null, courtsOfKind ? [courtsOfKind] : []),
     agency(directory, "clerk", clerk.name, clerk.also),
     agency(directory, "county_it", it.name, it.also),
     agency(directory, "county_treasurer", inCounty("Treasurer").name),
@@ -434,9 +437,18 @@ export function filingData(input: FilingInput): FilingData {
     firm: firmInfo(directory),
     nondisclosure:
       finding.remedy === "nondisclosure"
-        ? { plea: factValue(input, "plea"), pleaDate: dated(input, "plea_date", factDay(input, "plea_date")), supervisionStart: dated(input, "plea_date", factDay(input, "plea_date")), discharge: dispositionDate }
+        ? { plea: factValue(input, "plea"), pleaDate: dated(input, "plea_date", factDay(input, "plea_date")), supervisionStart: dated(input, "plea_date", factDay(input, "plea_date")), discharge: dispositionDate, judge: judgeOf(input) }
         : null,
   };
+}
+
+/** The judge who placed the person on deferred adjudication: from that order, else from the discharge that ended it. */
+function judgeOf(input: FilingInput): Sourced | null {
+  for (const docType of ["deferred_adjudication_order", "discharge_order"]) {
+    const found = factValue({ ...input, facts: input.facts.filter((f) => f.fact.docType === docType) }, "judge");
+    if (found) return found;
+  }
+  return null;
 }
 
 /** The quote for a joined value, so hover text can show the document's own words. */

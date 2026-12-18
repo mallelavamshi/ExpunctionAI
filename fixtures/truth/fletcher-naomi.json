@@ -300,6 +300,12 @@
       "value": "12 months county jail, $2,000 fine"
     },
     {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "judge",
+      "value": "Quentin Kessler"
+    },
+    {
       "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "person_name",

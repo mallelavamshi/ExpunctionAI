@@ -132,6 +132,7 @@ export const FIELD: Record<string, string> = {
   sid: "State ID (SID)",
   trn: "DPS tracking number (TRN)",
   aliases: "Other names",
+  judge: "Judge",
 };
 
 const DISPOSITION: Record<string, string> = {

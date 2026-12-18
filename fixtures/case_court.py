@@ -208,7 +208,7 @@ def acquittal(case, k, ch, blank):
     finish_typed(case, doc, file, 'Judgment of Acquittal by Jury', 'acquittal')
     case.add(file, 1, 'acquittal_judgment', 'Judgment of Acquittal by Jury', facts + [
         fact('offense', ch['offense']), fact('statute', ch['statute']), fact('disposition', 'acquitted'),
-        fact('disposition_date', o['date'])])
+        fact('disposition_date', o['date']), fact('judge', hon)])
 
 
 def deferred_order(case, k, ch, blank):
@@ -253,7 +253,7 @@ def deferred_order(case, k, ch, blank):
     case.add(file, 2, 'deferred_adjudication_order', 'Order of Deferred Adjudication', facts + [
         fact('offense', ch['offense']), fact('statute', ch['statute']), fact('offense_level', ch['level']),
         fact('offense_date', ch['offense_date']), fact('plea', o['plea']), fact('plea_date', o['plea_date']),
-        fact('supervision_period', o['period']), fact('disposition', 'deferred_adjudication'),
+        fact('supervision_period', o['period']), fact('disposition', 'deferred_adjudication'), fact('judge', hon),
         fact('disposition_date', o['plea_date'])])
 
 
@@ -299,7 +299,7 @@ def discharge_order(case, k, ch, blank):
     case.add(file, 1, 'discharge_order', 'Order of Discharge from Community Supervision (Probation)', [
         fact('person_name', c['name']), fact('cause_number', ch['cause']), fact('court', ch['court']),
         fact('county', county), fact('offense', ch['offense']), fact('disposition', 'discharged'),
-        fact('disposition_date', o['discharge_date'])])
+        fact('disposition_date', o['discharge_date']), fact('judge', hon)])
 
 
 def conviction(case, k, ch, blank):
@@ -350,7 +350,7 @@ def conviction(case, k, ch, blank):
     case.add(file, 3, 'judgment_of_conviction', 'Judgment of Conviction by Court\u2014Waiver of Jury Trial', facts + [
         fact('offense', ch['offense']), fact('statute', ch['statute']), fact('offense_level', ch['level']),
         fact('offense_date', ch['offense_date']), fact('plea', o['plea']), fact('disposition', 'convicted'),
-        fact('disposition_date', o['date']), fact('sentence', o['sentence'])])
+        fact('disposition_date', o['date']), fact('sentence', o['sentence']), fact('judge', hon)])
 
 
 # ---------- the Motion to Dismiss and Order (Travis County Courts at Law layout) ----------

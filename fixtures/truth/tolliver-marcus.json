@@ -309,6 +309,12 @@
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
+      "field": "judge",
+      "value": "Beatriz Lindgren"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
       "field": "disposition_date",
       "value": "2019-01-14"
     },
@@ -353,6 +359,12 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2022-01-13"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "judge",
+      "value": "Beatriz Lindgren"
     },
     {
       "file": "dps-history.pdf",

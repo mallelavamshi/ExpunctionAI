@@ -430,6 +430,12 @@
       "value": "90 days county jail, $1,500 fine"
     },
     {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "judge",
+      "value": "Vera Fairbanks"
+    },
+    {
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "field": "sex",

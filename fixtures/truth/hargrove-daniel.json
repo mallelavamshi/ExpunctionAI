@@ -320,6 +320,12 @@
       "value": "2012-02-16"
     },
     {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "judge",
+      "value": "Paula Gallardo"
+    },
+    {
       "file": "case-summary.pdf",
       "docType": "docket_sheet",
       "field": "person_name",

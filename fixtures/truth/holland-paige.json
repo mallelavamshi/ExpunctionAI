@@ -295,6 +295,12 @@
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
+      "field": "judge",
+      "value": "Lorena Prewitt"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
       "field": "disposition_date",
       "value": "2024-02-05"
     },
@@ -339,6 +345,12 @@
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2025-02-04"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "judge",
+      "value": "Lorena Prewitt"
     },
     {
       "file": "intake-sheet.pdf",

@@ -365,6 +365,12 @@
       "value": "180 days county jail, $1,000 fine"
     },
     {
+      "file": "judgment-of-conviction.pdf",
+      "docType": "judgment_of_conviction",
+      "field": "judge",
+      "value": "Dolores Thackeray"
+    },
+    {
       "file": "case-summary.pdf",
       "docType": "docket_sheet",
       "field": "person_name",
