@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { CaseJudgment } from "@expunction/judge";
-import { judgmentsForStory, validateStory, type Story } from "../../../scripts/story-check.ts";
+import { keyFacts, type CaseJudgment } from "@expunction/judge";
+import type { CaseResult } from "@expunction/reader/core";
+import { confirmationsFor, judgmentsForStory, validateStory, type Story } from "../../../scripts/story-check.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 
@@ -51,3 +52,37 @@ describe("validateStory", () => {
     expect(validateStory(story, await judgmentsForStory(resolve(ROOT, "seed"), resolve(ROOT, "fixtures"), "2026-12-17"))).toEqual([]);
   });
 });
+
+describe("confirmationsFor, a careful lawyer checking scanned facts against the page", () => {
+  const fact = (field: string, value: string, verification: string, group = 1) =>
+    ({ file: "scan.pdf", docType: "dismissal_order", field, value, quote: `${field} ${value}`, page: 1, group, verification, model: "m" }) as CaseResult["facts"][number];
+  const result = (facts: CaseResult["facts"]) => ({ caseId: "x", facts }) as unknown as CaseResult;
+  const truth = { facts: [
+    { file: "scan.pdf", docType: "dismissal_order", field: "cause_number", value: "2398804" },
+    { file: "scan.pdf", docType: "dismissal_order", field: "disposition_date", value: "2022-03-11" },
+    { file: "scan.pdf", docType: "dismissal_order", field: "offense_level", value: "class_b" },
+    { file: "scan.pdf", docType: "dismissal_order", field: "offense_level", value: "class_a" },
+  ] };
+
+  it("confirms a scanned fact the page bears out, and corrects one it misread", () => {
+    const r = result([fact("disposition_date", "2022-03-11", "needs_confirmation"), fact("cause_number", "2398204", "needs_confirmation")]);
+    const keys = keyFacts(r.facts).map((k) => k.key);
+    expect(confirmationsFor(r, truth)).toEqual({ [keys[0]!]: {}, [keys[1]!]: { value: "2398804" } });
+  });
+
+  it("fills in a fact the reader couldn't read, when the page has one answer", () => {
+    const r = result([fact("cause_number", "", "illegible")]);
+    expect(Object.values(confirmationsFor(r, truth))).toEqual([{ value: "2398804" }]);
+  });
+
+  it("leaves a misread alone when the page gives that field two different answers", () => {
+    const r = result([fact("offense_level", "felony_3", "needs_confirmation")]);
+    expect(confirmationsFor(r, truth)).toEqual({});
+  });
+
+  it("leaves a verified fact alone", () => {
+    const r = result([fact("cause_number", "2398204", "verified")]);
+    expect(confirmationsFor(r, truth)).toEqual({});
+  });
+});
+

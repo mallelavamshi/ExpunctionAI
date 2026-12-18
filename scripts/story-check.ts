@@ -72,15 +72,22 @@ export function validateStory(story: Story, judgments: Record<string, CaseJudgme
 type TruthFact = { file: string; docType: string; field: string; value: string };
 
 /**
- * Confirmations a careful lawyer would make: each scanned fact the answer key agrees with.
- * A scanned fact that doesn't match the key stays unconfirmed for the lawyer to look at.
+ * What a careful lawyer does with each fact read from a page image, checked against the page (the
+ * answer key): confirms it when it is right; corrects it, or fills it in when the reader couldn't
+ * read it, when the page gives that field one answer. Where the page gives a field more than one
+ * answer (two charges' levels on one paper), a wrong reading is left for the lawyer to look at.
  */
 export function confirmationsFor(result: CaseResult, truth: { facts: TruthFact[] }): Record<string, Confirmation> {
   const out: Record<string, Confirmation> = {};
   for (const { fact, key } of keyFacts(result.facts)) {
-    if (fact.verification !== "needs_confirmation") continue;
-    const hit = truth.facts.find((t) => t.file === fact.file && t.docType === fact.docType && t.field === fact.field && sameValue(t.field as never, t.value, fact.value));
-    if (hit) out[key] = {};
+    if (fact.verification !== "needs_confirmation" && fact.verification !== "illegible") continue;
+    const onPage = truth.facts.filter((t) => t.file === fact.file && t.docType === fact.docType && t.field === fact.field);
+    if (fact.value && onPage.some((t) => sameValue(t.field as never, t.value, fact.value))) {
+      out[key] = {};
+      continue;
+    }
+    const answers = onPage.filter((t, i) => onPage.findIndex((u) => sameValue(t.field as never, u.value, t.value)) === i);
+    if (answers.length === 1) out[key] = { value: answers[0]!.value };
   }
   return out;
 }

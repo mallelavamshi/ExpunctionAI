@@ -60,7 +60,7 @@ async function call<T = Record<string, unknown>>(at: string, method: string, pat
 }
 
 type Petition = { id: string; text: string };
-type ClientState = { judgment: CaseJudgment; result: CaseResult; token?: string; session?: string; petition?: Petition; started?: boolean };
+type ClientState = { judgment: CaseJudgment; result: CaseResult; token?: string; session?: string; addressOnFile?: string | null; petition?: Petition; started?: boolean };
 const state = new Map<string, ClientState>();
 for (const { clientId } of story) {
   const result = JSON.parse(readFileSync(join(SEED, "cases", `${clientId}.json`), "utf8")) as CaseResult;
@@ -76,13 +76,15 @@ for (const s of steps) {
   const id = s.clientId;
   const say = (msg: string) => console.log(`${s.at.slice(0, 10)}  ${id.padEnd(18)} ${s.do.padEnd(8)} ${msg}`);
 
-  // Before anything else for a client, the lawyer confirms the scanned facts that check out.
+  // Before anything else for a client, the lawyer checks the facts read from page images against
+  // the pages: confirms the ones that are right and corrects the ones that were misread.
   if (!st.started) {
     st.started = true;
     const truth = JSON.parse(readFileSync(join(FIXTURES, "truth", `${id}.json`), "utf8"));
-    const confirmations = confirmationsFor(st.result, truth);
-    for (const k of Object.keys(confirmations)) await call(s.at, "POST", "/api/confirm", { caseId: id, key: k, answer: {} });
-    if (Object.keys(confirmations).length) say(`confirmed ${Object.keys(confirmations).length} scanned facts`);
+    const confirmations = Object.entries(confirmationsFor(st.result, truth));
+    for (const [k, answer] of confirmations) await call(s.at, "POST", "/api/confirm", { caseId: id, key: k, answer });
+    const corrected = confirmations.filter(([, a]) => a.value !== undefined).length;
+    if (confirmations.length) say(`confirmed ${confirmations.length - corrected} facts read from page images${corrected ? `, corrected ${corrected}` : ""}`);
   }
 
   const portal = () => ({ "x-portal-session": st.session! });
@@ -105,16 +107,23 @@ for (const s of steps) {
       break;
     case "verify": {
       const { last } = nameParts(st.judgment.person.name);
-      const r = await call<{ session: string; explanation?: { source: string } }>(s.at, "POST", `/api/portal/${st.token}/verify`, { lastName: last, dob: st.judgment.person.dateOfBirth });
+      const r = await call<{ session: string; explanation?: { source: string }; addressOnFile?: string | null }>(s.at, "POST", `/api/portal/${st.token}/verify`, { lastName: last, dob: st.judgment.person.dateOfBirth });
       st.session = r.session;
+      st.addressOnFile = r.addressOnFile ?? null;
       aiSteps++;
       say(`identity confirmed; explanation ${r.explanation?.source ?? "none"}`);
       break;
     }
-    case "yes":
-      await call(s.at, "POST", `/api/portal/${st.token}/yes`, {}, portal());
-      say("said yes");
+    case "yes": {
+      // The client keeps the address on file unless the story says they moved; with none on file,
+      // they type the one on their intake sheet.
+      const truth = JSON.parse(readFileSync(join(FIXTURES, "truth", `${id}.json`), "utf8")) as { facts: { field: string; value: string }[] };
+      const address = s.data?.address ?? st.addressOnFile ?? truth.facts.find((f) => f.field === "address_at_arrest" && f.value)?.value;
+      if (!address) throw new Error(`${id}: yes at ${s.at}, but there is no mailing address to give`);
+      await call(s.at, "POST", `/api/portal/${st.token}/yes`, { address }, portal());
+      say(`said yes; mailing address ${address}`);
       break;
+    }
     case "pay":
       await call(s.at, "POST", `/api/portal/${st.token}/pay`, {}, portal());
       say("paid");
@@ -138,13 +147,29 @@ for (const s of steps) {
       say("attested");
       break;
     case "edit": {
-      let text = st.petition!.text;
-      for (const [blank, fill] of Object.entries(s.data ?? {})) {
-        if (!text.includes(blank)) throw new Error(`${id}: edit can't find ${blank}`);
-        text = text.split(blank).join(fill);
+      // The lawyer types what the papers don't give, by the field's label on the forms; a date fills
+      // the form's month, day and year boxes. A label already filled from the papers is left alone.
+      const { fields } = await call<{ fields: { key: string; label: string; source: string; blank: boolean }[] }>(s.at, "GET", `/api/petitions/${st.petition!.id}/fields`);
+      const typed: Record<string, string> = {};
+      const already: string[] = [];
+      for (const [label, value] of Object.entries(s.data ?? {})) {
+        const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+        // Forms label a date's boxes "…, month" or "…: month".
+        const parts: [string, string][] = iso
+          ? [", ", ": "].flatMap((sep): [string, string][] => [[`${label}${sep}month`, String(Number(iso[2]))], [`${label}${sep}day`, String(Number(iso[3]))], [`${label}${sep}year`, iso[1]!]])
+          : [[label, value]];
+        const named = fields.filter((f) => parts.some(([l]) => l === f.label));
+        if (!named.length) {
+          const words = label.toLowerCase().split(/\W+/).filter((w) => w.length >= 4);
+          const near = [...new Set(fields.map((f) => f.label).filter((l) => words.some((w) => l.toLowerCase().includes(w))))];
+          throw new Error(`${id}: edit names "${label}", which no form in the packet has${near.length ? ` (it has ${near.join("; ")})` : ""}`);
+        }
+        const empty = named.filter((f) => f.source === "empty");
+        if (!empty.length) already.push(label);
+        for (const f of empty) typed[f.key] = parts.find(([l]) => l === f.label)![1];
       }
-      st.petition = await call<Petition>(s.at, "PUT", `/api/petitions/${st.petition!.id}`, { text });
-      say(`filled ${Object.keys(s.data ?? {}).length} blank(s)`);
+      if (Object.keys(typed).length) st.petition = await call<Petition>(s.at, "PUT", `/api/petitions/${st.petition!.id}/fields`, { fields: typed });
+      say(`typed ${Object.keys(typed).length} field(s)${already.length ? `; already on the papers: ${already.join(", ")}` : ""}`);
       break;
     }
     case "ready":
