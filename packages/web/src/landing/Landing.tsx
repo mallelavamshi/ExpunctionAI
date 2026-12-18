@@ -395,8 +395,11 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
               </dd>
             </div>
             <div>
-              <dt>Nothing reaches a client without you</dt>
-              <dd>Emails, explanations and petitions are drafts until you approve them, and every AI step is logged with the model that served it.</dd>
+              <dt>Nothing goes out unchecked</dt>
+              <dd>
+                Emails and petitions wait for your approval. The plain explanation a client reads is checked in code against their result before
+                they see it, and every AI step is logged with the model that served it.
+              </dd>
             </div>
           </dl>
         </div>

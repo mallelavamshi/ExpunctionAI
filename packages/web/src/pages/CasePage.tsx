@@ -8,6 +8,7 @@ import {
   FIELD,
   fieldValue,
   fmtDay,
+  maskQuote,
   modelName,
   nameOf,
   offenseLabel,
@@ -249,7 +250,7 @@ function FindingBlock({ c, f }: { c: CaseView; f: Finding }) {
 
 type AnyFact = Pick<FactRef, "key" | "field" | "value" | "file" | "page" | "quote" | "verification">;
 
-function FactRow({ caseId, fact }: { caseId: string; fact: AnyFact }) {
+export function FactRow({ caseId, fact }: { caseId: string; fact: AnyFact }) {
   const { confirmations, answer, paused } = useApp();
   const given = confirmations[caseId]?.[fact.key];
   let actions;
@@ -304,7 +305,7 @@ function FactRow({ caseId, fact }: { caseId: string; fact: AnyFact }) {
       <div style={{ minWidth: 0 }}>
         <div className="fact-value">{fieldValue(fact.field, fact.value)}</div>
         <div className="quote">
-          <q>{fact.quote}</q>{" "}
+          <q>{maskQuote(fact.field, fact.value, fact.quote)}</q>{" "}
           <a className="src" href={fileUrl(caseId, fact.file, fact.page)} target="_blank" rel="noreferrer">
             {fact.file} p.{fact.page} <ExternalLink size={11} />
           </a>

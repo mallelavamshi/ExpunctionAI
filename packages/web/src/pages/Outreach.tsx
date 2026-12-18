@@ -173,7 +173,7 @@ export function DraftEditor({
   run: (label: string, fn: () => Promise<unknown>) => Promise<void>;
   redraft: () => Promise<void>;
 }) {
-  const { paused } = useApp();
+  const { data, paused } = useApp();
   const [subject, setSubject] = useState(o.draft.subject);
   const [body, setBody] = useState(o.draft.body);
   const [seen, setSeen] = useState(o.draftedAt);
@@ -185,7 +185,22 @@ export function DraftEditor({
   const dirty = subject !== o.draft.subject || body !== o.draft.body;
   const passed = o.checks.filter((x) => x.ok).length;
   const allOk = passed === o.checks.length;
-  const sourceText = o.source === "edited" ? "Edited by you" : o.source === "template" ? "Fixed template (the AI drafts failed a check)" : event?.outcome === "retried" ? "Nexus Auto, second draft" : "Nexus Auto";
+  const nexus = data.firm?.nexusConfigured;
+  const draftsLeft = data.firm?.limits?.draftsLeft;
+  const sourceText =
+    o.source === "edited"
+      ? "Edited by you"
+      : o.source === "template"
+        ? o.limited
+          ? `Template: ${o.limited}`
+          : !nexus
+            ? "Template: no Nexus key is set, so no AI draft was made."
+            : "Fixed template (the AI drafts failed a check)"
+        : event?.outcome === "retried"
+          ? "Nexus Auto, second draft"
+          : "Nexus Auto";
+  const draftsLeftText =
+    nexus && draftsLeft !== undefined ? (draftsLeft > 0 ? `${plural(draftsLeft, "AI draft")} left today` : "Today's AI drafts are used. They reset at midnight US Central time.") : null;
 
   if (o.sentAt) {
     return (
@@ -244,6 +259,7 @@ export function DraftEditor({
           <button className="btn ghost small" type="button" disabled={!!busy || paused} title={paused ? PAUSED_REASON : undefined} onClick={redraft}>
             {busy === "draft" ? <LoaderCircle size={15} className="spin" /> : <RotateCcw size={15} />} New draft
           </button>
+          {draftsLeftText && <span className="row-sub">{draftsLeftText}</span>}
           {paused && <PausedReason />}
         </div>
       </div>

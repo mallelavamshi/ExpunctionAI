@@ -13,6 +13,16 @@ export function Import() {
   const [error, setError] = useState<string | null>(null);
   const jobs = data.firm.imports;
   const running = jobs.some((j) => j.status === "running");
+  const nexus = data.firm.nexusConfigured;
+  const importsLeft = data.firm.limits?.importsLeft ?? 0;
+  const IMPORTS_USED = "Today's imports are used. They reset at midnight US Central time.";
+  const importNote = !nexus
+    ? data.firm.hosted
+      ? "Reading new files needs the site's Nexus key, which isn't set right now. Everything already read works as usual."
+      : "To read new files, put your Nexus key in packages/web/.dev.vars as NEXUS_API_KEY (see .dev.vars.example), then restart pnpm dev."
+    : importsLeft > 0
+      ? `${importsLeft} of 3 imports left today`
+      : IMPORTS_USED;
 
   const load = useCallback(() => {
     call<{ folders: Folder[] }>("GET", "/api/imports/folders")
@@ -57,6 +67,9 @@ export function Import() {
             </div>
             {paused && <PausedReason />}
           </div>
+          <p className="row-sub" style={{ padding: "0 18px 12px", margin: 0 }}>
+            {importNote}
+          </p>
           <div className="rows">
             {folders === null && !error && (
               <p className="empty" style={{ display: "flex", gap: 8, alignItems: "center" }}>
@@ -86,9 +99,9 @@ export function Import() {
                   <button
                     className="btn primary small"
                     type="button"
-                    disabled={!data.firm.nexusConfigured || paused}
+                    disabled={!nexus || importsLeft === 0 || paused}
                     onClick={() => start(f.caseId)}
-                    title={paused ? PAUSED_REASON : data.firm.nexusConfigured ? "" : "NEXUS_API_KEY is not set"}
+                    title={paused ? PAUSED_REASON : !nexus ? "NEXUS_API_KEY is not set" : importsLeft === 0 ? IMPORTS_USED : ""}
                   >
                     <ScanText size={15} /> Read with Nexus Auto
                   </button>

@@ -53,6 +53,11 @@ describe("the landing page with live numbers", () => {
   it("never says demo", () => {
     expect(html).not.toMatch(/demo/i);
   });
+
+  it("does not claim nothing reaches a client without the lawyer", () => {
+    expect(html).not.toContain("Nothing reaches a client without you");
+    expect(html).toContain("Nothing goes out unchecked");
+  });
 });
 
 describe("the landing page before the numbers load", () => {

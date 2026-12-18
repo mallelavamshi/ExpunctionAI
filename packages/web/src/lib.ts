@@ -1,5 +1,6 @@
 import type { ChargeSummary, Finding, Remedy, Status, Track } from "@expunction/judge";
 import type { CaseView } from "../server/api.ts";
+import { maskId } from "../server/identity.ts";
 
 export type Day = string;
 
@@ -142,12 +143,23 @@ export function sentence(s: string | null | undefined): string {
   return out.charAt(0).toUpperCase() + out.slice(1);
 }
 
+/** Facts whose value is an ID number: screens show only the last four digits. */
+export const isIdField = (field: string) => field === "ssn" || field === "dl_number";
+
 export function fieldValue(field: string, value: string): string {
+  if (isIdField(field)) return maskId(value);
   if ((field.endsWith("_date") || field === "date_of_birth") && isIso(value)) return fmtDay(value);
   if (field === "offense_level") return LEVEL[value] ?? value;
   if (field === "disposition") return DISPOSITION[value] ?? value;
   if (field === "offense" || field === "arresting_agency" || field === "court") return sentence(value);
   return value;
+}
+
+/** A fact's quote with an ID number's digits masked the same way as its value. */
+export function maskQuote(field: string, value: string, quote: string): string {
+  if (!isIdField(field)) return quote;
+  if (value && quote.includes(value)) return quote.replaceAll(value, maskId(value));
+  return quote.replace(/\d[\d\s-]{3,}\d/g, (run) => maskId(run));
 }
 
 export function initials(name: string | null | undefined): string {

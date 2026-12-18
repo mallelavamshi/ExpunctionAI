@@ -116,7 +116,7 @@ function List() {
 }
 
 function Editor({ c, p }: { c: CaseView; p: Petition }) {
-  const { recheck, paused } = useApp();
+  const { data, recheck, paused } = useApp();
   const [text, setText] = useState(p.text);
   const [seen, setSeen] = useState(p.text);
   const [busy, setBusy] = useState<string | null>(null);
@@ -217,7 +217,18 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
                 {p.review && (
                   <div style={{ marginTop: 12 }}>
                     <div className="row-sub" style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                      {plural(p.review.issues.length, "issue")} · <ModelChip model={p.review.model} />
+                      {plural(p.review.issues.length, "issue")} ·{" "}
+                      {p.review.model === "code check" ? (
+                        <span>
+                          {p.review.limited
+                            ? `Only the code checks ran: ${p.review.limited}`
+                            : !data.firm?.nexusConfigured
+                              ? "Only the code checks ran: no Nexus key is set."
+                              : "Only the code checks ran."}
+                        </span>
+                      ) : (
+                        <ModelChip model={p.review.model} />
+                      )}
                       {p.review.droppedWhy?.outdatedLaw ? <Pill tone="amber">{p.review.droppedWhy.outdatedLaw} citing repealed Chapter 55 dropped</Pill> : null}
                       {p.review.droppedWhy?.notInDraft ? <Pill tone="amber">{p.review.droppedWhy.notInDraft} not quoting the draft dropped</Pill> : null}
                       {!p.review.droppedWhy && p.review.dropped > 0 && <Pill tone="amber">{p.review.dropped} dropped</Pill>}
