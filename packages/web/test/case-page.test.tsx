@@ -44,12 +44,12 @@ const c = {
   source: "cases",
 } as unknown as CaseView;
 
-function state(answer: AppState["answer"]): AppState {
+function state(answer: AppState["answer"], theCase: CaseView = c): AppState {
   return {
     asOf: TODAY,
     route: { page: "case", caseId: c.caseId },
     paused: false,
-    data: { today: TODAY, asOf: TODAY, notice: "Screening aid.", cases: [c], firm: {} },
+    data: { today: TODAY, asOf: TODAY, notice: "Screening aid.", cases: [theCase], firm: {} },
     query: "",
     setQuery: () => {},
     startTour: () => {},
@@ -84,6 +84,25 @@ describe("the case page shows what the reader saw", () => {
     expect(html).toContain("/api/files/okafor-malik/warning.pdf#page=1");
     expect(html).toMatch(/<input[^>]*placeholder="Type the value from the page"/);
     expect(html).toMatch(/<button[^>]*type="submit"[^>]*>Save<\/button>/);
+  });
+});
+
+describe("a paper Nexus Auto couldn't read", () => {
+  it("says so on the paper and asks the lawyer to type what the court needs", () => {
+    const unreadCase = {
+      ...c,
+      files: [...c.files, { file: "cr-43.pdf", pages: 1, scannedPages: [1] }],
+      segments: [...c.segments, { file: "cr-43.pdf", docType: "booking_sheet", pages: [1], confidence: 0.9, model: "stub-model", unread: "Nexus Auto gave no usable answer after 2 tries (reply too long)." }],
+    };
+    const page = text(
+      renderToStaticMarkup(
+        <AppContext.Provider value={state(() => {}, unreadCase as unknown as CaseView)}>
+          <CasePage caseId={c.caseId} />
+        </AppContext.Provider>,
+      ),
+    );
+    expect(page).toContain("<b>Not read:</b> Nexus Auto gave no usable answer after 2 tries (reply too long).");
+    expect(page).toContain("Open it to check; anything the petition needs from it is left for you to fill.");
   });
 });
 

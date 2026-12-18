@@ -128,6 +128,43 @@ describe("extraction asks for every field", () => {
   });
 });
 
+describe("a paper the model can't finish", () => {
+  it("gives extraction room for a full arrest report", async () => {
+    const calls = stubNexus((tool) =>
+      tool === "classify_page" ? { doc_type: "booking_sheet", title: "CR-43", rotation: 0, continues_previous_page: false, confidence: 0.9 } : { facts: [] },
+    );
+    await readPages("case-long", [{ file: "cr-43.pdf", page: 1, text: "Texas Peace Officer's Arrest Report", hasTextLayer: true }], { apiKey: "k" });
+    const extract = calls.find((c) => c.tool === "record_facts")!.body as unknown as { max_tokens: number };
+    expect(extract.max_tokens).toBeGreaterThanOrEqual(6000);
+  });
+
+  it("marks the paper unread for the lawyer and goes on reading the others", async () => {
+    stubNexus((tool, body) => {
+      if (tool === "classify_page") return { doc_type: textOf(body).includes("QQ-17") ? "booking_sheet" : "dismissal_order", title: "", rotation: 0, continues_previous_page: false, confidence: 0.9 };
+      if (textOf(body).includes("QQ-17")) return { not: "the schema" };
+      return { facts: [{ field: "disposition", value: "dismissed", quote: "is hereby DISMISSED", page: 1, group: 1, legibility: "clear" }] };
+    });
+    const r = await readPages("case-partial", [
+      { file: "arrest.pdf", page: 1, text: "Form QQ-17 arrest report", hasTextLayer: true },
+      { file: "order.pdf", page: 1, text: "The case is hereby DISMISSED", hasTextLayer: true },
+    ], { apiKey: "k" });
+    expect(r.segments.find((s) => s.file === "arrest.pdf")?.unread).toMatch(/^Nexus Auto gave no usable answer after 2 tries \(.+\)\.$/);
+    expect(r.segments.find((s) => s.file === "order.pdf")?.unread).toBeUndefined();
+    expect(r.facts.map((f) => f.field)).toEqual(["disposition"]);
+    expect(r.events.filter((e) => e.step === "extract")).toHaveLength(2); // the failed call's tokens still count
+  });
+
+  it("marks a page it couldn't sort as unread, not the whole case", async () => {
+    stubNexus((tool, body) => (tool === "classify_page" && textOf(body).includes("QQ-29") ? { nonsense: true } : tool === "classify_page" ? { doc_type: "dismissal_order", title: "", rotation: 0, continues_previous_page: false, confidence: 0.9 } : { facts: [] }));
+    const r = await readPages("case-unsorted", [
+      { file: "smudge.pdf", page: 1, text: "Form QQ-29, smudged", hasTextLayer: true },
+      { file: "order.pdf", page: 1, text: "ORDER", hasTextLayer: true },
+    ], { apiKey: "k" });
+    expect(r.segments.find((s) => s.file === "smudge.pdf")).toMatchObject({ docType: "other", unread: expect.stringMatching(/^Nexus Auto gave no usable answer/) });
+    expect(r.segments.find((s) => s.file === "order.pdf")?.docType).toBe("dismissal_order");
+  });
+});
+
 describe("legibility and turned pages", () => {
   it("marks an illegible fact illegible, untrusted, and keeps its page", async () => {
     stubNexus((tool) =>

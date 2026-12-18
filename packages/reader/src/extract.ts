@@ -91,7 +91,8 @@ export async function extractSegment(segment: Segment, pages: PageInput[], opts:
       { role: "system", content: SYSTEM },
       { role: "user", content },
     ],
-    maxTokens: 2000,
+    // A filled CR-43 gives 40 facts or more, each with its quote.
+    maxTokens: 6000,
     ...(opts.apiKey ? { apiKey: opts.apiKey } : {}),
   });
   return {

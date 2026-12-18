@@ -45,6 +45,8 @@ export type Segment = {
   title?: string;
   /** Non-zero when the page image was turned. */
   rotation?: Rotation;
+  /** Why Nexus gave no usable answer for this paper; its facts are left for the lawyer. */
+  unread?: string;
 };
 
 /**

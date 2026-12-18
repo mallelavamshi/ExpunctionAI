@@ -421,6 +421,11 @@ function Documents({ c }: { c: CaseView }) {
                   </span>
                   <ModelChip model={s.model} />
                   {file.scannedPages.length > 0 && <Pill tone="amber">Scan</Pill>}
+                  {s.unread && (
+                    <p className="doc-unread">
+                      <b>Not read:</b> {s.unread} Open it to check; anything the petition needs from it is left for you to fill.
+                    </p>
+                  )}
                 </div>
               ))}
               <details className="details">

@@ -441,3 +441,11 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 
 .mail-msg .row-sub { margin: 4px 0 8px; }
 .mail-msg .email a { color: var(--accent-ink); font-weight: 600; }
 @media (max-width: 900px) { .mail-split { grid-template-columns: minmax(0, 1fr); } }
+
+/* A paper Nexus Auto gave no usable answer for: left for the lawyer. */
+.doc-unread {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}

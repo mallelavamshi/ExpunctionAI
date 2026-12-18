@@ -1,6 +1,7 @@
 import pLimit from "p-limit";
 import { buildSegments, classifyPage } from "./classify.ts";
 import { extractSegment } from "./extract.ts";
+import { RecordError } from "./nexus.ts";
 import { rotatePng } from "./rotate.ts";
 import type { AiEvent, CaseResult, Fact, PageInput, Verification } from "./types.ts";
 import { verifyFact } from "./verify.ts";
@@ -34,7 +35,11 @@ export async function readPages(caseId: string, pages: PageInput[], opts: ReadOp
   const classified = await Promise.all(
     pages.map((p) =>
       limit(async () => {
-        const r = await classifyPage(p, key);
+        const r = await classifyPage(p, key).catch((e: unknown) => unusable(e));
+        if ("unread" in r) {
+          say(`couldn't sort ${p.file} p${p.page}: ${r.unread}`);
+          return { docType: "other" as const, continues: false, confidence: 0, rotation: 0 as const, model: r.model, unread: r.unread };
+        }
         events.push(r.event);
         say(`classified ${p.file} p${p.page}: ${r.docType}${r.title ? ` "${r.title}"` : ""} (${r.event.model})`);
         const rotation = p.hasTextLayer ? 0 : r.rotation;
@@ -58,9 +63,15 @@ export async function readPages(caseId: string, pages: PageInput[], opts: ReadOp
   await Promise.all(
     segments.map((seg) =>
       limit(async () => {
+        if (seg.unread) return;
         const segPages = seg.pages.map((n) => readPageOf(seg.file, n)!);
-        const r = await extractSegment(seg, segPages, key);
+        const r = await extractSegment(seg, segPages, key).catch((e: unknown) => unusable(e));
         if (!r) return;
+        if ("unread" in r) {
+          seg.unread = r.unread;
+          say(`couldn't read ${seg.file} as ${seg.docType}: ${r.unread}`);
+          return;
+        }
         events.push(r.event);
         say(`read ${seg.file} as ${seg.docType}: ${r.facts.length} facts (${r.event.model})`);
         for (const f of r.facts) {
@@ -70,6 +81,14 @@ export async function readPages(caseId: string, pages: PageInput[], opts: ReadOp
       }),
     ),
   );
+
+  /** A call with no usable answer: its tokens are logged, and the paper is left for the lawyer. Anything else is thrown. */
+  function unusable(e: unknown): { unread: string; model: string } {
+    if (!(e instanceof RecordError)) throw e;
+    events.push(e.event);
+    const why = e.message.slice(e.message.indexOf(": ") + 2).split("\n")[0]!.replace(/^✖\s*/, "").slice(0, 120);
+    return { unread: `Nexus Auto gave no usable answer after ${e.event.attempts} tries (${why}).`, model: e.event.model };
+  }
 
   const order = (f: Fact) => `${files.indexOf(f.file).toString().padStart(3, "0")}-${f.page}-${f.group}`;
   facts.sort((a, b) => order(a).localeCompare(order(b)));

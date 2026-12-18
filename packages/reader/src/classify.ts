@@ -93,7 +93,7 @@ export function startsNewDocument(text: string): boolean {
  */
 export function buildSegments(
   pages: PageInput[],
-  results: { docType: DocType; continues: boolean; confidence: number; model: string; title?: string; rotation?: Rotation }[],
+  results: { docType: DocType; continues: boolean; confidence: number; model: string; title?: string; rotation?: Rotation; unread?: string }[],
 ): Segment[] {
   const segments: Segment[] = [];
   pages.forEach((p, i) => {
@@ -102,7 +102,8 @@ export function buildSegments(
     const sameFile = last?.file === p.file;
     const sameType = r.docType === last?.docType;
     const merge = sameType ? !(p.hasTextLayer && startsNewDocument(p.text)) : r.continues;
-    if (last && sameFile && merge) {
+    // A page that couldn't be sorted stands alone, and nothing joins it.
+    if (last && sameFile && merge && !r.unread && !last.unread) {
       last.pages.push(p.page);
       last.confidence = Math.min(last.confidence, r.confidence);
     } else {
@@ -114,6 +115,7 @@ export function buildSegments(
         model: r.model,
         ...(r.title !== undefined ? { title: r.title } : {}),
         ...(r.rotation !== undefined ? { rotation: r.rotation } : {}),
+        ...(r.unread ? { unread: r.unread } : {}),
       });
     }
   });
