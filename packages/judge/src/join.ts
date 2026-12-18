@@ -83,8 +83,16 @@ const CHARGE_FILED_RANK: Partial<Record<DocType, number>> = {
   dps_criminal_history: 7,
 };
 
+/** Where a field may come from, when only some papers can give it. */
+const SOURCES: Partial<Record<string, (docType: DocType) => boolean>> = {
+  filing_date: (t) => t in CHARGE_FILED_RANK,
+  // A booking sheet's case number is the police agency's (OCA), not the court's.
+  cause_number: (t) => t !== "booking_sheet",
+};
+
 export function pick(facts: readonly CaseFact[], field: string): Picked | undefined {
-  const candidates = facts.filter((f) => f.field === field && f.value.trim() && (field !== "filing_date" || f.docType in CHARGE_FILED_RANK));
+  const from = SOURCES[field];
+  const candidates = facts.filter((f) => f.field === field && f.value.trim() && (!from || from(f.docType)));
   if (!candidates.length) return undefined;
   const rank = field === "filing_date" ? CHARGE_FILED_RANK : ARREST_FIELDS.has(field) ? ARREST_RANK : COURT_RANK;
   const sorted = [...candidates].sort(

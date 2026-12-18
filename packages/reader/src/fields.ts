@@ -31,7 +31,7 @@ export const FIELDS = {
   arrest_date: { kind: "date", hint: "date of arrest" },
   arresting_agency: { kind: "text", hint: "agency that made the arrest" },
   booking_number: { kind: "text", hint: "jail booking number" },
-  cause_number: { kind: "text", hint: "court cause or case number" },
+  cause_number: { kind: "text", hint: "court cause or case number; not a police agency case number (OCA) or booking number" },
   court: { kind: "text", hint: "name of the court" },
   county: { kind: "text", hint: "county name without the word County" },
   offense: { kind: "text", hint: "offense charged, as written" },

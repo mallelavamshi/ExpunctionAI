@@ -41,6 +41,28 @@ describe("joining documents into arrests and charges", () => {
     expect(cs[1]!.level).toBe("class_a"); // only the booking sheet gives the evading level
   });
 
+  it("takes no cause number from a booking sheet, whose case number is the police's", () => {
+    const facts = [
+      ...doc("cr-43.pdf", "booking_sheet", [
+        ["person_name", "Emilio Garza"],
+        ["arrest_date", "2023-08-02"],
+        ["offense", "POSSESSION OF MARIJUANA <2OZ"],
+        ["offense_level", "class_b"],
+        ["cause_number", "2023-1601191"],
+      ]),
+      ...doc("da-decline-letter.pdf", "charge_declined", [
+        ["person_name", "Emilio Garza"],
+        ["arrest_date", "2023-08-02"],
+        ["offense", "POSSESSION OF MARIJUANA <2OZ"],
+        ["disposition", "not_filed"],
+        ["disposition_date", "2023-08-19"],
+      ]),
+    ];
+    const j = judgeCase({ caseId: "garza-emilio", facts }, { asOf: TODAY });
+    expect(charges(j)).toHaveLength(1);
+    expect(charges(j)[0]!.causeNumber).toBeNull();
+  });
+
   it("matches a decline letter to the booking record without a cause number", () => {
     const j = judgeCase(raman, { asOf: TODAY });
     expect(charges(j)).toHaveLength(1);
