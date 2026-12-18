@@ -89,17 +89,18 @@ export const LEVEL: Record<string, string> = {
 };
 
 export const DOC: Record<string, string> = {
-  booking_sheet: "Booking sheet",
-  charging_instrument: "Charging instrument",
-  dismissal_order: "Order of dismissal",
-  acquittal_judgment: "Judgment of acquittal",
-  judgment_of_conviction: "Judgment of conviction",
-  deferred_adjudication_order: "Deferred adjudication order",
-  discharge_order: "Order of discharge",
-  charge_declined: "Charge refusal",
-  dps_criminal_history: "DPS criminal history",
-  docket_sheet: "Docket sheet",
-  other: "Other document",
+  booking_sheet: "an arrest record",
+  charging_instrument: "charging instrument",
+  dismissal_order: "dismissal order",
+  acquittal_judgment: "judgment of acquittal",
+  judgment_of_conviction: "judgment of conviction",
+  deferred_adjudication_order: "deferred adjudication order",
+  discharge_order: "order of discharge",
+  charge_declined: "charge refusal",
+  dps_criminal_history: "criminal history",
+  docket_sheet: "docket sheet",
+  intake_sheet: "intake sheet",
+  other: "other document",
 };
 
 export const FIELD: Record<string, string> = {
@@ -123,6 +124,14 @@ export const FIELD: Record<string, string> = {
   disposition_date: "Outcome date",
   dismissal_reason: "Dismissal reason",
   sentence: "Sentence",
+  sex: "Sex",
+  race: "Race",
+  dl_number: "Driver's license",
+  ssn: "Social Security number",
+  address_at_arrest: "Address at arrest",
+  sid: "State ID (SID)",
+  trn: "DPS tracking number (TRN)",
+  aliases: "Other names",
 };
 
 const DISPOSITION: Record<string, string> = {

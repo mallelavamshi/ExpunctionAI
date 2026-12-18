@@ -21,7 +21,42 @@ describe("identityFrom", () => {
       dlNumber: "TX 99418823",
       ssn: "000-41-2290",
       address: "123 Main St, Houston, TX 77002",
+      sid: null,
+      aliases: null,
     });
+  });
+
+  it("takes identity fields from a trusted booking-sheet fact when there is no intake sheet", () => {
+    const booking = (over: Partial<Fact> & Pick<Fact, "field" | "value">) => intake({ docType: "booking_sheet", file: "booking-sheet.pdf", ...over });
+    const facts = [
+      { fact: booking({ field: "sex", value: "M" }), key: "sex" },
+      { fact: booking({ field: "race", value: "White" }), key: "race" },
+      { fact: booking({ field: "sid", value: "TX 01234567" }), key: "sid" },
+      { fact: booking({ field: "aliases", value: "M. Okafor, Malik K. Okafor" }), key: "aliases" },
+    ];
+    expect(identityFrom(facts, {})).toMatchObject({
+      sex: "Male",
+      race: "White",
+      sid: "TX 01234567",
+      aliases: "M. Okafor, Malik K. Okafor",
+    });
+  });
+
+  it("lets the intake sheet or a lawyer's confirmation win when documents disagree", () => {
+    const booking = intake({ docType: "booking_sheet", file: "booking-sheet.pdf", field: "sex", value: "M" });
+    const sheet = intake({ field: "sex", value: "F" });
+    const other = intake({ docType: "dps_criminal_history", file: "dps.pdf", field: "race", value: "White" });
+    const sheetRace = intake({ field: "race", value: "Black" });
+    expect(identityFrom([{ fact: booking, key: "b" }, { fact: sheet, key: "s" }], {})).toMatchObject({ sex: "Female" });
+    expect(identityFrom([{ fact: other, key: "o" }, { fact: sheetRace, key: "r" }], {})).toMatchObject({ race: "Black" });
+    // A lawyer's confirmation on another document beats an unconfirmed intake sheet.
+    expect(identityFrom([{ fact: sheetRace, key: "r" }, { fact: other, key: "o" }], { o: { value: "Hispanic" } })).toMatchObject({ race: "Hispanic" });
+  });
+
+  it("ignores an unconfirmed illegible fact and uses a confirmed value", () => {
+    const facts = [{ fact: intake({ field: "sid", value: "", verification: "illegible", legibility: "illegible" }), key: "sid" }];
+    expect(identityFrom(facts, {}).sid).toBeNull();
+    expect(identityFrom(facts, { sid: { value: "TX 01234567" } }).sid).toBe("TX 01234567");
   });
 
   it("ignores an unconfirmed fact read from a scan", () => {

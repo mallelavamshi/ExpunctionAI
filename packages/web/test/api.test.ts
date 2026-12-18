@@ -102,7 +102,7 @@ function stubNexus(firstName = "Anish") {
         tool === "write_email"
           ? templateEmail(firstName)
           : tool === "classify_page"
-            ? { doc_type: "dismissal_order", continues_previous_page: false, confidence: 0.9 }
+            ? { doc_type: "dismissal_order", title: "Order of Dismissal", rotation: 0, continues_previous_page: false, confidence: 0.9 }
             : tool === "record_facts"
               ? { facts: [] }
               : tool === "report_issues"

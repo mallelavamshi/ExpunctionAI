@@ -1,6 +1,7 @@
 import pLimit from "p-limit";
 import { buildSegments, classifyPage } from "./classify.ts";
 import { extractSegment } from "./extract.ts";
+import { rotatePng } from "./rotate.ts";
 import type { AiEvent, CaseResult, Fact, PageInput, Verification } from "./types.ts";
 import { verifyFact } from "./verify.ts";
 
@@ -27,24 +28,37 @@ export async function readPages(caseId: string, pages: PageInput[], opts: ReadOp
   const files = [...new Set(pages.map((p) => p.file))];
   say(`${files.length} files, ${pages.length} pages (${pages.filter((p) => !p.hasTextLayer).length} scanned)`);
 
+  /** Scans turned sideways or upside down, replaced by their upright image for extraction. */
+  const upright = new Map<string, PageInput>();
+  const pageKey = (file: string, page: number) => `${file}\u0000${page}`;
   const classified = await Promise.all(
     pages.map((p) =>
       limit(async () => {
         const r = await classifyPage(p, key);
         events.push(r.event);
-        say(`classified ${p.file} p${p.page}: ${r.docType} (${r.event.model})`);
-        return { ...r, model: r.event.model };
+        say(`classified ${p.file} p${p.page}: ${r.docType}${r.title ? ` "${r.title}"` : ""} (${r.event.model})`);
+        const rotation = p.hasTextLayer ? 0 : r.rotation;
+        if (rotation !== 0 && p.png) {
+          const rotated: PageInput = { ...p, png: await rotatePng(p.png, rotation) };
+          upright.set(pageKey(p.file, p.page), rotated);
+          const again = await classifyPage(rotated, key);
+          events.push(again.event);
+          say(`turned ${p.file} p${p.page} ${rotation}° upright: ${again.docType} (${again.event.model})`);
+          return { ...again, rotation, model: again.event.model };
+        }
+        return { ...r, rotation, model: r.event.model };
       }),
     ),
   );
   const segments = buildSegments(pages, classified);
 
   const pageOf = (file: string, page: number) => pages.find((p) => p.file === file && p.page === page);
+  const readPageOf = (file: string, page: number) => upright.get(pageKey(file, page)) ?? pageOf(file, page);
   const facts: Fact[] = [];
   await Promise.all(
     segments.map((seg) =>
       limit(async () => {
-        const segPages = seg.pages.map((n) => pageOf(seg.file, n)!);
+        const segPages = seg.pages.map((n) => readPageOf(seg.file, n)!);
         const r = await extractSegment(seg, segPages, key);
         if (!r) return;
         events.push(r.event);
@@ -60,7 +74,7 @@ export async function readPages(caseId: string, pages: PageInput[], opts: ReadOp
   const order = (f: Fact) => `${files.indexOf(f.file).toString().padStart(3, "0")}-${f.page}-${f.group}`;
   facts.sort((a, b) => order(a).localeCompare(order(b)));
 
-  const verification: Record<Verification, number> = { verified: 0, needs_confirmation: 0, quote_not_found: 0, value_mismatch: 0 };
+  const verification: Record<Verification, number> = { verified: 0, needs_confirmation: 0, illegible: 0, quote_not_found: 0, value_mismatch: 0 };
   for (const f of facts) verification[f.verification]++;
   const models: Record<string, number> = {};
   for (const e of events) models[e.model] = (models[e.model] ?? 0) + 1;

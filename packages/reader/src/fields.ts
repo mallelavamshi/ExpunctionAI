@@ -51,6 +51,9 @@ export const FIELDS = {
   dl_number: { kind: "text", hint: "driver's license number, as printed" },
   ssn: { kind: "text", hint: "Social Security number, as printed" },
   address_at_arrest: { kind: "text", hint: "address at the time of the arrest, as written" },
+  sid: { kind: "text", hint: "state identification number (SID)" },
+  trn: { kind: "text", hint: "DPS tracking incident number (TRN)" },
+  aliases: { kind: "text", hint: "other names the person is known by, comma-separated" },
 } as const satisfies Record<string, { kind: FieldKind; hint: string }>;
 
 export type FieldName = keyof typeof FIELDS;
@@ -58,7 +61,7 @@ export type FieldName = keyof typeof FIELDS;
 const CASE: FieldName[] = ["person_name", "cause_number", "court", "county"];
 
 export const FIELDS_BY_TYPE: Record<DocType, FieldName[]> = {
-  booking_sheet: ["person_name", "date_of_birth", "arrest_date", "arresting_agency", "booking_number", "offense", "offense_level"],
+  booking_sheet: ["person_name", "date_of_birth", "sex", "race", "sid", "aliases", "arrest_date", "arresting_agency", "booking_number", "offense", "offense_level"],
   charging_instrument: [...CASE, "offense", "statute", "offense_level", "offense_date", "filing_date"],
   // Limitations (art. 55A.054) run from the offense date, minus the time the charge was pending (art. 12.05(b)).
   dismissal_order: [...CASE, "offense", "statute", "offense_level", "offense_date", "filing_date", "disposition", "disposition_date", "dismissal_reason"],
@@ -67,7 +70,7 @@ export const FIELDS_BY_TYPE: Record<DocType, FieldName[]> = {
   deferred_adjudication_order: [...CASE, "offense", "statute", "offense_level", "offense_date", "plea", "plea_date", "supervision_period", "disposition", "disposition_date"],
   discharge_order: [...CASE, "offense", "disposition", "disposition_date"],
   charge_declined: ["person_name", "arrest_date", "arresting_agency", "county", "offense", "offense_level", "disposition", "disposition_date"],
-  dps_criminal_history: ["person_name", "date_of_birth", "arrest_date", "arresting_agency", "offense", "offense_level", "disposition", "disposition_date"],
+  dps_criminal_history: ["person_name", "date_of_birth", "sid", "aliases", "arrest_date", "arresting_agency", "offense", "offense_level", "disposition", "disposition_date"],
   docket_sheet: [...CASE, "offense", "offense_level", "disposition", "disposition_date"],
   // Identity only: none of these fields starts an arrest or a charge in the judge.
   intake_sheet: ["sex", "race", "dl_number", "ssn", "address_at_arrest"],

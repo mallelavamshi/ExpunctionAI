@@ -1,7 +1,9 @@
 /**
- * The client's identity facts, from the intake sheet only. A fact counts when the page's text
- * layer backs it, or when the lawyer confirms a scan; a rejected fact never counts. Screens show
- * only the last four digits of an ID number; the petition text alone shows the full value.
+ * The client's identity facts, from any trusted document. A fact counts when the page's text layer
+ * backs it, or when the lawyer confirms it (including typing a value for an illegible fact); a
+ * rejected fact never counts. When documents disagree, the lawyer's confirmation wins, then the
+ * intake sheet. Screens show only the last four digits of an ID number; the petition text alone
+ * shows the full value.
  */
 import type { Confirmation } from "@expunction/judge";
 import type { Fact } from "@expunction/reader/core";
@@ -12,6 +14,8 @@ export type Identity = {
   dlNumber: string | null;
   ssn: string | null;
   address: string | null;
+  sid: string | null;
+  aliases: string | null;
 };
 
 function sexValue(value: string): string {
@@ -23,16 +27,20 @@ function sexValue(value: string): string {
 
 export function identityFrom(facts: { fact: Fact; key: string }[], confirmations: Record<string, Confirmation>): Identity {
   const valueOf = (field: string): string | null => {
+    const found: { value: string; rank: number }[] = [];
     for (const { fact, key } of facts) {
-      if (fact.field !== field || fact.docType !== "intake_sheet") continue;
+      if (fact.field !== field) continue;
       const answer = confirmations[key];
       if (answer?.reject) continue;
-      const trusted = fact.verification === "verified" || (fact.verification === "needs_confirmation" && !!answer);
+      const trusted = fact.verification === "verified" || !!answer;
       if (!trusted) continue;
       const value = (answer?.value ?? fact.value).trim();
-      if (value) return value;
+      if (!value) continue;
+      // A lawyer's confirmation wins over a verified reading; among unconfirmed facts the intake sheet wins.
+      found.push({ value, rank: (answer ? 20 : 0) + (fact.docType === "intake_sheet" ? 10 : 0) });
     }
-    return null;
+    found.sort((a, b) => b.rank - a.rank);
+    return found[0]?.value ?? null;
   };
   const sex = valueOf("sex");
   return {
@@ -41,6 +49,8 @@ export function identityFrom(facts: { fact: Fact; key: string }[], confirmations
     dlNumber: valueOf("dl_number"),
     ssn: valueOf("ssn"),
     address: valueOf("address_at_arrest"),
+    sid: valueOf("sid"),
+    aliases: valueOf("aliases"),
   };
 }
 

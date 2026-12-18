@@ -145,6 +145,14 @@ describe("verifyFact", () => {
     const r = verifyFact({ field: "disposition_date", value: "2021-09-12", quote: "On this the 12th day of August, 2021" }, textPage);
     expect(r.verification).toBe("value_mismatch");
   });
+  it("never verifies an illegible fact and keeps it as illegible", () => {
+    const r = verifyFact({ field: "person_name", value: "", quote: "", legibility: "illegible" }, textPage);
+    expect(r.verification).toBe("illegible");
+  });
+  it("does not verify a partly legible (unsure) fact on a text page", () => {
+    const r = verifyFact({ field: "disposition_date", value: "2021-08-12", quote: "On this the 12th day of August, 2021", legibility: "unsure" }, textPage);
+    expect(r.verification).toBe("needs_confirmation");
+  });
   it("sends facts from scans to the lawyer", () => {
     const r = verifyFact({ field: "date_of_birth", value: "1994-06-09", quote: "DOB 06/09/1994" }, scanPage);
     expect(r.verification).toBe("needs_confirmation");

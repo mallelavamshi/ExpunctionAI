@@ -164,10 +164,25 @@ function onlyDisposition(field: string, quote: string): string | null {
 }
 
 export function verifyFact(
-  fact: Pick<Fact, "field" | "value" | "quote">,
+  fact: Pick<Fact, "field" | "value" | "quote"> & Pick<Partial<Fact>, "legibility">,
   page: PageInput | undefined,
 ): { verification: Verification; note?: string; value?: string } {
   if (!page) return { verification: "quote_not_found", note: "page number is not in this document" };
+  if (fact.legibility === "illegible") return { verification: "illegible", note: "couldn't be read; type it from the page" };
+  const unsure = fact.legibility === "unsure";
+  const result = verifyReadable(fact, page);
+  // A partly legible reading is never verified: the lawyer confirms it like a scan.
+  if (unsure && result.verification === "verified") {
+    const note = [result.note, "partly legible; confirm against the page"].filter(Boolean).join("; ");
+    return { verification: "needs_confirmation", note, ...(result.value !== undefined ? { value: result.value } : {}) };
+  }
+  return result;
+}
+
+function verifyReadable(
+  fact: Pick<Fact, "field" | "value" | "quote">,
+  page: PageInput,
+): { verification: Verification; note?: string; value?: string } {
   // A scan has no text to find the quote in, but the model's own quote must still back its value.
   if (!page.hasTextLayer) {
     if (!valueSupported(fact.field, fact.value, fact.quote)) {

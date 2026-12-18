@@ -17,6 +17,7 @@ mkdirSync(outDir, { recursive: true });
 const LABEL: Record<Verification, string> = {
   verified: "verified",
   needs_confirmation: "confirm (scan)",
+  illegible: "ILLEGIBLE: type from page",
   quote_not_found: "UNVERIFIED: no quote",
   value_mismatch: "UNVERIFIED: mismatch",
 };

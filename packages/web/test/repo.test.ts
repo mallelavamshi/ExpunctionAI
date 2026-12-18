@@ -112,7 +112,7 @@ const caseResult = (caseId: string, readAt = NOW): CaseResult => ({
   segments: [],
   facts: [],
   events: [],
-  totals: { ms: 0, calls: 0, tokensIn: 0, tokensOut: 0, models: {}, verification: { verified: 0, needs_confirmation: 0, quote_not_found: 0, value_mismatch: 0 } },
+  totals: { ms: 0, calls: 0, tokensIn: 0, tokensOut: 0, models: {}, verification: { verified: 0, needs_confirmation: 0, illegible: 0, quote_not_found: 0, value_mismatch: 0 } },
 });
 
 describe("loadStore / saveStore", () => {

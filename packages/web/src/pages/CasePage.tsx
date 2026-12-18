@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { Check, ChevronRight, CircleCheck, ClipboardList, Clock, ExternalLink, FileText, Info, ListChecks, Scale, ScanText, TriangleAlert, Undo2, X } from "lucide-react";
 import type { FactRef, Finding } from "@expunction/judge";
 import { fileUrl, type CaseView, type KeyedFact } from "../api.ts";
 import { dayOf, bestOf, chargesOf, DOC, FIELD, fieldValue, fmtDay, maskQuote, modelName, nameOf, offenseLabel, plural, prettyDates, relative, REMEDY, sentence, statusPill, TRACK, whenText, type Tone } from "../lib.ts";
-import { Content, ModelChip, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
+import { Content, ModelChip, PAUSED_REASON, PausedReason, Pill, Top, useApp, type AppState } from "../ui.tsx";
 
 const HERO: Record<Tone, { bg: string; fg: string }> = {
   green: { bg: "#E3F8EF", fg: "#047857" },
@@ -136,6 +137,7 @@ export function CasePage({ caseId }: { caseId: string }) {
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <CouldntRead c={c} />
             <Documents c={c} />
             <HowRead c={c} />
           </div>
@@ -260,6 +262,8 @@ export function FactRow({ caseId, fact }: { caseId: string; fact: AnyFact }) {
         <Check size={13} /> Quote found
       </Pill>
     );
+  } else if (fact.verification === "illegible") {
+    actions = <Pill tone="amber">Couldn't read</Pill>;
   } else {
     actions = (
       <>
@@ -296,6 +300,90 @@ export function FactRow({ caseId, fact }: { caseId: string; fact: AnyFact }) {
   );
 }
 
+/** Saves the value the lawyer typed from an illegible page as a confirmation. */
+export function saveTypedFact(answer: AppState["answer"], caseId: string, key: string, typed: string): boolean {
+  const value = typed.trim();
+  if (!value) return false;
+  answer(caseId, key, { value });
+  return true;
+}
+
+function documentTitle(c: CaseView, file: string, page: number): string {
+  const seg = c.segments.find((s) => s.file === file && s.pages.includes(page));
+  return seg?.title?.trim() || (seg ? DOC[seg.docType] ?? seg.docType : file);
+}
+
+function IllegibleRow({ caseId, fact, title }: { caseId: string; fact: KeyedFact; title: string }) {
+  const { confirmations, answer, paused } = useApp();
+  const [typed, setTyped] = useState("");
+  const given = confirmations[caseId]?.[fact.key];
+  const label = FIELD[fact.field] ?? fact.field;
+  return (
+    <form
+      className="fact"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (saveTypedFact(answer, caseId, fact.key, typed)) setTyped("");
+      }}
+    >
+      <span className="fact-field">{label}</span>
+      <div style={{ minWidth: 0 }}>
+        <div className="fact-value muted">{given?.value ? `Typed from the page: ${given.value}` : "Couldn't read this value"}</div>
+        <div className="quote">
+          <b>{title}</b> <span>{fact.file} p.{fact.page}</span>{" "}
+          <a className="src" href={fileUrl(caseId, fact.file, fact.page)} target="_blank" rel="noreferrer">
+            {fact.file} p.{fact.page} <ExternalLink size={11} />
+          </a>
+        </div>
+      </div>
+      <div className="fact-actions">
+        {given ? (
+          <>
+            <Pill tone={given.reject ? "grey" : "green"}>{given.reject ? "Rejected" : "Confirmed"}</Pill>
+            <button className="btn ghost small" type="button" disabled={paused} onClick={() => answer(caseId, fact.key, null)} title={paused ? PAUSED_REASON : "Undo"}>
+              <Undo2 size={14} />
+            </button>
+          </>
+        ) : (
+          <>
+            <input
+              className="input"
+              aria-label={`Value for ${label}`}
+              placeholder="Type the value from the page"
+              value={typed}
+              disabled={paused}
+              onChange={(e) => setTyped(e.target.value)}
+            />
+            <button className="btn small" type="submit" disabled={paused || !typed.trim()}>
+              Save
+            </button>
+          </>
+        )}
+      </div>
+    </form>
+  );
+}
+
+function CouldntRead({ c }: { c: CaseView }) {
+  const facts = c.facts.filter((f) => f.verification === "illegible");
+  if (!facts.length) return null;
+  return (
+    <section className="card" style={{ animationDelay: "40ms" }}>
+      <div className="card-head">
+        <div>
+          <h2>Couldn't read</h2>
+          <p>These values could not be read from the page. Type them in from the original.</p>
+        </div>
+      </div>
+      <div>
+        {facts.map((f) => (
+          <IllegibleRow key={f.key} caseId={c.caseId} fact={f} title={documentTitle(c, f.file, f.page)} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Documents({ c }: { c: CaseView }) {
   const pages = c.files.reduce((n, f) => n + f.pages, 0);
   return (
@@ -324,9 +412,12 @@ function Documents({ c }: { c: CaseView }) {
               </div>
               {segments.map((s, i) => (
                 <div key={i} className="doc-meta">
-                  <span style={{ color: "var(--ink-2)", fontWeight: 600 }}>{DOC[s.docType] ?? s.docType}</span>
+                  <span style={{ color: "var(--ink-2)", fontWeight: 600 }}>
+                    {s.title?.trim() ? `${s.title.trim()} · read as ${DOC[s.docType] ?? s.docType}` : DOC[s.docType] ?? s.docType}
+                  </span>
                   <span>
                     {s.pages.length > 1 ? `pages ${s.pages.join("–")}` : `page ${s.pages[0]}`} · {Math.round(s.confidence * 100)}% sure
+                    {s.rotation ? ` · turned ${s.rotation}°` : ""}
                   </span>
                   <ModelChip model={s.model} />
                   {file.scannedPages.length > 0 && <Pill tone="amber">Scan</Pill>}
@@ -365,6 +456,7 @@ function HowRead({ c }: { c: CaseView }) {
         <div className="vcounts">
           <Pill tone="green">{v.verified} quotes found on the page</Pill>
           {v.needs_confirmation > 0 && <Pill tone="amber">{v.needs_confirmation} from scans</Pill>}
+          {v.illegible > 0 && <Pill tone="amber">{v.illegible} couldn't be read</Pill>}
           {v.quote_not_found + v.value_mismatch > 0 && <Pill tone="pink">{v.quote_not_found + v.value_mismatch} didn't check out</Pill>}
         </div>
         <div className="muted">

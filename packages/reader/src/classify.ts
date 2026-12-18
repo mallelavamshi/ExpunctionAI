@@ -1,32 +1,44 @@
 import { z } from "zod";
 import { record, type ContentPart } from "./nexus.ts";
 import { pngDataUrl } from "./png.ts";
-import { DOC_TYPES, type AiEvent, type DocType, type PageInput, type Segment } from "./types.ts";
+import { DOC_TYPES, type AiEvent, type DocType, type PageInput, type Rotation, type Segment } from "./types.ts";
 
-const SYSTEM = `You sort pages from a Texas criminal defense case file.
-Document types:
-- booking_sheet: jail booking or arrest record (booking number, arrest date, charges)
-- charging_instrument: information, complaint or indictment that states the charge
-- dismissal_order: motion to dismiss and order, or order of dismissal
-- acquittal_judgment: judgment of acquittal or not guilty verdict
+const SYSTEM = `You sort pages from a Texas criminal defense case file. Any paper can appear: typed court papers,
+handwritten jail and police forms, scans, faxes and phone photos, partly illegible.
+Pick the closest role for each page:
+- booking_sheet: any record made at arrest or jail intake: booking sheet, arrest report, offense report,
+  probable-cause affidavit, jail intake or medical/mental screening, magistrate's warning, bond
+- charging_instrument: complaint, information, indictment, citation that states the charge
+- dismissal_order: motion to dismiss and order, order of dismissal, nolle prosequi
+- acquittal_judgment: judgment of acquittal or not-guilty verdict
 - judgment_of_conviction: judgment finding the person guilty and assessing punishment
 - deferred_adjudication_order: order deferring adjudication and placing on community supervision
 - discharge_order: order discharging from deferred adjudication and dismissing
-- charge_declined: prosecutor's notice refusing or declining to file a charge after an arrest
-- dps_criminal_history: Texas DPS computerized criminal history report
-- docket_sheet: court docket or case summary listing events
-- intake_sheet: firm client intake sheet (name, date of birth, sex, race, driver's license, Social Security number, address at arrest)
+- charge_declined: prosecutor's refusal or rejection, notice declining to file a charge, grand jury no-bill
+- dps_criminal_history: any criminal history printout (DPS, FBI, county)
+- docket_sheet: docket, case summary, register of actions listing events
+- intake_sheet: the firm's client intake sheet or any identity paper (client questionnaire, copy of a driver's license or ID)
 - other: anything else
-Set continues_previous_page to true when the page plainly continues the previous page's document
-(e.g. "continued", no new caption or title, conditions or signature pages).`;
+Also record:
+- title: what the paper calls itself, copied from its heading (e.g. "Magistrate's Warning",
+  "Screening Form for Suicide and Medical/Mental/Developmental Impairments"). Empty if none.
+- rotation: how many degrees clockwise to turn the page image so it reads upright: 0, 90, 180 or 270.
+  Use 0 for upright pages and pages read from a text layer.
+- continues_previous_page: true when the page plainly continues the previous page's document
+  (e.g. "continued", no new caption or title, conditions or signature pages).`;
 
 const Classification = z.object({
   doc_type: z.enum(DOC_TYPES),
+  title: z.string(),
+  rotation: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]),
   continues_previous_page: z.boolean(),
   confidence: z.number().min(0).max(1),
 });
 
-export async function classifyPage(page: PageInput, opts: { apiKey?: string } = {}): Promise<{ docType: DocType; continues: boolean; confidence: number; event: AiEvent }> {
+export async function classifyPage(
+  page: PageInput,
+  opts: { apiKey?: string } = {},
+): Promise<{ docType: DocType; title: string; rotation: Rotation; continues: boolean; confidence: number; event: AiEvent }> {
   const content: ContentPart[] = page.hasTextLayer
     ? [{ type: "text", text: `Page ${page.page} of ${page.file}. Page text:\n\n${page.text.slice(0, 6000)}` }]
     : [
@@ -46,7 +58,7 @@ export async function classifyPage(page: PageInput, opts: { apiKey?: string } = 
     maxTokens: 300,
     ...(opts.apiKey ? { apiKey: opts.apiKey } : {}),
   });
-  return { docType: data.doc_type, continues: data.continues_previous_page, confidence: data.confidence, event };
+  return { docType: data.doc_type, title: data.title.trim(), rotation: data.rotation, continues: data.continues_previous_page, confidence: data.confidence, event };
 }
 
 /** How many non-empty lines count as "the top of the page". */
@@ -81,7 +93,7 @@ export function startsNewDocument(text: string): boolean {
  */
 export function buildSegments(
   pages: PageInput[],
-  results: { docType: DocType; continues: boolean; confidence: number; model: string }[],
+  results: { docType: DocType; continues: boolean; confidence: number; model: string; title?: string; rotation?: Rotation }[],
 ): Segment[] {
   const segments: Segment[] = [];
   pages.forEach((p, i) => {
@@ -94,7 +106,15 @@ export function buildSegments(
       last.pages.push(p.page);
       last.confidence = Math.min(last.confidence, r.confidence);
     } else {
-      segments.push({ file: p.file, docType: r.docType, pages: [p.page], confidence: r.confidence, model: r.model });
+      segments.push({
+        file: p.file,
+        docType: r.docType,
+        pages: [p.page],
+        confidence: r.confidence,
+        model: r.model,
+        ...(r.title !== undefined ? { title: r.title } : {}),
+        ...(r.rotation !== undefined ? { rotation: r.rotation } : {}),
+      });
     }
   });
   return segments;

@@ -2,35 +2,47 @@ import { z } from "zod";
 import { DISPOSITIONS, FIELDS, FIELDS_BY_TYPE, OFFENSE_LEVELS, fieldKind, type FieldName } from "./fields.ts";
 import { record, type ContentPart } from "./nexus.ts";
 import { pngDataUrl } from "./png.ts";
-import type { AiEvent, PageInput, Segment } from "./types.ts";
+import type { AiEvent, Legibility, PageInput, Segment } from "./types.ts";
 
 const SYSTEM = `You read documents from a Texas criminal defense case file and record facts with proof.
+These can be any papers: court papers, arrest reports, jail intake or medical/mental screenings,
+magistrate's warnings, bonds, rap sheets, phone photos, faxes, handwriting, partly illegible pages.
 Rules:
-- Record only facts printed on these pages. If a field is not on the pages, leave it out. Never guess.
+- Record every fact the pages actually state, from any field in the list. The role's typical fields
+  are only a hint; if the pages state another field, record it too. If a field is not on the pages,
+  leave it out. Never guess.
+- legibility: "clear" when the value is plainly readable; "unsure" when only partly readable (give
+  what you can read); "illegible" when handwriting, a smudge, a fold or a scan makes the value
+  unreadable: return the field with an empty value and "illegible". Never fill in an illegible
+  value by guessing.
 - value formats: dates as YYYY-MM-DD. offense_level as one of: ${OFFENSE_LEVELS.join(", ")}.
   disposition as one of: ${DISPOSITIONS.join(", ")} (not_filed = the prosecutor refused or declined to file; no_billed only when a grand jury returned a no-bill). Names as First Last.
-  sex as female or male. Driver's license, Social Security numbers and addresses as printed. Other values as written.
+  sex as female or male. Driver's license, Social Security numbers, SID, TRN and addresses as printed. Other values as written.
 - quote: copy the exact words on the page that show the value, including the label on the same line
   (for example "ARREST DATE 03/04/2021"). Keep it under 25 words. Do not reword, reformat or fix it.
+  For an illegible fact, quote the label or nearby words if any are readable; otherwise leave the quote empty.
 - page: the page number from the "Page N" marker the quote is on.
 - group: 1, unless the document lists more than one arrest or charge; then number each arrest or
   charge 1, 2, ... in the order listed, and give facts about the person group 1.`;
 
-function schemaFor(fields: FieldName[]) {
+const ALL_FIELDS = Object.keys(FIELDS) as [FieldName, ...FieldName[]];
+
+function schemaFor() {
   return z.object({
     facts: z.array(
       z.object({
-        field: z.enum(fields as [FieldName, ...FieldName[]]),
-        value: z.string().min(1),
-        quote: z.string().min(1),
+        field: z.enum(ALL_FIELDS),
+        value: z.string(),
+        quote: z.string(),
         page: z.number().int().min(1),
         group: z.number().int().min(1),
+        legibility: z.enum(["clear", "unsure", "illegible"]),
       }),
     ),
   });
 }
 
-export type RawFact = { field: FieldName; value: string; quote: string; page: number; group: number };
+export type RawFact = { field: FieldName; value: string; quote: string; page: number; group: number; legibility: Legibility };
 
 /** Dates should arrive as YYYY-MM-DD; fix the occasional M/D/YYYY. */
 function tidyValue(field: FieldName, value: string): string {
@@ -49,15 +61,16 @@ function tidyValue(field: FieldName, value: string): string {
 }
 
 export async function extractSegment(segment: Segment, pages: PageInput[], opts: { apiKey?: string } = {}): Promise<{ facts: RawFact[]; event: AiEvent } | null> {
-  const fields = FIELDS_BY_TYPE[segment.docType];
-  if (!fields.length) return null;
+  const typical = FIELDS_BY_TYPE[segment.docType];
+  const fields = Object.keys(FIELDS) as FieldName[];
 
   const content: ContentPart[] = [
     {
       type: "text",
       text:
-        `Document type: ${segment.docType}. File: ${segment.file}.\n` +
-        `Fields to record:\n${fields.map((f) => `- ${f}: ${FIELDS[f].hint}`).join("\n")}`,
+        `Document type: ${segment.docType}${segment.title ? ` ("${segment.title}")` : ""}. File: ${segment.file}.\n` +
+        `Typical fields for this role (a hint only): ${typical.length ? typical.join(", ") : "none in particular"}.\n` +
+        `Record every fact these pages state, from any of these fields:\n${fields.map((f) => `- ${f}: ${FIELDS[f].hint}`).join("\n")}`,
     },
   ];
   for (const p of pages) {
@@ -73,7 +86,7 @@ export async function extractSegment(segment: Segment, pages: PageInput[], opts:
     target: `${segment.file} p${segment.pages.join(",")}`,
     tool: "record_facts",
     description: "Record each fact found on the pages, with the exact quote that shows it",
-    schema: schemaFor(fields),
+    schema: schemaFor(),
     messages: [
       { role: "system", content: SYSTEM },
       { role: "user", content },
@@ -81,5 +94,8 @@ export async function extractSegment(segment: Segment, pages: PageInput[], opts:
     maxTokens: 2000,
     ...(opts.apiKey ? { apiKey: opts.apiKey } : {}),
   });
-  return { facts: data.facts.map((f) => ({ ...f, value: tidyValue(f.field, f.value) })), event };
+  return {
+    facts: data.facts.map((f) => ({ ...f, value: f.legibility === "illegible" ? "" : tidyValue(f.field, f.value) })),
+    event,
+  };
 }

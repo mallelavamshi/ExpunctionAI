@@ -12,7 +12,7 @@ function stubNexus(calls: Call[]) {
     calls.push({ auth: new Headers(init.headers).get("authorization"), tool });
     const args =
       tool === "classify_page"
-        ? { doc_type: "dismissal_order", continues_previous_page: false, confidence: 0.9 }
+        ? { doc_type: "dismissal_order", title: "Order of Dismissal", rotation: 0, continues_previous_page: false, confidence: 0.9 }
         : tool === "record_facts"
           ? { facts: [] }
           : { word: "hi" };
