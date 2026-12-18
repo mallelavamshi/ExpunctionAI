@@ -5,6 +5,7 @@ import { maskId } from "../server/identity.ts";
 import { DraftEditor } from "../src/pages/Outreach.tsx";
 import { FactRow } from "../src/pages/CasePage.tsx";
 import { Import } from "../src/pages/Import.tsx";
+import { Petitions } from "../src/pages/Petitions.tsx";
 import { AppContext, type AppState } from "../src/ui.tsx";
 
 const TODAY = "2026-12-17";
@@ -167,5 +168,36 @@ describe("Import with and without a Nexus key", () => {
       ),
     );
     expect(html).toContain("Today's imports are used. They reset at midnight US Central time.");
+  });
+});
+
+describe("petition blanks", () => {
+  const petitionText = (extra = "") =>
+    `CAUSE NO. [assigned by the district clerk]\nIN THE DISTRICT COURT [court number, assigned at filing]\nPetitioner Kevin Tanaka asks the court.${extra}`;
+  const editor = (body: string) => {
+    const p = { id: "tanaka-kevin__c1__expunction", caseId: "tanaka-kevin", chargeId: "c1", remedy: "expunction", cite: "art. 55A", text: body, draftedAt: TODAY, status: "draft", history: [] };
+    const kc = { caseId: "tanaka-kevin", judgment: { person: { name: "Kevin Tanaka" } }, lead: { stage: "paid", petitions: [p] } } as unknown as CaseView;
+    const s = state();
+    (s.data as unknown as { cases: CaseView[] }).cases = [kc];
+    return text(
+      renderToStaticMarkup(
+        <AppContext.Provider value={s}>
+          <Petitions id={p.id} />
+        </AppContext.Provider>,
+      ),
+    );
+  };
+  const readyButton = (html: string) => html.match(/<button[^>]*>(?:(?!<\/button>).)*Mark ready to file/s)?.[0] ?? "";
+
+  it("can be marked ready when only the clerk's blanks are left, since the clerk fills them at filing", () => {
+    const html = editor(petitionText());
+    expect(readyButton(html)).not.toContain("disabled");
+    expect(html).toContain("The clerk fills these at filing");
+  });
+
+  it("can't be marked ready while a blank for the lawyer is left", () => {
+    const html = editor(petitionText("\n[lawyer to confirm against the client's full criminal history]"));
+    expect(readyButton(html)).toContain("disabled");
+    expect(readyButton(html)).toContain("Fill every [blank] first");
   });
 });

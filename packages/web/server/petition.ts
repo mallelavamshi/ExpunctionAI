@@ -52,13 +52,7 @@ const entitledOn = (c: ChargeSummary, d: string) => `${monthDayYear(d)}${d === c
 const quoted = (q: string) => `"${q}"${/[.!?]$/.test(q) ? "" : "."}`;
 const county = (c: string | null) => (c ? `${titleCase(c.replace(/\s+county$/i, ""))} County` : ASK("county of arrest"));
 
-/** The clerk assigns these when the petition is filed; they never block "ready". */
-export const CLERK_BLANKS = ["[assigned by the district clerk]", "[court number, assigned at filing]"];
-
-/** Every [blank] left in a petition that the lawyer must fill before it is ready, ignoring clerk blanks. */
-export function blanksBlockingReady(text: string): string[] {
-  return (text.match(/\[[^\]\n]{2,120}\]/g) ?? []).filter((b) => !CLERK_BLANKS.includes(b));
-}
+export { blanksBlockingReady, CLERK_BLANKS } from "./blanks.ts";
 
 export const ATTEST_BLANK = "[lawyer to confirm against the client's full criminal history]";
 export const ATTESTATION = "Counsel has reviewed Petitioner's criminal history as reported by the Texas Department of Public Safety.";

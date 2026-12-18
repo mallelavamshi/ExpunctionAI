@@ -3,6 +3,7 @@ import { CircleCheck, FilePlus2, LoaderCircle, Printer, Save, Sparkles } from "l
 import { call, type CaseView, type Petition } from "../api.ts";
 import { chargesOf, fmtDay, initials, nameOf, offenseLabel, plural, REMEDY } from "../lib.ts";
 import { Content, ModelChip, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
+import { blanksBlockingReady, clerkBlanksIn } from "../../server/blanks.ts";
 
 const STATUS: Record<Petition["status"], { tone: "grey" | "violet" | "blue" | "amber" | "green" | "pink"; text: string }> = {
   draft: { tone: "grey", text: "Draft" },
@@ -13,7 +14,8 @@ const STATUS: Record<Petition["status"], { tone: "grey" | "violet" | "blue" | "a
   denied: { tone: "pink", text: "Denied" },
 };
 
-const placeholders = (text: string) => [...new Set(text.match(/\[[^\]\n]{2,120}\]/g) ?? [])];
+/** The blanks the lawyer must fill, once each; the clerk's own blanks are filled at filing and never count. */
+const placeholders = (text: string) => [...new Set(blanksBlockingReady(text))];
 
 export function Petitions({ id }: { id?: string }) {
   const { data } = useApp();
@@ -127,6 +129,7 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
   }
   const dirty = text !== p.text;
   const blanks = placeholders(text);
+  const clerk = clerkBlanksIn(text);
   const editable = p.status === "draft" || p.status === "ready";
 
   const run = async (label: string, fn: () => Promise<unknown>) => {
@@ -252,7 +255,7 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
               <div className="card-head">
                 <div>
                   <h2>Blanks to fill</h2>
-                  <p>{blanks.length ? "These need the client or you. The draft can't be marked ready until they're gone." : "None left."}</p>
+                  <p>{blanks.length ? "These need the client or you. The draft can't be marked ready until they're gone." : "None left for you."}</p>
                 </div>
               </div>
               <div className="card-body" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -261,6 +264,11 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
                     {b}
                   </span>
                 ))}
+                {clerk.length > 0 && (
+                  <p className="row-sub" style={{ margin: blanks.length ? "6px 0 0" : 0, flexBasis: "100%" }}>
+                    The clerk fills these at filing: {clerk.join(" ")}
+                  </p>
+                )}
               </div>
             </section>
           </div>
