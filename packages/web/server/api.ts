@@ -6,7 +6,8 @@
  * - Cases: the case reader's results, kept in D1, judged by the eligibility rules. Judging is pure
  *   and makes no AI calls.
  * - Nexus Auto drafts emails and client explanations and proofreads petitions (server/ai.ts);
- *   code checks every draft before anyone sees it. Imports read prepared pages from R2.
+ *   code checks every draft before anyone sees it. Imports read prepared pages from R2: the
+ *   sample folders' (pages/) or a client's papers the lawyer uploaded (server/uploads.ts).
  * Email and payments use built-in channels (the in-app mailbox and checkout) unless the Resend or
  * Stripe keys are set (server/channels/).
  */
@@ -29,6 +30,8 @@ import { filingData, type FilingInput } from "./forms/data.ts";
 import type { ResolvedField } from "./forms/fields.ts";
 import { ATTEST_BLANK, ATTESTATION, blanksBlockingReady, findCharge, petitionPacket, withAttestation, withCauseNumber, type PetitionPacket, type PetitionState } from "./petition.ts";
 import { BASE, countPortalTry, createWorkspace, findPortalWorkspace, listCases, loadStore, lockPortal, putCase, resetWorkspace, saveStore, touchWorkspace } from "./repo.ts";
+import { CONTENT_TYPE, kindOfName } from "./upload-rules.ts";
+import { caseFileDir, caseIdFor, MAX_UPLOAD_BYTES, parseUpload, storeUpload, uploadDir } from "./uploads.ts";
 import {
   ctx,
   load,
@@ -62,7 +65,8 @@ const stripeOn = (env: Env) => !!env.STRIPE_SECRET_KEY && !!env.STRIPE_WEBHOOK_S
 const NO_WORKSPACE = "This copy of the sample firm has closed (copies close after a day unused). Reload the page to open a fresh one.";
 
 const CASE_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
-const PDF_NAME = /^\w[\w.-]{0,127}\.pdf$/i;
+/** A case file the reader read: a PDF, or a photo or scan. */
+const CASE_FILE = /^\w[\w.-]{0,127}\.(pdf|jpe?g|png)$/i;
 const TOKEN = /^[a-z0-9_]{8,64}$/;
 
 export type KeyedFact = Fact & { key: string };
@@ -787,11 +791,12 @@ app.get("/api/petitions/:id/packet.pdf", async (c) => {
     const obj = await c.env.FILES.get(key);
     return obj ? new Uint8Array(await obj.arrayBuffer()) : null;
   };
+  const fileDir = await caseFileDir(c.env.FILES, ctx().ws, p.caseId);
   let pdf: Uint8Array;
   try {
     // pdf-lib loads only when a packet is drawn.
     const { buildPacket } = await import("./forms/packet.ts");
-    pdf = await buildPacket({ data, caseId: p.caseId, fields: state.fields, ...(state.causeNumber ? { causeNumber: state.causeNumber } : {}), read });
+    pdf = await buildPacket({ data, caseId: p.caseId, fileDir, fields: state.fields, ...(state.causeNumber ? { causeNumber: state.causeNumber } : {}), read });
   } catch (e) {
     return c.text(`The packet couldn't be built: ${(e as Error).message.slice(0, 200)}`, 500);
   }
@@ -979,21 +984,27 @@ app.get("/api/imports/folders", async (c) => {
 });
 
 /**
- * Read a folder's prepared pages and add the case to the workspace. Runs after the response
- * (waitUntil), once the request has saved the job, and writes through updateWorkspace.
- */
-/**
  * A read still running this long after it started was cut off (the Worker's background time ran out,
  * or a call hung), so it shows as failed and the folder can be read again.
  */
 const IMPORT_CUT_OFF_MS = 2 * 60_000;
 const CUT_OFF = "The read stopped before it finished. Read the folder again.";
+const CUT_OFF_UPLOAD = "The read stopped before it finished. Upload the papers again.";
 function importNow(j: ImportJob): ImportJob {
   if (j.status !== "running" || Date.parse(now()) - Date.parse(j.startedAt) < IMPORT_CUT_OFF_MS) return j;
-  return { ...j, status: "failed", error: CUT_OFF };
+  return { ...j, status: "failed", error: j.folder === UPLOAD_FOLDER ? CUT_OFF_UPLOAD : CUT_OFF };
 }
 
-async function runImport(env: Env, ws: string, job: ImportJob, apiKey: string, requestSaved: Promise<void>): Promise<void> {
+/** Where in R2 a case's prepared pages are: the manifest, and the directory of its page images. */
+type PagesAt = { manifest: string; images: string };
+const folderPages = (caseId: string): PagesAt => ({ manifest: `pages/${caseId}/manifest.json`, images: `pages/${caseId}` });
+const uploadPages = (dir: string): PagesAt => ({ manifest: `${dir}/manifest.json`, images: `${dir}/pages` });
+
+/**
+ * Read a case's prepared pages and add the case to the workspace. Runs after the response
+ * (waitUntil), once the request has saved the job, and writes through updateWorkspace.
+ */
+async function runImport(env: Env, ws: string, job: ImportJob, apiKey: string, requestSaved: Promise<void>, at: PagesAt): Promise<void> {
   await requestSaved;
   let writes = Promise.resolve();
   const set = (fn: (j: ImportJob) => void) =>
@@ -1005,12 +1016,11 @@ async function runImport(env: Env, ws: string, job: ImportJob, apiKey: string, r
         }),
       )
       .catch(() => {}));
-  const dir = `pages/${job.caseId}`;
   try {
-    const manifest = await r2Text(env, `${dir}/manifest.json`);
+    const manifest = await r2Text(env, at.manifest);
     if (!manifest) throw new Error(`No prepared pages for ${job.caseId}.`);
     const pages = await loadPreparedPages(JSON.parse(manifest) as PageManifest, async (name) => {
-      const obj = await env.FILES.get(`${dir}/${name}`);
+      const obj = await env.FILES.get(`${at.images}/${name}`);
       if (!obj) throw new Error(`Page image ${name} is missing.`);
       return new Uint8Array(await obj.arrayBuffer());
     });
@@ -1030,36 +1040,77 @@ async function runImport(env: Env, ws: string, job: ImportJob, apiKey: string, r
   }
 }
 
-app.post("/api/imports", async (c) => {
+const NO_NEXUS = "NEXUS_API_KEY is not set, so Nexus Auto can't read the documents. Put it in packages/web/.dev.vars (see .dev.vars.example).";
+/** The job's folder for an upload (a folder import names its folder). */
+const UPLOAD_FOLDER = "upload";
+
+/** Take one import from today's budgets, record the job and start the read of `dir` in the background. */
+async function startImport(c: Context<AppEnv>, caseId: string, folder: string, at: PagesAt, apiKey: string): Promise<Response> {
   const { env, ws, saved } = ctx();
-  const { caseId } = (await c.req.json().catch(() => ({}))) as { caseId?: string };
-  if (!caseId || !CASE_ID.test(caseId) || !(await waitingFolders(env)).some((f) => f.caseId === caseId)) return c.json({ error: "not found" }, 404);
-  const apiKey = env.NEXUS_API_KEY;
-  if (!apiKey) return c.json({ error: "NEXUS_API_KEY is not set, so Nexus Auto can't read the documents. Put it in packages/web/.dev.vars (see .dev.vars.example)." }, 409);
-  if (load().imports.some((j) => j.caseId === caseId && importNow(j).status === "running")) return c.json({ error: "Already reading." }, 409);
   const taken = await takeAi(env.DB, ws, "import", today(), ctx().net);
   if (!taken.ok) return c.json({ error: taken.message }, 429);
-  const job: ImportJob = { id: newId("imp"), folder: caseId, caseId, startedAt: now(), status: "running", progress: [] };
+  const job: ImportJob = { id: newId("imp"), folder, caseId, startedAt: now(), status: "running", progress: [] };
   update((s) => {
     s.imports = s.imports.map(importNow);
     s.imports.push(job);
   });
-  c.executionCtx.waitUntil(runImport(env, ws, structuredClone(job), apiKey, saved));
+  c.executionCtx.waitUntil(runImport(env, ws, structuredClone(job), apiKey, saved, at));
   return c.json(job);
+}
+
+app.post("/api/imports", async (c) => {
+  const { env } = ctx();
+  const { caseId } = (await c.req.json().catch(() => ({}))) as { caseId?: string };
+  if (!caseId || !CASE_ID.test(caseId) || !(await waitingFolders(env)).some((f) => f.caseId === caseId)) return c.json({ error: "not found" }, 404);
+  const apiKey = env.NEXUS_API_KEY;
+  if (!apiKey) return c.json({ error: NO_NEXUS }, 409);
+  if (load().imports.some((j) => j.caseId === caseId && importNow(j).status === "running")) return c.json({ error: "Already reading." }, 409);
+  return startImport(c, caseId, caseId, folderPages(caseId), apiKey);
+});
+
+/**
+ * A new client's papers, uploaded and prepared in the browser (server/uploads.ts): checked again,
+ * kept in R2 under this workspace, then read like a folder, under the same budget.
+ */
+app.post("/api/uploads", async (c) => {
+  const { env, ws } = ctx();
+  const apiKey = env.NEXUS_API_KEY;
+  if (!apiKey) return c.json({ error: NO_NEXUS }, 409);
+  if (Number(c.req.header("content-length") ?? 0) > MAX_UPLOAD_BYTES) return c.json({ error: "These papers are too large to send at once. Remove some files and try again." }, 413);
+  let form: FormData;
+  try {
+    form = await c.req.raw.formData();
+  } catch {
+    return c.json({ error: "The upload arrived incomplete. Choose the files again and retry." }, 400);
+  }
+  const parsed = await parseUpload(form);
+  if (!parsed.ok) return c.json({ error: parsed.error }, 400);
+  // An id no case, import or waiting folder of this workspace has, so an upload never takes another client's files.
+  const taken = new Set([...(await readResults()).map((r) => r.result.caseId), ...load().imports.map((j) => j.caseId), ...(await waitingFolders(env)).map((f) => f.caseId)]);
+  const caseId = caseIdFor(parsed.upload.name, taken);
+  if (!caseId) return c.json({ error: "Type the client's first and last name." }, 400);
+  const dir = uploadDir(ws, caseId);
+  const started = await startImport(c, caseId, UPLOAD_FOLDER, uploadPages(dir), apiKey);
+  // Stored only once the import is taken from today's budget, so a refused upload leaves nothing behind.
+  if (started.ok) await storeUpload(env.FILES, dir, caseId, parsed.upload);
+  return started;
 });
 
 // ---------- source documents ----------
 
-/** The source PDF, so the lawyer can check a quote against the page. Only files the reader read. */
+/**
+ * A source file, so the lawyer can check a quote against the page: a PDF, or a photo or scan.
+ * Only files the reader read, from this workspace's cases; an uploaded case's from its own upload.
+ */
 app.get("/api/files/:caseId/:file", async (c) => {
   const { caseId, file } = c.req.param();
-  if (!CASE_ID.test(caseId) || !PDF_NAME.test(file)) return c.text("Not found", 404);
+  if (!CASE_ID.test(caseId) || !CASE_FILE.test(file)) return c.text("Not found", 404);
   const result = await readResult(caseId);
   if (!result || !result.files.some((f) => f.file === file)) return c.text("Not found", 404);
-  const obj = await c.env.FILES.get(`pdf/${caseId}/${file}`);
+  const obj = await c.env.FILES.get(`${await caseFileDir(c.env.FILES, ctx().ws, caseId)}/${file}`);
   if (!obj) return c.text("Not found", 404);
   return c.body(new Uint8Array(await obj.arrayBuffer()), 200, {
-    "Content-Type": "application/pdf",
+    "Content-Type": CONTENT_TYPE[kindOfName(file.toLowerCase().replace(/\.jpeg$/, ".jpg")) ?? "pdf"],
     "Content-Disposition": `inline; filename="${file}"`,
     "X-Content-Type-Options": "nosniff",
     "Cache-Control": "no-store",

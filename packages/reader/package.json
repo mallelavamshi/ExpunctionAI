@@ -24,6 +24,7 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./core": "./src/core.ts"
+    "./core": "./src/core.ts",
+    "./page-text": "./src/page-text.ts"
   }
 }

@@ -7,4 +7,5 @@ export { loadPreparedPages, type PageManifest, type PreparedPage } from "./prepa
 export { record, RecordError, type Message } from "./nexus.ts";
 export { verifyFact, findQuote, datesIn, valueSupported, normalizeText } from "./verify.ts";
 export { FIELDS, FIELDS_BY_TYPE } from "./fields.ts";
+export { looksGarbled, MIN_TEXT_CHARS, textLayerOf } from "./page-text.ts";
 export * from "./types.ts";

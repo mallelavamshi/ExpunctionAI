@@ -22,5 +22,6 @@ export async function call<T>(method: "GET" | "POST" | "PUT", url: string, body?
 
 export const runCheck = (asOf: string | null) => call<CheckResponse>("POST", "/api/check", asOf ? { asOf } : {});
 
+/** A case's source file: a PDF opens at the page; an uploaded photo or scan (one page) opens as the image. */
 export const fileUrl = (caseId: string, file: string, page?: number) =>
-  `/api/files/${encodeURIComponent(caseId)}/${encodeURIComponent(file)}${page ? `#page=${page}` : ""}`;
+  `/api/files/${encodeURIComponent(caseId)}/${encodeURIComponent(file)}${page && !/\.(jpe?g|png)$/i.test(file) ? `#page=${page}` : ""}`;

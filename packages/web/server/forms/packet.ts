@@ -6,7 +6,8 @@
  * their appearances drawn, and named per form in the packet ("<form id>.<field>") so the same
  * generic names on two forms ("Text1") stay two fields.
  */
-import { ParseSpeeds, PDFCheckBox, PDFDict, PDFDocument, PDFDropdown, PDFName, PDFObjectCopier, PDFRadioGroup, PDFRef, PDFString, PDFTextField, StandardFonts, rgb, type PDFFont, type PDFForm } from "pdf-lib";
+import { ParseSpeeds, PDFCheckBox, PDFDict, PDFDocument, PDFDropdown, PDFName, PDFObjectCopier, PDFRadioGroup, PDFRef, PDFString, PDFTextField, StandardFonts, rgb, type PDFFont, type PDFForm, type PDFPage } from "pdf-lib";
+import { sniffKind } from "../upload-rules.ts";
 import type { FilingData } from "./data.ts";
 import { resolveFields, type FormInstance, type ResolvedField } from "./fields.ts";
 import { packetForms } from "./forms.ts";
@@ -119,13 +120,21 @@ function drawAppearances(form: PDFForm, font: PDFFont): void {
   form.acroForm.dict.set(PDFName.of("NeedAppearances"), form.acroForm.dict.context.obj(true));
 }
 
-/** Reads R2 objects: forms/<id>.pdf for the ready forms, pdf/<caseId>/<file> for the case file. */
+/** Reads R2 objects: forms/<id>.pdf for the ready forms, <fileDir>/<file> for the case file. */
 export type Reader = (key: string) => Promise<Uint8Array | null>;
 
-export type PacketInput = { data: FilingData; caseId: string; fields: Record<string, string>; causeNumber?: string; read: Reader };
+export type PacketInput = {
+  data: FilingData;
+  caseId: string;
+  /** Where the case's files are in R2 (server/uploads.ts caseFileDir); the seeded pdf/<caseId> when not given. */
+  fileDir?: string;
+  fields: Record<string, string>;
+  causeNumber?: string;
+  read: Reader;
+};
 
 /** The whole packet as one PDF. Throws when a ready form is missing (the forms aren't uploaded). */
-export async function buildPacket({ data, caseId, fields, causeNumber, read }: PacketInput): Promise<Uint8Array> {
+export async function buildPacket({ data, caseId, fileDir = `pdf/${caseId}`, fields, causeNumber, read }: PacketInput): Promise<Uint8Array> {
   const packet = await PDFDocument.create();
   packet.setTitle(`Filing packet: ${data.petitioner.name?.value ?? caseId}`);
   packet.setProducer("Quintavalle Defense Law");
@@ -146,14 +155,18 @@ export async function buildPacket({ data, caseId, fields, causeNumber, read }: P
       const ex = charge.exhibit;
       if (!ex || seen.has(`${ex.file}:${ex.pages.join(",")}`)) continue;
       seen.add(`${ex.file}:${ex.pages.join(",")}`);
-      const bytes = await read(`pdf/${caseId}/${ex.file}`);
+      const bytes = await read(`${fileDir}/${ex.file}`);
       if (!bytes) continue;
-      const src = await PDFDocument.load(bytes, { ...LOAD, ignoreEncryption: true });
-      const indices = ex.pages.map((p) => p - 1).filter((i) => i >= 0 && i < src.getPageCount());
-      const copied = await packet.copyPages(src, indices);
+      const kind = sniffKind(bytes);
+      let pages: PDFPage[];
+      if (kind === "jpeg" || kind === "png") pages = [await addPhotoPage(packet, bytes, kind)];
+      else {
+        const src = await PDFDocument.load(bytes, { ...LOAD, ignoreEncryption: true });
+        const indices = ex.pages.map((p) => p - 1).filter((i) => i >= 0 && i < src.getPageCount());
+        pages = (await packet.copyPages(src, indices)).map((page) => packet.addPage(page));
+      }
       const label = `EXHIBIT ${String.fromCharCode(65 + letter++)}`;
-      copied.forEach((page, i) => {
-        packet.addPage(page);
+      pages.forEach((page, i) => {
         const { width, height } = page.getSize();
         const text = i === 0 ? `${label} (${ex.file}, page ${ex.pages[i]})` : `${label}, continued`;
         page.drawText(text, { x: width - exhibitFont.widthOfTextAtSize(text, 9) - 24, y: height - 20, size: 9, font: exhibitFont, color: rgb(0.1, 0.1, 0.1) });
@@ -161,6 +174,16 @@ export async function buildPacket({ data, caseId, fields, causeNumber, read }: P
     }
   }
   return packet.save(SAVE);
+}
+
+/** A photographed or scanned page (JPG, PNG) added as a letter-size page, the image fitted inside half-inch margins. */
+async function addPhotoPage(packet: PDFDocument, bytes: Uint8Array, kind: "jpeg" | "png"): Promise<PDFPage> {
+  const image = kind === "jpeg" ? await packet.embedJpg(bytes) : await packet.embedPng(bytes);
+  const [width, height, margin] = [612, 792, 36];
+  const scale = Math.min((width - 2 * margin) / image.width, (height - 2 * margin) / image.height);
+  const page = packet.addPage([width, height]);
+  page.drawImage(image, { x: (width - image.width * scale) / 2, y: (height - image.height * scale) / 2, width: image.width * scale, height: image.height * scale });
+  return page;
 }
 
 /**
