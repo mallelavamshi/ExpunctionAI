@@ -102,7 +102,39 @@ export async function extractSegment(segment: Segment, pages: PageInput[], opts:
     ...(opts.apiKey ? { apiKey: opts.apiKey } : {}),
   });
   return {
-    facts: data.facts.map((f) => ({ ...f, value: f.legibility === "illegible" ? "" : tidyValue(f.field, f.value) })),
+    facts: groupChargesByPage(data.facts.map((f) => ({ ...f, value: f.legibility === "illegible" ? "" : tidyValue(f.field, f.value) }))),
     event,
   };
+}
+
+/** Facts about the person, which stay in group 1 whatever page they are on. */
+const PERSON: ReadonlySet<FieldName> = new Set(["person_name", "date_of_birth", "sex", "race", "dl_number", "ssn", "address_at_arrest", "sid", "aliases"]);
+
+/**
+ * A paper that lists one charge per page (a CR-43 with a page per offense) sometimes comes back
+ * with every charge in group 1, and the charges' levels and dates run together. When one group
+ * holds different offenses, each on its own page, each later page's facts get a group of their
+ * own; facts about the person stay in group 1. One charge spread over two pages is left alone.
+ */
+export function groupChargesByPage(facts: RawFact[]): RawFact[] {
+  const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  let next = Math.max(0, ...facts.map((f) => f.group)) + 1;
+  const regroup = new Map<string, number>();
+  for (const g of new Set(facts.map((f) => f.group))) {
+    const offenses = facts.filter((f) => f.group === g && f.field === "offense" && f.value);
+    const pagesOf = new Map<string, Set<number>>();
+    for (const f of offenses) pagesOf.set(norm(f.value), (pagesOf.get(norm(f.value)) ?? new Set()).add(f.page));
+    const onePageEach = [...pagesOf.values()].every((ps) => ps.size === 1);
+    const pages = [...new Set(offenses.map((f) => f.page))].sort((a, b) => a - b);
+    // "Theft of Property" and "THEFT PROP" are one charge worded twice: offenses that share a word are left together.
+    const words = [...pagesOf.keys()].map((k) => new Set(k.split(" ").filter((w) => w.length >= 4)));
+    const distinct = words.every((a, i) => words.every((b, j) => i === j || ![...a].some((w) => b.has(w))));
+    if (pagesOf.size < 2 || !onePageEach || pages.length !== pagesOf.size || !distinct) continue;
+    for (const page of pages.slice(1)) regroup.set(`${g}:${page}`, next++);
+  }
+  if (!regroup.size) return facts;
+  return facts.map((f) => {
+    const g = PERSON.has(f.field) ? undefined : regroup.get(`${f.group}:${f.page}`);
+    return g === undefined ? f : { ...f, group: g };
+  });
 }

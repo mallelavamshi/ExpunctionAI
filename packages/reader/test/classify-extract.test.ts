@@ -266,3 +266,38 @@ describe("a typed page with handwriting or signatures on it", () => {
     expect(imagesOf(calls[0]!.body)).toHaveLength(1);
   });
 });
+
+describe("a paper with one charge per page", () => {
+  it("gives each page's charge its own group when the model gave them one, and keeps the person in group 1", async () => {
+    const fact = (field: string, value: string, page: number) => ({ field, value, quote: `${field} ${value}`, page, group: 1, legibility: "clear" });
+    stubNexus(() => ({
+      facts: [
+        fact("person_name", "Hana Sato", 1),
+        fact("offense", "DWI", 1),
+        fact("offense_level", "class_b", 1),
+        fact("person_name", "Hana Sato", 2),
+        fact("offense", "EVADING ARREST/DETENTION", 2),
+        fact("offense_level", "class_a", 2),
+        fact("arrest_date", "2019-10-06", 2),
+      ],
+    }));
+    const segment = { file: "cr-43.pdf", docType: "booking_sheet" as const, pages: [1, 2], confidence: 0.9, model: "stub-model", title: "CR-43", rotation: 0 as const };
+    const pages: PageInput[] = [1, 2].map((page) => ({ file: "cr-43.pdf", page, text: "", hasTextLayer: false, png: new Uint8Array([1]) }));
+    const r = await extractSegment(segment, pages, { apiKey: "k" });
+    const groupOf = (field: string, value: string) => r!.facts.find((f) => f.field === field && f.value === value)!.group;
+    expect(groupOf("offense", "DWI")).toBe(1);
+    expect(groupOf("offense_level", "class_b")).toBe(1);
+    expect(groupOf("offense", "EVADING ARREST/DETENTION")).toBe(2);
+    expect(groupOf("offense_level", "class_a")).toBe(2);
+    expect(groupOf("arrest_date", "2019-10-06")).toBe(2);
+    expect(r!.facts.filter((f) => f.field === "person_name").every((f) => f.group === 1)).toBe(true);
+  });
+
+  it("leaves one charge across two pages in one group", async () => {
+    const fact = (field: string, value: string, page: number) => ({ field, value, quote: `${field} ${value}`, page, group: 1, legibility: "clear" });
+    stubNexus(() => ({ facts: [fact("offense", "Theft of Property >= $100 < $750", 1), fact("offense", "THEFT PROP >=$100<$750", 2), fact("disposition", "dismissed", 2)] }));
+    const segment = { file: "order.pdf", docType: "dismissal_order" as const, pages: [1, 2], confidence: 0.9, model: "stub-model", title: "Order", rotation: 0 as const };
+    const r = await extractSegment(segment, [1, 2].map((page) => ({ file: "order.pdf", page, text: "x".repeat(50), hasTextLayer: true })), { apiKey: "k" });
+    expect(r!.facts.every((f) => f.group === 1)).toBe(true);
+  });
+});
