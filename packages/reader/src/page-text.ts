@@ -52,34 +52,48 @@ const BLANK = /[\s_]/;
  * label, and quotes the page the way it looks, so the quote check finds it.
  */
 export function layoutText(runs: TextRun[]): string {
-  type Line = { y: number; size: number; chars: TextChar[]; sorted: boolean };
+  type Word = { text: string; x0: number; x1: number };
+  type Line = { y: number; size: number; runs: TextRun[]; sorted: boolean };
   const lines: Line[] = [];
-  const level = runs.filter((r) => r.horizontal).sort((a, b) => a.y - b.y);
-  for (const r of level) {
-    const chars = r.chars.filter((ch) => !BLANK.test(ch.c));
-    if (!chars.length) continue;
+  for (const r of runs.filter((r) => r.horizontal).sort((a, b) => a.y - b.y)) {
+    if (!r.chars.some((ch) => !BLANK.test(ch.c))) continue;
     const line = lines.find((l) => l.sorted && Math.abs(l.y - r.y) <= 0.4 * Math.max(l.size, r.size));
     if (line) {
-      line.chars.push(...chars);
+      line.runs.push(r);
       line.size = Math.max(line.size, r.size);
-    } else lines.push({ y: r.y, size: r.size, chars, sorted: true });
+    } else lines.push({ y: r.y, size: r.size, runs: [r], sorted: true });
   }
-  // A run set sideways keeps its own line and its own character order.
-  for (const r of runs.filter((r) => !r.horizontal)) {
-    const chars = r.chars.filter((ch) => !BLANK.test(ch.c));
-    if (chars.length) lines.push({ y: r.y, size: r.size, chars, sorted: false });
-  }
+  // A run set sideways keeps its own line and its own order.
+  for (const r of runs.filter((r) => !r.horizontal)) if (r.chars.some((ch) => !BLANK.test(ch.c))) lines.push({ y: r.y, size: r.size, runs: [r], sorted: false });
   lines.sort((a, b) => a.y - b.y);
+
   return lines
     .map((l) => {
-      const chars = l.sorted ? [...l.chars].sort((a, b) => a.x0 - b.x0) : l.chars;
+      // Words, each kept whole: a typed entry that runs over the printed label beside it stays
+      // readable. A blank, or a gap wider than letters leave, ends a word.
+      const words: Word[] = [];
+      for (const r of l.runs) {
+        let word: Word | null = null;
+        for (const ch of r.chars) {
+          if (BLANK.test(ch.c)) {
+            word = null;
+            continue;
+          }
+          if (word && ch.x0 - word.x1 <= 0.15 * l.size) {
+            word.text += ch.c;
+            word.x1 = Math.max(word.x1, ch.x1);
+          } else words.push((word = { text: ch.c, x0: ch.x0, x1: ch.x1 }));
+        }
+      }
+      if (l.sorted) words.sort((a, b) => a.x0 - b.x0);
       let out = "";
       let end: number | null = null;
-      for (const ch of chars) {
-        // A word space is about a quarter of the type size; letters of one word touch.
-        if (end !== null && ch.x0 - end > 0.15 * l.size) out += " ";
-        out += ch.c;
-        end = end === null ? ch.x1 : Math.max(end, ch.x1);
+      for (const w of words) {
+        // Words that touch are one word split across runs ("Ord" + "er"); any gap, or an overlap, is a space.
+        const gap = end === null ? 0 : w.x0 - end;
+        if (end !== null && (gap > 0.15 * l.size || gap < -0.1 * l.size)) out += " ";
+        out += w.text;
+        end = end === null ? w.x1 : Math.max(end, w.x1);
       }
       return out;
     })

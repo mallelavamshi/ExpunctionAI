@@ -42,6 +42,12 @@ describe("a page's text in reading order", () => {
     expect(layoutText([printed, fill])).toBe("A.D. 20 17 , and the same having been considered");
   });
 
+  it("keeps a typed entry whole where it runs over the printed label after it", () => {
+    const printed = run("CASE NO.          COUNT NO.", 216, 40);
+    const fill = run("18-DCR-0412", 263, 41);
+    expect(layoutText([printed, fill, run("1", 360, 41)])).toBe("CASE NO. 18-DCR-0412 COUNT NO. 1");
+  });
+
   it("drops the underscores of a blank, so the entry written over it reads cleanly", () => {
     expect(layoutText([run("Cause No. ____________", 260, 91), run("17-CC-0419", 320, 89)])).toBe("Cause No. 17-CC-0419");
   });

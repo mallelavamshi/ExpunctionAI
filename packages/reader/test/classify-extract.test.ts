@@ -139,6 +139,11 @@ describe("a paper the model can't finish", () => {
     // A routed reasoning model otherwise spends the budget thinking: on the sample papers, no reasoning
     // read as many facts right with an eighth of the tokens, and left no paper unread.
     expect(extract.reasoning_effort).toBe("none");
+    // Sorting a page is a short answer too: with reasoning, a three-page judgment's last page
+    // spent its whole 300-token budget thinking and came back cut off, twice.
+    const classify = calls.find((c) => c.tool === "classify_page")!.body as unknown as { max_tokens: number; reasoning_effort?: string };
+    expect(classify.reasoning_effort).toBe("none");
+    expect(classify.max_tokens).toBeGreaterThanOrEqual(600);
   });
 
   it("marks the paper unread for the lawyer and goes on reading the others", async () => {

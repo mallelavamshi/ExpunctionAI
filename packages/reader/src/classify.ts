@@ -63,7 +63,8 @@ export async function classifyPage(
       { role: "system", content: SYSTEM },
       { role: "user", content },
     ],
-    maxTokens: 300,
+    maxTokens: 600,
+    reasoningEffort: "none",
     ...(opts.apiKey ? { apiKey: opts.apiKey } : {}),
   });
   return { docType: data.doc_type, title: data.title.trim(), rotation: data.rotation, continues: data.continues_previous_page, confidence: data.confidence, event };
