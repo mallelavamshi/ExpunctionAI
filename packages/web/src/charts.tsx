@@ -43,6 +43,39 @@ function tickSize(span: number): number {
   return [1, 2, 5, 10].map((m) => m * mag).find((t) => t >= raw)!;
 }
 
+/** A label's box on the chart, and where its two lines of text start. */
+export type LabelBox = { x0: number; x1: number; y0: number; y1: number; anchor: "start" | "end"; tx: number };
+
+const LABEL_H = 27;
+
+/**
+ * Where each point's name label goes so no two labels overlap, and none covers the line or a point
+ * (the obstacles): above and to the right of the point when there's room, then below it, then on
+ * its left, then stacked higher. A label that fits nowhere is left out (its name stays in the
+ * chart's description).
+ */
+export function placeLabels(
+  points: { x: number; y: number; width: number }[],
+  bounds: { left: number; right: number; top: number; bottom: number },
+  obstacles: { x0: number; x1: number; y0: number; y1: number }[] = [],
+): (LabelBox | null)[] {
+  const placed: { x0: number; x1: number; y0: number; y1: number }[] = [...obstacles];
+  const overlaps = (b: LabelBox) => placed.some((p) => !(b.x1 <= p.x0 || p.x1 <= b.x0 || b.y1 <= p.y0 || p.y1 <= b.y0));
+  return points.map(({ x, y, width }) => {
+    const right = (y0: number, dx = 0): LabelBox => ({ x0: x + 8 + dx, x1: x + 8 + dx + width, y0, y1: y0 + LABEL_H, anchor: "start", tx: x + 8 + dx });
+    const left = (y0: number, dx = 0): LabelBox => ({ x0: x - 8 - dx - width, x1: x - 8 - dx, y0, y1: y0 + LABEL_H, anchor: "end", tx: x - 8 - dx });
+    const above = y - 3 - LABEL_H, below = y + 7;
+    const tries: LabelBox[] = [right(above), right(below), left(above), left(below)];
+    // Then slide a little to the side, then stack higher or lower.
+    for (const dx of [12, 24, 36]) tries.push(right(below, dx), right(above, dx), left(below, dx), left(above, dx));
+    for (let k = 1; k <= 5; k++) tries.push(right(above - k * (LABEL_H + 2)), left(above - k * (LABEL_H + 2)), right(below + k * (LABEL_H + 2)), left(below + k * (LABEL_H + 2)));
+    const fits = (b: LabelBox) => b.x0 >= bounds.left && b.x1 <= bounds.right && b.y0 >= bounds.top && b.y1 <= bounds.bottom && !overlaps(b);
+    const box = tries.find(fits) ?? null;
+    if (box) placed.push(box);
+    return box;
+  });
+}
+
 /** Eligible clients over the next `days` days: one step per date a waiting period ends. */
 export function StepChart({ asOf, steps, days }: { asOf: Day; steps: Step[]; days: number }) {
   const W = 640, H = 230;
@@ -65,6 +98,31 @@ export function StepChart({ asOf, steps, days }: { asOf: Day; steps: Step[]; day
   let line = `M${r1(x(0))} ${r1(y(first))}`;
   for (const s of marks) line += ` H${r1(x(s.day))} V${r1(y(s.value))}`;
   line += ` H${r1(x(days))}`;
+
+  /** The line's segments and the points, as boxes the labels keep off. */
+  const lineBoxes = () => {
+    const out: { x0: number; x1: number; y0: number; y1: number }[] = [];
+    let px = x(0), py = y(first);
+    for (const s of marks) {
+      const nx = x(s.day), ny = y(s.value);
+      out.push({ x0: px, x1: nx, y0: py - 2, y1: py + 2 }, { x0: nx - 2, x1: nx + 2, y0: Math.min(py, ny), y1: Math.max(py, ny) });
+      out.push({ x0: nx - 7, x1: nx + 7, y0: ny - 7, y1: ny + 7 });
+      px = nx;
+      py = ny;
+    }
+    out.push({ x0: px, x1: x(days), y0: py - 2, y1: py + 2 });
+    return out;
+  };
+
+  // Text widths are estimated (about 6.3 px a character for the bold 11 px name, 5.6 for the date).
+  const boxes = placeLabels(
+    marks.map((s) => {
+      const name = s.who.map((u) => u.name).join(", ");
+      return { x: x(s.day), y: y(s.value), width: Math.max(name.length * 6.3, mmmD(addDays(asOf, s.day)).length * 5.6) };
+    }),
+    { left: 2, right: W - 2, top: 2, bottom: B - 2 },
+    lineBoxes(),
+  );
 
   const label = marks.length
     ? `Eligible clients over the next ${days} days, from ${first} to ${last}: ${marks.map((s) => `${s.who.map((u) => u.name).join(", ")} on ${mmmD(addDays(asOf, s.day))}`).join("; ")}`
@@ -95,20 +153,23 @@ export function StepChart({ asOf, steps, days }: { asOf: Day; steps: Step[]; day
       {/* An area must start at zero, or it overstates the rise; above zero, the line alone. */}
       {y0 === 0 && <path d={`${line} V${B} H${L} Z`} fill="var(--accent)" opacity={0.12} />}
       <path d={line} fill="none" stroke="var(--accent)" strokeWidth={2.5} strokeLinejoin="round" />
-      {marks.map((s) => {
+      {marks.map((s, i) => {
         const amber = s.who.some((u) => u.review);
         const cx = x(s.day), cy = y(s.value);
-        const flip = cx > R - 110;
-        const tx = flip ? cx - 8 : cx + 8;
+        const box = boxes[i];
         return (
           <g key={s.day}>
             <circle cx={r1(cx)} cy={r1(cy)} r={4.5} fill="#fff" stroke={amber ? WARN : "var(--accent)"} strokeWidth={2.5} />
-            <text x={r1(tx)} y={r1(cy - 18.5)} textAnchor={flip ? "end" : "start"} fontSize={11} fontWeight={600} fill={amber ? WARN : INK_2}>
-              {s.who.map((u) => u.name).join(", ")}
-            </text>
-            <text x={r1(tx)} y={r1(cy - 6.5)} textAnchor={flip ? "end" : "start"} fontSize={10.5} fill={amber ? WARN : MUTED}>
-              {mmmD(addDays(asOf, s.day))}
-            </text>
+            {box && (
+              <>
+                <text x={r1(box.tx)} y={r1(box.y0 + 11)} textAnchor={box.anchor} fontSize={11} fontWeight={600} fill={amber ? WARN : INK_2}>
+                  {s.who.map((u) => u.name).join(", ")}
+                </text>
+                <text x={r1(box.tx)} y={r1(box.y0 + 24)} textAnchor={box.anchor} fontSize={10.5} fill={amber ? WARN : MUTED}>
+                  {mmmD(addDays(asOf, s.day))}
+                </text>
+              </>
+            )}
           </g>
         );
       })}
