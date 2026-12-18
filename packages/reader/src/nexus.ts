@@ -36,15 +36,34 @@ function deepDecode(v: unknown): unknown {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function post(body: object, headers: Record<string, string>, key?: string): Promise<ChatResponse> {
-  for (let attempt = 0; ; attempt++) {
+/** One call's limit. Reads take a few seconds a call; one that hasn't answered by now won't, and a caller waiting on it would never finish. */
+const CALL_TIMEOUT_MS = 30_000;
+
+/** POST to Nexus, giving up after CALL_TIMEOUT_MS. */
+async function send(body: object, headers: Record<string, string>, key?: string): Promise<{ ok: boolean; status: number; json: unknown; text: string }> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CALL_TIMEOUT_MS);
+  try {
     const res = await fetch(`${baseUrl()}/chat/completions`, {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey(key)}`, "Content-Type": "application/json", "X-Title": "Expunction AI", ...headers },
       body: JSON.stringify(body),
+      signal: controller.signal,
     });
-    if (res.ok) return (await res.json()) as ChatResponse;
-    const text = (await res.text()).slice(0, 300);
+    return res.ok ? { ok: true, status: res.status, json: await res.json(), text: "" } : { ok: false, status: res.status, json: null, text: (await res.text()).slice(0, 300) };
+  } catch (e) {
+    if (controller.signal.aborted) throw new Error(`Nexus took longer than ${CALL_TIMEOUT_MS / 1000} s to answer.`);
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function post(body: object, headers: Record<string, string>, key?: string): Promise<ChatResponse> {
+  for (let attempt = 0; ; attempt++) {
+    const res = await send(body, headers, key);
+    if (res.ok) return res.json as ChatResponse;
+    const text = res.text;
     if ((res.status === 429 || res.status >= 500) && attempt < 3) {
       await sleep(800 * 2 ** attempt);
       continue;

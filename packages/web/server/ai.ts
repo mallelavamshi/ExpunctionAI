@@ -23,9 +23,9 @@ export const NO_KEY = "NEXUS_API_KEY is not set";
  * `limited` is set only when a budget is used up.
  */
 async function draftKey(): Promise<{ apiKey: string } | { apiKey: null; note: string; limited?: string }> {
-  const { env, ws } = ctx();
+  const { env, ws, net } = ctx();
   if (!env.NEXUS_API_KEY) return { apiKey: null, note: NO_KEY };
-  const taken = await takeAi(env.DB, ws, "draft", today());
+  const taken = await takeAi(env.DB, ws, "draft", today(), net);
   if (!taken.ok) return { apiKey: null, note: taken.message, limited: taken.message };
   return { apiKey: env.NEXUS_API_KEY };
 }

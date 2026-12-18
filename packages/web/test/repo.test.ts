@@ -5,7 +5,8 @@ import { emptyDirectory } from "../server/directory.ts";
 import {
   BASE,
   deleteStale,
-  ensureWorkspace,
+  createWorkspace,
+  touchWorkspace,
   findPortalWorkspace,
   listCases,
   loadStore,
@@ -97,6 +98,13 @@ async function withBase(): Promise<Db> {
 
 const clone = (s: Store): Store => structuredClone(s);
 
+/** A copy's store with its own portal tokens put back to BASE's (tok_<case>), to compare the rest. */
+function asBase(s: Store): Store {
+  let json = JSON.stringify(s);
+  for (const p of Object.values(s.portals)) json = json.split(p.token).join(`tok_${p.caseId}`);
+  return JSON.parse(json) as Store;
+}
+
 const caseResult = (caseId: string, readAt = NOW): CaseResult => ({
   caseId,
   readAt,
@@ -184,11 +192,18 @@ describe("workspaces", () => {
     const db = await withBase();
     const base = await loadStore(db, BASE);
 
-    const ws = await ensureWorkspace(db, undefined, NOW);
-    expect(ws.created).toBe(true);
+    const ws = { id: await createWorkspace(db, NOW) };
     expect(ws.id).toMatch(/^[0-9a-z]{24}$/);
     const mine = await loadStore(db, ws.id);
-    expect(mine).toEqual(base);
+    expect(asBase(mine)).toEqual(base);
+    // the copy's private links are its own: new tokens, carried by the portal and the outreach that sent it
+    const tokens = Object.keys(mine.portals);
+    expect(tokens).toHaveLength(2);
+    for (const t of tokens) {
+      expect(t).toMatch(/^p_[a-z0-9]{28,}$/);
+      expect(mine.portals[t]!.token).toBe(t);
+      expect(mine.outreach[mine.portals[t]!.caseId]!.token).toBe(t);
+    }
 
     const edited = clone(mine);
     edited.outreach.C1!.draft.body = "Changed";
@@ -198,23 +213,21 @@ describe("workspaces", () => {
     expect(await loadStore(db, BASE)).toEqual(base);
     expect(await loadStore(db, ws.id)).toEqual(edited);
 
-    expect(await ensureWorkspace(db, ws.id, "2026-12-18T00:00:00.000Z")).toEqual({ id: ws.id, created: false });
+    expect(await touchWorkspace(db, ws.id, "2026-12-18T00:00:00.000Z")).toBe(true);
     const seen = await db.prepare("SELECT last_seen FROM workspaces WHERE id = ?").bind(ws.id).first<{ last_seen: string }>();
     expect(seen?.last_seen).toBe("2026-12-18T00:00:00.000Z");
 
-    const fromBase = await ensureWorkspace(db, BASE, NOW);
-    expect(fromBase.created).toBe(true);
-    expect(fromBase.id).not.toBe(BASE);
-    const fromUnknown = await ensureWorkspace(db, "nosuchworkspace", NOW);
-    expect(fromUnknown.created).toBe(true);
-    expect(fromUnknown.id).not.toBe("nosuchworkspace");
-    expect(new Set([ws.id, fromBase.id, fromUnknown.id]).size).toBe(3);
+    // BASE, an unknown id and no id are not workspaces to use; the caller makes a new one.
+    expect(await touchWorkspace(db, BASE, NOW)).toBe(false);
+    expect(await touchWorkspace(db, "nosuchworkspace", NOW)).toBe(false);
+    expect(await touchWorkspace(db, undefined, NOW)).toBe(false);
+    expect(await createWorkspace(db, NOW)).not.toBe(ws.id);
   });
 
   it("does not copy cases into a new workspace", async () => {
     const db = await withBase();
     await putCase(db, BASE, caseResult("C1"), "fixtures");
-    const ws = await ensureWorkspace(db, undefined, NOW);
+    const ws = { id: await createWorkspace(db, NOW) };
     const own = await db.prepare("SELECT COUNT(*) AS n FROM cases WHERE workspace_id = ?").bind(ws.id).first<{ n: number }>();
     expect(own?.n).toBe(0);
   });
@@ -222,7 +235,7 @@ describe("workspaces", () => {
   it("resets a workspace to BASE, dropping its own cases, but never BASE", async () => {
     const db = await withBase();
     const base = await loadStore(db, BASE);
-    const ws = await ensureWorkspace(db, undefined, NOW);
+    const ws = { id: await createWorkspace(db, NOW) };
     const mine = await loadStore(db, ws.id);
     const edited = clone(mine);
     edited.messages.push(message("m_mine"));
@@ -232,7 +245,7 @@ describe("workspaces", () => {
     await putCase(db, ws.id, caseResult("C9"), "upload");
 
     await resetWorkspace(db, ws.id, NOW);
-    expect(await loadStore(db, ws.id)).toEqual(base);
+    expect(asBase(await loadStore(db, ws.id))).toEqual(base);
     expect((await listCases(db, ws.id)).map((c) => c.result.caseId)).toEqual([]);
 
     await expect(resetWorkspace(db, BASE, NOW)).rejects.toThrow();
@@ -243,8 +256,8 @@ describe("workspaces", () => {
 describe("findPortalWorkspace", () => {
   it("finds a token in the given workspace, or the one workspace that minted it", async () => {
     const db = await withBase();
-    const one = await ensureWorkspace(db, undefined, NOW);
-    const two = await ensureWorkspace(db, undefined, NOW);
+    const one = { id: await createWorkspace(db, NOW) };
+    const two = { id: await createWorkspace(db, NOW) };
 
     const s = await loadStore(db, one.id);
     const minted = clone(s);
@@ -254,9 +267,13 @@ describe("findPortalWorkspace", () => {
     expect(await findPortalWorkspace(db, "tok_new", one.id)).toBe(one.id);
     expect(await findPortalWorkspace(db, "tok_new", undefined)).toBe(one.id);
     expect(await findPortalWorkspace(db, "tok_new", two.id)).toBe(one.id);
-    // a BASE token copied into a workspace is found there when that workspace asks
-    expect(await findPortalWorkspace(db, "tok_C1", two.id)).toBe(two.id);
-    // but with no cookie only BASE minted it, so there is no workspace to act on
+    // each copy of BASE's links has its own token, found from a phone with no cookie
+    const twos = Object.values((await loadStore(db, two.id)).portals).find((p) => p.caseId === "C1")!.token;
+    expect(twos).not.toBe("tok_C1");
+    expect(await findPortalWorkspace(db, twos, undefined)).toBe(two.id);
+    expect(await findPortalWorkspace(db, twos, one.id)).toBe(two.id);
+    // BASE's own tokens belong to no workspace
+    expect(await findPortalWorkspace(db, "tok_C1", two.id)).toBeNull();
     expect(await findPortalWorkspace(db, "tok_C1", undefined)).toBeNull();
     expect(await findPortalWorkspace(db, "tok_C1", BASE)).toBeNull();
     expect(await findPortalWorkspace(db, "tok_none", undefined)).toBeNull();
@@ -264,8 +281,8 @@ describe("findPortalWorkspace", () => {
 
   it("picks the most recently seen workspace when several have the token", async () => {
     const db = await withBase();
-    const old = await ensureWorkspace(db, undefined, "2026-12-01T00:00:00.000Z");
-    const recent = await ensureWorkspace(db, undefined, "2026-12-10T00:00:00.000Z");
+    const old = { id: await createWorkspace(db, "2026-12-01T00:00:00.000Z") };
+    const recent = { id: await createWorkspace(db, "2026-12-10T00:00:00.000Z") };
     for (const ws of [old.id, recent.id]) {
       const s = await loadStore(db, ws);
       const t = clone(s);
@@ -281,8 +298,8 @@ describe("cases", () => {
     const db = await withBase();
     await putCase(db, BASE, caseResult("C2"), "fixtures");
     await putCase(db, BASE, caseResult("C1"), "fixtures");
-    const one = await ensureWorkspace(db, undefined, NOW);
-    const two = await ensureWorkspace(db, undefined, NOW);
+    const one = { id: await createWorkspace(db, NOW) };
+    const two = { id: await createWorkspace(db, NOW) };
 
     await putCase(db, one.id, caseResult("C1", "2026-12-17T13:00:00.000Z"), "reread");
     await putCase(db, one.id, caseResult("C3"), "upload");
@@ -308,8 +325,8 @@ describe("deleteStale", () => {
   it("removes old workspaces with their records, cases and usage, never BASE", async () => {
     const db = await withBase();
     await putCase(db, BASE, caseResult("C1"), "fixtures");
-    const old = await ensureWorkspace(db, undefined, "2026-12-01T00:00:00.000Z");
-    const fresh = await ensureWorkspace(db, undefined, "2026-12-17T00:00:00.000Z");
+    const old = { id: await createWorkspace(db, "2026-12-01T00:00:00.000Z") };
+    const fresh = { id: await createWorkspace(db, "2026-12-17T00:00:00.000Z") };
     await putCase(db, old.id, caseResult("C5"), "upload");
     await db.prepare("INSERT INTO usage (workspace_id, day, kind, count) VALUES (?, '2026-12-01', 'ai', 3)").bind(old.id).run();
     await db.prepare("INSERT INTO usage (workspace_id, day, kind, count) VALUES (?, '2026-12-17', 'ai', 1)").bind(fresh.id).run();
@@ -323,7 +340,7 @@ describe("deleteStale", () => {
     for (const table of ["workspaces", "records", "cases", "usage"]) expect(await count(table, old.id)).toBe(0);
     expect(await count("workspaces", fresh.id)).toBe(1);
     expect(await count("usage", fresh.id)).toBe(1);
-    expect(await loadStore(db, fresh.id)).toEqual(base);
+    expect(asBase(await loadStore(db, fresh.id))).toEqual(base);
     expect(await loadStore(db, BASE)).toEqual(base);
     expect((await listCases(db, BASE)).map((c) => c.result.caseId)).toEqual(["C1"]);
 

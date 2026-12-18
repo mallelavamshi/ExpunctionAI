@@ -15,8 +15,8 @@
     {
       "binding": "DB",
       "database_name": "expunction",
-      // Replaced by the real id once `wrangler d1 create expunction` has run; local dev doesn't need it.
-      "database_id": "00000000-0000-4000-8000-000000000000",
+      // The hosted database. Local dev uses its own local copy and never touches it.
+      "database_id": "66467aac-7da7-48e7-a248-502194cf8102",
       "migrations_dir": "migrations"
     }
   ],

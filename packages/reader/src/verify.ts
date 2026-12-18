@@ -153,6 +153,9 @@ export function valueSupported(field: string, value: string, quote: string): boo
  * "declined to file charges" and still picks no_billed; the quote is the evidence, so the code
  * follows the quote, with a note saying so.
  */
+/** No-billed by a grand jury, or never filed: either way the State did not prosecute. */
+const NOT_PROSECUTED = new Set(["no_billed", "not_filed"]);
+
 function onlyDisposition(field: string, quote: string): string | null {
   if (fieldKind(field) !== "disposition") return null;
   const q = normalizeText(quote);
@@ -179,7 +182,13 @@ export function verifyFact(
   const pieces = where === "parts" ? "quote found in pieces on the page" : null;
   if (!valueSupported(fact.field, fact.value, fact.quote)) {
     const fixed = onlyDisposition(fact.field, fact.quote);
-    if (fixed) return { verification: "verified", value: fixed, note: [`read as ${fact.value}; the quote says ${fixed}`, pieces].filter(Boolean).join("; ") };
+    if (fixed) {
+      const note = [`read as ${fact.value}; the quote says ${fixed}`, pieces].filter(Boolean).join("; ");
+      // Between the two ways the State declines to prosecute, the quote settles it. Any other
+      // change of outcome (a conviction read off a stray "refused") waits for the lawyer.
+      if (NOT_PROSECUTED.has(fact.value) && NOT_PROSECUTED.has(fixed)) return { verification: "verified", value: fixed, note };
+      return { verification: "needs_confirmation", value: fixed, note: `${note}; confirm against the page` };
+    }
     return { verification: "value_mismatch", note: "quote does not show this value" };
   }
   return { verification: "verified", ...(pieces ? { note: pieces } : {}) };

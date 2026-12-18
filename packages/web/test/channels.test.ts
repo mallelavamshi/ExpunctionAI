@@ -157,7 +157,9 @@ type Setup = Awaited<ReturnType<typeof setup>>;
 
 function browser(t: Setup) {
   let ws: string | undefined;
-  const req = async (path: string, init: RequestInit & { json?: unknown } = {}) => {
+  const req = async (path: string, init: RequestInit & { json?: unknown } = {}): Promise<Response> => {
+    // Like the dashboard, which opens with a check: that is what makes the visitor's copy of the firm.
+    if (!ws && path !== "/api/check") await req("/api/check", { json: {} });
     const headers = new Headers(init.headers);
     if (ws) headers.set("cookie", `xws=${ws}`);
     const { json, ...rest } = init;
@@ -284,6 +286,21 @@ describe("Resend, when its key is set", () => {
 });
 
 describe("Stripe, when its keys are set", () => {
+  it("without the webhook secret, payments stay in the app, since Stripe's confirmation couldn't be checked", async () => {
+    const t = await setup({ STRIPE_SECRET_KEY: STRIPE_KEY });
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("no call to Stripe expected"); }));
+    const a = browser(t);
+    expect((await a.check()).firm.channels).toEqual({ email: "in_app", payments: "in_app" });
+    const token = await sendEmail(a);
+    const session = await sayYes(t, a, token);
+    const offered = await t.raw(`/api/portal/${token}/details`, { headers: { "x-portal-session": session } });
+    expect(((await offered.json()) as { offer: { checkout: string } }).offer.checkout).toBe("in_app");
+    const pay = await t.raw(`/api/portal/${token}/pay`, { method: "POST", headers: { "x-portal-session": session } });
+    expect(pay.status).toBe(200);
+    expect(await pay.json()).not.toHaveProperty("checkoutUrl");
+    expect((await a.check()).firm.payments).toHaveLength(1);
+  });
+
   it("pay answers a Checkout URL; the signed webhook records one payment, once", async () => {
     const t = await setup({ STRIPE_SECRET_KEY: STRIPE_KEY, STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET });
     const forms: URLSearchParams[] = [];

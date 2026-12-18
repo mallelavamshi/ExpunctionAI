@@ -5,9 +5,9 @@ import type { CaseResult } from "@expunction/reader/core";
 import { templateEmail } from "../server/ai.ts";
 import { createApp, type CheckResponse, type PublicStats } from "../server/api.ts";
 import type { Env, R2Like } from "../server/env.ts";
-import { BASE, loadStore, putCase } from "../server/repo.ts";
+import { BASE, loadStore, putCase, saveStore } from "../server/repo.ts";
 import { openSqliteD1 } from "../server/sqlite-d1.ts";
-import type { ImportJob, Outreach } from "../server/store.ts";
+import { newId, type ImportJob, type Outreach } from "../server/store.ts";
 import worker from "../server/worker.ts";
 
 const REPO = resolve(import.meta.dirname, "../../..");
@@ -58,7 +58,9 @@ type Setup = Awaited<ReturnType<typeof setup>>;
 /** A browser: keeps the xws cookie between requests. */
 function browser(t: Setup) {
   let ws: string | undefined;
-  const req = async (path: string, init: RequestInit & { json?: unknown } = {}) => {
+  const req = async (path: string, init: RequestInit & { json?: unknown } = {}): Promise<Response> => {
+    // Like the dashboard, which opens with a check: that is what makes the visitor's copy of the firm.
+    if (!ws && path !== "/api/check") await req("/api/check", { json: {} });
     const headers = new Headers(init.headers);
     if (ws) headers.set("cookie", `xws=${ws}`);
     const { json, ...rest } = init;
@@ -240,6 +242,8 @@ describe("AI limits", () => {
     const check = await a.check();
     expect(check.firm.limits.draftsLeft).toBe(0);
     expect(check.firm.nexusConfigured).toBe(true);
+    // The draft keeps why it is a template, so the page can say so after a reload.
+    expect(check.cases.find((c) => c.caseId === "bhatt-anish")!.lead.outreach!.limited).toContain("midnight US Central");
   });
 
   it("refuses a 4th import the same day", async () => {
@@ -375,6 +379,24 @@ describe("imports", () => {
     expect(seen.badAuth).toBe(0);
   });
 
+  it("a read cut off before it finished shows as failed after 2 minutes, and the folder can be read again", async () => {
+    const t = await setup({ NEXUS_API_KEY: "test-key" });
+    stubNexus();
+    const a = browser(t);
+    await a.check();
+    const s = await loadStore(t.env.DB, a.ws!);
+    const cut = structuredClone(s);
+    cut.imports.push({ id: "imp_cut", folder: "bell-marcus", caseId: "bell-marcus", startedAt: new Date(Date.now() - 3 * 60_000).toISOString(), status: "running", progress: ["page 1"] });
+    await saveStore(t.env.DB, a.ws!, s, cut);
+
+    const job = (await a.check()).firm.imports.find((j) => j.id === "imp_cut")!;
+    expect(job.status).toBe("failed");
+    expect(job.error).toContain("stopped before it finished");
+    const folders = (await (await a.req("/api/imports/folders")).json()) as { folders: { running: boolean }[] };
+    expect(folders.folders[0]!.running).toBe(false);
+    expect((await a.req("/api/imports", { json: { caseId: "bell-marcus" } })).status).toBe(200);
+  });
+
   it("answers 404 for a folder that isn't waiting", async () => {
     const t = await setup({ NEXUS_API_KEY: "test-key" });
     stubNexus();
@@ -389,5 +411,107 @@ describe("worker-safe imports", () => {
       .filter((f) => f.endsWith(".ts") && f !== "sqlite-d1.ts")
       .filter((f) => bad.test(readFileSync(join(SERVER, f), "utf8")));
     expect(offenders).toEqual([]);
+  });
+});
+
+describe("one visitor can't hurt the others", () => {
+  const SEED_AT = "2026-12-10T15:00:00.000Z";
+
+  it("private links and sessions are long, unguessable ids", () => {
+    const a = newId("p");
+    expect(a).toMatch(/^p_[a-z0-9]{28,}$/);
+    expect(newId("p")).not.toBe(a);
+  });
+
+  it("40 identity checks at once can't get past the lockout", async () => {
+    const t = await setup();
+    const a = browser(t);
+    await a.check();
+    expect((await a.req("/api/outreach/bhatt-anish/draft", { method: "POST" })).status).toBe(200);
+    const { token } = (await (await a.req("/api/outreach/bhatt-anish/send", { method: "POST" })).json()) as { token: string };
+    const c = (await a.check()).cases.find((x) => x.caseId === "bhatt-anish")!;
+    const guess = (dob: string) =>
+      t.raw(`/api/portal/${token}/verify`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lastName: c.lead.lastName, dob }) });
+    const results = await Promise.all(Array.from({ length: 40 }, (_, i) => guess(`1990-01-${String((i % 28) + 1).padStart(2, "0")}`)));
+    expect(results.filter((r) => r.status === 200)).toHaveLength(0);
+    const right = await guess(c.judgment.person.dateOfBirth!);
+    expect(right.status).toBe(423);
+    expect((await loadStore(t.env.DB, a.ws!)).portals[token]!.lockedAt).toBeTruthy();
+  });
+
+  it("each copy of the sample firm gets its own private links, which open on a phone", async () => {
+    const t = await setup({ SEED_MODE: "1" });
+    const asBase = { "x-seed-clock": SEED_AT, "x-seed-workspace": BASE };
+    expect((await t.raw("/api/outreach/bhatt-anish/draft", { method: "POST", headers: asBase })).status).toBe(200);
+    const { token: baseToken } = (await (await t.raw("/api/outreach/bhatt-anish/send", { method: "POST", headers: asBase })).json()) as { token: string };
+
+    const a = browser(t);
+    await a.check();
+    const b = browser(t);
+    await b.check();
+    const tokenOf = async (ws: string) => {
+      const s = await loadStore(t.env.DB, ws);
+      const [tok] = Object.keys(s.portals);
+      expect(s.portals[tok!]!.token).toBe(tok);
+      expect(s.outreach["bhatt-anish"]!.token).toBe(tok);
+      expect(s.messages.find((m) => m.direction === "out")!.body).toContain(`/portal/${tok}`);
+      expect(JSON.stringify(s)).not.toContain(baseToken);
+      return tok!;
+    };
+    const ta = await tokenOf(a.ws!);
+    const tb = await tokenOf(b.ws!);
+    expect(ta).not.toBe(tb);
+    expect((await t.raw(`/api/portal/${ta}`)).status).toBe(200);
+    expect((await t.raw(`/api/portal/${baseToken}`)).status).toBe(404);
+    expect((await loadStore(t.env.DB, BASE)).portals[baseToken]).toBeTruthy();
+  });
+
+  it("only opening the dashboard makes a copy of the firm", async () => {
+    const t = await setup();
+    const before = await countWorkspaces(t.env);
+    const stray = await t.raw("/api/does-not-exist");
+    expect(stray.status).toBe(401);
+    expect(((await stray.json()) as { error: string }).error).toContain("Reload");
+    expect((await t.raw("/api/outreach/bhatt-anish/draft", { method: "POST" })).status).toBe(401);
+    expect(await countWorkspaces(t.env)).toBe(before);
+    expect((await t.raw("/api/check", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })).status).toBe(200);
+    expect(await countWorkspaces(t.env)).toBe(before + 1);
+  });
+
+  it("one network makes at most 50 copies a day", async () => {
+    const t = await setup();
+    const open = (ip: string) => t.raw("/api/check", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": ip }, body: "{}" });
+    for (let i = 0; i < 50; i++) expect((await open("203.0.113.9")).status).toBe(200);
+    const over = await open("203.0.113.9");
+    expect(over.status).toBe(429);
+    expect(((await over.json()) as { error: string }).error).toMatch(/this network/i);
+    expect((await open("198.51.100.4")).status).toBe(200);
+  });
+
+  it("one network gets 60 AI drafts a day, however many copies it opens", async () => {
+    const t = await setup({ NEXUS_API_KEY: "test-key" });
+    const seen = stubNexus();
+    const visitor = async () => {
+      let ws: string | undefined;
+      const req = async (path: string, init: RequestInit = {}) => {
+        const headers = new Headers(init.headers);
+        headers.set("cf-connecting-ip", "203.0.113.20");
+        if (ws) headers.set("cookie", `xws=${ws}`);
+        const r = await t.raw(path, { ...init, headers });
+        ws ??= r.headers.get("set-cookie")?.match(/xws=([^;]+)/)?.[1];
+        return r;
+      };
+      await req("/api/check", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+      return req;
+    };
+    for (let v = 0; v < 3; v++) {
+      const req = await visitor();
+      for (let i = 0; i < 20; i++) expect(((await (await req("/api/outreach/bhatt-anish/draft", { method: "POST" })).json()) as Outreach).source).toBe("ai");
+    }
+    const fourth = await visitor();
+    const o = (await (await fourth("/api/outreach/bhatt-anish/draft", { method: "POST" })).json()) as Outreach;
+    expect(o.source).toBe("template");
+    expect(o.limited).toContain("this network");
+    expect(seen.calls).toBe(60);
   });
 });

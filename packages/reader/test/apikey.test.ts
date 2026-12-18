@@ -55,3 +55,30 @@ describe("apiKey", () => {
     expect(calls.every((c) => c.auth === "Bearer given-key")).toBe(true);
   });
 });
+
+describe("a Nexus call that never answers", () => {
+  it("gives up after a time limit instead of waiting forever", async () => {
+    vi.stubGlobal("fetch", (_url: string, init: RequestInit) => {
+      const signal = init.signal;
+      expect(signal).toBeInstanceOf(AbortSignal);
+      return new Promise((_resolve, reject) => signal!.addEventListener("abort", () => reject(signal!.reason)));
+    });
+    vi.useFakeTimers();
+    try {
+      const call = record({
+        step: "outreach",
+        target: "t",
+        tool: "say",
+        description: "say a word",
+        schema: z.object({ word: z.string() }),
+        messages: [{ role: "user", content: "hi" }],
+        apiKey: "given-key",
+      });
+      const failed = expect(call).rejects.toThrow(/took longer than/);
+      await vi.advanceTimersByTimeAsync(120_000);
+      await failed;
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

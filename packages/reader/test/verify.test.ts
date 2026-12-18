@@ -118,6 +118,11 @@ describe("verifyFact", () => {
     const r = verifyFact({ field: "disposition", value: "no_billed", quote: "this office has declined to file charges against Dev Mehta" }, letterPage);
     expect(r).toEqual({ verification: "verified", value: "not_filed", note: "read as no_billed; the quote says not_filed" });
   });
+  it("asks the lawyer to confirm a correction that changes what kind of outcome it is", () => {
+    const quote = "Defendant refused the breath test at the scene.";
+    const r = verifyFact({ field: "disposition", value: "convicted", quote }, { file: "j.pdf", page: 1, text: quote, hasTextLayer: true });
+    expect(r).toEqual({ verification: "needs_confirmation", value: "not_filed", note: "read as convicted; the quote says not_filed; confirm against the page" });
+  });
   it("still asks the lawyer to confirm a corrected outcome read from a scan", () => {
     const r = verifyFact({ field: "disposition", value: "no_billed", quote: "this office has declined to file charges" }, scanPage);
     expect(r).toEqual({ verification: "needs_confirmation", value: "not_filed", note: "read from a scan as no_billed; the quote says not_filed; confirm against the page" });

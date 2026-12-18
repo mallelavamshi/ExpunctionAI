@@ -8,6 +8,7 @@
 import type { CaseResult } from "@expunction/reader/core";
 import type { Db, Stmt } from "./db.ts";
 import { emptyDirectory } from "./directory.ts";
+import { newId } from "./ids.ts";
 import type { Store } from "./store.ts";
 
 /** The sample firm every workspace starts from. */
@@ -34,18 +35,64 @@ function newWorkspaceId(): string {
   return Array.from(crypto.getRandomValues(new Uint32Array(24)), (n) => (n % 36).toString(36)).join("");
 }
 
-const copyBase = (db: Db, ws: string): Stmt =>
-  db.prepare("INSERT INTO records (workspace_id, kind, id, seq, json) SELECT ?, kind, id, seq, json FROM records WHERE workspace_id = ?").bind(ws, BASE);
+/**
+ * BASE's records, copied into `ws`. Each of the sample firm's private links gets a fresh token in
+ * the copy (the portal, the outreach that sent it and the email that carries it), so a copy's links
+ * are its own: unguessable from the public seed, and found from a phone with no cookie.
+ */
+async function copyBase(db: Db, ws: string): Promise<Stmt[]> {
+  const copy = db.prepare("INSERT INTO records (workspace_id, kind, id, seq, json) SELECT ?, kind, id, seq, json FROM records WHERE workspace_id = ?").bind(ws, BASE);
+  const { results: portals } = await db.prepare("SELECT id FROM records WHERE workspace_id = ? AND kind = 'portals'").bind(BASE).all<{ id: string }>();
+  if (portals.length === 0) return [copy];
+  const fresh = new Map(portals.map((r) => [r.id, newId("p")]));
+  const swap = (s: string) => {
+    for (const [old, token] of fresh) s = s.split(old).join(token);
+    return s;
+  };
+  const { results } = await db.prepare("SELECT kind, id, json FROM records WHERE workspace_id = ?").bind(BASE).all<{ kind: string; id: string; json: string }>();
+  const rewrites = results
+    .filter((r) => swap(r.id) !== r.id || swap(r.json) !== r.json)
+    .map((r) => db.prepare("UPDATE records SET id = ?, json = ? WHERE workspace_id = ? AND kind = ? AND id = ?").bind(swap(r.id), swap(r.json), ws, r.kind, r.id));
+  return [copy, ...rewrites];
+}
 
 /** The visitor's workspace, touched; or a new copy of BASE when there is none (or it is BASE). */
-export async function ensureWorkspace(db: Db, id: string | undefined, now: string): Promise<{ id: string; created: boolean }> {
-  if (id && id !== BASE) {
-    const seen = await db.prepare("UPDATE workspaces SET last_seen = ? WHERE id = ?").bind(now, id).run();
-    if (seen.meta.changes > 0) return { id, created: false };
-  }
+/** True, and marked as seen now, when `id` is a live visitor workspace. */
+export async function touchWorkspace(db: Db, id: string | undefined, now: string): Promise<boolean> {
+  if (!id || id === BASE) return false;
+  const seen = await db.prepare("UPDATE workspaces SET last_seen = ? WHERE id = ?").bind(now, id).run();
+  return seen.meta.changes > 0;
+}
+
+/** A new visitor workspace: a fresh copy of the sample firm. */
+export async function createWorkspace(db: Db, now: string): Promise<string> {
   const ws = newWorkspaceId();
-  await db.batch([db.prepare("INSERT INTO workspaces (id, created_at, last_seen) VALUES (?, ?, ?)").bind(ws, now, now), copyBase(db, ws)]);
-  return { id: ws, created: true };
+  await db.batch([db.prepare("INSERT INTO workspaces (id, created_at, last_seen) VALUES (?, ?, ?)").bind(ws, now, now), ...(await copyBase(db, ws))]);
+  return ws;
+}
+
+/**
+ * Count one identity check against a portal, in one statement, and return the new count. Checks
+ * sent at the same moment each get their own number, so none can slip past the lockout.
+ */
+export async function countPortalTry(db: Db, ws: string, token: string): Promise<number> {
+  const row = await db
+    .prepare(
+      `UPDATE records SET json = json_set(json, '$.attempts', COALESCE(json_extract(json, '$.attempts'), 0) + 1)
+       WHERE workspace_id = ? AND kind = 'portals' AND id = ?
+       RETURNING json_extract(json, '$.attempts') AS n`,
+    )
+    .bind(ws, token)
+    .first<{ n: number }>();
+  return row?.n ?? Number.MAX_SAFE_INTEGER;
+}
+
+/** Lock a portal, once. */
+export async function lockPortal(db: Db, ws: string, token: string, at: string): Promise<void> {
+  await db
+    .prepare("UPDATE records SET json = json_set(json, '$.lockedAt', ?) WHERE workspace_id = ? AND kind = 'portals' AND id = ? AND json_extract(json, '$.lockedAt') IS NULL")
+    .bind(at, ws, token)
+    .run();
 }
 
 /** Back to the sample firm: the workspace's records and cases go, BASE's records come back. Usage stays. */
@@ -54,7 +101,7 @@ export async function resetWorkspace(db: Db, ws: string, now: string): Promise<v
   await db.batch([
     db.prepare("DELETE FROM records WHERE workspace_id = ?").bind(ws),
     db.prepare("DELETE FROM cases WHERE workspace_id = ?").bind(ws),
-    copyBase(db, ws),
+    ...(await copyBase(db, ws)),
     db.prepare("UPDATE workspaces SET last_seen = ? WHERE id = ?").bind(now, ws),
   ]);
 }
@@ -168,6 +215,8 @@ export async function deleteStale(db: Db, nowMs: number, maxAgeMs: number): Prom
   const stale = "SELECT id FROM workspaces WHERE id <> ? AND last_seen < ?";
   const results = (await db.batch([
     ...["records", "cases", "usage"].map((table) => db.prepare(`DELETE FROM ${table} WHERE workspace_id IN (${stale})`).bind(BASE, cutoff)),
+    // Per-network counters (see limits.ts) belong to no workspace; drop the days that are over.
+    db.prepare("DELETE FROM usage WHERE workspace_id LIKE 'net:%' AND day < ?").bind(cutoff.slice(0, 10)),
     db.prepare("DELETE FROM workspaces WHERE id <> ? AND last_seen < ?").bind(BASE, cutoff),
   ])) as Changes[];
   return results.at(-1)?.meta.changes ?? 0;

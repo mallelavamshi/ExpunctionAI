@@ -36,6 +36,8 @@ export type Outreach = {
   draft: Draft;
   checks: Check[];
   source: "ai" | "edited" | "template";
+  /** Why this is the template: today's AI budget was used up. */
+  limited?: string;
   model?: string;
   draftedAt: string;
   approvedAt?: string;
@@ -88,7 +90,8 @@ export type Petition = {
   cite: string;
   text: string;
   draftedAt: string;
-  review?: { at: string; model: string; issues: PetitionIssue[]; dropped: number; droppedWhy?: { notInDraft: number; outdatedLaw: number; blanks: number } };
+  /** The proofread. `limited`: today's AI budget was used up, so only the code checks ran. */
+  review?: { at: string; model: string; issues: PetitionIssue[]; dropped: number; droppedWhy?: { notInDraft: number; outdatedLaw: number; blanks: number }; limited?: string };
   status: CourtStatus;
   history: { at: string; status: CourtStatus; note?: string; date?: string }[];
   hearingOn?: string;
@@ -126,6 +129,8 @@ export type CaseRow = { result: CaseResult; source: string };
 /** What one request works on. */
 export type RequestContext = {
   ws: string;
+  /** The visitor's network, hashed (see limits.ts networkKey); null when unknown. */
+  net: string | null;
   store: Store;
   clock: Clock;
   env: Env;
@@ -161,4 +166,4 @@ export function update<T>(fn: (s: Store) => T): T {
 export const now = (): string => (current.getStore()?.clock ?? realClock).now();
 /** The request's day in America/Chicago; outside a request, today's. */
 export const today = (): Day => (current.getStore()?.clock ?? realClock).today();
-export const newId = (prefix: string) => `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+export { newId } from "./ids.ts";

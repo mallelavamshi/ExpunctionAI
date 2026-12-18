@@ -23,9 +23,9 @@ import { agencyKey, type Directory } from "./directory.ts";
 import type { Env } from "./env.ts";
 import { identityFrom } from "./identity.ts";
 import { checkOutreach, forbiddenFromFacts } from "./checks.ts";
-import { leftToday, takeAi } from "./limits.ts";
+import { leftToday, networkKey, takeAi, takeCopy, TOO_MANY_COPIES } from "./limits.ts";
 import { ATTEST_BLANK, blanksBlockingReady, draftPetition, findCharge, withAttestation, withCauseNumber } from "./petition.ts";
-import { BASE, ensureWorkspace, findPortalWorkspace, listCases, loadStore, putCase, resetWorkspace, saveStore } from "./repo.ts";
+import { BASE, countPortalTry, createWorkspace, findPortalWorkspace, listCases, loadStore, lockPortal, putCase, resetWorkspace, saveStore, touchWorkspace } from "./repo.ts";
 import {
   ctx,
   load,
@@ -54,6 +54,9 @@ const STRIPE_WEBHOOK = "/api/stripe/webhook";
 
 export const FLAT_FEE = 1500;
 const MAX_PORTAL_TRIES = 5;
+/** Stripe takes payments only with both keys: without the webhook secret its confirmations couldn't be checked, so none would be recorded. */
+const stripeOn = (env: Env) => !!env.STRIPE_SECRET_KEY && !!env.STRIPE_WEBHOOK_SECRET;
+const NO_WORKSPACE = "This copy of the sample firm has closed (copies close after a day unused). Reload the page to open a fresh one.";
 
 const CASE_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const PDF_NAME = /^\w[\w.-]{0,127}\.pdf$/i;
@@ -202,7 +205,7 @@ async function firm(): Promise<Firm> {
     messages: [...s.messages].reverse(),
     payments: [...s.payments].reverse(),
     aiEvents: [...s.aiEvents].reverse(),
-    imports: [...s.imports].reverse(),
+    imports: s.imports.map(importNow).reverse(),
     nexusConfigured: !!env.NEXUS_API_KEY,
     hosted: env.HOSTED === "1",
     limits: await leftToday(env.DB, ws, today()),
@@ -210,7 +213,7 @@ async function firm(): Promise<Firm> {
     fee: FLAT_FEE,
     firm: FIRM,
     directory: s.directory,
-    channels: { email: emailTransport(env).name, payments: env.STRIPE_SECRET_KEY ? "stripe" : "in_app" },
+    channels: { email: emailTransport(env).name, payments: stripeOn(env) ? "stripe" : "in_app" },
   };
 }
 
@@ -249,7 +252,8 @@ async function updateWorkspace(env: Env, ws: string, fn: (s: Store) => void): Pr
  * - /api/public/*: BASE, read only.
  * - /api/portal/:token/...: the workspace that sent the link (a client's phone has no cookie).
  * - the Stripe webhook: none here; it finds the portal's workspace itself.
- * - everything else: the cookie's workspace, or a new copy of the sample firm.
+ * - everything else: the cookie's workspace. Only opening the dashboard (POST /api/check) makes a new
+ *   copy of the sample firm, at most 50 a day per network; any other call without one is refused.
  */
 async function withWorkspace(c: Context<AppEnv>, next: () => Promise<void>) {
   const env = c.env;
@@ -259,6 +263,7 @@ async function withWorkspace(c: Context<AppEnv>, next: () => Promise<void>) {
   const path = c.req.path;
   if (path === STRIPE_WEBHOOK) return next();
   const readOnly = !seedWs && path.startsWith("/api/public/");
+  const net = await networkKey(c.req.header("cf-connecting-ip"), clock.today());
   let ws: string;
   if (seedWs) ws = seedWs;
   else if (readOnly) ws = BASE;
@@ -269,13 +274,15 @@ async function withWorkspace(c: Context<AppEnv>, next: () => Promise<void>) {
       const found = await findPortalWorkspace(env.DB, decodeURIComponent(portal[1]!), cookieWs);
       if (!found) return c.json({ error: BAD_PORTAL_LINK }, 404);
       ws = found;
+    } else if (cookieWs && (await touchWorkspace(env.DB, cookieWs, clock.now()))) {
+      ws = cookieWs;
+    } else if (path === "/api/check" && c.req.method === "POST") {
+      if (!(await takeCopy(env.DB, net, clock.today()))) return c.json({ error: TOO_MANY_COPIES }, 429);
+      ws = await createWorkspace(env.DB, clock.now());
+      const secure = new URL(c.req.url).protocol === "https:";
+      setCookie(c, WORKSPACE_COOKIE, ws, { httpOnly: true, sameSite: "Lax", path: "/", maxAge: 86400, ...(secure ? { secure: true } : {}) });
     } else {
-      const got = await ensureWorkspace(env.DB, cookieWs, clock.now());
-      ws = got.id;
-      if (got.created) {
-        const secure = new URL(c.req.url).protocol === "https:";
-        setCookie(c, WORKSPACE_COOKIE, ws, { httpOnly: true, sameSite: "Lax", path: "/", maxAge: 86400, ...(secure ? { secure: true } : {}) });
-      }
+      return c.json({ error: NO_WORKSPACE }, 401);
     }
   }
 
@@ -284,7 +291,7 @@ async function withWorkspace(c: Context<AppEnv>, next: () => Promise<void>) {
   let cases: Promise<CaseRow[]> | null = null;
   let markSaved = () => {};
   const saved = new Promise<void>((r) => (markSaved = r));
-  const context = { ws, store, clock, env, cases: () => (cases ??= listCases(env.DB, ws)), saved };
+  const context = { ws, net, store, clock, env, cases: () => (cases ??= listCases(env.DB, ws)), saved };
   try {
     await runWithContext(context, next);
     if (!readOnly) await saveStore(env.DB, ws, before, store);
@@ -410,11 +417,11 @@ app.post("/api/outreach/:caseId/draft", async (c) => {
   if (load().outreach[found.result.caseId]?.sentAt) return c.json({ error: "Already sent." }, 409);
   const forbidden = forbiddenFromFacts(found.result.facts);
   const r = await draftOutreach(found.result.caseId, found.first, forbidden);
-  const o: Outreach = { caseId: found.result.caseId, draft: r.draft, checks: r.checks, source: r.source, ...(r.model ? { model: r.model } : {}), draftedAt: now() };
+  const o: Outreach = { caseId: found.result.caseId, draft: r.draft, checks: r.checks, source: r.source, ...(r.model ? { model: r.model } : {}), ...(r.limited ? { limited: r.limited } : {}), draftedAt: now() };
   update((s) => {
     s.outreach[o.caseId] = o;
   });
-  return c.json({ ...o, ...(r.limited ? { limited: r.limited } : {}) });
+  return c.json(o);
 });
 
 app.put("/api/outreach/:caseId", async (c) => {
@@ -519,7 +526,7 @@ async function details(found: NonNullable<Awaited<ReturnType<typeof portalFor>>>
   }
   return {
     // Which checkout the Pay button opens, so the portal can say whether card details are asked for.
-    offer: { remedy: o.finding.remedy, status, eligibleOn: o.finding.eligibleOn, fee: FLAT_FEE, checkout: ctx().env.STRIPE_SECRET_KEY ? ("stripe" as const) : ("in_app" as const) },
+    offer: { remedy: o.finding.remedy, status, eligibleOn: o.finding.eligibleOn, fee: FLAT_FEE, checkout: stripeOn(ctx().env) ? ("stripe" as const) : ("in_app" as const) },
     explanation: { text: ex.text, source: ex.source, model: ex.model ?? null },
     saidYesAt: p.saidYesAt ?? null,
     paidAt: p.paidAt ?? null,
@@ -530,7 +537,13 @@ app.post("/api/portal/:token/verify", async (c) => {
   const found = await portalFor(c.req.param("token"));
   if (!found) return c.json({ error: BAD_PORTAL_LINK }, 404);
   const { p } = found;
-  if (p.lockedAt) return c.json({ error: `Too many tries. Please call ${FIRM.name} at ${FIRM.phone}.` }, 423);
+  const tooMany = `Too many tries. Please call ${FIRM.name} at ${FIRM.phone}.`;
+  if (p.lockedAt) return c.json({ error: tooMany }, 423);
+  // Every try is counted in the database before it is judged, so tries sent at once each get their
+  // own number and a right answer among them can't slip past the limit.
+  const { env, ws } = ctx();
+  const tries = await countPortalTry(env.DB, ws, p.token);
+  if (tries > MAX_PORTAL_TRIES) return c.json({ error: tooMany }, 423);
   const { lastName, dob } = (await c.req.json().catch(() => ({}))) as { lastName?: unknown; dob?: unknown };
   const want = found.judgment.person.dateOfBirth;
   const ok =
@@ -540,13 +553,11 @@ app.post("/api/portal/:token/verify", async (c) => {
     lastName.trim().toLowerCase() === found.last.toLowerCase() &&
     dob === want;
   if (!ok) {
-    const attempts = p.attempts + 1;
-    update((s) => {
-      s.portals[p.token]!.attempts = attempts;
-      if (attempts >= MAX_PORTAL_TRIES) s.portals[p.token]!.lockedAt = now();
-    });
-    if (attempts >= MAX_PORTAL_TRIES) inbox(p.caseId, `Portal locked for ${found.first}`, `${MAX_PORTAL_TRIES} failed identity checks. Call the client to confirm who they are.`);
-    return c.json({ error: attempts >= MAX_PORTAL_TRIES ? `Too many tries. Please call ${FIRM.name} at ${FIRM.phone}.` : "Those details don't match our file. Please check them and try again.", left: Math.max(0, MAX_PORTAL_TRIES - attempts) }, 401);
+    if (tries >= MAX_PORTAL_TRIES) {
+      await lockPortal(env.DB, ws, p.token, now());
+      inbox(p.caseId, `Portal locked for ${found.first}`, `${MAX_PORTAL_TRIES} failed identity checks. Call the client to confirm who they are.`);
+    }
+    return c.json({ error: tries >= MAX_PORTAL_TRIES ? tooMany : "Those details don't match our file. Please check them and try again.", left: Math.max(0, MAX_PORTAL_TRIES - tries) }, 401);
   }
   const session = newId("s");
   const first = !p.verifiedAt;
@@ -554,6 +565,8 @@ app.post("/api/portal/:token/verify", async (c) => {
     const q = s.portals[p.token]!;
     q.session = session;
     q.verifiedAt ??= now();
+    // A right answer starts the count again, so a client who comes back another day isn't locked out.
+    q.attempts = 0;
   });
   if (first) inbox(p.caseId, `${found.first} confirmed their identity`, "They can now see their result in the portal.");
   return c.json({ session, ...(await details(found)) });
@@ -588,14 +601,14 @@ app.post("/api/portal/:token/yes", async (c) => {
 const paymentSubject = (first: string, amount: number) => `Payment from ${first}: $${amount.toLocaleString("en-US")}`;
 
 /**
- * In-app checkout: records the payment; no card details are collected. With STRIPE_SECRET_KEY,
+ * In-app checkout: records the payment; no card details are collected. With both Stripe keys,
  * answers a Stripe Checkout URL instead, and the webhook records the payment.
  */
 app.post("/api/portal/:token/pay", async (c) => {
   const found = await authed(c);
   if (!found) return c.json({ error: "Please confirm your identity again." }, 401);
   if (!found.p.saidYesAt) return c.json({ error: "Say yes first." }, 409);
-  const secret = c.env.STRIPE_SECRET_KEY;
+  const secret = stripeOn(c.env) ? c.env.STRIPE_SECRET_KEY : undefined;
   if (secret && !found.p.paidAt) {
     const token = found.p.token;
     const portalUrl = `${new URL(c.req.url).origin}/app/#/portal/${token}`;
@@ -701,7 +714,7 @@ app.post("/api/petitions/:id/review", async (c) => {
   if (!p) return c.json({ error: "not found" }, 404);
   try {
     const r = await reviewPetition(p.caseId, id, p.text);
-    const next: Petition = { ...p, review: { at: now(), model: r.model, issues: r.issues, dropped: r.dropped, ...(r.droppedWhy ? { droppedWhy: r.droppedWhy } : {}) } };
+    const next: Petition = { ...p, review: { at: now(), model: r.model, issues: r.issues, dropped: r.dropped, ...(r.droppedWhy ? { droppedWhy: r.droppedWhy } : {}), ...(r.limited ? { limited: r.limited } : {}) } };
     update((s) => {
       s.petitions[id] = next;
     });
@@ -810,7 +823,7 @@ async function waitingFolders(env: Env): Promise<Folder[]> {
 }
 
 app.get("/api/imports/folders", async (c) => {
-  const running = new Set(load().imports.filter((j) => j.status === "running").map((j) => j.caseId));
+  const running = new Set(load().imports.filter((j) => importNow(j).status === "running").map((j) => j.caseId));
   const have = new Set((await readResults()).map((r) => r.result.caseId));
   const folders = (await waitingFolders(c.env)).map((f) => ({ caseId: f.caseId, files: f.files, imported: have.has(f.caseId), running: running.has(f.caseId) }));
   return c.json({ folders });
@@ -820,6 +833,17 @@ app.get("/api/imports/folders", async (c) => {
  * Read a folder's prepared pages and add the case to the workspace. Runs after the response
  * (waitUntil), once the request has saved the job, and writes through updateWorkspace.
  */
+/**
+ * A read still running this long after it started was cut off (the Worker's background time ran out,
+ * or a call hung), so it shows as failed and the folder can be read again.
+ */
+const IMPORT_CUT_OFF_MS = 2 * 60_000;
+const CUT_OFF = "The read stopped before it finished. Read the folder again.";
+function importNow(j: ImportJob): ImportJob {
+  if (j.status !== "running" || Date.parse(now()) - Date.parse(j.startedAt) < IMPORT_CUT_OFF_MS) return j;
+  return { ...j, status: "failed", error: CUT_OFF };
+}
+
 async function runImport(env: Env, ws: string, job: ImportJob, apiKey: string, requestSaved: Promise<void>): Promise<void> {
   await requestSaved;
   let writes = Promise.resolve();
@@ -863,11 +887,12 @@ app.post("/api/imports", async (c) => {
   if (!caseId || !CASE_ID.test(caseId) || !(await waitingFolders(env)).some((f) => f.caseId === caseId)) return c.json({ error: "not found" }, 404);
   const apiKey = env.NEXUS_API_KEY;
   if (!apiKey) return c.json({ error: "NEXUS_API_KEY is not set, so Nexus Auto can't read the documents. Put it in packages/web/.dev.vars (see .dev.vars.example)." }, 409);
-  if (load().imports.some((j) => j.caseId === caseId && j.status === "running")) return c.json({ error: "Already reading." }, 409);
-  const taken = await takeAi(env.DB, ws, "import", today());
+  if (load().imports.some((j) => j.caseId === caseId && importNow(j).status === "running")) return c.json({ error: "Already reading." }, 409);
+  const taken = await takeAi(env.DB, ws, "import", today(), ctx().net);
   if (!taken.ok) return c.json({ error: taken.message }, 429);
   const job: ImportJob = { id: newId("imp"), folder: caseId, caseId, startedAt: now(), status: "running", progress: [] };
   update((s) => {
+    s.imports = s.imports.map(importNow);
     s.imports.push(job);
   });
   c.executionCtx.waitUntil(runImport(env, ws, structuredClone(job), apiKey, saved));
