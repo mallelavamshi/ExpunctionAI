@@ -1,9 +1,16 @@
 {
   "caseId": "sorensen-blake",
-  "readAt": "2026-12-17T20:35:18.199Z",
+  "readAt": "2026-12-18T18:03:09.962Z",
   "files": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "dps-history.pdf",
       "pages": 1,
       "scannedPages": []
     },
@@ -18,25 +25,54 @@
       "scannedPages": []
     },
     {
-      "file": "order-of-deferred-adjudication.pdf",
+      "file": "jail-screening.pdf",
       "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "pages": 2,
       "scannedPages": []
     },
     {
       "file": "order-of-discharge.pdf",
       "pages": 1,
-      "scannedPages": []
+      "scannedPages": [
+        1
+      ]
     }
   ],
   "segments": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
+      "confidence": 0.78,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "pages": [
+        1
+      ],
       "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "TEXAS DEPARTMENT OF PUBLIC SAFETY - CRIME RECORDS SERVICE COMPUTERIZED CRIMINAL HISTORY (CCH)",
+      "rotation": 0
     },
     {
       "file": "information.pdf",
@@ -44,8 +80,10 @@
       "pages": [
         1
       ],
-      "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "INFORMATION",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -53,17 +91,44 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING",
+      "rotation": 0
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "pages": [
-        1
+        1,
+        2
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "ORDER OF DEFERRED ADJUDICATION",
+      "rotation": 0
     },
     {
       "file": "order-of-discharge.pdf",
@@ -71,74 +136,555 @@
       "pages": [
         1
       ],
-      "confidence": 0.97,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "ORDER OF DISCHARGE FROM COMMUNITY SUPERVISION (PROBATION)",
+      "rotation": 0
     }
   ],
   "facts": [
     {
-      "field": "person_name",
-      "value": "Blake Sorensen",
-      "quote": "Name: SORENSEN, BLAKE",
+      "field": "trn",
+      "value": "9401036018",
+      "quote": "TRN 9401036018",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2023-10-14",
+      "quote": "DATE OF ARREST (DOA) 10/14/2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sid",
+      "value": "TX08843809",
+      "quote": "DPS NO. (SID) TX08843809",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Blake Sorensen",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) SORENSEN, BLAKE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1993-07-06",
+      "quote": "DATE OF BIRTH (DOB) 07/06/1993",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "W",
+      "quote": "RACE W",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-35-6097",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-35-6097",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99045512",
+      "quote": "DRIVER LICENSE NO. (DLN) 99045512",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "7719 PINEY POINT LANE, THE WOODLANDS, TX 77380",
+      "quote": "ADDRESS 7719 PINEY POINT LANE, THE WOODLANDS, TX 77380",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Montgomery County Sheriff's Office",
+      "quote": "CHARGING AGENCY NAME MONTGOMERY COUNTY SHERIFF'S OFFICE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "cause_number",
+      "value": "2023-4987537",
+      "quote": "AGENCY CASE NO. (OCA) 2023-4987537",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "DWI",
+      "quote": "OFFENSE LITERAL (AOL) DWI",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 49.04",
+      "quote": "STATUTE CITATION (CIT) PC 49.04",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "MISDEMEANOR (A, B or C) B",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2023-10-14",
+      "quote": "DATE OF OFFENSE (DOO) 10/14/2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-23-1014-702",
+      "quote": "BOOKING # TEST-23-1014-702",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Blake Sorensen",
+      "quote": "NAME: SORENSEN,BLAKE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "date_of_birth",
       "value": "1993-07-06",
-      "quote": "Date of Birth: 07/06/1993",
+      "quote": "DOB: 07/06/1993",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX: M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "W",
+      "quote": "RACE: W",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99045512 TX",
+      "quote": "DL: 99045512 TX",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX88893809",
+      "quote": "SID: TX88893809",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "aliases",
+      "value": "NONE ON FILE",
+      "quote": "ALIAS NAMES: NONE ON FILE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9401036018",
+      "quote": "ARREST/CHARGE/DISPOSITION CYCLE 001 TRN: 9401036018",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "arrest_date",
       "value": "2023-10-14",
-      "quote": "Arrest Date: 10/14/2023",
+      "quote": "ARREST DATE: 10/14/2023",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "arresting_agency",
-      "value": "Montgomery County Sheriff's Office",
-      "quote": "Arresting Agency: Montgomery County Sheriff's Office",
+      "value": "MONTGOMERY COUNTY SHERIFF'S OFFICE",
+      "quote": "AGENCY: TX1700000 MONTGOMERY COUNTY SHERIFF'S OFFICE",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-23-1014-702",
-      "quote": "Booking Number: TEST-23-1014-702",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "offense",
-      "value": "Driving While Intoxicated",
-      "quote": "Charge: Driving While Intoxicated",
+      "value": "DWI",
+      "quote": "OFFENSE: DWI",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "PC 49.04",
+      "quote": "CITATION: PC 49.04",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "LEVEL/DEGREE: MB",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2023-10-14",
+      "quote": "DOO: 10/14/2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2023-10-27",
+      "quote": "ACTION: FILED DATE: 10/27/2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "COUNTY COURT AT LAW NO. 3",
+      "quote": "COURT: ORI TX170072J COUNTY COURT AT LAW NO. 3",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Montgomery",
+      "quote": "MONTGOMERY COUNTY SHERIFF'S OFFICE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "24-CCL-0187",
+      "quote": "CAUSE: 24-CCL-0187",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "deferred_adjudication",
+      "quote": "DISPOSITION: DEFERRED ADJUDICATION",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2024-01-22",
+      "quote": "DISPOSITION: DEFERRED ADJUDICATION DATE: 01/22/2024",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "supervision_period",
+      "value": "12 MONTHS",
+      "quote": "COMMUNITY SUPERVISION: 12 MONTHS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Blake Sorensen",
+      "quote": "BLAKE SORENSEN §",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "24-CCL-0187",
+      "quote": "CAUSE NO. 24-CCL-0187",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 3",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 3 OF",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Montgomery",
+      "quote": "MONTGOMERY COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "DRIVING WHILE INTOXICATED",
+      "quote": "Charge: DRIVING WHILE INTOXICATED",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 49.04",
+      "quote": "Statute: Penal Code § 49.04",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
@@ -148,83 +694,7 @@
       "quote": "Level: Class B Misdemeanor",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "person_name",
-      "value": "Blake Sorensen",
-      "quote": "BLAKE SORENSEN, hereafter styled the Defendant",
-      "page": 1,
-      "group": 1,
-      "file": "information.pdf",
-      "docType": "charging_instrument",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "cause_number",
-      "value": "24-CCL-0187",
-      "quote": "CAUSE NO. 24-CCL-0187",
-      "page": 1,
-      "group": 1,
-      "file": "information.pdf",
-      "docType": "charging_instrument",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "court",
-      "value": "County Court at Law No. 3",
-      "quote": "IN THE COUNTY COURT AT LAW NO. 3",
-      "page": 1,
-      "group": 1,
-      "file": "information.pdf",
-      "docType": "charging_instrument",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "county",
-      "value": "Montgomery",
-      "quote": "MONTGOMERY COUNTY, TEXAS",
-      "page": 1,
-      "group": 1,
-      "file": "information.pdf",
-      "docType": "charging_instrument",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense",
-      "value": "Driving While Intoxicated",
-      "quote": "Offense: Driving While Intoxicated",
-      "page": 1,
-      "group": 1,
-      "file": "information.pdf",
-      "docType": "charging_instrument",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "statute",
-      "value": "Penal Code § 49.04",
-      "quote": "Statute: Penal Code § 49.04",
-      "page": 1,
-      "group": 1,
-      "file": "information.pdf",
-      "docType": "charging_instrument",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_b",
-      "quote": "Degree of Offense: Class B Misdemeanor",
-      "page": 1,
-      "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -233,9 +703,10 @@
     {
       "field": "offense_date",
       "value": "2023-10-14",
-      "quote": "Date of Offense: October 14, 2023",
+      "quote": "Date of offense: 10/14/2023",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -244,20 +715,82 @@
     {
       "field": "filing_date",
       "value": "2023-10-27",
-      "quote": "Filed: October 27, 2023",
+      "quote": "Filed: 10/27/2023 9:53 AM",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "sex",
-      "value": "male",
-      "quote": "Sex:\nMale",
+      "field": "sid",
+      "value": "TX88893809",
+      "quote": "SID: TX88893809",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9401036018",
+      "quote": "TRN: 9401036018",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Montgomery County Sheriff's Office",
+      "quote": "Arresting agency: Montgomery County Sheriff's Office",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Blake Sorensen",
+      "quote": "Name: Blake Sorensen",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1993-07-06",
+      "quote": "Date of birth: 07/06/1993",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex: Male",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -266,9 +799,10 @@
     {
       "field": "race",
       "value": "White",
-      "quote": "Race:\nWhite",
+      "quote": "Race: White",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -277,9 +811,10 @@
     {
       "field": "dl_number",
       "value": "99045512",
-      "quote": "Driver's license (Texas):\n99045512",
+      "quote": "Driver's license (Texas): 99045512",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -288,9 +823,10 @@
     {
       "field": "ssn",
       "value": "000-35-6097",
-      "quote": "Social Security No.:\n000-35-6097",
+      "quote": "Social Security No.: 000-35-6097",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -299,13 +835,157 @@
     {
       "field": "address_at_arrest",
       "value": "7719 Piney Point Lane, The Woodlands, TX 77380",
-      "quote": "Address at the time of the arrest:\n7719 Piney Point Lane, The Woodlands, TX 77380",
+      "quote": "Address at the time of the arrest: 7719 Piney Point Lane, The Woodlands, TX 77380",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "MONTGOMERY",
+      "quote": "County: MONTGOMERY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Blake Sorensen",
+      "quote": "Inmate's Name: SORENSEN, BLAKE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Gender: M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1993-07-06",
+      "quote": "DOB: 07/06/1993",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Montgomery County Sheriff's Office",
+      "quote": "Law Enforcement Agency MONTGOMERY COUNTY SHERIFF'S OFFICE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2023-10-14",
+      "quote": "Date of Arrest 10/14/2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Montgomery",
+      "quote": "Montgomery County, Texas",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Blake Sorensen",
+      "quote": "appeared SORENSEN, BLAKE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "DWI",
+      "quote": "You are charged with the offense of DWI",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "Stuart Abernathy",
+      "quote": "Stuart Abernathy Magistrate",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "person_name",
@@ -313,6 +993,7 @@
       "quote": "BLAKE SORENSEN",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -321,9 +1002,10 @@
     {
       "field": "cause_number",
       "value": "24-CCL-0187",
-      "quote": "CAUSE NO. 24-CCL-0187",
+      "quote": "CASE NO. 24-CCL-0187 COUNT NO. 1",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -331,14 +1013,16 @@
     },
     {
       "field": "court",
-      "value": "County Court at Law No. 3",
+      "value": "In the County Court at Law No. 3",
       "quote": "IN THE COUNTY COURT AT LAW NO. 3",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "county",
@@ -346,6 +1030,7 @@
       "quote": "MONTGOMERY COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -354,9 +1039,10 @@
     {
       "field": "offense",
       "value": "Driving While Intoxicated",
-      "quote": "Offense: Driving While Intoxicated",
+      "quote": "Offense: DRIVING WHILE INTOXICATED",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -365,9 +1051,10 @@
     {
       "field": "statute",
       "value": "Penal Code § 49.04",
-      "quote": "Statute: Penal Code § 49.04",
+      "quote": "Statute for Offense: Penal Code § 49.04",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -376,53 +1063,62 @@
     {
       "field": "offense_level",
       "value": "class_b",
-      "quote": "Degree of Offense: Class B Misdemeanor",
+      "quote": "Degree of Offense: CLASS B MISDEMEANOR",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "offense_date",
       "value": "2023-10-14",
-      "quote": "Date of Offense: October 14, 2023",
+      "quote": "Date of Offense: 10/14/2023",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "plea",
       "value": "Nolo Contendere",
-      "quote": "Plea: Nolo Contendere",
+      "quote": "entered the plea below: NOLO CONTENDERE",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "plea_date",
       "value": "2024-01-22",
-      "quote": "Date of Order: January 22, 2024",
+      "quote": "Date Proceedings Deferred: 01/22/2024",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "supervision_period",
       "value": "12 months",
-      "quote": "Period of Community Supervision: 12 months",
+      "quote": "PERIOD OF DEFERRED ADJUDICATION COMMUNITY SUPERVISION: 12 MONTHS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -431,9 +1127,71 @@
     {
       "field": "disposition",
       "value": "deferred_adjudication",
-      "quote": "ORDER OF DEFERRED ADJUDICATION",
+      "quote": "ADJUDICATION OF GUILT DEFERRED; DEFENDANT PLACED ON DEFERRED ADJUDICATION COMMUNITY SUPERVISION.",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sentence",
+      "value": "Fines: $200.00; Court Costs: $304.00",
+      "quote": "Fines: $ 200.00 Court Costs: $ 304.00",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "judge",
+      "value": "Orville Whitcombe",
+      "quote": "Judge Presiding: HON. ORVILLE WHITCOMBE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX88893809",
+      "quote": "STATE ID NO.: TX88893809",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9401036018",
+      "quote": "INCIDENT NO./TRN: 9401036018",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2024-01-22",
+      "quote": "Filed: 1/22/2024 10:26 AM",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -442,197 +1200,302 @@
     {
       "field": "disposition_date",
       "value": "2024-01-22",
-      "quote": "SIGNED on January 22, 2024.",
-      "page": 1,
+      "quote": "Signed on January 22, 2024",
+      "page": 2,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
+      "field": "judge",
+      "value": "Orville Whitcombe",
+      "quote": "X Orville Whitcombe JUDGE PRESIDING",
+      "page": 2,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
       "field": "person_name",
       "value": "Blake Sorensen",
-      "quote": "The Defendant, Blake Sorensen",
+      "quote": "BLAKE SORENSEN, Defendant",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "cause_number",
       "value": "24-CCL-0187",
-      "quote": "CAUSE NO. 24-CCL-0187",
+      "quote": "CASE No. 24-CCL-0187",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "court",
-      "value": "COUNTY COURT AT LAW NO. 3",
+      "value": "County Court at Law No. 3",
       "quote": "IN THE COUNTY COURT AT LAW NO. 3",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "county",
-      "value": "MONTGOMERY",
-      "quote": "MONTGOMERY COUNTY, TEXAS",
+      "value": "Montgomery",
+      "quote": "OF MONTGOMERY COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "offense",
-      "value": "Driving While Intoxicated",
-      "quote": "for the offense of Driving While Intoxicated",
+      "value": "DRIVING WHILE INTOXICATED",
+      "quote": "Offense: DRIVING WHILE INTOXICATED",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "disposition",
-      "value": "dismissed",
-      "quote": "the proceedings against the Defendant are DISMISSED",
+      "value": "discharged",
+      "quote": "Defendant discharged from probation. The Court FURTHER ORDERS that the Defendant's plea be withdrawn and the verdict be set aside.",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "disposition_date",
       "value": "2025-01-21",
-      "quote": "SIGNED on January 21, 2025.",
+      "quote": "SIGNED and ENTERED on January 21, 2025",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "judge",
+      "value": "Orville Whitcombe",
+      "quote": "HON. ORVILLE WHITCOMBE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     }
   ],
   "events": [
     {
       "step": "classify",
-      "target": "intake-sheet.pdf p1",
+      "target": "dps-history.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 640,
-      "tokensIn": 785,
-      "tokensOut": 98,
+      "ms": 736,
+      "tokensIn": 1294,
+      "tokensOut": 138,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "order-of-deferred-adjudication.pdf p1",
+      "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 687,
-      "tokensIn": 921,
-      "tokensOut": 99,
+      "ms": 1025,
+      "tokensIn": 1001,
+      "tokensOut": 116,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 757,
-      "tokensIn": 916,
-      "tokensOut": 94,
+      "ms": 1142,
+      "tokensIn": 2273,
+      "tokensOut": 112,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1347,
+      "tokensIn": 1879,
+      "tokensOut": 119,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1677,
+      "tokensIn": 1876,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "order-of-deferred-adjudication.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1004,
+      "tokensIn": 2611,
+      "tokensOut": 122,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1671,
+      "tokensIn": 1877,
+      "tokensOut": 118,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "order-of-deferred-adjudication.pdf p2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 905,
+      "tokensIn": 2568,
+      "tokensOut": 124,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "order-of-discharge.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 848,
-      "tokensIn": 859,
-      "tokensOut": 105,
-      "attempts": 1
-    },
-    {
-      "step": "classify",
-      "target": "booking-sheet.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 874,
-      "tokensIn": 813,
-      "tokensOut": 97,
-      "attempts": 1
-    },
-    {
-      "step": "extract",
-      "target": "booking-sheet.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 930,
-      "tokensIn": 982,
-      "tokensOut": 501,
+      "ms": 1149,
+      "tokensIn": 1878,
+      "tokensOut": 125,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1061,
-      "tokensIn": 936,
-      "tokensOut": 507,
+      "ms": 1477,
+      "tokensIn": 1594,
+      "tokensOut": 401,
       "attempts": 1
     },
     {
       "step": "extract",
-      "target": "order-of-discharge.pdf p1",
+      "target": "magistrates-warning.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1273,
-      "tokensIn": 1026,
-      "tokensOut": 823,
+      "ms": 1430,
+      "tokensIn": 2493,
+      "tokensOut": 384,
       "attempts": 1
     },
     {
       "step": "extract",
-      "target": "order-of-deferred-adjudication.pdf p1",
+      "target": "jail-screening.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1464,
-      "tokensIn": 1175,
-      "tokensOut": 1124,
+      "ms": 1509,
+      "tokensIn": 2499,
+      "tokensOut": 235,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1621,
-      "tokensIn": 1106,
-      "tokensOut": 961,
+      "ms": 1649,
+      "tokensIn": 2876,
+      "tokensOut": 663,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "dps-history.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1997,
+      "tokensIn": 1924,
+      "tokensOut": 1136,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2443,
+      "tokensIn": 2496,
+      "tokensOut": 979,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "order-of-discharge.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1249,
+      "tokensIn": 2488,
+      "tokensOut": 478,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "order-of-deferred-adjudication.pdf p1,2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2116,
+      "tokensIn": 4920,
+      "tokensOut": 1090,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 2539,
-    "calls": 10,
-    "tokensIn": 9519,
-    "tokensOut": 4409,
+    "ms": 5991,
+    "calls": 17,
+    "tokensIn": 38547,
+    "tokensOut": 6465,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 10
+      "deepseek-v4p1-flash-1214-ultrafast": 17
     },
     "verification": {
-      "verified": 41,
-      "needs_confirmation": 0,
+      "verified": 55,
+      "needs_confirmation": 39,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 1
     }
   }
 }

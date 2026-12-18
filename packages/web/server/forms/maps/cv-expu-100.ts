@@ -68,7 +68,7 @@ export default {
     "Check Box11": { label: "1st offense: d(1) Class C, 180 days", section: CHARGES, check: wait(0, 1) },
     "Check Box12": { label: "1st offense: d(2) Class A or B, one year", section: CHARGES, check: wait(0, 2) },
     "Check Box13": { label: "1st offense: d(3) felony, three years", section: CHARGES, check: wait(0, 3) },
-    "Check Box14": { label: "1st offense: d(4) limitations passed", section: CHARGES, check: wait(0, 4) },
+    "Check Box14": { label: "1st offense: d(4) the statute of limitation for this offense has passed before the filing of this petition", section: CHARGES, check: wait(0, 4) },
 
     Text35: { label: "2nd offense charged", section: CHARGES, fill: offense(1), blank: "none" },
     Text36: { label: "2nd offense: cause number", section: CHARGES, fill: (d) => chargeAt(d, 1)?.causeNumber ?? null, blank: "none" },
@@ -79,7 +79,7 @@ export default {
     "Check Box15": { label: "2nd offense: d(1) Class C, 180 days", section: CHARGES, check: wait(1, 1) },
     "Check Box16": { label: "2nd offense: d(2) Class A or B, one year", section: CHARGES, check: wait(1, 2) },
     "Check Box17": { label: "2nd offense: d(3) felony, three years", section: CHARGES, check: wait(1, 3) },
-    "Check Box18": { label: "2nd offense: d(4) limitations passed", section: CHARGES, check: wait(1, 4) },
+    "Check Box18": { label: "2nd offense: d(4) the statute of limitation for this offense has passed before the filing of this petition", section: CHARGES, check: wait(1, 4) },
 
     Text41: { label: "3rd offense charged", section: CHARGES, fill: offense(2), blank: "none" },
     Text42: { label: "3rd offense: cause number", section: CHARGES, fill: (d) => chargeAt(d, 2)?.causeNumber ?? null, blank: "none" },
@@ -90,7 +90,7 @@ export default {
     "Check Box19": { label: "3rd offense: d(1) Class C, 180 days", section: CHARGES, check: wait(2, 1) },
     "Check Box20": { label: "3rd offense: d(2) Class A or B, one year", section: CHARGES, check: wait(2, 2) },
     "Check Box21": { label: "3rd offense: d(3) felony, three years", section: CHARGES, check: wait(2, 3) },
-    "Check Box22": { label: "3rd offense: d(4) limitations passed", section: CHARGES, check: wait(2, 4) },
+    "Check Box22": { label: "3rd offense: d(4) the statute of limitation for this offense has passed before the filing of this petition", section: CHARGES, check: wait(2, 4) },
 
     Text46: { label: "4th offense charged", section: CHARGES, fill: offense(3), blank: "none" },
     Text47: { label: "4th offense: cause number", section: CHARGES, fill: (d) => chargeAt(d, 3)?.causeNumber ?? null, blank: "none" },
@@ -101,7 +101,7 @@ export default {
     "Check Box23": { label: "4th offense: d(1) Class C, 180 days", section: CHARGES, check: wait(3, 1) },
     "Check Box24": { label: "4th offense: d(2) Class A or B, one year", section: CHARGES, check: wait(3, 2) },
     "Check Box25": { label: "4th offense: d(3) felony, three years", section: CHARGES, check: wait(3, 3) },
-    "Check Box26": { label: "4th offense: d(4) limitations passed", section: CHARGES, check: wait(3, 4) },
+    "Check Box26": { label: "4th offense: d(4) the statute of limitation for this offense has passed before the filing of this petition", section: CHARGES, check: wait(3, 4) },
 
     "Check Box27": { label: "Other arrests are attached", section: OTHER, check: (d) => d.arrests.length > 1 },
     Text52: { label: "Number of other arrests", section: OTHER, fill: (d) => derived(String(d.arrests.length - 1)), blank: "none" },

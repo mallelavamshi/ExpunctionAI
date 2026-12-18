@@ -6,7 +6,7 @@ import { arrestPlace, chargeAt, clerkTitle, derived, mailWithoutName, officeEmai
 const FINDINGS = "1. The Court finds (Petitioner)";
 const RESPONDENTS = "2. Respondents (agencies to serve)";
 const ARREST = "3. The Court finds (the arrest)";
-const CHARGES = "3. The Court finds (the charges)";
+const CHARGES = "3 (continued) The Court finds (the charges)";
 const EXHIBITS = "4. Additional arrests";
 const ORDERS = "5. Orders";
 

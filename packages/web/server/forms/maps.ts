@@ -39,7 +39,7 @@ export type MapEntry =
    *  makes for a case with several additional arrests (one exhibit per arrest). */
   | { label: string; section: string; fill: (d: FilingData, copy?: number) => Sourced | null; blank?: Blank }
   | { label: string; section: string; check: (d: FilingData, copy?: number) => boolean }
-  | { label: string; section: string; radio: (d: FilingData, copy?: number) => number | null };
+  | { label: string; section: string; radio: (d: FilingData, copy?: number) => number | null; options?: string[] };
 
 export type FormMap = {
   fields: Record<string, MapEntry>;

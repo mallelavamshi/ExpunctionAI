@@ -5,7 +5,8 @@ import { judgeCase, keyFacts, type CaseJudgment } from "@expunction/judge";
 import type { CaseResult } from "@expunction/reader/core";
 import type { Directory } from "../server/directory.ts";
 import { identityFrom } from "../server/identity.ts";
-import { filingData, type FilingInput } from "../server/forms/data.ts";
+import { filingData, parseAddress, type FilingInput } from "../server/forms/data.ts";
+import { confirmationsFor } from "../../../scripts/story-check.ts";
 
 const REPO = resolve(import.meta.dirname, "../../..");
 const AS_OF = "2026-12-17";
@@ -13,16 +14,20 @@ const AS_OF = "2026-12-17";
 const result = (id: string) => JSON.parse(readFileSync(join(REPO, "seed", "cases", `${id}.json`), "utf8")) as CaseResult;
 const DIRECTORY: Directory = JSON.parse(readFileSync(join(REPO, "seed", "directory.json"), "utf8")) as Directory;
 
-/** The petition input for one case's charge, judged as of the fixed day, like POST /api/petitions builds it. */
+/**
+ * The petition input for one case's charge, judged as of the fixed day, like POST /api/petitions
+ * builds it, after the lawyer has confirmed the scanned facts that match the page (as in the story).
+ */
 function input(caseId: string, chargeId = "C1", remedy: "expunction" | "nondisclosure" = "expunction"): FilingInput {
   const r = result(caseId);
-  const judgment: CaseJudgment = judgeCase(r, { asOf: AS_OF });
+  const confirmations = confirmationsFor(r, JSON.parse(readFileSync(join(REPO, "fixtures", "truth", `${caseId}.json`), "utf8")));
+  const judgment: CaseJudgment = judgeCase(r, { asOf: AS_OF, confirmations });
   const facts = keyFacts(r.facts);
-  const identity = identityFrom(facts, {});
+  const identity = identityFrom(facts, confirmations);
   for (const arrest of judgment.arrests)
     for (const charge of arrest.charges) {
       const finding = charge.findings.find((f) => f.remedy === remedy);
-      if (charge.id === chargeId && finding) return { judgment, arrest, charge, finding, identity, facts, confirmations: {}, segments: r.segments ?? [], directory: DIRECTORY };
+      if (charge.id === chargeId && finding) return { judgment, arrest, charge, finding, identity, facts, confirmations, segments: r.segments ?? [], directory: DIRECTORY };
     }
   throw new Error(`${caseId} has no ${remedy} finding for ${chargeId}`);
 }
@@ -45,10 +50,22 @@ describe("filingData for a dismissed case (mcallister-devon, all facts verified)
     expect(d.petitioner.address?.parsed).toEqual({ street: "507 Pecan Crossing", city: "Lake Jackson", state: "TX", zip: "77566" });
   });
 
-  it("leaves the SID and TRN empty when no document gave them, and never ticks a no-number box", () => {
-    expect(d.petitioner.sid).toBeNull();
-    expect(d.arrests[0]!.trn).toBeNull();
+  it("gives the SID and TRN the papers print, and no aliases when none are given", () => {
+    expect(d.petitioner.sid?.value).toBe("TX65806387");
+    expect(d.arrests[0]!.trn?.value).toBe("9248012343");
     expect(d.petitioner.aliases).toBeNull();
+  });
+
+  it("takes a value from the typed intake sheet ahead of the same value confirmed on the arrest report's scan", () => {
+    expect(d.petitioner.address?.fact?.quote).toBe("Address at the time of the arrest: 507 Pecan Crossing, Lake Jackson, TX 77566");
+    expect(d.petitioner.dl.number?.quote).toBe("Driver's license (Texas): 99387012");
+  });
+
+  it("writes race as a word, preferring the typed intake sheet's to the arrest report's code", () => {
+    expect(d.petitioner.race?.value).toBe("White");
+    const noIntake = filingData({ ...input("mcallister-devon"), facts: input("mcallister-devon").facts.filter(({ fact }) => fact.docType !== "intake_sheet") });
+    expect(noIntake.petitioner.race?.value).toBe("White"); // from the CR-43's "RACE W"
+    expect(noIntake.petitioner.race?.quote).toBe("RACE W");
   });
 
   it("gives the charge's cause number, county, dismissal date, ground and limitations years", () => {
@@ -69,7 +86,7 @@ describe("filingData for a dismissed case (mcallister-devon, all facts verified)
   });
 
   it("points the exhibit at the dismissal order's pages in the case file", () => {
-    expect(d.charges[0]!.exhibit).toEqual({ file: "order-of-dismissal.pdf", pages: [1] });
+    expect(d.charges[0]!.exhibit).toEqual({ file: "motion-and-order-to-dismiss.pdf", pages: [1], docType: "dismissal_order" });
   });
 
   it("names the agencies to serve, with the directory's addresses and N/A for offices that publish no e-mail", () => {
@@ -120,7 +137,16 @@ describe("filingData across the other seeded results", () => {
   });
 
   it("leaves a date of birth that no trusted document gives empty, not guessed", () => {
-    expect(filingData(input("okafor-malik")).petitioner.dob).toBeNull();
+    const base = input("okafor-malik");
+    expect(filingData(base).petitioner.dob).not.toBeNull();
+    const unconfirmed = { ...base, confirmations: {}, facts: base.facts.filter(({ fact }) => !(fact.field === "date_of_birth" && fact.verification === "verified")) };
+    expect(filingData(unconfirmed).petitioner.dob).toBeNull();
+  });
+
+  it("gives a not-filed charge no cause number, though the arrest report prints the police case number", () => {
+    const base = input("garza-emilio");
+    expect(base.facts.some(({ fact }) => fact.field === "cause_number" && fact.docType === "booking_sheet")).toBe(true);
+    expect(filingData(base).charges[0]!.causeNumber).toBeNull();
   });
 
   it("uses the judge's misdemeanor limitations (2 years); a felony gets 3", () => {
@@ -140,17 +166,57 @@ describe("filingData across the other seeded results", () => {
 
   it("names the judge from the deferred-adjudication order, ahead of a judge read from another paper", () => {
     const base = input("adewale-tobi", "C1", "nondisclosure");
+    expect(filingData(base).nondisclosure?.judge?.value).toBe("Kendall Rutledge");
     const judgeFact = (value: string, docType: string, key: string) => ({
       key,
       fact: { file: "x.pdf", docType, field: "judge", value, quote: `HON. ${value.toUpperCase()}`, page: 1, group: 1, verification: "verified" },
     }) as FilingInput["facts"][number];
-    const d = filingData({ ...base, facts: [...base.facts, judgeFact("Ruth Abernathy", "discharge_order", "j2"), judgeFact("Margaret Ellis", "deferred_adjudication_order", "j1")] });
+    const onlyOthers = base.facts.filter(({ fact }) => fact.field !== "judge");
+    const d = filingData({ ...base, facts: [...onlyOthers, judgeFact("Ruth Abernathy", "discharge_order", "j2"), judgeFact("Margaret Ellis", "deferred_adjudication_order", "j1")] });
     expect(d.nondisclosure?.judge).toEqual({ value: "Margaret Ellis", origin: "fact", quote: "HON. MARGARET ELLIS" });
-    expect(filingData(base).nondisclosure?.judge ?? null).toBeNull();
+    expect(filingData({ ...base, facts: onlyOthers }).nondisclosure?.judge ?? null).toBeNull();
   });
 
   it("derives a district court's number from its name", () => {
     const d = filingData(input("hollingsworth-dean", "C1", "nondisclosure"));
     expect(d.court?.kind).toBe("district");
+  });
+});
+
+describe("parseAddress", () => {
+  it("splits an address written with commas, in title case when it was written in capitals", () => {
+    expect(parseAddress("507 Pecan Crossing, Lake Jackson, TX 77566")).toEqual({ street: "507 Pecan Crossing", city: "Lake Jackson", state: "TX", zip: "77566" });
+    expect(parseAddress("3418 SALTGRASS WAY, HOUSTON, TX 77008")).toEqual({ street: "3418 Saltgrass Way", city: "Houston", state: "TX", zip: "77008" });
+  });
+
+  it("splits an arrest report's address in capitals without commas, after the street's type, in title case", () => {
+    expect(parseAddress("507 PECAN CROSSING LAKE JACKSON TX 77566")).toEqual({ street: "507 Pecan Crossing", city: "Lake Jackson", state: "TX", zip: "77566" });
+    expect(parseAddress("1209 W 34TH ST APT 4B HOUSTON TX 77018")).toEqual({ street: "1209 W 34th St Apt 4B", city: "Houston", state: "TX", zip: "77018" });
+    expect(parseAddress("100 COURT ST BEAUMONT TX 77701")).toEqual({ street: "100 Court St", city: "Beaumont", state: "TX", zip: "77701" });
+  });
+
+  it("gives nothing when it can't tell where the street ends", () => {
+    expect(parseAddress("507 PECAN LAKE JACKSON TX 77566")).toBeNull();
+  });
+});
+
+describe("filingData's wording of what the papers print", () => {
+  it("writes the arrest address on one line with commas and in title case, keeping the page's quote", () => {
+    const base = input("mcallister-devon");
+    const scanOnly = { ...base, facts: base.facts.filter(({ fact }) => fact.docType !== "intake_sheet") };
+    const address = filingData(scanOnly).arrests[0]!.address.fact;
+    expect(address?.value).toBe("507 Pecan Crossing, Lake Jackson, TX 77566");
+    expect(address?.quote).toBe("ADDRESS 507 PECAN CROSSING LAKE JACKSON TX 77566");
+  });
+
+  it("names the county IT office as the directory's mailing line does", () => {
+    const it = filingData(input("mcallister-devon")).agencies.find((a) => a.category === "county_it");
+    expect(it?.name).toBe("Brazoria County Information Systems");
+  });
+
+  it("attaches both the deferred-adjudication order and the discharge to a 411.0725 petition", () => {
+    const c = filingData(input("hollingsworth-dean", "C1", "nondisclosure")).charges[0]!;
+    expect(c.exhibits.map((e) => e.file)).toEqual(["order-of-deferred-adjudication.pdf", "order-of-discharge.pdf"]);
+    expect(c.exhibit?.file).toBe("order-of-deferred-adjudication.pdf");
   });
 });

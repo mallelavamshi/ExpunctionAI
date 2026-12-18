@@ -1,29 +1,67 @@
 {
   "caseId": "holloway-grace",
   "files": [
-    "dps-criminal-history.pdf",
+    "cr-43-arrest-report.pdf",
+    "dps-history.pdf",
     "intake-sheet.pdf",
-    "judgment-of-conviction.pdf"
+    "jail-screening.pdf",
+    "judgment-of-conviction.pdf",
+    "magistrates-warning.pdf"
   ],
   "pages": [
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "page": 1,
       "text": "",
       "hasTextLayer": false,
-      "png": "dps-criminal-history-p1.png"
+      "png": "cr-43-arrest-report-p1.png"
+    },
+    {
+      "file": "dps-history.pdf",
+      "page": 1,
+      "text": "TEXAS DEPARTMENT OF PUBLIC SAFETY - CRIME RECORDS SERVICE\nCOMPUTERIZED CRIMINAL HISTORY (CCH) - FOR CRIMINAL JUSTICE PURPOSES ONLY PAGE 1\nREQ: CCH/QH ORI: TX2270000 PUR: C ATN: ROSALIND VALDI DATE: 01/23/2017\nIDENTIFICATION\nSID: TX87706261 FBI: 5077097AB6\nNAME: HOLLOWAY,GRACE\nALIAS NAMES: GRACE HOLLOWAY-DEAN\nDOB: 01/19/1987 SEX: F RACE: W POB: TX DL: 99684510 TX\nARREST/CHARGE/DISPOSITION CYCLE 001 TRN: 9528901329\nARREST DATE: 08/08/2014 AGENCY: TX02001600 ANGLETON POLICE DEPARTMENT\nTRS: A001 OFFENSE: FORGERY GOVT RECORD\nCITATION: PC 32.21(E) LEVEL/DEGREE: FS DOO: 08/08/2014\nCOURT: ORI TX020080J 239TH DISTRICT COURT CAUSE: 14-CR-1187\nDISPOSITION: CONVICTED DATE: 03/02/2015\nSENTENCE: 1 YEAR, STATE JAIL DIVISION, TEXAS DEPARTMENT OF CRIMINAL JUSTICE\n*** END OF RECORD ***\nTHIS RECORD IS BASED ON FINGERPRINT SUBMISSIONS AND COURT REPORTS RECEIVED BY THE DEPARTMENT.\nA DISPOSITION NOT SHOWN MAY NOT HAVE BEEN REPORTED. VERIFY WITH THE COURT OF RECORD.\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true
     },
     {
       "file": "intake-sheet.pdf",
       "page": 1,
-      "text": "CLIENT INTAKE\n\nQuintavalle Defense Law (fictional)\n\nName:\nGrace Holloway\n\nDate of birth:\n01/19/1987\n\nSex:\nFemale\n\nRace:\nWhite\n\nDriver's license (Texas):\n99684510\n\nSocial Security No.:\n000-29-4673\n\nAddress at the time of the arrest:\n1207 Cedar Post Drive, Angleton, TX 77515\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "text": "CLIENT INTAKE\nQuintavalle Defense Law (fictional)\nName: Grace Holloway\nDate of birth: 01/19/1987\nSex: Female\nRace: White\nDriver's license (Texas): 99684510\nSocial Security No.: 000-29-4673\nAddress at the time of the arrest: 1207 Cedar Post Drive, Angleton, TX 77515\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
       "hasTextLayer": true
+    },
+    {
+      "file": "jail-screening.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "jail-screening-p1.png"
     },
     {
       "file": "judgment-of-conviction.pdf",
       "page": 1,
-      "text": "CAUSE NO. 14-CR-1187\n\nTHE STATE OF TEXAS\n§\nIN THE 239TH DISTRICT COURT\n§\nV.\n§\nOF\n§\nGRACE HOLLOWAY\n§\nBRAZORIA COUNTY, TEXAS\n\nJUDGMENT OF CONVICTION BY COURT - WAIVER OF JURY TRIAL\n\nOffense: Forgery of a Government Record\nStatute: Penal Code § 32.21(e)\nDegree: State Jail Felony\nDate of Offense: August 8, 2014\nPlea: Guilty\nDate Judgment Entered: March 2, 2015\nPunishment: 1 year, State Jail Division, Texas Department of Criminal Justice\n\nThe Court, having heard the plea of guilty and the evidence, finds the Defendant,\nGrace Holloway, GUILTY of the offense indicated above and assesses punishment as\nindicated above.\n\nSIGNED on March 2, 2015.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
-      "hasTextLayer": true
+      "text": "",
+      "hasTextLayer": false,
+      "png": "judgment-of-conviction-p1.png"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "page": 2,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "judgment-of-conviction-p2.png"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "page": 3,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "judgment-of-conviction-p3.png"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "magistrates-warning-p1.png"
     }
   ]
 }

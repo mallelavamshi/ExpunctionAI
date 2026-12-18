@@ -1,9 +1,9 @@
 {
   "caseId": "tran-vivian",
-  "readAt": "2026-12-17T20:35:33.314Z",
+  "readAt": "2026-12-18T18:03:36.574Z",
   "files": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": 1,
       "scannedPages": [
         1
@@ -20,20 +20,36 @@
       "scannedPages": []
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "jail-screening.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
       "pages": 1,
       "scannedPages": []
     }
   ],
   "segments": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.82,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
       "file": "information.pdf",
@@ -41,8 +57,10 @@
       "pages": [
         1
       ],
-      "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "INFORMATION",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -50,39 +68,54 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING",
+      "rotation": 0
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "pages": [
         1
       ],
-      "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Motion to Dismiss",
+      "rotation": 0
     }
   ],
   "facts": [
     {
-      "field": "person_name",
-      "value": "Vivian Tran",
-      "quote": "NAME TRAN, VIVIAN",
+      "field": "trn",
+      "value": "9667191596",
+      "quote": "TRN 9667191596",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "date_of_birth",
-      "value": "1996-08-19",
-      "quote": "DOB 08/19/1996",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -91,58 +124,24 @@
     {
       "field": "arrest_date",
       "value": "2024-02-20",
-      "quote": "ARREST DATE 02/20/2024",
+      "quote": "DATE OF ARREST (DOA) 20240220",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
       "note": "read from a scan; confirm against the page"
     },
     {
-      "field": "arresting_agency",
-      "value": "GARLAND POLICE DEPARTMENT",
-      "quote": "ARRESTING AGENCY GARLAND POLICE DEPARTMENT",
+      "field": "sid",
+      "value": "TX68687666",
+      "quote": "DPS NO. (SID) TX68687666",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-24-0220-404",
-      "quote": "BOOKING NO TEST-24-0220-404",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "offense",
-      "value": "UNLAWFUL CARRY OF A WEAPON",
-      "quote": "CHARGE UNLAWFUL CARRY OF A WEAPON",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_a",
-      "quote": "LEVEL CLASS A MISDEMEANOR",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -151,9 +150,192 @@
     {
       "field": "person_name",
       "value": "Vivian Tran",
-      "quote": "VIVIAN TRAN, hereafter styled the Defendant",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) TRAN, VIVIAN",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1996-08-19",
+      "quote": "DATE OF BIRTH (DOB) 19960819",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "SEX F",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "A",
+      "quote": "RACE A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-27-6631",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-27-6631",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99890246",
+      "quote": "DRIVER LICENSE NO. (DLN) 99890246",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "6127 LARKSPUR LANE, GARLAND, TX 75044",
+      "quote": "ADDRESS 6127 LARKSPUR LANE, GARLAND, TX 75044",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Garland Police Department",
+      "quote": "CHARGING AGENCY NAME GARLAND POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "cause_number",
+      "value": "2024-3493870",
+      "quote": "AGENCY CASE NO. (OCA) 2024-3493870",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "UNL CARRY WEAPON",
+      "quote": "OFFENSE LITERAL (AOL) UNL CARRY WEAPON",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 46.02",
+      "quote": "STATUTE CITATION (CIT) PC 46.02",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "MISDEMEANOR (A, B or C) A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2024-02-20",
+      "quote": "DATE OF OFFENSE (DOO) 20240220",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-24-0220-404",
+      "quote": "BOOKING# TEST-24-0220-404",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Vivian Tran",
+      "quote": "VIVIAN TRAN §",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -165,6 +347,7 @@
       "quote": "CAUSE NO. MA24-04128",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -173,13 +356,15 @@
     {
       "field": "court",
       "value": "County Criminal Court No. 4",
-      "quote": "IN THE COUNTY CRIMINAL COURT NO. 4",
+      "quote": "IN THE COUNTY CRIMINAL COURT NO. 4 OF DALLAS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "county",
@@ -187,6 +372,7 @@
       "quote": "DALLAS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -194,10 +380,11 @@
     },
     {
       "field": "offense",
-      "value": "Unlawful Carry of a Weapon",
-      "quote": "Offense: Unlawful Carry of a Weapon",
+      "value": "UNLAWFUL CARRY OF A WEAPON",
+      "quote": "Charge: UNLAWFUL CARRY OF A WEAPON",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -209,6 +396,7 @@
       "quote": "Statute: Penal Code § 46.02",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -217,9 +405,10 @@
     {
       "field": "offense_level",
       "value": "class_a",
-      "quote": "Degree of Offense: Class A Misdemeanor",
+      "quote": "Level: Class A Misdemeanor",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -228,9 +417,10 @@
     {
       "field": "offense_date",
       "value": "2024-02-20",
-      "quote": "Date of Offense: February 20, 2024",
+      "quote": "Date of offense: 02/20/2024",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -239,11 +429,72 @@
     {
       "field": "filing_date",
       "value": "2024-03-04",
-      "quote": "Filed: March 4, 2024",
+      "quote": "Filed: 3/4/2024 9:27 AM",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX68637666",
+      "quote": "SID: TX68637666",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9667191596",
+      "quote": "TRN: 9667191596",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Garland Police Department",
+      "quote": "Arresting agency: Garland Police Department",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Vivian Tran",
+      "quote": "Name: Vivian Tran",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1996-08-19",
+      "quote": "Date of birth: 08/19/1996",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
@@ -253,6 +504,7 @@
       "quote": "Sex: Female",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -264,6 +516,7 @@
       "quote": "Race: Asian",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -275,6 +528,7 @@
       "quote": "Driver's license (Texas): 99890246",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -286,6 +540,7 @@
       "quote": "Social Security No.: 000-27-6631",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -297,10 +552,154 @@
       "quote": "Address at the time of the arrest: 6127 Larkspur Lane, Garland, TX 75044",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "DALLAS",
+      "quote": "County: DALLAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Tran Vivian",
+      "quote": "Inmate's Name: TRAN, VIVIAN",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Gender: FEMALE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1999-08-19",
+      "quote": "DOB: 08/19/1999",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Vivian Tran",
+      "quote": "appeared TRAN, VIVIAN",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2024-02-20",
+      "quote": "Date of Arrest 02/20/2024",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Garland Police Department",
+      "quote": "Law Enforcement Agency GARLAND POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Dallas",
+      "quote": "COUNTY OF DALLAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "UNL CARRY WEAPON",
+      "quote": "You are charged with the offense of UNL CARRY WEAPON",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "Royce Valdivia",
+      "quote": "Royce Valdivia Magistrate",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "person_name",
@@ -308,7 +707,8 @@
       "quote": "VIVIAN TRAN",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
@@ -316,87 +716,48 @@
     {
       "field": "cause_number",
       "value": "MA24-04128",
-      "quote": "CAUSE NO. MA24-04128",
+      "quote": "Cause No. MA24-04128",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "court",
-      "value": "COUNTY CRIMINAL COURT NO. 4",
-      "quote": "IN THE COUNTY CRIMINAL COURT NO. 4",
+      "value": "County Criminal Court No. 4",
+      "quote": "IN THE COUNTY CRIMINAL COURT NO. 4 OF DALLAS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "county",
-      "value": "DALLAS",
+      "value": "Dallas",
       "quote": "DALLAS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "offense",
-      "value": "Unlawful Carry of a Weapon",
-      "quote": "Offense: Unlawful Carry of a Weapon",
+      "value": "UNLAWFUL CARRY OF A WEAPON",
+      "quote": "charged with the offense of: UNLAWFUL CARRY OF A WEAPON",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "statute",
-      "value": "Penal Code § 46.02",
-      "quote": "Statute: Penal Code § 46.02",
-      "page": 1,
-      "group": 1,
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_a",
-      "quote": "Degree of Offense: Class A Misdemeanor",
-      "page": 1,
-      "group": 1,
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_date",
-      "value": "2024-02-20",
-      "quote": "Date of Offense: February 20, 2024",
-      "page": 1,
-      "group": 1,
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "filing_date",
-      "value": "2024-03-04",
-      "quote": "Information filed: March 4, 2024",
-      "page": 1,
-      "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
@@ -404,10 +765,11 @@
     {
       "field": "disposition",
       "value": "dismissed",
-      "quote": "The motion is GRANTED and this cause is DISMISSED.",
+      "quote": "said above entitled and numbered cause be and the same is hereby dismissed",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
@@ -415,113 +777,166 @@
     {
       "field": "disposition_date",
       "value": "2025-02-21",
-      "quote": "SIGNED on February 21, 2025.",
+      "quote": "presented to me on this the 21st day of February , A.D. 20 25",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "dismissal_reason",
-      "value": "the State's witness is unavailable",
-      "quote": "reason: the State's witness is unavailable.",
+      "value": "The State's witness is unavailable.",
+      "quote": "X Other; See below. ... The State's witness is unavailable.",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "judge",
+      "value": "A. Fairbanks",
+      "quote": "A. Fairbanks",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from handwriting, a signature or a stamp on the page image; the quote does not show this value"
     }
   ],
   "events": [
     {
       "step": "classify",
-      "target": "information.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 766,
-      "tokensIn": 907,
-      "tokensOut": 92,
-      "attempts": 1
-    },
-    {
-      "step": "classify",
-      "target": "booking-sheet.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 792,
-      "tokensIn": 1661,
-      "tokensOut": 98,
-      "attempts": 1
-    },
-    {
-      "step": "classify",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 903,
-      "tokensIn": 780,
-      "tokensOut": 98,
+      "ms": 947,
+      "tokensIn": 996,
+      "tokensOut": 116,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "order-of-dismissal.pdf p1",
+      "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 955,
-      "tokensIn": 884,
-      "tokensOut": 107,
+      "ms": 1034,
+      "tokensIn": 2264,
+      "tokensOut": 112,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "motion-and-order-to-dismiss.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1096,
+      "tokensIn": 2294,
+      "tokensOut": 115,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1273,
+      "tokensIn": 1876,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "magistrates-warning.jpg p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1404,
+      "tokensIn": 1905,
+      "tokensOut": 118,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1500,
+      "tokensIn": 1879,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1043,
-      "tokensIn": 931,
-      "tokensOut": 463,
+      "ms": 1062,
+      "tokensIn": 1589,
+      "tokensOut": 391,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1495,
-      "tokensIn": 1097,
-      "tokensOut": 832,
+      "ms": 1411,
+      "tokensIn": 2867,
+      "tokensOut": 660,
       "attempts": 1
     },
     {
       "step": "extract",
-      "target": "booking-sheet.pdf p1",
+      "target": "motion-and-order-to-dismiss.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1586,
-      "tokensIn": 1834,
-      "tokensOut": 707,
+      "ms": 1662,
+      "tokensIn": 2909,
+      "tokensOut": 523,
       "attempts": 1
     },
     {
       "step": "extract",
-      "target": "order-of-dismissal.pdf p1",
+      "target": "jail-screening.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1839,
-      "tokensIn": 1122,
-      "tokensOut": 1037,
+      "ms": 1923,
+      "tokensIn": 2499,
+      "tokensOut": 226,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2200,
+      "tokensIn": 2496,
+      "tokensOut": 961,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.jpg p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 4103,
+      "tokensIn": 2521,
+      "tokensOut": 382,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 3006,
-    "calls": 8,
-    "tokensIn": 9216,
-    "tokensOut": 3434,
+    "ms": 5745,
+    "calls": 12,
+    "tokensIn": 26095,
+    "tokensOut": 3848,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 8
+      "deepseek-v4p1-flash-1214-ultrafast": 12
     },
     "verification": {
-      "verified": 26,
-      "needs_confirmation": 7,
+      "verified": 24,
+      "needs_confirmation": 30,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 2
     }
   }
 }

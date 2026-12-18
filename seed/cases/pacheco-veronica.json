@@ -1,11 +1,13 @@
 {
   "caseId": "pacheco-veronica",
-  "readAt": "2026-12-17T20:34:58.986Z",
+  "readAt": "2026-12-18T18:02:34.076Z",
   "files": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": 1,
-      "scannedPages": []
+      "scannedPages": [
+        1
+      ]
     },
     {
       "file": "da-decline-letter.pdf",
@@ -13,20 +15,34 @@
       "scannedPages": []
     },
     {
+      "file": "dps-history.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
       "file": "intake-sheet.pdf",
       "pages": 1,
       "scannedPages": []
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
     }
   ],
   "segments": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.9,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
       "file": "da-decline-letter.pdf",
@@ -35,7 +51,20 @@
         1
       ],
       "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "NOTICE OF CHARGE REFUSAL",
+      "rotation": 0
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "TEXAS DEPARTMENT OF PUBLIC SAFETY - CRIME RECORDS SERVICE COMPUTERIZED CRIMINAL HISTORY (CCH)",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -43,94 +72,252 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING (Art. 15.17)",
+      "rotation": 0
     }
   ],
   "facts": [
     {
-      "field": "person_name",
-      "value": "Veronica Pacheco",
-      "quote": "Name: PACHECO, VERONICA",
+      "field": "trn",
+      "value": "9062823245",
+      "quote": "TRN 9062823245",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "date_of_birth",
-      "value": "1991-10-10",
-      "quote": "Date of Birth: 10/10/1991",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "arrest_date",
       "value": "2024-02-14",
-      "quote": "Arrest Date: 02/14/2024",
+      "quote": "DATE OF ARREST (DOA) 02/14/2024",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
-      "field": "arresting_agency",
-      "value": "Conroe Police Department",
-      "quote": "Arresting Agency: Conroe Police Department",
+      "field": "sid",
+      "value": "TX7295875",
+      "quote": "DPS NO. (SID) TX7295875",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-24-0214-207",
-      "quote": "Booking Number: TEST-24-0214-207",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense",
-      "value": "Possession of a Controlled Substance, Penalty Group 1, less than 1 gram",
-      "quote": "Charge: Possession of a Controlled Substance, Penalty Group 1, less than 1 gram",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_level",
-      "value": "state_jail",
-      "quote": "Level: State Jail Felony",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
     },
     {
       "field": "person_name",
       "value": "Veronica Pacheco",
-      "quote": "Re: Veronica Pacheco",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) PACHECO, VERONICA",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1991-10-10",
+      "quote": "DATE OF BIRTH (DOB) 10/10/1991",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "SEX F",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "H",
+      "quote": "RACE H",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-92-3841",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-92-3841",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99612903",
+      "quote": "DRIVER LICENSE NO. (DLN) 99612903",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "aliases",
+      "value": "Veronica Pacheco-Ruiz, Ronnie Pacheco",
+      "quote": "ALIAS NAME(S) (AKA) VERONICA PACHECO-RUIZ, RONNIE PACHECO",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "1290 Mesquite Hollow, Conroe, TX 77304",
+      "quote": "ADDRESS 1290 MESQUITE HOLLOW, CONROE, TX 77304",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Conroe Police Department",
+      "quote": "CHARGING AGENCY NAME CONROE POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-24-0214-207",
+      "quote": "BOOKING # TEST-24-0214-207",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "POSS CS PG 1 <1G",
+      "quote": "OFFENSE LITERAL (AOL) POSS CS PG 1 <1G",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "HSC 481.115(B)",
+      "quote": "STATUTE CITATION (CIT) HSC 481.115(B)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "state_jail",
+      "quote": "LEVEL & DEGREE FELONY (X,1,2,3 or S) S",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2024-02-14",
+      "quote": "DATE OF OFFENSE (DOO) 02/14/2024",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Veronica Pacheco",
+      "quote": "Re: State of Texas v. Veronica Pacheco",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -142,6 +329,7 @@
       "quote": "Arrest date: February 14, 2024",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -153,6 +341,7 @@
       "quote": "Arresting agency: Conroe Police Department",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -164,6 +353,7 @@
       "quote": "Montgomery County, Texas - Intake Division",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -175,6 +365,7 @@
       "quote": "Offense referred: Possession of a Controlled Substance, Penalty Group 1, less than 1 gram (State Jail Felony)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -183,9 +374,10 @@
     {
       "field": "offense_level",
       "value": "state_jail",
-      "quote": "Offense referred: Possession of a Controlled Substance, Penalty Group 1, less than 1 gram (State Jail Felony)",
+      "quote": "less than 1 gram (State Jail Felony)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -194,14 +386,14 @@
     {
       "field": "disposition",
       "value": "not_filed",
-      "quote": "this office has declined to file charges against Veronica Pacheco",
+      "quote": "this office has declined to file charges against Veronica Pacheco for the offense referred above",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified",
-      "note": "read as no_billed; the quote says not_filed"
+      "verification": "verified"
     },
     {
       "field": "disposition_date",
@@ -209,8 +401,226 @@
       "quote": "March 8, 2024",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Veronica Pacheco",
+      "quote": "NAME: PACHECO,VERONICA",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "aliases",
+      "value": "Veronica Pacheco-Ruiz, Ronnie Pacheco",
+      "quote": "ALIAS NAMES: VERONICA PACHECO-RUIZ; RONNIE PACHECO",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1991-10-10",
+      "quote": "DOB: 10/10/1991",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "SEX: F",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "H",
+      "quote": "RACE: H",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99612903 TX",
+      "quote": "DL: 99612903 TX",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX72957875",
+      "quote": "SID: TX72957875",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9062823245",
+      "quote": "ARREST/CHARGE/DISPOSITION CYCLE 001 TRN: 9062823245",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2024-02-14",
+      "quote": "ARREST DATE: 02/14/2024",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Conroe Police Department",
+      "quote": "AGENCY: TX17001900 CONROE POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "POSS CS PG 1 <1G",
+      "quote": "OFFENSE: POSS CS PG 1 <1G",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "HSC 481.115(B)",
+      "quote": "CITATION: HSC 481.115(B)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "felony_3",
+      "quote": "LEVEL/DEGREE: FS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "quote does not show this value"
+    },
+    {
+      "field": "offense_date",
+      "value": "2024-02-14",
+      "quote": "DOO: 02/14/2024",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "not_filed",
+      "quote": "ACTION: REJECTED/DECLINED BY PROSECUTOR DATE: 03/08/2024",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2024-03-08",
+      "quote": "ACTION: REJECTED/DECLINED BY PROSECUTOR DATE: 03/08/2024",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Veronica Pacheco",
+      "quote": "Name: Veronica Pacheco",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1991-10-10",
+      "quote": "Date of birth: 10/10/1991",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
@@ -220,6 +630,7 @@
       "quote": "Sex: Female",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -231,6 +642,7 @@
       "quote": "Race: Hispanic",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -242,6 +654,7 @@
       "quote": "Driver's license (Texas): 99612903",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -253,6 +666,7 @@
       "quote": "Social Security No.: 000-92-3841",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -264,81 +678,210 @@
       "quote": "Address at the time of the arrest: 1290 Mesquite Hollow, Conroe, TX 77304",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Veronica Pacheco",
+      "quote": "appeared PACHECO, VERONICA",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2024-02-14",
+      "quote": "Date of Arrest 02/14/2024",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Conroe Police Department",
+      "quote": "Law Enforcement Agency CONROE POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Montgomery",
+      "quote": "COUNTY OF MONTGOMERY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "POSS CS PG 1 <1G",
+      "quote": "You are charged with the offense of POSS CS PG 1 <1G",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "felony_3",
+      "quote": "a felony",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "R. Northcutt",
+      "quote": "R. Northcutt Magistrate",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     }
   ],
   "events": [
     {
       "step": "classify",
-      "target": "da-decline-letter.pdf p1",
+      "target": "dps-history.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 663,
-      "tokensIn": 846,
-      "tokensOut": 101,
+      "ms": 963,
+      "tokensIn": 1257,
+      "tokensOut": 138,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "booking-sheet.pdf p1",
+      "target": "cr-43-arrest-report.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 708,
-      "tokensIn": 816,
-      "tokensOut": 87,
+      "ms": 990,
+      "tokensIn": 1879,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 781,
-      "tokensIn": 783,
-      "tokensOut": 98,
+      "ms": 1018,
+      "tokensIn": 998,
+      "tokensOut": 116,
       "attempts": 1
     },
     {
-      "step": "extract",
-      "target": "booking-sheet.pdf p1",
+      "step": "classify",
+      "target": "da-decline-letter.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1158,
-      "tokensIn": 985,
-      "tokensOut": 576,
+      "ms": 1105,
+      "tokensIn": 2116,
+      "tokensOut": 119,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1866,
+      "tokensIn": 1877,
+      "tokensOut": 125,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1312,
-      "tokensIn": 934,
-      "tokensOut": 408,
+      "ms": 1027,
+      "tokensIn": 1591,
+      "tokensOut": 396,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "dps-history.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1717,
+      "tokensIn": 1887,
+      "tokensOut": 897,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "da-decline-letter.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1751,
-      "tokensIn": 1034,
-      "tokensOut": 1085,
+      "ms": 1759,
+      "tokensIn": 2725,
+      "tokensOut": 481,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1940,
+      "tokensIn": 2496,
+      "tokensOut": 999,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1895,
+      "tokensIn": 2501,
+      "tokensOut": 391,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 2591,
-    "calls": 6,
-    "tokensIn": 5398,
-    "tokensOut": 2355,
+    "ms": 3896,
+    "calls": 10,
+    "tokensIn": 19327,
+    "tokensOut": 3781,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 6
+      "deepseek-v4p1-flash-1214-ultrafast": 10
     },
     "verification": {
-      "verified": 20,
-      "needs_confirmation": 0,
+      "verified": 30,
+      "needs_confirmation": 22,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 3
     }
   }
 }

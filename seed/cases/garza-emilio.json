@@ -1,11 +1,13 @@
 {
   "caseId": "garza-emilio",
-  "readAt": "2026-12-17T20:34:17.478Z",
+  "readAt": "2026-12-18T18:01:23.600Z",
   "files": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": 1,
-      "scannedPages": []
+      "scannedPages": [
+        1
+      ]
     },
     {
       "file": "da-decline-letter.pdf",
@@ -13,20 +15,41 @@
       "scannedPages": []
     },
     {
+      "file": "dps-history.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
       "file": "intake-sheet.pdf",
       "pages": 1,
       "scannedPages": []
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
     }
   ],
   "segments": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.9,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
       "file": "da-decline-letter.pdf",
@@ -35,7 +58,20 @@
         1
       ],
       "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "NOTICE OF CHARGE REFUSAL",
+      "rotation": 0
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "TEXAS DEPARTMENT OF PUBLIC SAFETY - CRIME RECORDS SERVICE COMPUTERIZED CRIMINAL HISTORY (CCH)",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -43,94 +79,276 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING",
+      "rotation": 0
     }
   ],
   "facts": [
     {
-      "field": "person_name",
-      "value": "Emilio Garza",
-      "quote": "Name: GARZA, EMILIO",
+      "field": "trn",
+      "value": "9771055082",
+      "quote": "TRN 9771055082",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "date_of_birth",
-      "value": "2000-09-25",
-      "quote": "Date of Birth: 09/25/2000",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "arrest_date",
       "value": "2023-08-02",
-      "quote": "Arrest Date: 08/02/2023",
+      "quote": "DATE OF ARREST (DOA) 8-2-2023",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
-      "field": "arresting_agency",
-      "value": "Port Arthur Police Department",
-      "quote": "Arresting Agency: Port Arthur Police Department",
+      "field": "sid",
+      "value": "TX61694564",
+      "quote": "DPS NO. (SID) TX61694564",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-23-0802-205",
-      "quote": "Booking Number: TEST-23-0802-205",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense",
-      "value": "Theft of Property under $100",
-      "quote": "Charge: Theft of Property under $100",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_c",
-      "quote": "Level: Class C Misdemeanor",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "person_name",
       "value": "Emilio Garza",
-      "quote": "Re: Emilio Garza",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) GARZA, EMILIO",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "2000-09-25",
+      "quote": "DATE OF BIRTH (DOB) 9-25-2000",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "H",
+      "quote": "RACE H",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-16-7439",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-16-7439",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99463018",
+      "quote": "DRIVER LICENSE NO. (DLN) 99463018",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "aliases",
+      "value": "Emilio Garza Jr., Milo Garza",
+      "quote": "ALIAS NAME(S) (AKA) EMILIO GARZA JR., MILO GARZA",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "2715 BAYOU VISTA DRIVE, PORT ARTHUR, TX 77642",
+      "quote": "ADDRESS 2715 BAYOU VISTA DRIVE CITY PORT ARTHUR, TX 77642",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Port Arthur Police Department",
+      "quote": "CHARGING AGENCY NAME PORT ARTHUR POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "cause_number",
+      "value": "2023-1601191",
+      "quote": "AGENCY CASE NO. (OCA) 2023-1601191",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT PROP <$100",
+      "quote": "OFFENSE LITERAL (AOL) THEFT PROP <$100",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 31.03(E)(1)",
+      "quote": "STATUTE CITATION (CIT) PC 31.03(E)(1)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_c",
+      "quote": "MISDEMEANOR (A, B or C) C",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2023-08-02",
+      "quote": "DATE OF OFFENSE (DOO) 8-2-2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-23-0802-205",
+      "quote": "BOOKING # TEST-23-0802-205",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Emilio Garza",
+      "quote": "Re: State of Texas v. Emilio Garza",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -142,6 +360,7 @@
       "quote": "Arrest date: August 2, 2023",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -153,6 +372,7 @@
       "quote": "Arresting agency: Port Arthur Police Department",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -164,6 +384,7 @@
       "quote": "Jefferson County, Texas - Intake Division",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -175,6 +396,7 @@
       "quote": "Offense referred: Theft of Property under $100 (Class C Misdemeanor)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -183,9 +405,10 @@
     {
       "field": "offense_level",
       "value": "class_c",
-      "quote": "Offense referred: Theft of Property under $100 (Class C Misdemeanor)",
+      "quote": "Theft of Property under $100 (Class C Misdemeanor)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -194,14 +417,14 @@
     {
       "field": "disposition",
       "value": "not_filed",
-      "quote": "this office has declined to file charges against Emilio Garza",
+      "quote": "this office has declined to file charges against Emilio Garza for the offense referred above",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified",
-      "note": "read as no_billed; the quote says not_filed"
+      "verification": "verified"
     },
     {
       "field": "disposition_date",
@@ -209,17 +432,235 @@
       "quote": "August 19, 2023",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "sex",
-      "value": "male",
-      "quote": "Sex:\nMale",
+      "field": "person_name",
+      "value": "Emilio Garza",
+      "quote": "NAME: GARZA,EMILIO",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "aliases",
+      "value": "Emilio Garza Jr., Milo Garza",
+      "quote": "ALIAS NAMES: EMILIO GARZA JR.; MILO GARZA",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "2000-09-25",
+      "quote": "DOB: 09/25/2000",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX: M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "H",
+      "quote": "RACE: H",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99463018 TX",
+      "quote": "DL: 99463018 TX",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX61694564",
+      "quote": "SID: TX61694564",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9771055082",
+      "quote": "ARREST/CHARGE/DISPOSITION CYCLE 001 TRN: 9771055082",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2023-08-02",
+      "quote": "ARREST DATE: 08/02/2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Port Arthur Police Department",
+      "quote": "AGENCY: TX12301500 PORT ARTHUR POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT PROP <$100",
+      "quote": "OFFENSE: THEFT PROP <$100",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "PC 31.03(E)(1)",
+      "quote": "CITATION: PC 31.03(E)(1)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_c",
+      "quote": "LEVEL/DEGREE: MC",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2023-08-02",
+      "quote": "DOO: 08/02/2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "not_filed",
+      "quote": "ACTION: REJECTED/DECLINED BY PROSECUTOR DATE: 08/19/2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2023-08-19",
+      "quote": "ACTION: REJECTED/DECLINED BY PROSECUTOR DATE: 08/19/2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Emilio Garza",
+      "quote": "Name: Emilio Garza",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "2000-09-25",
+      "quote": "Date of birth: 09/25/2000",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex: Male",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -228,9 +669,10 @@
     {
       "field": "race",
       "value": "Hispanic",
-      "quote": "Race:\nHispanic",
+      "quote": "Race: Hispanic",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -239,9 +681,10 @@
     {
       "field": "dl_number",
       "value": "99463018",
-      "quote": "Driver's license (Texas):\n99463018",
+      "quote": "Driver's license (Texas): 99463018",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -250,9 +693,10 @@
     {
       "field": "ssn",
       "value": "000-16-7439",
-      "quote": "Social Security No.:\n000-16-7439",
+      "quote": "Social Security No.: 000-16-7439",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -261,84 +705,283 @@
     {
       "field": "address_at_arrest",
       "value": "2715 Bayou Vista Drive, Port Arthur, TX 77642",
-      "quote": "Address at the time of the arrest:\n2715 Bayou Vista Drive, Port Arthur, TX 77642",
+      "quote": "Address at the time of the arrest: 2715 Bayou Vista Drive, Port Arthur, TX 77642",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "JEFFERSON",
+      "quote": "County: JEFFERSON",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Emilio Garza",
+      "quote": "Inmate's Name: GARZA, EMILIO",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Gender: MALE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "2000-09-25",
+      "quote": "DOB: 09/25/2000",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Port Arthur Police Department",
+      "quote": "Law Enforcement Agency PORT ARTHUR POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2023-08-02",
+      "quote": "Date of Arrest 08/02/2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Jefferson",
+      "quote": "Jefferson County, Texas",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Emilio Garza",
+      "quote": "appeared GARZA, EMILIO",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT PROP <$100",
+      "quote": "You are charged with the offense of THEFT PROP <$100",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_c",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "H. Eckhart",
+      "quote": "H. Eckhart Magistrate",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     }
   ],
   "events": [
     {
       "step": "classify",
-      "target": "intake-sheet.pdf p1",
+      "target": "dps-history.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 765,
-      "tokensIn": 783,
-      "tokensOut": 98,
+      "ms": 848,
+      "tokensIn": 1253,
+      "tokensOut": 138,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "booking-sheet.pdf p1",
+      "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 841,
-      "tokensIn": 807,
-      "tokensOut": 98,
+      "ms": 886,
+      "tokensIn": 999,
+      "tokensOut": 116,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "da-decline-letter.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 932,
-      "tokensIn": 836,
-      "tokensOut": 101,
+      "ms": 1080,
+      "tokensIn": 2114,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
-      "step": "extract",
-      "target": "booking-sheet.pdf p1",
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 965,
-      "tokensIn": 976,
-      "tokensOut": 498,
+      "ms": 1084,
+      "tokensIn": 1879,
+      "tokensOut": 119,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1154,
+      "tokensIn": 1876,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "magistrates-warning.jpg p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1357,
+      "tokensIn": 1905,
+      "tokensOut": 118,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1242,
-      "tokensIn": 934,
-      "tokensOut": 815,
+      "ms": 940,
+      "tokensIn": 1592,
+      "tokensOut": 397,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "da-decline-letter.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1534,
-      "tokensIn": 1024,
-      "tokensOut": 1045,
+      "ms": 1295,
+      "tokensIn": 2723,
+      "tokensOut": 463,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1338,
+      "tokensIn": 2499,
+      "tokensOut": 229,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "dps-history.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1460,
+      "tokensIn": 1883,
+      "tokensOut": 883,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.jpg p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1452,
+      "tokensIn": 2521,
+      "tokensOut": 379,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1898,
+      "tokensIn": 2496,
+      "tokensOut": 1049,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 2530,
-    "calls": 6,
-    "tokensIn": 5360,
-    "tokensOut": 2655,
+    "ms": 3353,
+    "calls": 12,
+    "tokensIn": 23740,
+    "tokensOut": 4135,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 6
+      "deepseek-v4p1-flash-1214-ultrafast": 12
     },
     "verification": {
-      "verified": 20,
-      "needs_confirmation": 0,
+      "verified": 31,
+      "needs_confirmation": 28,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 1
     }
   }
 }

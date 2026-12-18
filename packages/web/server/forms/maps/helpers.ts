@@ -123,3 +123,11 @@ export function slowChapter(statute: string | null, with71: boolean): boolean {
   const chapters = [20, 21, 22, 25, 42, 43, 46, ...(with71 ? [71] : [])];
   return chapters.includes(Number(m[1]));
 }
+
+/** "400" → "400th", "1" → "1st", "12" → "12th": a court's number as the forms' sentences read it. */
+export function ordinal(n: string): string {
+  const v = Number(n);
+  if (!Number.isInteger(v)) return n;
+  const teen = v % 100 >= 11 && v % 100 <= 13;
+  return `${v}${teen ? "th" : ["th", "st", "nd", "rd"][v % 10] ?? "th"}`;
+}

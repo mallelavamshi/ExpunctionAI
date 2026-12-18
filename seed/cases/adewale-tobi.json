@@ -1,11 +1,18 @@
 {
   "caseId": "adewale-tobi",
-  "readAt": "2026-12-17T20:33:33.700Z",
+  "readAt": "2026-12-18T18:00:25.390Z",
   "files": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "complaint.pdf",
       "pages": 1,
       "scannedPages": []
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
     },
     {
       "file": "information.pdf",
@@ -18,8 +25,22 @@
       "scannedPages": []
     },
     {
-      "file": "order-of-deferred-adjudication.pdf",
+      "file": "jail-screening.pdf",
       "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "pages": 2,
       "scannedPages": []
     },
     {
@@ -30,13 +51,26 @@
   ],
   "segments": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "COMPLAINT",
+      "rotation": 0
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.9,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
       "file": "information.pdf",
@@ -44,8 +78,10 @@
       "pages": [
         1
       ],
-      "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "INFORMATION",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -53,17 +89,44 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING (Art. 15.17)",
+      "rotation": 0
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "pages": [
-        1
+        1,
+        2
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "ORDER OF DEFERRED ADJUDICATION",
+      "rotation": 0
     },
     {
       "file": "order-of-discharge.pdf",
@@ -71,74 +134,82 @@
       "pages": [
         1
       ],
-      "confidence": 0.97,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "ORDER OF DISCHARGE FROM COMMUNITY SUPERVISION (PROBATION)",
+      "rotation": 0
     }
   ],
   "facts": [
     {
       "field": "person_name",
       "value": "Tobi Adewale",
-      "quote": "Name: ADEWALE, TOBI",
+      "quote": "TOBI ADEWALE",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "date_of_birth",
-      "value": "1998-01-15",
-      "quote": "Date of Birth: 01/15/1998",
+      "field": "cause_number",
+      "value": "2378124",
+      "quote": "CAUSE NO. 2378124",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "arrest_date",
-      "value": "2022-04-09",
-      "quote": "Arrest Date: 04/09/2022",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 6",
+      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 6 OF",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "arresting_agency",
-      "value": "Harris County Sheriff's Office",
-      "quote": "Arresting Agency: Harris County Sheriff's Office",
+      "field": "county",
+      "value": "Harris",
+      "quote": "HARRIS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-22-0409-503",
-      "quote": "Booking Number: TEST-22-0409-503",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "offense",
-      "value": "Criminal Trespass",
-      "quote": "Charge: Criminal Trespass",
+      "value": "CRIMINAL TRESPASS",
+      "quote": "Charge: CRIMINAL TRESPASS",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 30.05",
+      "quote": "Statute: Penal Code § 30.05",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
@@ -148,10 +219,279 @@
       "quote": "Level: Class B Misdemeanor",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2022-04-09",
+      "quote": "Date of offense: 04/09/2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2022-04-22",
+      "quote": "Filed: 4/22/2022 10:02 AM",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Harris County Sheriff's Office",
+      "quote": "Arresting agency: Harris County Sheriff's Office",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX63336172",
+      "quote": "SID: TX63336172",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9615506321",
+      "quote": "TRN: 9615506321",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9615506321",
+      "quote": "TRN 9615506321",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2022-04-09",
+      "quote": "DATE OF ARREST (DOA) 04/09/2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sid",
+      "value": "TX63336172",
+      "quote": "DPS NO. (SID) TX63336172",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Tobi Adewale",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) ADEWALE, TOBI",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1998-01-15",
+      "quote": "DATE OF BIRTH (DOB) 01/15/1998",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "BLK",
+      "quote": "RACE BLK",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-74-8057",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-74-8057",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99309842",
+      "quote": "DRIVER LICENSE NO. (DLN) 99309842",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "8031 MOCKINGBIRD HOLLOW, HOUSTON, TX 77024",
+      "quote": "ADDRESS 8031 MOCKINGBIRD HOLLOW, HOUSTON, TX 77024",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "HARRIS COUNTY SHERIFF'S OFFICE",
+      "quote": "CHARGING AGENCY NAME HARRIS COUNTY SHERIFF'S OFFICE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "CRIMINAL TRESPASS",
+      "quote": "OFFENSE LITERAL (AOL) CRIMINAL TRESPASS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 30.05",
+      "quote": "STATUTE CITATION (CIT) PC 30.05",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "MISDEMEANOR (A, B or C) B",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2022-04-09",
+      "quote": "DATE OF OFFENSE (DOO) 04/09/2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-22-0409-503",
+      "quote": "BOOKING # TEST-22-0409-503",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "person_name",
@@ -159,6 +499,7 @@
       "quote": "TOBI ADEWALE",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -170,6 +511,7 @@
       "quote": "CAUSE NO. 2378124",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -178,9 +520,10 @@
     {
       "field": "court",
       "value": "County Criminal Court at Law No. 6",
-      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 6",
+      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 6 OF",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -192,6 +535,7 @@
       "quote": "HARRIS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -199,10 +543,11 @@
     },
     {
       "field": "offense",
-      "value": "Criminal Trespass",
-      "quote": "Offense: Criminal Trespass",
+      "value": "CRIMINAL TRESPASS",
+      "quote": "Charge: CRIMINAL TRESPASS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -214,6 +559,7 @@
       "quote": "Statute: Penal Code § 30.05",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -222,9 +568,10 @@
     {
       "field": "offense_level",
       "value": "class_b",
-      "quote": "Degree of Offense: Class B Misdemeanor",
+      "quote": "Level: Class B Misdemeanor",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -233,9 +580,10 @@
     {
       "field": "offense_date",
       "value": "2022-04-09",
-      "quote": "Date of Offense: April 9, 2022",
+      "quote": "Date of offense: 04/09/2022",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -244,11 +592,72 @@
     {
       "field": "filing_date",
       "value": "2022-04-22",
-      "quote": "Filed: April 22, 2022",
+      "quote": "Filed: 4/22/2022 2:36 PM",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX63336172",
+      "quote": "SID: TX63336172",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9615506321",
+      "quote": "TRN: 9615506321",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Harris County Sheriff's Office",
+      "quote": "Arresting agency: Harris County Sheriff's Office",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Tobi Adewale",
+      "quote": "Name: Tobi Adewale",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1998-01-15",
+      "quote": "Date of birth: 01/15/1998",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
@@ -258,6 +667,7 @@
       "quote": "Sex: Male",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -269,6 +679,7 @@
       "quote": "Race: Black",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -280,6 +691,7 @@
       "quote": "Driver's license (Texas): 99309842",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -291,6 +703,7 @@
       "quote": "Social Security No.: 000-74-8057",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -302,10 +715,154 @@
       "quote": "Address at the time of the arrest: 8031 Mockingbird Hollow, Houston, TX 77024",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "HARRIS",
+      "quote": "County: HARRIS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Adewale Tobi",
+      "quote": "Inmate's Name: ADEWALE, TOBI",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Gender: M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1998-11-15",
+      "quote": "DOB: 11/15/1998",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Tobi Adewale",
+      "quote": "appeared ADEWALE, TOBI",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2022-04-09",
+      "quote": "Date of Arrest 04/09/2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Harris County Sheriff's Office",
+      "quote": "Law Enforcement Agency HARRIS COUNTY SHERIFF'S OFFICE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Harris",
+      "quote": "Harris County, Texas",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "Criminal Trespass",
+      "quote": "You are charged with the offense of CRIMINAL TRESPASS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "N. Eckhart",
+      "quote": "N. Eckhart Magistrate",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "person_name",
@@ -313,6 +870,7 @@
       "quote": "TOBI ADEWALE",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -321,9 +879,10 @@
     {
       "field": "cause_number",
       "value": "2378124",
-      "quote": "CAUSE NO. 2378124",
+      "quote": "CASE NO. 2378124 COUNT NO. 1",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -335,10 +894,12 @@
       "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 6",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "county",
@@ -346,6 +907,7 @@
       "quote": "HARRIS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -354,9 +916,10 @@
     {
       "field": "offense",
       "value": "Criminal Trespass",
-      "quote": "Offense: Criminal Trespass",
+      "quote": "Offense: CRIMINAL TRESPASS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -365,9 +928,10 @@
     {
       "field": "statute",
       "value": "Penal Code § 30.05",
-      "quote": "Statute: Penal Code § 30.05",
+      "quote": "Statute for Offense: Penal Code § 30.05",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -376,53 +940,62 @@
     {
       "field": "offense_level",
       "value": "class_b",
-      "quote": "Degree of Offense: Class B Misdemeanor",
+      "quote": "Degree of Offense: CLASS B MISDEMEANOR",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "offense_date",
       "value": "2022-04-09",
-      "quote": "Date of Offense: April 9, 2022",
+      "quote": "Date of Offense: 04/09/2022",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "plea",
-      "value": "Guilty",
-      "quote": "Plea: Guilty",
+      "value": "GUILTY",
+      "quote": "entered the plea below: GUILTY",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "plea_date",
       "value": "2022-08-15",
-      "quote": "Date of Order: August 15, 2022",
+      "quote": "Date Proceedings Deferred: 08/15/2022",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "supervision_period",
-      "value": "9 months",
-      "quote": "Period of Community Supervision: 9 months",
+      "value": "9 MONTHS",
+      "quote": "PERIOD OF DEFERRED ADJUDICATION COMMUNITY SUPERVISION: 9 MONTHS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -431,9 +1004,71 @@
     {
       "field": "disposition",
       "value": "deferred_adjudication",
-      "quote": "ORDER OF DEFERRED ADJUDICATION",
+      "quote": "ADJUDICATION OF GUILT DEFERRED; DEFENDANT PLACED ON DEFERRED ADJUDICATION COMMUNITY SUPERVISION.",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sentence",
+      "value": "Fines: $200.00; Court Costs: $317.00",
+      "quote": "Fines: $ 200.00 Court Costs: $ 317.00",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "judge",
+      "value": "Kendall Rutledge",
+      "quote": "Judge Presiding: HON. KENDALL RUTLEDGE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9615506321",
+      "quote": "INCIDENT NO./TRN: 9615506321",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX63336172",
+      "quote": "STATE ID NO.: TX63336172",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2022-08-15",
+      "quote": "Filed: 8/15/2022 1:12 PM",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -442,9 +1077,10 @@
     {
       "field": "disposition_date",
       "value": "2022-08-15",
-      "quote": "SIGNED on August 15, 2022.",
-      "page": 1,
+      "quote": "Signed on August 15, 2022",
+      "page": 2,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -453,9 +1089,10 @@
     {
       "field": "person_name",
       "value": "Tobi Adewale",
-      "quote": "The Defendant, Tobi Adewale",
+      "quote": "TOBI ADEWALE, Defendant",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -464,9 +1101,10 @@
     {
       "field": "cause_number",
       "value": "2378124",
-      "quote": "CAUSE NO. 2378124",
+      "quote": "CASE NO. 2378124",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -478,6 +1116,7 @@
       "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 6",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -486,9 +1125,10 @@
     {
       "field": "county",
       "value": "Harris",
-      "quote": "HARRIS COUNTY, TEXAS",
+      "quote": "OF HARRIS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -496,10 +1136,11 @@
     },
     {
       "field": "offense",
-      "value": "Criminal Trespass",
-      "quote": "for the offense of Criminal Trespass",
+      "value": "CRIMINAL TRESPASS",
+      "quote": "Offense: CRIMINAL TRESPASS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -507,21 +1148,36 @@
     },
     {
       "field": "disposition",
-      "value": "dismissed",
-      "quote": "proceedings against the Defendant are DISMISSED",
+      "value": "discharged",
+      "quote": "Defendant discharged from probation. The Court FURTHER ORDERS that the De-",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2023-05-14",
+      "quote": "SIGNED and ENTERED on May 14, 2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "disposition_date",
-      "value": "2023-05-14",
-      "quote": "SIGNED on May 14, 2023.",
+      "field": "judge",
+      "value": "Kendall Rutledge",
+      "quote": "HON. KENDALL RUTLEDGE",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -531,108 +1187,172 @@
   "events": [
     {
       "step": "classify",
-      "target": "booking-sheet.pdf p1",
+      "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 2107,
-      "tokensIn": 807,
-      "tokensOut": 97,
+      "ms": 1184,
+      "tokensIn": 999,
+      "tokensOut": 116,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "intake-sheet.pdf p1",
+      "target": "complaint.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 2018,
-      "tokensIn": 782,
-      "tokensOut": 97,
+      "ms": 1398,
+      "tokensIn": 2274,
+      "tokensOut": 113,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 2057,
-      "tokensIn": 906,
-      "tokensOut": 109,
-      "attempts": 1
-    },
-    {
-      "step": "classify",
-      "target": "order-of-discharge.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 2049,
-      "tokensIn": 854,
+      "ms": 1472,
+      "tokensIn": 2250,
       "tokensOut": 112,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "order-of-deferred-adjudication.pdf p1",
+      "target": "cr-43-arrest-report.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 2214,
-      "tokensIn": 907,
-      "tokensOut": 98,
+      "ms": 1527,
+      "tokensIn": 1879,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
-      "step": "extract",
-      "target": "booking-sheet.pdf p1",
+      "step": "classify",
+      "target": "magistrates-warning.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1440,
-      "tokensIn": 976,
-      "tokensOut": 528,
+      "ms": 1740,
+      "tokensIn": 1877,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "order-of-deferred-adjudication.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1109,
+      "tokensIn": 2597,
+      "tokensOut": 122,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "order-of-deferred-adjudication.pdf p2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1124,
+      "tokensIn": 2568,
+      "tokensOut": 124,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2524,
+      "tokensIn": 1876,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "order-of-discharge.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1818,
+      "tokensIn": 2422,
+      "tokensOut": 125,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1567,
-      "tokensIn": 933,
-      "tokensOut": 491,
-      "attempts": 1
-    },
-    {
-      "step": "extract",
-      "target": "order-of-deferred-adjudication.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1659,
-      "tokensIn": 1161,
-      "tokensOut": 916,
+      "ms": 947,
+      "tokensIn": 1592,
+      "tokensOut": 396,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1709,
-      "tokensIn": 1096,
-      "tokensOut": 797,
+      "ms": 1550,
+      "tokensIn": 2853,
+      "tokensOut": 645,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "complaint.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1595,
+      "tokensIn": 2878,
+      "tokensOut": 645,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1901,
+      "tokensIn": 2501,
+      "tokensOut": 380,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2013,
+      "tokensIn": 2496,
+      "tokensOut": 929,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2255,
+      "tokensIn": 2499,
+      "tokensOut": 228,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "order-of-discharge.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 2072,
-      "tokensIn": 1021,
-      "tokensOut": 709,
+      "ms": 1319,
+      "tokensIn": 3034,
+      "tokensOut": 453,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "order-of-deferred-adjudication.pdf p1,2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2143,
+      "tokensIn": 4906,
+      "tokensOut": 1020,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 5029,
-    "calls": 10,
-    "tokensIn": 9443,
-    "tokensOut": 3954,
+    "ms": 6518,
+    "calls": 17,
+    "tokensIn": 41501,
+    "tokensOut": 5777,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 10
+      "deepseek-v4p1-flash-1214-ultrafast": 17
     },
     "verification": {
-      "verified": 41,
-      "needs_confirmation": 0,
+      "verified": 53,
+      "needs_confirmation": 30,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 1
     }
   }
 }

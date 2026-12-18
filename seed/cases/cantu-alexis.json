@@ -1,9 +1,9 @@
 {
   "caseId": "cantu-alexis",
-  "readAt": "2026-12-17T20:33:57.989Z",
+  "readAt": "2026-12-18T18:00:54.265Z",
   "files": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": 1,
       "scannedPages": [
         1
@@ -18,17 +18,26 @@
       "file": "intake-sheet.pdf",
       "pages": 1,
       "scannedPages": []
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
     }
   ],
   "segments": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.78,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 180
     },
     {
       "file": "da-decline-letter.pdf",
@@ -37,7 +46,9 @@
         1
       ],
       "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "NOTICE OF CHARGE REFUSAL",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -45,30 +56,32 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING (Art. 15.17)",
+      "rotation": 0
     }
   ],
   "facts": [
     {
-      "field": "person_name",
-      "value": "Alexis Cantu",
-      "quote": "NAME CANTU, ALEXIS",
+      "field": "trn",
+      "value": "9714121597",
+      "quote": "TRN 9714121597",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "date_of_birth",
-      "value": "1999-06-30",
-      "quote": "DOB 06/30/1999",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -77,58 +90,24 @@
     {
       "field": "arrest_date",
       "value": "2025-12-22",
-      "quote": "ARREST DATE 12/22/2025",
+      "quote": "DATE OF ARREST (DOA) 12/22/2025",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
       "note": "read from a scan; confirm against the page"
     },
     {
-      "field": "arresting_agency",
-      "value": "TEXAS CITY POLICE DEPARTMENT",
-      "quote": "ARRESTING AGENCY TEXAS CITY POLICE DEPARTMENT",
+      "field": "sid",
+      "value": "TX68081488",
+      "quote": "DPS NO. (SID) TX68081488",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-25-1222-203",
-      "quote": "BOOKING NO TEST-25-1222-203",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "offense",
-      "value": "THEFT OF PROPERTY >= $750 < $2,500",
-      "quote": "CHARGE THEFT OF PROPERTY >= $750 < $2,500",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_a",
-      "quote": "LEVEL CLASS A MISDEMEANOR",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -137,9 +116,179 @@
     {
       "field": "person_name",
       "value": "Alexis Cantu",
-      "quote": "Re: Alexis Cantu",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) CANTU, ALEXIS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1999-06-30",
+      "quote": "DATE OF BIRTH (DOB) 06/30/1999",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "SEX F",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "H",
+      "quote": "RACE H",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-49-2267",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-49-2267",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99184502",
+      "quote": "DRIVER LICENSE NO. (DLN) 99184502",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "916 HARBOR LIGHT LANE, TEXAS CITY, TX 77591",
+      "quote": "ADDRESS 916 HARBOR LIGHT LANE, TEXAS CITY, TX 77591",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "TEXAS CITY POLICE DEPARTMENT",
+      "quote": "CHARGING AGENCY NAME TEXAS CITY POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT PROP >=$750<$2,500",
+      "quote": "OFFENSE LITERAL (AOL) THEFT PROP >=$750<$2,500",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 31.03(E)(3)",
+      "quote": "STATUTE CITATION (CIT) PC 31.03(E)(3)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "MISDEMEANOR (A, B or C) A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2025-12-22",
+      "quote": "DATE OF OFFENSE (DOO) 12/22/2025",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST 25-1222-009",
+      "quote": "BOOKING # TEST 25-1222-009",
+      "page": 1,
+      "group": 1,
+      "legibility": "unsure",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Alexis Cantu",
+      "quote": "Re: State of Texas v. Alexis Cantu",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -151,6 +300,7 @@
       "quote": "Arrest date: December 22, 2025",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -162,6 +312,7 @@
       "quote": "Arresting agency: Texas City Police Department",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -173,6 +324,7 @@
       "quote": "Galveston County, Texas - Intake Division",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -180,10 +332,11 @@
     },
     {
       "field": "offense",
-      "value": "Theft of Property >= $750 < $2,500 (Class A Misdemeanor)",
+      "value": "Theft of Property >= $750 < $2,500",
       "quote": "Offense referred: Theft of Property >= $750 < $2,500 (Class A Misdemeanor)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -195,6 +348,7 @@
       "quote": "Theft of Property >= $750 < $2,500 (Class A Misdemeanor)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -203,14 +357,14 @@
     {
       "field": "disposition",
       "value": "not_filed",
-      "quote": "this office has declined to file charges against Alexis Cantu",
+      "quote": "this office has declined to file charges against Alexis Cantu for the offense referred above",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified",
-      "note": "read as no_billed; the quote says not_filed"
+      "verification": "verified"
     },
     {
       "field": "disposition_date",
@@ -218,17 +372,43 @@
       "quote": "January 12, 2026",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "sex",
-      "value": "female",
-      "quote": "Sex:\nFemale",
+      "field": "person_name",
+      "value": "Alexis Cantu",
+      "quote": "Name: Alexis Cantu",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1999-06-30",
+      "quote": "Date of birth: 06/30/1999",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Sex: Female",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -237,9 +417,10 @@
     {
       "field": "race",
       "value": "Hispanic",
-      "quote": "Race:\nHispanic",
+      "quote": "Race: Hispanic",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -248,9 +429,10 @@
     {
       "field": "dl_number",
       "value": "99184502",
-      "quote": "Driver's license (Texas):\n99184502",
+      "quote": "Driver's license (Texas): 99184502",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -259,9 +441,10 @@
     {
       "field": "ssn",
       "value": "000-49-2267",
-      "quote": "Social Security No.:\n000-49-2267",
+      "quote": "Social Security No.: 000-49-2267",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -270,13 +453,105 @@
     {
       "field": "address_at_arrest",
       "value": "916 Harbor Light Lane, Texas City, TX 77591",
-      "quote": "Address at the time of the arrest:\n916 Harbor Light Lane, Texas City, TX 77591",
+      "quote": "Address at the time of the arrest: 916 Harbor Light Lane, Texas City, TX 77591",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Texas City Police Department",
+      "quote": "Law Enforcement Agency TEXAS CITY POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2025-12-22",
+      "quote": "Date of Arrest 12/22/2025",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Galveston",
+      "quote": "Galveston County, Texas",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Alexis Cantu",
+      "quote": "appeared CANTU, ALEXIS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT PROP >=$750<$2,500",
+      "quote": "You are charged with the offense of THEFT PROP >=$750<$2,500",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "Kendall Elmendorf",
+      "quote": "Kendall Elmendorf Magistrate",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     }
   ],
   "events": [
@@ -284,70 +559,98 @@
       "step": "classify",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 707,
-      "tokensIn": 781,
-      "tokensOut": 96,
-      "attempts": 1
-    },
-    {
-      "step": "classify",
-      "target": "booking-sheet.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 877,
-      "tokensIn": 1661,
-      "tokensOut": 98,
+      "ms": 724,
+      "tokensIn": 996,
+      "tokensOut": 116,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "da-decline-letter.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1007,
-      "tokensIn": 840,
-      "tokensOut": 100,
+      "ms": 982,
+      "tokensIn": 2117,
+      "tokensOut": 119,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1139,
+      "tokensIn": 1879,
+      "tokensOut": 119,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1151,
+      "tokensIn": 1877,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1457,
+      "tokensIn": 1879,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1121,
-      "tokensIn": 932,
-      "tokensOut": 601,
+      "ms": 1016,
+      "tokensIn": 1589,
+      "tokensOut": 392,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "da-decline-letter.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1340,
-      "tokensIn": 1028,
-      "tokensOut": 770,
+      "ms": 1245,
+      "tokensIn": 2726,
+      "tokensOut": 478,
       "attempts": 1
     },
     {
       "step": "extract",
-      "target": "booking-sheet.pdf p1",
+      "target": "cr-43-arrest-report.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1697,
-      "tokensIn": 1834,
-      "tokensOut": 634,
+      "ms": 1785,
+      "tokensIn": 2496,
+      "tokensOut": 932,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2245,
+      "tokensIn": 2501,
+      "tokensOut": 391,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 2939,
-    "calls": 6,
-    "tokensIn": 7076,
-    "tokensOut": 2299,
+    "ms": 4993,
+    "calls": 9,
+    "tokensIn": 18060,
+    "tokensOut": 2791,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 6
+      "deepseek-v4p1-flash-1214-ultrafast": 9
     },
     "verification": {
-      "verified": 13,
-      "needs_confirmation": 7,
+      "verified": 15,
+      "needs_confirmation": 22,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 1
     }
   }
 }

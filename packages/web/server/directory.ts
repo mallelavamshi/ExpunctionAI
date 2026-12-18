@@ -46,7 +46,7 @@ export function agencyAddress(dir: Directory, name: string): AgencyAddress | nul
 export function titleCase(s: string): string {
   return s
     .toLowerCase()
-    .replace(/(^|[^a-z'])([a-z])/g, (_, pre: string, ch: string) => pre + ch.toUpperCase())
+    .replace(/(^|[^a-z0-9'])([a-z])/g, (_, pre: string, ch: string) => pre + ch.toUpperCase())
     .replace(/\b([OD])'([a-z])/g, (_, o: string, ch: string) => `${o}'${ch.toUpperCase()}`)
     .replace(/\bMc([a-z])/g, (_, ch: string) => `Mc${ch.toUpperCase()}`)
     .replace(/\bDept\b/, "Department");

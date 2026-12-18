@@ -16,7 +16,7 @@ export default {
     "Check Box9": { label: "Texas Government Code Section 411.0735", section: ORDERS, check: (d) => /411\.0735\b/.test(d.cite) },
     "Offense(s)": { label: "The offense(s) of", section: ORDERS, fill: (d) => chargeAt(d, 0)?.offense ?? null },
     "Criminal Cause No": { label: "In Criminal Cause No.", section: ORDERS, fill: (d) => chargeAt(d, 0)?.causeNumber ?? null },
-    County2: { label: "___ County, Texas", section: ORDERS, fill: (d) => derived(d.countyName) },
+    County2: { label: "___ County, Texas", section: ORDERS, fill: (d) => d.county },
   },
   unmapped: {
     Date5_af_date: "the date the court considered the petition",

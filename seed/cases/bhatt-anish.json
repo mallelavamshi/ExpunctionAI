@@ -1,11 +1,13 @@
 {
   "caseId": "bhatt-anish",
-  "readAt": "2026-12-17T20:33:41.910Z",
+  "readAt": "2026-12-18T18:00:35.304Z",
   "files": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": 1,
-      "scannedPages": []
+      "scannedPages": [
+        1
+      ]
     },
     {
       "file": "information.pdf",
@@ -21,17 +23,26 @@
       "file": "judgment-of-acquittal.pdf",
       "pages": 1,
       "scannedPages": []
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
     }
   ],
   "segments": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.9,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
       "file": "information.pdf",
@@ -39,8 +50,10 @@
       "pages": [
         1
       ],
-      "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "INFORMATION",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -48,8 +61,10 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
     },
     {
       "file": "judgment-of-acquittal.pdf",
@@ -58,93 +73,238 @@
         1
       ],
       "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "JUDGMENT OF ACQUITTAL BY JURY",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING",
+      "rotation": 0
     }
   ],
   "facts": [
     {
-      "field": "person_name",
-      "value": "Anish Bhatt",
-      "quote": "Name: BHATT, ANISH",
+      "field": "trn",
+      "value": "9757398461",
+      "quote": "TRN 9757398461",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "date_of_birth",
-      "value": "1990-12-19",
-      "quote": "Date of Birth: 12/19/1990",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "arrest_date",
       "value": "2023-03-05",
-      "quote": "Arrest Date: 03/05/2023",
+      "quote": "DATE OF ARREST (DOA) 20230305",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
-      "field": "arresting_agency",
-      "value": "Austin Police Department",
-      "quote": "Arresting Agency: Austin Police Department",
+      "field": "sid",
+      "value": "TX96949052",
+      "quote": "DPS NO. (SID) TX96949052",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-23-0305-105",
-      "quote": "Booking Number: TEST-23-0305-105",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense",
-      "value": "Criminal Mischief >= $750 < $2,500",
-      "quote": "Charge: Criminal Mischief >= $750 < $2,500",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_a",
-      "quote": "Level: Class A Misdemeanor",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "person_name",
       "value": "Anish Bhatt",
-      "quote": "ANISH BHATT",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) BHATT, ANISH",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1990-12-19",
+      "quote": "DATE OF BIRTH (DOB) 19901219",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "A",
+      "quote": "RACE A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-55-3381",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-55-3381",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99672035",
+      "quote": "DRIVER LICENSE NO. (DLN) 99672035",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "5604 BLUEBONNET RIDGE, AUSTIN, TX 78745",
+      "quote": "ADDRESS 5604 BLUEBONNET RIDGE, AUSTIN, TX 78745",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "AUSTIN POLICE DEPARTMENT",
+      "quote": "CHARGING AGENCY NAME AUSTIN POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "CRIM MISCHIEF >=$750<$2,500",
+      "quote": "OFFENSE LITERAL (AOL) CRIM MISCHIEF >=$750<$2,500",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 28.03(B)(3)",
+      "quote": "STATUTE CITATION (CIT) PC 28.03(B)(3)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "MISDEMEANOR (A, B or C) A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2023-03-05",
+      "quote": "DATE OF OFFENSE (DOO) 20230305",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-23-0305-105",
+      "quote": "BOOKING# TEST-23-0305-105",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Anish Bhatt",
+      "quote": "ANISH BHATT §",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -156,6 +316,7 @@
       "quote": "CAUSE NO. C-1-CR-23-201456",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -164,13 +325,15 @@
     {
       "field": "court",
       "value": "County Court at Law No. 4",
-      "quote": "IN THE COUNTY COURT AT LAW NO. 4",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 4 OF TRAVIS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "county",
@@ -178,6 +341,7 @@
       "quote": "TRAVIS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -185,10 +349,11 @@
     },
     {
       "field": "offense",
-      "value": "Criminal Mischief >= $750 < $2,500",
-      "quote": "Offense: Criminal Mischief >= $750 < $2,500",
+      "value": "CRIMINAL MISCHIEF >= $750 < $2,500",
+      "quote": "Charge: CRIMINAL MISCHIEF >= $750 < $2,500",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -200,6 +365,7 @@
       "quote": "Statute: Penal Code § 28.03(b)(3)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -208,9 +374,10 @@
     {
       "field": "offense_level",
       "value": "class_a",
-      "quote": "Degree of Offense: Class A Misdemeanor",
+      "quote": "Level: Class A Misdemeanor",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -219,9 +386,10 @@
     {
       "field": "offense_date",
       "value": "2023-03-05",
-      "quote": "Date of Offense: March 5, 2023",
+      "quote": "Date of offense: 03/05/2023",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -230,11 +398,72 @@
     {
       "field": "filing_date",
       "value": "2023-03-21",
-      "quote": "Filed: March 21, 2023",
+      "quote": "Filed: 3/21/2023 10:04 AM",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX96949052",
+      "quote": "SID: TX96949052",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9757398461",
+      "quote": "TRN: 9757398461",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Austin Police Department",
+      "quote": "Arresting agency: Austin Police Department",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Anish Bhatt",
+      "quote": "Name: Anish Bhatt",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1990-12-19",
+      "quote": "Date of birth: 12/19/1990",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
@@ -244,6 +473,7 @@
       "quote": "Sex: Male",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -255,6 +485,7 @@
       "quote": "Race: Asian",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -266,6 +497,7 @@
       "quote": "Driver's license (Texas): 99672035",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -277,6 +509,7 @@
       "quote": "Social Security No.: 000-55-3381",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -288,6 +521,7 @@
       "quote": "Address at the time of the arrest: 5604 Bluebonnet Ridge, Austin, TX 78745",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -296,9 +530,10 @@
     {
       "field": "person_name",
       "value": "Anish Bhatt",
-      "quote": "the Defendant, Anish Bhatt, appeared in person with counsel",
+      "quote": "ANISH BHATT",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -307,9 +542,10 @@
     {
       "field": "cause_number",
       "value": "C-1-CR-23-201456",
-      "quote": "CAUSE NO. C-1-CR-23-201456",
+      "quote": "CASE NO. C-1-CR-23-201456",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -317,14 +553,16 @@
     },
     {
       "field": "court",
-      "value": "COUNTY COURT AT LAW NO. 4",
+      "value": "County Court at Law No. 4",
       "quote": "IN THE COUNTY COURT AT LAW NO. 4",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "county",
@@ -332,6 +570,7 @@
       "quote": "TRAVIS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -339,10 +578,36 @@
     },
     {
       "field": "offense",
-      "value": "Criminal Mischief >= $750 < $2,500",
-      "quote": "offense of Criminal Mischief >= $750 < $2,500, a class a misdemeanor",
+      "value": "CRIMINAL MISCHIEF >= $750 < $2,500",
+      "quote": "Charged Offense: CRIMINAL MISCHIEF >= $750 < $2,500",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 28.03(b)(3)",
+      "quote": "Statute for Offense: Penal Code § 28.03(b)(3)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
+    },
+    {
+      "field": "plea",
+      "value": "NOT GUILTY",
+      "quote": "Plea to Offense: NOT GUILTY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -351,9 +616,10 @@
     {
       "field": "disposition",
       "value": "acquitted",
-      "quote": "returned a verdict of NOT GUILTY",
+      "quote": "We the Jury find the defendant NOT GUILTY.",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -362,102 +628,237 @@
     {
       "field": "disposition_date",
       "value": "2023-11-08",
-      "quote": "SIGNED on November 8, 2023",
+      "quote": "Signed and entered on November 8, 2023",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "judge",
+      "value": "Beatriz Eckhart",
+      "quote": "Judge Presiding: HON. BEATRIZ ECKHART",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX96949052",
+      "quote": "STATE ID NO. TX96949052",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Anish Bhatt",
+      "quote": "appeared BHATT, ANISH",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2023-03-05",
+      "quote": "Date of Arrest 03/05/2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Austin Police Department",
+      "quote": "Law Enforcement Agency AUSTIN POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Travis",
+      "quote": "Travis County, Texas",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "CRIM MISCHIEF >=$750<$2,500",
+      "quote": "You are charged with the offense of CRIM MISCHIEF >=$750<$2,500",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "Lorena Iverson",
+      "quote": "Lorena Iverson Magistrate",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     }
   ],
   "events": [
     {
       "step": "classify",
-      "target": "judgment-of-acquittal.pdf p1",
+      "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 718,
-      "tokensIn": 938,
-      "tokensOut": 96,
+      "ms": 848,
+      "tokensIn": 997,
+      "tokensOut": 116,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1275,
+      "tokensIn": 1879,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 744,
-      "tokensIn": 926,
-      "tokensOut": 94,
+      "ms": 1299,
+      "tokensIn": 2274,
+      "tokensOut": 112,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "booking-sheet.pdf p1",
+      "target": "magistrates-warning.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 787,
-      "tokensIn": 808,
-      "tokensOut": 97,
+      "ms": 1346,
+      "tokensIn": 1877,
+      "tokensOut": 118,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "intake-sheet.pdf p1",
+      "target": "judgment-of-acquittal.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 818,
-      "tokensIn": 780,
-      "tokensOut": 97,
+      "ms": 1599,
+      "tokensIn": 2533,
+      "tokensOut": 124,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1086,
-      "tokensIn": 931,
-      "tokensOut": 389,
-      "attempts": 1
-    },
-    {
-      "step": "extract",
-      "target": "booking-sheet.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1134,
-      "tokensIn": 977,
-      "tokensOut": 584,
+      "ms": 1135,
+      "tokensIn": 1590,
+      "tokensOut": 392,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1693,
-      "tokensIn": 1116,
-      "tokensOut": 915,
+      "ms": 1540,
+      "tokensIn": 2877,
+      "tokensOut": 680,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1513,
+      "tokensIn": 2493,
+      "tokensOut": 392,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "judgment-of-acquittal.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1769,
-      "tokensIn": 1108,
-      "tokensOut": 958,
+      "ms": 1790,
+      "tokensIn": 3144,
+      "tokensOut": 629,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2611,
+      "tokensIn": 2496,
+      "tokensOut": 925,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 2814,
-    "calls": 8,
-    "tokensIn": 7584,
-    "tokensOut": 3230,
+    "ms": 4306,
+    "calls": 10,
+    "tokensIn": 22160,
+    "tokensOut": 3607,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 8
+      "deepseek-v4p1-flash-1214-ultrafast": 10
     },
     "verification": {
       "verified": 28,
-      "needs_confirmation": 0,
+      "needs_confirmation": 24,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 1
     }
   }
 }

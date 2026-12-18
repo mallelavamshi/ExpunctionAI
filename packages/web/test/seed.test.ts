@@ -60,12 +60,12 @@ describe("seedObjects", () => {
     const objects = seedObjects(SEED, join(ROOT, "fixtures"));
     const keys = new Set(objects.map((o) => o.key));
     expect(keys.has("pdf/bhatt-anish/intake-sheet.pdf")).toBe(true);
-    expect(keys.has("pdf/bell-marcus/booking-sheet.pdf")).toBe(true);
+    expect(keys.has("pdf/bell-marcus/cr-43-arrest-report.pdf")).toBe(true);
     expect(keys.has("pages/bell-marcus/manifest.json")).toBe(true);
-    expect(keys.has("pages/bell-marcus/booking-sheet-p1.png")).toBe(true);
+    expect(keys.has("pages/bell-marcus/cr-43-arrest-report-p1.png")).toBe(true);
     const index = JSON.parse(objects.find((o) => o.key === "pages/index.json")!.body!);
     expect(index.folders.map((f: { caseId: string }) => f.caseId)).toContain("bell-marcus");
-    expect(index.folders.find((f: { caseId: string }) => f.caseId === "bell-marcus").files).toContain("booking-sheet.pdf");
+    expect(index.folders.find((f: { caseId: string }) => f.caseId === "bell-marcus").files).toContain("cr-43-arrest-report.pdf");
     for (const o of objects) expect(!!o.file !== !!o.body).toBe(true);
   });
 

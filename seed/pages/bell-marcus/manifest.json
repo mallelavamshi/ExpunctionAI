@@ -1,29 +1,48 @@
 {
   "caseId": "bell-marcus",
   "files": [
-    "booking-sheet.pdf",
+    "cr-43-arrest-report.pdf",
+    "information.pdf",
     "intake-sheet.pdf",
-    "judgment-of-acquittal.pdf"
+    "judgment-of-acquittal.pdf",
+    "magistrates-warning.pdf"
   ],
   "pages": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "page": 1,
       "text": "",
       "hasTextLayer": false,
-      "png": "booking-sheet-p1.png"
+      "png": "cr-43-arrest-report-p1.png"
+    },
+    {
+      "file": "information.pdf",
+      "page": 1,
+      "text": "CAUSE NO. 15-08841\nTHE STATE OF TEXAS § IN THE COUNTY COURT\n§ AT LAW NO. 3 OF\nV. §\n§ MONTGOMERY COUNTY, TEXAS\nMARCUS BELL §\nCharge: ASSAULT CAUSES BODILY INJURY\nStatute: Penal Code § 22.01(a)(1) Level: Class A Misdemeanor Date of offense: 11/03/2015\nSID: TX09317093 TRN: 9804690619 Arresting agency: Conroe Police Department\nINFORMATION\nIN THE NAME AND BY AUTHORITY OF THE STATE OF TEXAS:\nThe undersigned Assistant District Attorney of Montgomery County, Texas, presents in and to the\nCounty Court at Law No. 3 of Montgomery County, Texas, that in Montgomery County, Texas,\nMARCUS BELL, hereafter styled the Defendant, heretofore on or about NOVEMBER 3, 2015, did\nthen and there intentionally, knowingly and recklessly cause bodily injury to the complainant by\nstriking the complainant with the Defendant's hand.\nThis information is based on the complaint of the affiant filed in this cause.\nAGAINST THE PEACE AND DIGNITY OF THE STATE.\nIrving Fairbanks\nAssistant District Attorney\nMontgomery County, Texas\nState Bar No. 24964002\nFILED\nNOV 20 2015\nAT 11:20 O'CLOCK A.M.\nEVERETT RUTLEDGE\nCOUNTY CLERK, MONTGOMERY CO., TEXAS\nBY DEPUTY\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true,
+      "imageContent": true,
+      "png": "information-p1.png"
     },
     {
       "file": "intake-sheet.pdf",
       "page": 1,
-      "text": "CLIENT INTAKE\n\nQuintavalle Defense Law (fictional)\n\nName:\nMarcus Bell\n\nDate of birth:\n09/14/1990\n\nSex:\nMale\n\nRace:\nBlack\n\nDriver's license (Texas):\n99510283\n\nSocial Security No.:\n000-44-6192\n\nAddress at the time of the arrest:\n1917 Post Oak Bend, Conroe, TX 77302\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "text": "CLIENT INTAKE\nQuintavalle Defense Law (fictional)\nName: Marcus Bell\nDate of birth: 09/14/1990\nSex: Male\nRace: Black\nDriver's license (Texas): 99510283\nSocial Security No.: 000-44-6192\nAddress at the time of the arrest: 1917 Post Oak Bend, Conroe, TX 77302\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
       "hasTextLayer": true
     },
     {
       "file": "judgment-of-acquittal.pdf",
       "page": 1,
-      "text": "CAUSE NO. 15-08841\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY COURT AT LAW NO. 3\n§\nV.\n§\nOF\n§\nMARCUS BELL\n§\nMONTGOMERY COUNTY, TEXAS\n\nJUDGMENT OF ACQUITTAL\n\nOn May 10, 2016, this cause was called for trial. The State appeared by her\nAssistant District Attorney and the Defendant, Marcus Bell, appeared in person with\ncounsel. The Defendant was charged by information filed November 20, 2015 with the\noffense of Assault Causes Bodily Injury, a Class A misdemeanor, alleged to have been\ncommitted on or about November 3, 2015. A jury was selected, heard the evidence and\nreturned a verdict of NOT GUILTY.\n\nIT IS THEREFORE ORDERED, ADJUDGED AND DECREED that the Defendant is ACQUITTED of the\noffense charged and is discharged.\n\nSIGNED on May 10, 2016.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
-      "hasTextLayer": true
+      "text": "CASE NO. 15-08841 INCIDENT NO. 9804690619\nCOUNT 1\nTHE STATE OF TEXAS § IN THE COUNTY COURT\n§\nv. § AT LAW NO. 3\n§\nMARCUS BELL § MONTGOMERY COUNTY, TEXAS\n§\nSTATE ID NO. TX09317093 §\nJUDGMENT OF ACQUITTAL BY JURY\nDate Judgment 05/10/2016\nJudge Presiding: HON. ORVILLE WHITCOMBE\nEntered:\nAttorney for\nAttorney for State: Irving Fairbanks Stuart Eckhart\nDefendant:\nCharged Offense:\nASSAULT CAUSES BODILY INJURY\nCharging Instrument: Statute for Offense:\nINFORMATION Penal Code § 22.01(a)(1)\nPlea to Offense:\nNOT GUILTY\nAll pertinent information, names and assessments indicated above are incorporated into the language of the judgment below by reference.\nThis cause was called for trial in Montgomery County, Texas. The State appeared by her District Attorney.\nCounsel / Waiver of Counsel (select one)\nX The Defendant appeared in person with Counsel.\nThe Defendant knowingly, intelligently, and voluntarily waived the right to representation by counsel in writing in open court.\nIt appeared to the Court that the Defendant was mentally competent and had pleaded as shown above to the charging\ninstrument. Both parties announced ready for trial. A jury was selected, impaneled, and sworn. The INFORMATION was read to the\njury, and the Defendant entered a plea of NOT GUILTY to the charged offense. The Court received the plea and entered it of record.\nThe jury heard the evidence submitted and the argument of counsel. The Court charged the jury as to its duty to determine\nthe guilt or innocence of the Defendant, and the jury retired to consider the evidence. Upon returning to open court, the jury\ndelivered its verdict. The Court received the jury’s verdict and ordered the verdict entered of record upon the minutes of the Court as\nfollows:\n“We the Jury find the defendant NOT GUILTY.”\nThe Court ORDERS, ADJUDGES, AND DECREES that the Defendant is NOT GUILTY of the charged offense as\nFOUND BY THE VERDICT OF THE JURY. The Court FURTHER ORDERS that the Defendant be immediately discharged.\nSigned and entered on May 10, 2016\nX\nJUDGE PRESIDING\nClerk: Thea Iverson\nFILED\nMAY 10 2016\nAT 11:34 O'CLOCK A.M.\nEVERETT RUTLEDGE\nCOUNTY CLERK, MONTGOMERY CO., TEXAS\nBY DEPUTY\nOCA Standard Judgment Form – Judgment of Acquittal by Jury\n(02/23/2023)\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true,
+      "imageContent": true,
+      "png": "judgment-of-acquittal-p1.png"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "magistrates-warning-p1.png"
     }
   ]
 }

@@ -5,8 +5,11 @@ import { chargeAt, contact, derived, firmValue, mdy, slowChapter } from "./helpe
 const CAPTION = "Caption";
 const CASE = "1. The underlying order and discharge";
 const WHY = "2. Why 411.072 doesn't apply";
-const WAIT = "2. The wait before filing";
+const WAIT = "3. The wait before filing";
 const SIGN = "Signature";
+
+/** "is" when the packet attaches that order as an exhibit, else "is not". */
+const attached = (d: Parameters<typeof chargeAt>[0], docType: string) => (d.charges[0]?.exhibits.some((e) => e.docType === docType) ? "is" : "is not");
 
 export default {
   fields: {
@@ -22,17 +25,19 @@ export default {
     "Date of Plea_af_date": { label: "In this court on", section: CASE, fill: (d) => mdy(d.nondisclosure?.pleaDate ?? null) },
     "Start Date_af_date": { label: "The period of deferred adjudication started on", section: CASE, fill: (d) => mdy(d.nondisclosure?.supervisionStart ?? null) },
     "End Date_af_date": { label: "And ended on", section: CASE, fill: (d) => mdy(d.nondisclosure?.discharge ?? null) },
-    Attachment1: { label: "A copy of the deferred-adjudication order", section: CASE, fill: (d) => firmValue(d.charges[0]?.exhibit ? "is" : "is not") },
-    Attachment2: { label: "A copy of the discharge and dismissal", section: CASE, fill: (d) => firmValue(d.charges[0]?.exhibit ? "is" : "is not") },
+    Attachment1: { label: "A copy of the deferred-adjudication order ___ attached", section: CASE, fill: (d) => firmValue(attached(d, "deferred_adjudication_order")) },
+    Attachment2: { label: "A copy of the discharge and dismissal ___ attached", section: CASE, fill: (d) => firmValue(attached(d, "discharge_order")) },
     "Discharge Date_af_date": { label: "The discharge and dismissal occurred on", section: CASE, fill: (d) => mdy(d.nondisclosure?.discharge ?? null) },
 
     "Check Box8": { label: "A. A disqualifying misdemeanor (Penal Code ch. 20, 21, 22, 25, 42, 43, 46 or 71)", section: WHY, check: (d) => slowChapter(chargeAt(d, 0)?.statute?.value ?? null, true) && !/felony|capital/i.test(chargeAt(d, 0)?.levelLabel ?? "") },
     "Check Box10": { label: "C. The offense is a felony", section: WHY, check: (d) => /felony|capital/i.test(chargeAt(d, 0)?.levelLabel ?? "") },
-    Attachment3: { label: "A list of previous convictions and deferred adjudications", section: WHY, fill: (d) => firmValue(d.charges[0]?.exhibit ? "is" : "is not") },
+    // No list goes in: the rules found no other conviction or deferral, and counsel attests to the DPS history.
+    Attachment3: { label: "A list of previous convictions and deferred adjudications ___ attached", section: WHY, fill: () => firmValue("is not") },
 
     Group14: {
-      label: "The wait before filing: 5 years (felony), 2 years (ch. 20-46 misdemeanor) or none (other misdemeanor)",
+      label: "The wait before filing",
       section: WAIT,
+      options: ["5 years (felony)", "2 years (misdemeanor under Penal Code ch. 20, 21, 22, 25, 42, 43 or 46)", "none (other misdemeanor)"],
       radio: (d) => {
         const c = chargeAt(d, 0);
         if (!c) return null;

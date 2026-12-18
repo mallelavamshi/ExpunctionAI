@@ -227,7 +227,7 @@ export async function explainForClient(caseId: string, i: ExplainInput) {
 
 // ---------- 3. Proofreading a petition draft ----------
 
-const ReviewSchema = z.object({
+export const ReviewSchema = z.object({
   issues: z
     .array(
       z.object({
@@ -254,6 +254,24 @@ function codeReview(text: string): PetitionReview {
   return { issues, dropped: 0, model: "code check" };
 }
 
+/** What the proofreader is told, and the packet's text it reads. */
+export function reviewMessages(text: string): Message[] {
+  return [
+    {
+      role: "system",
+      content: [
+        "You proofread a draft Texas petition (expunction under Code of Criminal Procedure Chapter 55A, or nondisclosure under Government Code Chapter 411, Subchapter E-1) before a lawyer files it.",
+        "Texas moved its expunction law from Chapter 55 to Chapter 55A on January 1, 2025, so the draft cites Chapter 55A articles such as 55A.002, 55A.052, 55A.053, 55A.054 and 55A.253. Never suggest Chapter 55, art. 55.01 or art. 55.02: they were repealed.",
+        "The draft is the packet of official court forms as text: each filled field on its own line, the form's printed label then its value, grouped by form (=== ... ===) and section (-- ... --); a line starting [x] is a ticked box. The labels are the forms' own wording, so don't report their style, and sections with nothing to fill are left out, so section numbers can skip.",
+        "The firm's rules engine already decided which law applies, and the page already lists every [bracketed blank], so skip both.",
+        "Report only: names, dates or cause numbers that disagree with each other inside the draft; text that is garbled, cut off or misspelled; a section that contradicts another; and wording that would confuse the court.",
+        "For each issue copy the exact words from the draft that it is about into quote. If there are no problems, return an empty list. Do not invent facts.",
+      ].join(" "),
+    },
+    { role: "user", content: `Draft:\n\n${text}\n\nCall report_issues.` },
+  ];
+}
+
 /** Issues whose quote isn't in the draft are dropped: the model made them up. */
 export async function reviewPetition(caseId: string, petitionId: string, text: string): Promise<PetitionReview> {
   const key = await draftKey();
@@ -262,19 +280,7 @@ export async function reviewPetition(caseId: string, petitionId: string, text: s
     log(caseId, noCall("review", petitionId), [], "fallback", key.note);
     return { ...review, ...(key.limited ? { limited: key.limited } : {}) };
   }
-  const messages: Message[] = [
-    {
-      role: "system",
-      content: [
-        "You proofread a draft Texas petition (expunction under Code of Criminal Procedure Chapter 55A, or nondisclosure under Government Code Chapter 411, Subchapter E-1) before a lawyer files it.",
-        "Texas moved its expunction law from Chapter 55 to Chapter 55A on January 1, 2025, so the draft cites Chapter 55A articles such as 55A.002, 55A.052, 55A.053, 55A.054 and 55A.253. Never suggest Chapter 55, art. 55.01 or art. 55.02: they were repealed.",
-        "The firm's rules engine already decided which law applies, and the page already lists every [bracketed blank], so skip both.",
-        "Report only: names, dates or cause numbers that disagree with each other inside the draft; text that is garbled, cut off or misspelled; a section that contradicts another; and wording that would confuse the court.",
-        "For each issue copy the exact words from the draft that it is about into quote. If there are no problems, return an empty list. Do not invent facts.",
-      ].join(" "),
-    },
-    { role: "user", content: `Draft:\n\n${text}\n\nCall report_issues.` },
-  ];
+  const messages = reviewMessages(text);
   let reply;
   try {
     reply = await record({

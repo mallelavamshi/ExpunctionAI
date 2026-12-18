@@ -1,11 +1,13 @@
 {
   "caseId": "ellison-trevor",
-  "readAt": "2026-12-17T20:34:09.097Z",
+  "readAt": "2026-12-18T18:01:11.093Z",
   "files": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": 1,
-      "scannedPages": []
+      "scannedPages": [
+        1
+      ]
     },
     {
       "file": "information.pdf",
@@ -18,20 +20,36 @@
       "scannedPages": []
     },
     {
+      "file": "jail-screening.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
       "file": "judgment-of-acquittal.pdf",
       "pages": 1,
       "scannedPages": []
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
     }
   ],
   "segments": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.78,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
       "file": "information.pdf",
@@ -39,8 +57,10 @@
       "pages": [
         1
       ],
-      "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "INFORMATION",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -48,8 +68,21 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "rotation": 0
     },
     {
       "file": "judgment-of-acquittal.pdf",
@@ -58,93 +91,238 @@
         1
       ],
       "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "JUDGMENT OF ACQUITTAL BY JURY",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING (Art. 15.17)",
+      "rotation": 0
     }
   ],
   "facts": [
     {
-      "field": "person_name",
-      "value": "Trevor Ellison",
-      "quote": "Name: ELLISON, TREVOR",
+      "field": "trn",
+      "value": "9960452337",
+      "quote": "TRN 9960452337",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "date_of_birth",
-      "value": "1992-11-02",
-      "quote": "Date of Birth: 11/02/1992",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "arrest_date",
       "value": "2018-04-21",
-      "quote": "Arrest Date: 04/21/2018",
+      "quote": "DATE OF ARREST (DOA) 20180421",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
-      "field": "arresting_agency",
-      "value": "Dallas Police Department",
-      "quote": "Arresting Agency: Dallas Police Department",
+      "field": "sid",
+      "value": "TX07137648",
+      "quote": "DPS NO. (SID) TX07137648",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-18-0421-102",
-      "quote": "Booking Number: TEST-18-0421-102",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense",
-      "value": "Unlawful Carry of a Weapon",
-      "quote": "Charge: Unlawful Carry of a Weapon",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_a",
-      "quote": "Level: Class A Misdemeanor",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "person_name",
       "value": "Trevor Ellison",
-      "quote": "TREVOR ELLISON, hereafter styled the Defendant",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) ELLISON, TREVOR",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1992-11-02",
+      "quote": "DATE OF BIRTH (DOB) 19921102",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "B",
+      "quote": "RACE B",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-62-4019",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-62-4019",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99558104",
+      "quote": "DRIVER LICENSE NO. (DLN) 99558104",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "7426 LARKSPUR LANE, DALLAS, TX 75217",
+      "quote": "ADDRESS 7426 LARKSPUR LANE, DALLAS, TX 75217",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Dallas Police Department",
+      "quote": "CHARGING AGENCY NAME DALLAS POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "UNL CARRY WEAPON",
+      "quote": "OFFENSE LITERAL (AOL) UNL CARRY WEAPON",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 46.02",
+      "quote": "STATUTE CITATION (CIT) PC 46.02",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "MISDEMEANOR (A, B or C) A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2018-04-21",
+      "quote": "DATE OF OFFENSE (DOO) 20180421",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-18-0421-102",
+      "quote": "BOOKING # TEST-18-0421-102",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Trevor Ellison",
+      "quote": "TREVOR ELLISON §",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -156,6 +334,7 @@
       "quote": "CAUSE NO. MA18-20417",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -164,9 +343,10 @@
     {
       "field": "court",
       "value": "County Criminal Court No. 6",
-      "quote": "IN THE COUNTY CRIMINAL COURT NO. 6",
+      "quote": "IN THE COUNTY CRIMINAL COURT NO. 6 OF",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -178,6 +358,7 @@
       "quote": "DALLAS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -185,10 +366,11 @@
     },
     {
       "field": "offense",
-      "value": "Unlawful Carry of a Weapon",
-      "quote": "Offense: Unlawful Carry of a Weapon",
+      "value": "UNLAWFUL CARRY OF A WEAPON",
+      "quote": "Charge: UNLAWFUL CARRY OF A WEAPON",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -200,6 +382,7 @@
       "quote": "Statute: Penal Code § 46.02",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -208,9 +391,10 @@
     {
       "field": "offense_level",
       "value": "class_a",
-      "quote": "Degree of Offense: Class A Misdemeanor",
+      "quote": "Level: Class A Misdemeanor",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -219,9 +403,10 @@
     {
       "field": "offense_date",
       "value": "2018-04-21",
-      "quote": "Date of Offense: April 21, 2018",
+      "quote": "Date of offense: 04/21/2018",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -230,20 +415,82 @@
     {
       "field": "filing_date",
       "value": "2018-05-07",
-      "quote": "Filed: May 7, 2018",
+      "quote": "Filed: 5/7/2018 8:14 AM",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "sex",
-      "value": "male",
-      "quote": "Sex:\nMale",
+      "field": "sid",
+      "value": "TX07137648",
+      "quote": "SID: TX07137648",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9960452337",
+      "quote": "TRN: 9960452337",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Dallas Police Department",
+      "quote": "Arresting agency: Dallas Police Department",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Trevor Ellison",
+      "quote": "Name: Trevor Ellison",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1992-11-02",
+      "quote": "Date of birth: 11/02/1992",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex: Male",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -252,9 +499,10 @@
     {
       "field": "race",
       "value": "Black",
-      "quote": "Race:\nBlack",
+      "quote": "Race: Black",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -263,9 +511,10 @@
     {
       "field": "dl_number",
       "value": "99558104",
-      "quote": "Driver's license (Texas):\n99558104",
+      "quote": "Driver's license (Texas): 99558104",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -274,9 +523,10 @@
     {
       "field": "ssn",
       "value": "000-62-4019",
-      "quote": "Social Security No.:\n000-62-4019",
+      "quote": "Social Security No.: 000-62-4019",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -285,13 +535,66 @@
     {
       "field": "address_at_arrest",
       "value": "7426 Larkspur Lane, Dallas, TX 75217",
-      "quote": "Address at the time of the arrest:\n7426 Larkspur Lane, Dallas, TX 75217",
+      "quote": "Address at the time of the arrest: 7426 Larkspur Lane, Dallas, TX 75217",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "DALLAS",
+      "quote": "County: DALLAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Trevor Ellison",
+      "quote": "Inmate's Name: ELLISON, TREVOR",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Gender: MALE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1993-11-02",
+      "quote": "DOB: 11/02/1993",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "person_name",
@@ -299,6 +602,7 @@
       "quote": "TREVOR ELLISON",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -307,9 +611,10 @@
     {
       "field": "cause_number",
       "value": "MA18-20417",
-      "quote": "CAUSE NO. MA18-20417",
+      "quote": "CASE NO. MA18-20417",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -321,10 +626,12 @@
       "quote": "IN THE COUNTY CRIMINAL COURT NO. 6",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "county",
@@ -332,6 +639,7 @@
       "quote": "DALLAS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -339,10 +647,36 @@
     },
     {
       "field": "offense",
-      "value": "Unlawful Carry of a Weapon",
-      "quote": "offense of Unlawful Carry of a Weapon, a class a misdemeanor",
+      "value": "UNLAWFUL CARRY OF A WEAPON",
+      "quote": "Charged Offense: UNLAWFUL CARRY OF A WEAPON",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 46.02",
+      "quote": "Statute for Offense: Penal Code § 46.02",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
+    },
+    {
+      "field": "plea",
+      "value": "NOT GUILTY",
+      "quote": "Plea to Offense: NOT GUILTY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -351,9 +685,10 @@
     {
       "field": "disposition",
       "value": "acquitted",
-      "quote": "returned a verdict of NOT GUILTY.",
+      "quote": "We the Jury find the defendant NOT GUILTY.",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -362,102 +697,256 @@
     {
       "field": "disposition_date",
       "value": "2019-01-24",
-      "quote": "SIGNED on January 24, 2019.",
+      "quote": "Date Judgment Entered: 01/24/2019",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "judge",
+      "value": "Irving Whitcombe",
+      "quote": "Judge Presiding: HON. IRVING WHITCOMBE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX07137648",
+      "quote": "STATE ID NO. TX07137648",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Dallas Police Department",
+      "quote": "Law Enforcement Agency DALLAS POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2018-04-21",
+      "quote": "Date of Arrest 04/21/2018",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Dallas",
+      "quote": "Dallas County, Texas",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Trevor Ellison",
+      "quote": "appeared ELLISON, TREVOR",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "UNL CARRY WEAPON",
+      "quote": "You are charged with the offense of UNL CARRY WEAPON",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "misdemeanor",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "Vera Stanhope",
+      "quote": "Vera Stanhope Magistrate",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     }
   ],
   "events": [
     {
       "step": "classify",
-      "target": "intake-sheet.pdf p1",
+      "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 733,
-      "tokensIn": 781,
-      "tokensOut": 98,
+      "ms": 1025,
+      "tokensIn": 2266,
+      "tokensOut": 112,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "booking-sheet.pdf p1",
+      "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 758,
-      "tokensIn": 805,
-      "tokensOut": 97,
+      "ms": 1298,
+      "tokensIn": 997,
+      "tokensOut": 116,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "judgment-of-acquittal.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 779,
-      "tokensIn": 932,
-      "tokensOut": 96,
+      "ms": 1332,
+      "tokensIn": 2525,
+      "tokensOut": 124,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "information.pdf p1",
+      "target": "cr-43-arrest-report.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 822,
-      "tokensIn": 910,
-      "tokensOut": 93,
+      "ms": 1428,
+      "tokensIn": 1879,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
-      "step": "extract",
-      "target": "booking-sheet.pdf p1",
+      "step": "classify",
+      "target": "magistrates-warning.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1094,
-      "tokensIn": 974,
-      "tokensOut": 503,
+      "ms": 1416,
+      "tokensIn": 1877,
+      "tokensOut": 125,
       "attempts": 1
     },
     {
-      "step": "extract",
-      "target": "judgment-of-acquittal.pdf p1",
+      "step": "classify",
+      "target": "jail-screening.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1199,
-      "tokensIn": 1102,
-      "tokensOut": 644,
-      "attempts": 1
-    },
-    {
-      "step": "extract",
-      "target": "information.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1325,
-      "tokensIn": 1100,
-      "tokensOut": 827,
+      "ms": 1998,
+      "tokensIn": 1876,
+      "tokensOut": 125,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1367,
-      "tokensIn": 932,
-      "tokensOut": 662,
+      "ms": 1191,
+      "tokensIn": 1590,
+      "tokensOut": 393,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "judgment-of-acquittal.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1407,
+      "tokensIn": 3136,
+      "tokensOut": 612,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1517,
+      "tokensIn": 2869,
+      "tokensOut": 655,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1669,
+      "tokensIn": 2496,
+      "tokensOut": 905,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1754,
+      "tokensIn": 2501,
+      "tokensOut": 383,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1839,
+      "tokensIn": 2499,
+      "tokensOut": 228,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 2295,
-    "calls": 8,
-    "tokensIn": 7536,
-    "tokensOut": 3020,
+    "ms": 3958,
+    "calls": 12,
+    "tokensIn": 26511,
+    "tokensOut": 3897,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 8
+      "deepseek-v4p1-flash-1214-ultrafast": 12
     },
     "verification": {
       "verified": 28,
-      "needs_confirmation": 0,
+      "needs_confirmation": 28,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 1
     }
   }
 }

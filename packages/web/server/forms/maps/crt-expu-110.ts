@@ -1,6 +1,6 @@
 /** CRT-Expu-110: Notice of Expunction Hearing. The hearing date and time are set after filing. */
 import type { FormMap } from "../maps.ts";
-import { derived } from "./helpers.ts";
+import { derived, ordinal } from "./helpers.ts";
 
 const CAPTION = "Caption";
 const HEARING = "The hearing";
@@ -14,7 +14,7 @@ export default {
     "Check Box2": { label: "District Court", section: CAPTION, check: (d) => d.court?.kind === "district" },
     "Check Box3": { label: "Municipal Court", section: CAPTION, check: (d) => d.court?.kind === "municipal" },
     "Check Box4": { label: "Justice Court", section: CAPTION, check: (d) => d.court?.kind === "justice" },
-    Text5: { label: "Hearing before the ___ District Court (number)", section: HEARING, fill: (d) => derived(d.court?.kind === "district" ? d.court.number : null), blank: "none" },
+    Text5: { label: "Hearing before the ___ District Court (number)", section: HEARING, fill: (d) => derived(d.court?.kind === "district" && d.court.number ? ordinal(d.court.number) : null), blank: "none" },
     Text6: { label: "Hearing before the ___ Justice Court (precinct and place)", section: HEARING, fill: (d) => derived(d.court?.kind === "justice" ? d.court.number : null), blank: "none" },
     Text7: { label: "Hearing before the ___ Municipal Court (name)", section: HEARING, fill: (d) => (d.court?.kind === "municipal" ? d.court.name : null), blank: "none" },
     Text8: { label: "The court is located in ___ County", section: HEARING, fill: (d) => d.county },

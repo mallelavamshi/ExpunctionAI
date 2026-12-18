@@ -26,6 +26,23 @@ describe("identityFrom", () => {
     });
   });
 
+  it("prefers the typed intake sheet to a confirmed scan reading, but the lawyer's correction to both", () => {
+    const scan = (over: Partial<Fact> & Pick<Fact, "field" | "value">) => intake({ docType: "booking_sheet", file: "cr-43.pdf", verification: "needs_confirmation", ...over });
+    const facts = [
+      { fact: scan({ field: "address_at_arrest", value: "507 PECAN CROSSING LAKE JACKSON TX 77566" }), key: "scan-address" },
+      { fact: intake({ field: "address_at_arrest", value: "507 Pecan Crossing, Lake Jackson, TX 77566" }), key: "address" },
+      { fact: scan({ field: "race", value: "W" }), key: "scan-race" },
+      { fact: intake({ field: "race", value: "White" }), key: "race" },
+    ];
+    expect(identityFrom(facts, { "scan-address": {}, "scan-race": {} })).toMatchObject({ address: "507 Pecan Crossing, Lake Jackson, TX 77566", race: "White" });
+    expect(identityFrom(facts, { "scan-address": { value: "12 Elm St, Angleton, TX 77515" } }).address).toBe("12 Elm St, Angleton, TX 77515");
+  });
+
+  it("writes a scanned address out with commas and in title case when it can tell the parts apart", () => {
+    const scan = intake({ docType: "booking_sheet", file: "cr-43.pdf", verification: "needs_confirmation", field: "address_at_arrest", value: "507 PECAN CROSSING LAKE JACKSON TX 77566" });
+    expect(identityFrom([{ fact: scan, key: "a" }], { a: {} }).address).toBe("507 Pecan Crossing, Lake Jackson, TX 77566");
+  });
+
   it("takes identity fields from a trusted booking-sheet fact when there is no intake sheet", () => {
     const booking = (over: Partial<Fact> & Pick<Fact, "field" | "value">) => intake({ docType: "booking_sheet", file: "booking-sheet.pdf", ...over });
     const facts = [

@@ -18,7 +18,7 @@ function slot(i: number, fields: { offense: string; cause: string; court: string
     [fields.waits[0]]: { label: `${i + 1}${["st", "nd", "rd", "th", "th"][i]} offense: d(1) Class C, 180 days`, section: CHARGES, check: (d: FilingData, n = 1) => waitBoxExhibit(d, n, i, 1) },
     [fields.waits[1]]: { label: `${i + 1}${["st", "nd", "rd", "th", "th"][i]} offense: d(2) Class A or B, one year`, section: CHARGES, check: (d: FilingData, n = 1) => waitBoxExhibit(d, n, i, 2) },
     [fields.waits[2]]: { label: `${i + 1}${["st", "nd", "rd", "th", "th"][i]} offense: d(3) felony, three years`, section: CHARGES, check: (d: FilingData, n = 1) => waitBoxExhibit(d, n, i, 3) },
-    [fields.waits[3]]: { label: `${i + 1}${["st", "nd", "rd", "th", "th"][i]} offense: d(4) limitations passed`, section: CHARGES, check: (d: FilingData, n = 1) => waitBoxExhibit(d, n, i, 4) },
+    [fields.waits[3]]: { label: `${i + 1}${["st", "nd", "rd", "th", "th"][i]} offense: d(4) the statute of limitation for this offense has passed before the filing of this petition`, section: CHARGES, check: (d: FilingData, n = 1) => waitBoxExhibit(d, n, i, 4) },
   };
 }
 

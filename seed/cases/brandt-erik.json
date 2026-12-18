@@ -1,9 +1,9 @@
 {
   "caseId": "brandt-erik",
-  "readAt": "2026-12-17T20:33:45.452Z",
+  "readAt": "2026-12-18T18:00:39.743Z",
   "files": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": 1,
       "scannedPages": [
         1
@@ -20,20 +20,36 @@
       "scannedPages": []
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "jail-screening.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
       "pages": 1,
       "scannedPages": []
     }
   ],
   "segments": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.9,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
       "file": "information.pdf",
@@ -41,8 +57,10 @@
       "pages": [
         1
       ],
-      "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "INFORMATION",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -50,39 +68,54 @@
       "pages": [
         1
       ],
-      "confidence": 1,
-      "model": "glm-5p3"
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING",
+      "rotation": 0
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "pages": [
         1
       ],
       "confidence": 0.97,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Motion to Dismiss",
+      "rotation": 0
     }
   ],
   "facts": [
     {
-      "field": "person_name",
-      "value": "Erik Brandt",
-      "quote": "NAME BRANDT, ERIK",
+      "field": "trn",
+      "value": "9920135091",
+      "quote": "TRN 9920135091",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "date_of_birth",
-      "value": "1988-08-30",
-      "quote": "DOB 08/30/1988",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -91,58 +124,24 @@
     {
       "field": "arrest_date",
       "value": "2019-09-27",
-      "quote": "ARREST DATE 09/27/2019",
+      "quote": "DATE OF ARREST (DOA) 9-27-2019",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
       "note": "read from a scan; confirm against the page"
     },
     {
-      "field": "arresting_agency",
-      "value": "AUSTIN POLICE DEPARTMENT",
-      "quote": "ARRESTING AGENCY AUSTIN POLICE DEPARTMENT",
+      "field": "sid",
+      "value": "TX41629496",
+      "quote": "DPS NO. (SID) TX41629496",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-19-0927-302",
-      "quote": "BOOKING NO TEST-19-0927-302",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "offense",
-      "value": "CRIMINAL MISCHIEF >= $100 < $750",
-      "quote": "CHARGE CRIMINAL MISCHIEF >= $100 < $750",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_b",
-      "quote": "LEVEL CLASS B MISDEMEANOR",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -151,9 +150,179 @@
     {
       "field": "person_name",
       "value": "Erik Brandt",
-      "quote": "ERIK BRANDT, hereafter styled",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) BRANDT, ERIK",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1988-08-30",
+      "quote": "DATE OF BIRTH (DOB) 8-30-1988",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "W",
+      "quote": "RACE W",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-44-8716",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-44-8716",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99510392",
+      "quote": "DRIVER LICENSE NO. (DLN) 99510392",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "7710 SANDPIPER COVE, AUSTIN, TX 78745",
+      "quote": "ADDRESS 7710 SANDPIPER COVE AUSTIN TX 78745",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Austin Police Department",
+      "quote": "CHARGING AGENCY NAME AUSTIN POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "CRIM MISCHIEF >=$100<$750",
+      "quote": "OFFENSE LITERAL (AOL) CRIM MISCHIEF >=$100<$750",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 28.03(B)(2)",
+      "quote": "STATUTE CITATION (CIT) PC 28.03(B)(2)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "MISDEMEANOR (A, B or C) B",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2019-09-27",
+      "quote": "DATE OF OFFENSE (DOO) 9-27-2019",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-19-0927-302",
+      "quote": "BOOKING # TEST-19-0927-302",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Erik Brandt",
+      "quote": "ERIK BRANDT §",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -165,6 +334,7 @@
       "quote": "CAUSE NO. C-1-CR-19-203812",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -173,9 +343,10 @@
     {
       "field": "court",
       "value": "County Court at Law No. 2",
-      "quote": "IN THE COUNTY COURT AT LAW NO. 2",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 2 OF",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -187,6 +358,7 @@
       "quote": "TRAVIS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -194,10 +366,11 @@
     },
     {
       "field": "offense",
-      "value": "Criminal Mischief >= $100 < $750",
-      "quote": "Offense: Criminal Mischief >= $100 < $750",
+      "value": "CRIMINAL MISCHIEF >= $100 < $750",
+      "quote": "Charge: CRIMINAL MISCHIEF >= $100 < $750",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -209,6 +382,7 @@
       "quote": "Statute: Penal Code § 28.03(b)(2)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -217,9 +391,10 @@
     {
       "field": "offense_level",
       "value": "class_b",
-      "quote": "Degree of Offense: Class B Misdemeanor",
+      "quote": "Level: Class B Misdemeanor",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -228,9 +403,10 @@
     {
       "field": "offense_date",
       "value": "2019-09-27",
-      "quote": "Date of Offense: September 27, 2019",
+      "quote": "Date of offense: 09/27/2019",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -239,11 +415,72 @@
     {
       "field": "filing_date",
       "value": "2019-10-11",
-      "quote": "Filed: October 11, 2019",
+      "quote": "Filed: 10/11/2019 9:56 AM",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX41629496",
+      "quote": "SID: TX41629496",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9920135091",
+      "quote": "TRN: 9920135091",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Austin Police Department",
+      "quote": "Arresting agency: Austin Police Department",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Erik Brandt",
+      "quote": "Name: Erik Brandt",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1988-08-30",
+      "quote": "Date of birth: 08/30/1988",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
@@ -253,6 +490,7 @@
       "quote": "Sex: Male",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -264,6 +502,7 @@
       "quote": "Race: White",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -275,6 +514,7 @@
       "quote": "Driver's license (Texas): 99510392",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -286,6 +526,7 @@
       "quote": "Social Security No.: 000-44-8716",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -297,10 +538,154 @@
       "quote": "Address at the time of the arrest: 7710 Sandpiper Cove, Austin, TX 78758",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "TRAVIS",
+      "quote": "County: TRAVIS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Erik Brandt",
+      "quote": "Inmate's Name: BRANDT, ERIK",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Gender: MALE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1983-08-30",
+      "quote": "DOB: 08/30/1983",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Erik Brandt",
+      "quote": "appeared BRANDT, ERIK",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2019-09-27",
+      "quote": "Date of Arrest 09/27/2019",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Austin Police Department",
+      "quote": "Law Enforcement Agency AUSTIN POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Travis",
+      "quote": "Travis County, Texas",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "CRIM MISCHIEF >=$100<$750",
+      "quote": "You are charged with the offense of CRIM MISCHIEF >=$100<$750",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "D. Thackeray",
+      "quote": "D. Thackeray",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
     },
     {
       "field": "person_name",
@@ -308,7 +693,8 @@
       "quote": "ERIK BRANDT",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
@@ -316,10 +702,11 @@
     {
       "field": "cause_number",
       "value": "C-1-CR-19-203812",
-      "quote": "CAUSE NO. C-1-CR-19-203812",
+      "quote": "Cause No. C-1-CR-19-203812",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
@@ -327,10 +714,11 @@
     {
       "field": "court",
       "value": "County Court at Law No. 2",
-      "quote": "IN THE COUNTY COURT AT LAW NO. 2",
+      "quote": "Judge of the County Court at Law No. 2",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
@@ -338,65 +726,23 @@
     {
       "field": "county",
       "value": "Travis",
-      "quote": "TRAVIS COUNTY, TEXAS",
+      "quote": "of Travis County, Texas",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "offense",
-      "value": "Criminal Mischief >= $100 < $750",
-      "quote": "Offense: Criminal Mischief >= $100 < $750",
+      "value": "CRIMINAL MISCHIEF >= $100 < $750",
+      "quote": "charged with the offense of: CRIMINAL MISCHIEF >= $100 < $750",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "statute",
-      "value": "Penal Code § 28.03(b)(2)",
-      "quote": "Statute: Penal Code § 28.03(b)(2)",
-      "page": 1,
-      "group": 1,
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_b",
-      "quote": "Degree of Offense: Class B Misdemeanor",
-      "page": 1,
-      "group": 1,
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_date",
-      "value": "2019-09-27",
-      "quote": "Date of Offense: September 27, 2019",
-      "page": 1,
-      "group": 1,
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "filing_date",
-      "value": "2019-10-11",
-      "quote": "Information filed: October 11, 2019",
-      "page": 1,
-      "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
@@ -404,10 +750,11 @@
     {
       "field": "disposition",
       "value": "dismissed",
-      "quote": "motion is GRANTED and this cause is DISMISSED.",
+      "quote": "said above entitled and numbered cause be and the same is hereby dismissed",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
@@ -415,114 +762,165 @@
     {
       "field": "disposition_date",
       "value": "2020-01-23",
-      "quote": "SIGNED on January 23, 2020.",
+      "quote": "presented to me on this the 23rd day of January , A.D. 20 20",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "dismissal_reason",
-      "value": "the arrest was based on false information provided by the complaining witness",
-      "quote": "the State moved to dismiss this cause for the following reason: the arrest was based on false information provided by the complaining witness.",
+      "value": "The arrest was based on false information provided by the complaining witness.",
+      "quote": "The arrest was based on false information provided by the complaining witness.",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "judge",
+      "value": "W. Marchetti",
+      "quote": "W. Marchetti",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from handwriting, a signature or a stamp on the page image; the quote does not show this value"
     }
   ],
   "events": [
     {
       "step": "classify",
-      "target": "information.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 719,
-      "tokensIn": 924,
-      "tokensOut": 94,
-      "attempts": 1
-    },
-    {
-      "step": "classify",
-      "target": "order-of-dismissal.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 743,
-      "tokensIn": 900,
-      "tokensOut": 95,
-      "attempts": 1
-    },
-    {
-      "step": "classify",
-      "target": "intake-sheet.pdf p1",
-      "model": "glm-5p3",
-      "ms": 1088,
-      "tokensIn": 636,
-      "tokensOut": 30,
-      "attempts": 1
-    },
-    {
-      "step": "classify",
-      "target": "booking-sheet.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1128,
-      "tokensIn": 1661,
-      "tokensOut": 98,
-      "attempts": 1
-    },
-    {
-      "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 941,
-      "tokensIn": 931,
-      "tokensOut": 389,
+      "ms": 882,
+      "tokensIn": 996,
+      "tokensOut": 116,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1125,
+      "tokensIn": 2277,
+      "tokensOut": 112,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "motion-and-order-to-dismiss.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1161,
+      "tokensIn": 2304,
+      "tokensOut": 115,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1353,
+      "tokensIn": 1877,
+      "tokensOut": 118,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1450,
+      "tokensIn": 1879,
+      "tokensOut": 119,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1745,
+      "tokensIn": 1876,
+      "tokensOut": 125,
       "attempts": 1
     },
     {
       "step": "extract",
-      "target": "booking-sheet.pdf p1",
+      "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1316,
-      "tokensIn": 1834,
-      "tokensOut": 591,
+      "ms": 1083,
+      "tokensIn": 1589,
+      "tokensOut": 391,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1349,
-      "tokensIn": 1114,
-      "tokensOut": 866,
+      "ms": 1398,
+      "tokensIn": 2880,
+      "tokensOut": 670,
       "attempts": 1
     },
     {
       "step": "extract",
-      "target": "order-of-dismissal.pdf p1",
+      "target": "motion-and-order-to-dismiss.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1494,
-      "tokensIn": 1138,
-      "tokensOut": 1178,
+      "ms": 1601,
+      "tokensIn": 2919,
+      "tokensOut": 532,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2076,
+      "tokensIn": 2499,
+      "tokensOut": 227,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2219,
+      "tokensIn": 2496,
+      "tokensOut": 923,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2164,
+      "tokensIn": 2493,
+      "tokensOut": 387,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 3534,
-    "calls": 8,
-    "tokensIn": 9138,
-    "tokensOut": 3341,
+    "ms": 4088,
+    "calls": 12,
+    "tokensIn": 26085,
+    "tokensOut": 3835,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 7,
-      "glm-5p3": 1
+      "deepseek-v4p1-flash-1214-ultrafast": 12
     },
     "verification": {
-      "verified": 26,
-      "needs_confirmation": 7,
+      "verified": 27,
+      "needs_confirmation": 25,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 3
     }
   }
 }

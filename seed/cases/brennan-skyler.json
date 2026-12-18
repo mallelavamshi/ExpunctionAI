@@ -1,49 +1,56 @@
 {
   "caseId": "brennan-skyler",
-  "readAt": "2026-12-17T20:33:51.116Z",
+  "readAt": "2026-12-18T18:00:44.339Z",
   "files": [
     {
-      "file": "fax-packet.pdf",
-      "pages": 3,
+      "file": "cr-43-arrest-report.pdf",
+      "pages": 1,
       "scannedPages": [
-        1,
-        2,
-        3
+        1
+      ]
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
       ]
     },
     {
       "file": "intake-sheet.pdf",
       "pages": 1,
       "scannedPages": []
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
     }
   ],
   "segments": [
     {
-      "file": "fax-packet.pdf",
-      "docType": "other",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.95,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.78,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
-      "file": "fax-packet.pdf",
+      "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "pages": [
-        2
+        1
       ],
       "confidence": 0.97,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
-    },
-    {
-      "file": "fax-packet.pdf",
-      "docType": "booking_sheet",
-      "pages": [
-        3
-      ],
-      "confidence": 0.97,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "NOTICE OF CHARGE REFUSAL",
+      "rotation": 90
     },
     {
       "file": "intake-sheet.pdf",
@@ -51,18 +58,162 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING (Art. 15.17)",
+      "rotation": 0
     }
   ],
   "facts": [
     {
       "field": "person_name",
-      "value": "Skyler Brennan",
-      "quote": "Re: Skyler Brennan",
-      "page": 2,
+      "value": "",
+      "quote": "",
+      "page": 1,
       "group": 1,
-      "file": "fax-packet.pdf",
+      "legibility": "illegible",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "illegible",
+      "note": "couldn't be read; type it from the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "",
+      "quote": "",
+      "page": 1,
+      "group": 1,
+      "legibility": "illegible",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "illegible",
+      "note": "couldn't be read; type it from the page"
+    },
+    {
+      "field": "sex",
+      "value": "",
+      "quote": "",
+      "page": 1,
+      "group": 1,
+      "legibility": "illegible",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "illegible",
+      "note": "couldn't be read; type it from the page"
+    },
+    {
+      "field": "race",
+      "value": "",
+      "quote": "",
+      "page": 1,
+      "group": 1,
+      "legibility": "illegible",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "illegible",
+      "note": "couldn't be read; type it from the page"
+    },
+    {
+      "field": "sid",
+      "value": "",
+      "quote": "",
+      "page": 1,
+      "group": 1,
+      "legibility": "illegible",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "illegible",
+      "note": "couldn't be read; type it from the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "",
+      "quote": "",
+      "page": 1,
+      "group": 1,
+      "legibility": "illegible",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "illegible",
+      "note": "couldn't be read; type it from the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "",
+      "quote": "",
+      "page": 1,
+      "group": 1,
+      "legibility": "illegible",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "illegible",
+      "note": "couldn't be read; type it from the page"
+    },
+    {
+      "field": "offense",
+      "value": "",
+      "quote": "",
+      "page": 1,
+      "group": 1,
+      "legibility": "illegible",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "illegible",
+      "note": "couldn't be read; type it from the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "",
+      "quote": "",
+      "page": 1,
+      "group": 1,
+      "legibility": "illegible",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "illegible",
+      "note": "couldn't be read; type it from the page"
+    },
+    {
+      "field": "county",
+      "value": "",
+      "quote": "",
+      "page": 1,
+      "group": 1,
+      "legibility": "illegible",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "illegible",
+      "note": "couldn't be read; type it from the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Skyler Brennan",
+      "quote": "Re: State of Texas v. Skyler Brennan",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -72,9 +223,10 @@
       "field": "arrest_date",
       "value": "2025-06-30",
       "quote": "Arrest date: June 30, 2025",
-      "page": 2,
+      "page": 1,
       "group": 1,
-      "file": "fax-packet.pdf",
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -84,21 +236,10 @@
       "field": "arresting_agency",
       "value": "Montgomery County Sheriff's Office",
       "quote": "Arresting agency: Montgomery County Sheriff's Office",
-      "page": 2,
+      "page": 1,
       "group": 1,
-      "file": "fax-packet.pdf",
-      "docType": "charge_declined",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "county",
-      "value": "Montgomery",
-      "quote": "Montgomery County, Texas - Intake Division",
-      "page": 2,
-      "group": 1,
-      "file": "fax-packet.pdf",
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -108,9 +249,10 @@
       "field": "offense",
       "value": "Possession of Marijuana 2-4 oz",
       "quote": "Offense referred: Possession of Marijuana 2-4 oz (Class A Misdemeanor)",
-      "page": 2,
+      "page": 1,
       "group": 1,
-      "file": "fax-packet.pdf",
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -120,9 +262,23 @@
       "field": "offense_level",
       "value": "class_a",
       "quote": "Possession of Marijuana 2-4 oz (Class A Misdemeanor)",
-      "page": 2,
+      "page": 1,
       "group": 1,
-      "file": "fax-packet.pdf",
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Montgomery",
+      "quote": "Montgomery County, Texas Intake Division",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -131,22 +287,24 @@
     {
       "field": "disposition",
       "value": "not_filed",
-      "quote": "this office has REFUSED charges against Skyler Brennan for the offense referred above.",
-      "page": 2,
+      "quote": "has declined to file charges against Skyler Brennan for the offense referred above. No information will be filed based on this arrest.",
+      "page": 1,
       "group": 1,
-      "file": "fax-packet.pdf",
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
-      "note": "read from a scan as no_billed; the quote says not_filed; confirm against the page"
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "disposition_date",
       "value": "2025-10-02",
       "quote": "October 2, 2025",
-      "page": 2,
+      "page": 1,
       "group": 1,
-      "file": "fax-packet.pdf",
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -155,86 +313,26 @@
     {
       "field": "person_name",
       "value": "Skyler Brennan",
-      "quote": "NAME BRENNAN, SKYLER",
-      "page": 3,
+      "quote": "Name: Skyler Brennan",
+      "page": 1,
       "group": 1,
-      "file": "fax-packet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
+      "verification": "verified"
     },
     {
       "field": "date_of_birth",
       "value": "2000-03-30",
-      "quote": "DOB 03/30/2000",
-      "page": 3,
+      "quote": "Date of birth: 03/30/2000",
+      "page": 1,
       "group": 1,
-      "file": "fax-packet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "arrest_date",
-      "value": "2025-06-30",
-      "quote": "ARREST DATE 06/30/2025",
-      "page": 3,
-      "group": 1,
-      "file": "fax-packet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "arresting_agency",
-      "value": "MONTGOMERY COUNTY SHERIFFS OFFICE",
-      "quote": "ARRESTING AGENCY MONTGOMERY COUNTY SHERIFFS OFFICE",
-      "page": 3,
-      "group": 1,
-      "file": "fax-packet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-25-0630-913",
-      "quote": "BOOKING NO TEST-25-0630-913",
-      "page": 3,
-      "group": 1,
-      "file": "fax-packet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "offense",
-      "value": "POSS MARIJUANA >2OZ<=4OZ",
-      "quote": "CHARGE POSS MARIJUANA >2OZ<=4OZ",
-      "page": 3,
-      "group": 1,
-      "file": "fax-packet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_a",
-      "quote": "LEVEL CLASS A MISDEMEANOR",
-      "page": 3,
-      "group": 1,
-      "file": "fax-packet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
+      "verification": "verified"
     },
     {
       "field": "sex",
@@ -242,6 +340,7 @@
       "quote": "Sex: Male",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -253,6 +352,7 @@
       "quote": "Race: White",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -264,6 +364,7 @@
       "quote": "Driver's license (Texas): 99384510",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -275,6 +376,7 @@
       "quote": "Social Security No.: 000-79-5264",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -286,10 +388,102 @@
       "quote": "Address at the time of the arrest: 1520 Mesquite Hollow, Conroe, TX 77301",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Skyler Brennan",
+      "quote": "appeared BRENNAN, SKYLER",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2025-06-30",
+      "quote": "Date of Arrest 06/30/2025",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Montgomery County Sheriff's Office",
+      "quote": "Law Enforcement Agency MONTGOMERY COUNTY SHERIFF'S OFFICE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Montgomery",
+      "quote": "COUNTY OF MONTGOMERY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "POSS MARIJUANA >2OZ<=4OZ",
+      "quote": "You are charged with the offense of POSS MARIJUANA >2OZ<=4OZ",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "Alan Fairbanks",
+      "quote": "Alan Fairbanks Magistrate",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     }
   ],
   "events": [
@@ -297,79 +491,98 @@
       "step": "classify",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 862,
-      "tokensIn": 780,
-      "tokensOut": 96,
+      "ms": 737,
+      "tokensIn": 997,
+      "tokensOut": 116,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "fax-packet.pdf p1",
+      "target": "cr-43-arrest-report.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1389,
-      "tokensIn": 1661,
-      "tokensOut": 102,
+      "ms": 1142,
+      "tokensIn": 1879,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "fax-packet.pdf p3",
+      "target": "magistrates-warning.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1426,
-      "tokensIn": 1661,
-      "tokensOut": 130,
+      "ms": 1128,
+      "tokensIn": 1877,
+      "tokensOut": 125,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "fax-packet.pdf p2",
+      "target": "da-decline-letter.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1449,
-      "tokensIn": 1653,
-      "tokensOut": 134,
+      "ms": 1279,
+      "tokensIn": 1869,
+      "tokensOut": 116,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "da-decline-letter.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1088,
+      "tokensIn": 1877,
+      "tokensOut": 119,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1265,
+      "tokensIn": 2496,
+      "tokensOut": 403,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "da-decline-letter.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1467,
+      "tokensIn": 2484,
+      "tokensOut": 479,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1577,
+      "tokensIn": 2501,
+      "tokensOut": 404,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1112,
-      "tokensIn": 931,
-      "tokensOut": 464,
-      "attempts": 1
-    },
-    {
-      "step": "extract",
-      "target": "fax-packet.pdf p3",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1526,
-      "tokensIn": 1834,
-      "tokensOut": 631,
-      "attempts": 1
-    },
-    {
-      "step": "extract",
-      "target": "fax-packet.pdf p2",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 2232,
-      "tokensIn": 1845,
-      "tokensOut": 992,
+      "ms": 1988,
+      "tokensIn": 1590,
+      "tokensOut": 392,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 5659,
-    "calls": 7,
-    "tokensIn": 10365,
-    "tokensOut": 2549,
+    "ms": 4467,
+    "calls": 9,
+    "tokensIn": 17570,
+    "tokensOut": 2273,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 7
+      "deepseek-v4p1-flash-1214-ultrafast": 9
     },
     "verification": {
-      "verified": 5,
-      "needs_confirmation": 15,
+      "verified": 7,
+      "needs_confirmation": 14,
+      "illegible": 10,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 1
     }
   }
 }

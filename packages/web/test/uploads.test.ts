@@ -7,6 +7,7 @@ import { createApp, type CheckResponse } from "../server/api.ts";
 import type { Env, R2Like } from "../server/env.ts";
 import { openSqliteD1 } from "../server/sqlite-d1.ts";
 import type { ImportJob, Petition } from "../server/store.ts";
+import { confirmationsFor } from "../../../scripts/story-check.ts";
 
 const REPO = resolve(import.meta.dirname, "../../..");
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 16, 0x4a, 0x46, 0x49, 0x46, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0xff, 0xd9]);
@@ -303,6 +304,15 @@ describe("the sample firm's files, beside uploads", () => {
   });
 });
 
+/** What a careful lawyer confirms before drafting: each fact read from a page image that the answer key bears out. */
+async function confirmFacts(req: (path: string, init?: RequestInit & { json?: unknown }) => Promise<Response>, caseId: string, result: CaseResult, renamed?: { from: string; to: string }) {
+  const truth = JSON.parse(readFileSync(join(REPO, "fixtures", "truth", `${caseId}.json`), "utf8"));
+  for (const [key, answer] of Object.entries(confirmationsFor(result, truth))) {
+    const k = renamed ? key.replaceAll(renamed.from, renamed.to) : key;
+    expect((await req("/api/confirm", { json: { caseId, key: k, answer } })).status).toBe(200);
+  }
+}
+
 describe("the petition packet of an uploaded case", { timeout: 60_000 }, () => {
   it("copies the exhibit pages from the upload", async () => {
     const t = await setup({ NEXUS_API_KEY: "test-key" });
@@ -313,16 +323,17 @@ describe("the petition packet of an uploaded case", { timeout: 60_000 }, () => {
     await a.check();
 
     // The client's dismissal order, on paper of an odd size so its page can be told apart in the packet.
-    const order = { name: "order-of-dismissal.pdf", bytes: await pdf(1, [500, 700]) };
+    const order = { name: "motion-and-order-to-dismiss.pdf", bytes: await pdf(1, [500, 700]) };
     const manifest: Manifest = { files: [order.name], pages: [{ file: order.name, page: 1, text: TEXT, hasTextLayer: true }] };
     const job = (await (await a.upload(form("Devon McAllister", [order], manifest, []))).json()) as ImportJob;
     expect(job.caseId).toBe("mcallister-devon");
     await t.settle();
 
-    // What the reader found in it: the sample firm's reading of the same client, whose every fact is verified.
+    // What the reader found in it: the sample firm's reading of the same client, its scanned facts confirmed.
     const { putCase } = await import("../server/repo.ts");
     const result = JSON.parse(readFileSync(join(REPO, "seed", "cases", "mcallister-devon.json"), "utf8")) as CaseResult;
     await putCase(t.env.DB, a.ws, result, "inbox");
+    await confirmFacts(a.req, "mcallister-devon", result);
     const directory = JSON.parse(readFileSync(join(REPO, "seed", "directory.json"), "utf8"));
     expect((await a.req("/api/directory", { method: "PUT", json: directory })).status).toBe(200);
     const drafted = await a.req("/api/petitions", { json: { caseId: "mcallister-devon", chargeId: "C1", remedy: "expunction" } });
@@ -352,8 +363,10 @@ describe("the petition packet of an uploaded case", { timeout: 60_000 }, () => {
     await t.settle();
 
     const { putCase } = await import("../server/repo.ts");
-    const json = readFileSync(join(REPO, "seed", "cases", "mcallister-devon.json"), "utf8").replaceAll("order-of-dismissal.pdf", photo.name);
+    const json = readFileSync(join(REPO, "seed", "cases", "mcallister-devon.json"), "utf8").replaceAll("motion-and-order-to-dismiss.pdf", photo.name);
     await putCase(t.env.DB, a.ws, JSON.parse(json) as CaseResult, "inbox");
+    const original = JSON.parse(readFileSync(join(REPO, "seed", "cases", "mcallister-devon.json"), "utf8")) as CaseResult;
+    await confirmFacts(a.req, "mcallister-devon", original, { from: "motion-and-order-to-dismiss.pdf", to: photo.name });
     await a.req("/api/directory", { method: "PUT", json: JSON.parse(readFileSync(join(REPO, "seed", "directory.json"), "utf8")) });
     const p = (await (await a.req("/api/petitions", { json: { caseId: "mcallister-devon", chargeId: "C1", remedy: "expunction" } })).json()) as Petition;
     const res = await a.req(`/api/petitions/${p.id}/packet.pdf`);

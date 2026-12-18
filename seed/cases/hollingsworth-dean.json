@@ -1,11 +1,13 @@
 {
   "caseId": "hollingsworth-dean",
-  "readAt": "2026-12-17T20:34:26.466Z",
+  "readAt": "2026-12-18T18:01:38.687Z",
   "files": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": 1,
-      "scannedPages": []
+      "scannedPages": [
+        1
+      ]
     },
     {
       "file": "indictment.pdf",
@@ -19,7 +21,7 @@
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
-      "pages": 1,
+      "pages": 2,
       "scannedPages": []
     },
     {
@@ -30,13 +32,15 @@
   ],
   "segments": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.9,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
       "file": "indictment.pdf",
@@ -44,8 +48,10 @@
       "pages": [
         1
       ],
-      "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "INDICTMENT",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -53,17 +59,22 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "pages": [
-        1
+        1,
+        2
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Order of Deferred Adjudication",
+      "rotation": 0
     },
     {
       "file": "order-of-discharge.pdf",
@@ -71,74 +82,303 @@
       "pages": [
         1
       ],
-      "confidence": 0.97,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "ORDER OF DISCHARGE FROM COMMUNITY SUPERVISION (PROBATION)",
+      "rotation": 0
     }
   ],
   "facts": [
     {
-      "field": "person_name",
-      "value": "Dean Hollingsworth",
-      "quote": "Name: HOLLINGSWORTH, DEAN",
+      "field": "trn",
+      "value": "9825248456",
+      "quote": "TRN 9825248456",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "date_of_birth",
-      "value": "1983-12-01",
-      "quote": "Date of Birth: 12/01/1983",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "arrest_date",
       "value": "2018-03-17",
-      "quote": "Arrest Date: 03/17/2018",
+      "quote": "DATE OF ARREST (DOA) 20180317",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sid",
+      "value": "TX60372340",
+      "quote": "DPS NO. (SID) TX60372340",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Dean Hollingsworth",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) HOLLINGSWORTH, DEAN",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1983-12-01",
+      "quote": "DATE OF BIRTH (DOB) 19831201",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "W",
+      "quote": "RACE W",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-12-7483",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-12-7483",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99527410",
+      "quote": "DRIVER LICENSE NO. (DLN) 99527410",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "2106 POST OAK BEND, CONROE, TX 77302",
+      "quote": "ADDRESS 2106 POST OAK BEND, CONROE, TX 77302",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "arresting_agency",
       "value": "Conroe Police Department",
-      "quote": "Arresting Agency: Conroe Police Department",
+      "quote": "CHARGING AGENCY NAME CONROE POLICE DEPARTMENT",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "cause_number",
+      "value": "2018-1500809",
+      "quote": "AGENCY CASE NO. (OCA) 2018-1500809",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "BURGLARY OF HABITATION",
+      "quote": "OFFENSE LITERAL (AOL) BURGLARY OF HABITATION",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 30.02(C)(2)",
+      "quote": "STATUTE CITATION (CIT) PC 30.02(C)(2)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "felony_2",
+      "quote": "LEVEL FELONY (X,1,2,3 or S) DEGREE 2",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "offense_date",
+      "value": "2018-03-17",
+      "quote": "DATE OF OFFENSE (DOO) 20180317",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST18-0317-001",
+      "quote": "BOOKING # TEST18-0317-001",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Dean Hollingsworth",
+      "quote": "DEAN HOLLINGSWORTH",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "booking_number",
-      "value": "TEST-18-0317-601",
-      "quote": "Booking Number: TEST-18-0317-601",
+      "field": "cause_number",
+      "value": "18-DCR-0412",
+      "quote": "CAUSE NO. 18-DCR-0412",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "9th District Court",
+      "quote": "IN THE 9TH DISTRICT COURT OF",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Montgomery",
+      "quote": "MONTGOMERY COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "offense",
       "value": "Burglary of a Habitation",
-      "quote": "Charge: Burglary of a Habitation",
+      "quote": "Charge: BURGLARY OF A HABITATION",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 30.02(c)(2)",
+      "quote": "Statute: Penal Code § 30.02(c)(2)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
@@ -148,83 +388,7 @@
       "quote": "Level: Second-Degree Felony",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "person_name",
-      "value": "Dean Hollingsworth",
-      "quote": "DEAN HOLLINGSWORTH",
-      "page": 1,
-      "group": 1,
-      "file": "indictment.pdf",
-      "docType": "charging_instrument",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "cause_number",
-      "value": "18-DCR-0412",
-      "quote": "CAUSE NO. 18-DCR-0412",
-      "page": 1,
-      "group": 1,
-      "file": "indictment.pdf",
-      "docType": "charging_instrument",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "court",
-      "value": "9th District Court",
-      "quote": "IN THE 9TH DISTRICT COURT",
-      "page": 1,
-      "group": 1,
-      "file": "indictment.pdf",
-      "docType": "charging_instrument",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "county",
-      "value": "Montgomery",
-      "quote": "MONTGOMERY COUNTY, TEXAS",
-      "page": 1,
-      "group": 1,
-      "file": "indictment.pdf",
-      "docType": "charging_instrument",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense",
-      "value": "Burglary of a Habitation",
-      "quote": "Offense: Burglary of a Habitation",
-      "page": 1,
-      "group": 1,
-      "file": "indictment.pdf",
-      "docType": "charging_instrument",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "statute",
-      "value": "Penal Code § 30.02(c)(2)",
-      "quote": "Statute: Penal Code § 30.02(c)(2)",
-      "page": 1,
-      "group": 1,
-      "file": "indictment.pdf",
-      "docType": "charging_instrument",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_level",
-      "value": "felony_2",
-      "quote": "Degree of Offense: Second-Degree Felony",
-      "page": 1,
-      "group": 1,
+      "legibility": "clear",
       "file": "indictment.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -233,9 +397,10 @@
     {
       "field": "offense_date",
       "value": "2018-03-17",
-      "quote": "Date of Offense: March 17, 2018",
+      "quote": "Date of offense: 03/17/2018",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "indictment.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -244,20 +409,82 @@
     {
       "field": "filing_date",
       "value": "2018-04-02",
-      "quote": "Filed: April 2, 2018",
+      "quote": "Filed: 4/2/2018 9:12 AM",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "indictment.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "sex",
-      "value": "male",
-      "quote": "Sex:\nMale",
+      "field": "sid",
+      "value": "TX60372340",
+      "quote": "SID: TX60372340",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9825248456",
+      "quote": "TRN: 9825248456",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Conroe Police Department",
+      "quote": "Arresting agency: Conroe Police Department",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Dean Hollingsworth",
+      "quote": "Name: Dean Hollingsworth",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1983-12-01",
+      "quote": "Date of birth: 12/01/1983",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex: Male",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -266,9 +493,10 @@
     {
       "field": "race",
       "value": "White",
-      "quote": "Race:\nWhite",
+      "quote": "Race: White",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -277,9 +505,10 @@
     {
       "field": "dl_number",
       "value": "99527410",
-      "quote": "Driver's license (Texas):\n99527410",
+      "quote": "Driver's license (Texas): 99527410",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -288,9 +517,10 @@
     {
       "field": "ssn",
       "value": "000-12-7483",
-      "quote": "Social Security No.:\n000-12-7483",
+      "quote": "Social Security No.: 000-12-7483",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -299,9 +529,10 @@
     {
       "field": "address_at_arrest",
       "value": "2106 Post Oak Bend, Conroe, TX 77302",
-      "quote": "Address at the time of the arrest:\n2106 Post Oak Bend, Conroe, TX 77302",
+      "quote": "Address at the time of the arrest: 2106 Post Oak Bend, Conroe, TX 77302",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -313,6 +544,7 @@
       "quote": "DEAN HOLLINGSWORTH",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -321,9 +553,10 @@
     {
       "field": "cause_number",
       "value": "18-DCR-0412",
-      "quote": "CAUSE NO. 18-DCR-0412",
+      "quote": "CASE NO. 18-DCR-0412 COUNT NO. 1",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -335,10 +568,12 @@
       "quote": "IN THE 9TH DISTRICT COURT",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "county",
@@ -346,6 +581,7 @@
       "quote": "MONTGOMERY COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -353,10 +589,11 @@
     },
     {
       "field": "offense",
-      "value": "Burglary of a Habitation",
-      "quote": "Offense: Burglary of a Habitation",
+      "value": "BURGLARY OF A HABITATION",
+      "quote": "Offense: BURGLARY OF A HABITATION",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -365,9 +602,10 @@
     {
       "field": "statute",
       "value": "Penal Code § 30.02(c)(2)",
-      "quote": "Statute: Penal Code § 30.02(c)(2)",
+      "quote": "Statute for Offense: Penal Code § 30.02(c)(2)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -376,53 +614,62 @@
     {
       "field": "offense_level",
       "value": "felony_2",
-      "quote": "Degree of Offense: Second-Degree Felony",
+      "quote": "Degree of Offense: SECOND-DEGREE FELONY",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "offense_date",
       "value": "2018-03-17",
-      "quote": "Date of Offense: March 17, 2018",
+      "quote": "Date of Offense: 03/17/2018",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "plea",
-      "value": "Guilty",
-      "quote": "Plea: Guilty",
+      "value": "GUILTY",
+      "quote": "entered the plea below: GUILTY",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "plea_date",
       "value": "2018-09-20",
-      "quote": "Date of Order: September 20, 2018",
+      "quote": "Date Proceedings Deferred: 09/20/2018",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "supervision_period",
-      "value": "2 years",
-      "quote": "Period of Community Supervision: 2 years",
+      "value": "2 YEARS",
+      "quote": "PERIOD OF DEFERRED ADJUDICATION COMMUNITY SUPERVISION: 2 YEARS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -431,9 +678,71 @@
     {
       "field": "disposition",
       "value": "deferred_adjudication",
-      "quote": "ORDER OF DEFERRED ADJUDICATION",
+      "quote": "ADJUDICATION OF GUILT DEFERRED; DEFENDANT PLACED ON DEFERRED ADJUDICATION COMMUNITY SUPERVISION.",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sentence",
+      "value": "Fines: $ 200.00 Court Costs: $ 290.00",
+      "quote": "Fines: $ 200.00 Court Costs: $ 290.00",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "sid",
+      "value": "TX60372340",
+      "quote": "STATE ID NO.: TX60372340",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9825248456",
+      "quote": "INCIDENT NO./TRN: 9825248456",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2018-09-20",
+      "quote": "Filed: 9/20/2018 10:08 AM",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "judge",
+      "value": "Beatriz Dunleavy",
+      "quote": "Judge Presiding: HON. BEATRIZ DUNLEAVY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -442,9 +751,10 @@
     {
       "field": "disposition_date",
       "value": "2018-09-20",
-      "quote": "SIGNED on September 20, 2018.",
-      "page": 1,
+      "quote": "Signed on September 20, 2018",
+      "page": 2,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -453,9 +763,10 @@
     {
       "field": "person_name",
       "value": "Dean Hollingsworth",
-      "quote": "The Defendant, Dean Hollingsworth",
+      "quote": "DEAN HOLLINGSWORTH, Defendant",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -464,9 +775,10 @@
     {
       "field": "cause_number",
       "value": "18-DCR-0412",
-      "quote": "CAUSE NO. 18-DCR-0412",
+      "quote": "CASE NO. 18-DCR-0412",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -474,10 +786,11 @@
     },
     {
       "field": "court",
-      "value": "9TH DISTRICT COURT",
+      "value": "9th District Court",
       "quote": "IN THE 9TH DISTRICT COURT",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -486,9 +799,10 @@
     {
       "field": "county",
       "value": "Montgomery",
-      "quote": "MONTGOMERY COUNTY, TEXAS",
+      "quote": "OF MONTGOMERY COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -496,10 +810,11 @@
     },
     {
       "field": "offense",
-      "value": "Burglary of a Habitation",
-      "quote": "for the offense of Burglary of a Habitation",
+      "value": "BURGLARY OF A HABITATION",
+      "quote": "Offense: BURGLARY OF A HABITATION",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -508,20 +823,35 @@
     {
       "field": "disposition",
       "value": "discharged",
-      "quote": "is hereby discharged, and the proceedings against the Defendant are DISMISSED",
+      "quote": "Defendant discharged from probation. The Court FURTHER ORDERS that the De-",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2020-09-19",
+      "quote": "SIGNED and ENTERED on September 19, 2020",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "disposition_date",
-      "value": "2020-09-19",
-      "quote": "SIGNED on September 19, 2020.",
+      "field": "judge",
+      "value": "Beatriz Dunleavy",
+      "quote": "HON. BEATRIZ DUNLEAVY",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -531,108 +861,118 @@
   "events": [
     {
       "step": "classify",
-      "target": "booking-sheet.pdf p1",
+      "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 672,
-      "tokensIn": 809,
-      "tokensOut": 97,
-      "attempts": 1
-    },
-    {
-      "step": "classify",
-      "target": "indictment.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 763,
-      "tokensIn": 903,
-      "tokensOut": 95,
-      "attempts": 1
-    },
-    {
-      "step": "classify",
-      "target": "order-of-discharge.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 805,
-      "tokensIn": 857,
+      "ms": 845,
+      "tokensIn": 998,
       "tokensOut": 116,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "order-of-deferred-adjudication.pdf p1",
+      "target": "order-of-discharge.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 816,
-      "tokensIn": 916,
-      "tokensOut": 103,
+      "ms": 990,
+      "tokensIn": 2429,
+      "tokensOut": 125,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "intake-sheet.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 854,
-      "tokensIn": 781,
-      "tokensOut": 95,
-      "attempts": 1
-    },
-    {
-      "step": "extract",
-      "target": "booking-sheet.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1014,
-      "tokensIn": 978,
-      "tokensOut": 518,
-      "attempts": 1
-    },
-    {
-      "step": "extract",
-      "target": "intake-sheet.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1245,
-      "tokensIn": 932,
-      "tokensOut": 693,
-      "attempts": 1
-    },
-    {
-      "step": "extract",
-      "target": "indictment.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1306,
-      "tokensIn": 1093,
-      "tokensOut": 859,
-      "attempts": 1
-    },
-    {
-      "step": "extract",
       "target": "order-of-deferred-adjudication.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1380,
-      "tokensIn": 1170,
-      "tokensOut": 1058,
+      "ms": 1063,
+      "tokensIn": 2612,
+      "tokensOut": 120,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "indictment.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1098,
+      "tokensIn": 2292,
+      "tokensOut": 113,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "order-of-deferred-adjudication.pdf p2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1193,
+      "tokensIn": 2568,
+      "tokensOut": 124,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1479,
+      "tokensIn": 1879,
+      "tokensOut": 119,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1308,
+      "tokensIn": 1591,
+      "tokensOut": 394,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "order-of-discharge.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1666,
-      "tokensIn": 1024,
-      "tokensOut": 1187,
+      "ms": 1557,
+      "tokensIn": 3041,
+      "tokensOut": 461,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "indictment.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1639,
+      "tokensIn": 2896,
+      "tokensOut": 656,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "order-of-deferred-adjudication.pdf p1,2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2151,
+      "tokensIn": 4919,
+      "tokensOut": 1037,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2477,
+      "tokensIn": 2496,
+      "tokensOut": 975,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 2631,
-    "calls": 10,
-    "tokensIn": 9463,
-    "tokensOut": 4821,
+    "ms": 4006,
+    "calls": 11,
+    "tokensIn": 27721,
+    "tokensOut": 4240,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 10
+      "deepseek-v4p1-flash-1214-ultrafast": 11
     },
     "verification": {
       "verified": 41,
-      "needs_confirmation": 0,
+      "needs_confirmation": 20,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 1
     }
   }
 }

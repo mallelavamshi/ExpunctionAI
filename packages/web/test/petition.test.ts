@@ -74,7 +74,7 @@ describe("the plain-text rendering of the filled forms", () => {
 
   it("ticks the limitations ground for a 55A.054 dismissal, and says so in the text", () => {
     const text = textOf(setup({ endedOn: "2021-08-12", county: "HARRIS" }, finding({}), { name: "MALIK OKAFOR", dateOfBirth: "1994-06-09" }));
-    expect(text).toContain("[x] 1st offense: e(1) limitations passed");
+    expect(text).toContain("[x] 1st offense: e(1) the statute of limitation for this offense has passed before the filing of this petition");
     expect(text).not.toContain("County County");
   });
 
@@ -263,6 +263,8 @@ describe("titleCase", () => {
     expect(titleCase("SEAN O'BRIEN")).toBe("Sean O'Brien");
     expect(titleCase("ANNA SMITH-JONES")).toBe("Anna Smith-Jones");
     expect(titleCase("HARRIS COUNTY SHERIFF'S OFFICE")).toBe("Harris County Sheriff's Office");
+    expect(titleCase("400TH DISTRICT COURT")).toBe("400th District Court");
+    expect(titleCase("9th district court")).toBe("9th District Court");
   });
 });
 

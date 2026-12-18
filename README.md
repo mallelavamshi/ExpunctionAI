@@ -21,15 +21,19 @@ A guided tour (10 steps, skippable) is offered each time the dashboard opens. Th
 
 ## Case-document reader (`packages/reader`)
 
-Turns a case folder of PDFs into facts with proof:
+Turns a client's papers (PDFs, or photos and scans as JPG or PNG) into facts with proof. It reads whatever a firm has: typed court orders, handwritten arrest reports, faxed jail forms, phone photos, pages turned sideways.
 
-1. **Load pages.** Keep each page's text layer. Pages without one are scans, rendered to an image.
-2. **Classify each page** (booking sheet, information, dismissal order, DPS history, …) and group pages into documents.
-3. **Extract facts** per document type. Each fact has a value, the page it's on, and the exact quote that shows it.
-4. **Check every quote in code.**
+1. **Load pages.** Each page's text is laid out in reading order from where every character is drawn, so an entry typed onto a form reads beside its label (a filled PDF stores its entries after the printed text). A page without a text layer, or with a garbled OCR layer, is read from its image. A typed page that also carries a signature, handwriting or a stamp is read from its text and its image together.
+2. **Classify each page** by what it does (arrest record, charging instrument, dismissal, judgment, DPS history, …), keep the title the paper gives itself, and turn sideways or upside-down scans upright. Pages are grouped into documents.
+3. **Extract facts.** Every field is offered for every paper, so a form the reader has never seen still gives its facts. Each fact has a value, the page it's on, the exact quote that shows it, and how legible it was.
+4. **Check every fact in code.**
    - *verified*: the quote is on the page's text layer and backs the value.
-   - *confirm (scan)*: read from a scan, so the lawyer confirms it.
-   - *unverified*: the quote is missing or doesn't back the value. Never used for eligibility.
+   - *confirm*: read from a page image (a scan, or handwriting or a signature on a typed page), or only partly legible, so the lawyer confirms it.
+   - *couldn't read*: the value is there but illegible. The case page asks the lawyer to type it from the original.
+   - *unverified*: the quote is missing or doesn't back the value. Never used for eligibility or a petition.
+
+   Numbers and names with a known shape are checked too: a TRN must be 10 digits, a State ID 8, and a judge's name must appear beside "Hon." or "Judge".
+5. **Never stop on one paper.** If Nexus Auto gives no usable answer for a paper after two tries, that paper is marked unread and the rest are read; the case page says which, and the petition leaves its facts for the lawyer.
 
 Every call sends `model: "auto"` to Nexus and records which model served it. Nexus Auto routes to Claude only when a request carries an Anthropic credential. The reader never sends one, and every call it has recorded so far was served by an open model. For a hard limit, `nexus auto --providers fireworks` allows only Fireworks-hosted models. That setting is global: it applies to every tool that uses Nexus.
 
@@ -65,16 +69,16 @@ One Cloudflare Worker serves the landing page, the lawyer's dashboard, the clien
 
 - **Home:** who is eligible now, who becomes eligible in the next 90 days, what needs the lawyer, fees at stake, and a funnel from screened to granted.
 - **Case library and case page:** every client with their best result. Each arrest, charge and remedy with its rule, reasons, eligible-on date, open items, and every fact with its quote and a link to the PDF page. Facts read from scans are confirmed with one click. Screens show only the last 4 digits of an SSN or driver's license; the full number appears only in the petition.
-- **Import:** reads a new client's folder of PDFs with Nexus Auto, showing progress, then adds the case to the library.
+- **Import:** upload a client's papers (up to 20 files and 60 pages; PDFs, or photos from a phone), or pick a waiting folder. Nexus Auto reads them with progress shown, then the case joins the library.
 - **Screening reports:** a printable one-page summary per client, written by code.
 - **Outreach:** Nexus Auto drafts the first email. The AI sees only the client's first name and the firm's details, never the case. Code then runs 9 checks (no case details, one portal link, opt-out, no promises, length and more). If a draft fails, it is retried once and otherwise replaced by a template, and the page says why. The lawyer edits the draft, which reruns the checks, and approves it.
 - **Client mailbox and Inbox:** each client's emails as they see them, with the private link they click; and the client activity that comes back.
 - **Leads:** a board from emailed to opened link, saw result, said yes, paid and in court. It moves on its own as clients act.
-- **Petitions:** drafts an expunction petition (art. 55A.253 contents) or a nondisclosure petition, from verified facts only. Anything missing is left as a [blank]. "Proofread with Nexus Auto" lists problems; code drops any issue that misquotes the draft or cites the repealed Chapter 55. A draft can't be marked ready while the lawyer's blanks remain; the cause and court numbers are left for the clerk.
+- **Petitions:** fills the official court forms field by field: the Texas courts' and TexasLawHelp's expunction petitions and orders, and the OCA nondisclosure letter and order. Each value comes from a verified or confirmed fact (with its quote), the firm directory (the arresting agency, jail, prosecutor, clerk, court, county IT office and treasurer, each with its source page), the firm, or the client's own page. The lawyer sees the filled PDF beside every field and its source, types what nothing gives, and confirms the criminal-history attestation. A packet can't be marked ready while a required field is empty; the cause number is left for the clerk and written on every form at filing. "Proofread with Nexus Auto" lists problems; code drops any issue that misquotes the draft or cites the repealed Chapter 55.
 - **Court tracker:** ready, filed (with cause number), hearing set, then granted or denied, with history.
 - **Payments, AI activity, Integrations, Firm settings:** fees collected; every Nexus Auto call with model, time, tokens and what the checks caught; which channels are on; the firm's bar number and agency addresses.
 
-**For the client:** a private link (`#/portal/<token>`). The client confirms their last name and date of birth (5 tries, then the link locks). They then read a plain-language explanation that Nexus Auto writes and code checks against their result, say yes, and pay the flat fee.
+**For the client:** a private link (`#/portal/<token>`). The client confirms their last name and date of birth (5 tries, then the link locks). They then read a plain-language explanation that Nexus Auto writes and code checks against their result, confirm the mailing address the court should use (prefilled from their file), say yes, and pay the flat fee.
 
 **Email and payments.** Both work in the app with no outside service, and switch to a real one when its keys are set:
 
@@ -124,23 +128,14 @@ cd packages/web && pnpm exec wrangler secret put NEXUS_API_KEY
 
 ## Sample data
 
-`fixtures/cases` holds nine fictional clients: four plain ones and five hard ones. `python fixtures/make_fixtures.py` rebuilds them (needs reportlab, PyMuPDF and Pillow). Every page is marked as a fictional test document. The script writes the same bytes on every run.
+53 fictional clients: 45 in `fixtures/cases`, already read for the sample firm, and 8 in `fixtures/inbox`, left unread so a read can be watched live from Import (`fixtures/inbox/EXPECTED.md` has the hand-worked answers). Each client's answer key is in `fixtures/truth`.
 
-| Case | What it covers |
-|---|---|
-| okafor-malik | Theft dismissed. Typed court papers plus a scanned booking sheet and DPS history |
-| ferreira-sam | Deferred adjudication, then discharge (nondisclosure path) |
-| sato-hana | One arrest, two charges: one convicted, one dismissed |
-| raman-priya | Arrested, then the DA declined to file. Becomes eligible on 2026-12-18 |
+Their papers are filled in on real blank forms from the agencies that use them: the DPS CR-43 arrest report, the jail screening form of the Texas Commission on Jail Standards, a county magistrate's warning, and the Office of Court Administration's model judgments and orders (acquittal, deferred adjudication, discharge, conviction). Where no public blank exists (a charging instrument, a DA decline letter, a DPS history), the layout copies real ones. Officer and jail entries are handwritten, then printed, scanned or photographed: skew, toner, stamps, fax headers, pages turned sideways, phone photos, and a few values left unreadable on purpose. The people and officials are invented; real agency and court names are used. Every page carries a small "fictional test document" mark.
 
-**Hard cases** (`python fixtures/make_hard.py`, answer keys in `fixtures/truth`). These test the reader on messy scans: skew, coffee rings, stamps, handwriting, faxes, a rotated page, a phone photo, watermarks, and a scan with an invisible OCR layer full of misreadings.
+```
+pnpm fixtures                                # rebuild all 53 folders and answer keys (Python with PyMuPDF, Pillow, reportlab; LibreOffice for the OCA .docx blanks)
+pnpm fixtures --check                        # rebuild and compare byte for byte
+pnpm forms                                   # download the official filing forms and add their fields
+```
 
-| Case | What it covers |
-|---|---|
-| nguyen-tasha | Skewed booking scan, fax cover and scratch notes in a court packet; dismissed for false information (55A.053) |
-| whitfield-dana | Two dismissal orders in one PDF (two charges); booking scan whose hidden OCR text is garbled |
-| pryor-jamal | Phone photo of an acquittal; two-page DPS printout |
-| castillo-rhea | Docket full of resets and distractor dates; deferred adjudication and a smudged discharge (411.072) |
-| brennan-skyler | Fax packet: cover, a DA refusal rotated 90°, a faded booking sheet |
-
-**Inbox cases** (`python fixtures/make_inbox.py`) are eight more clients in `fixtures/inbox`, left unread so a read can be watched live. Read them from the Import page, or with `pnpm read fixtures/inbox/<case>`. `fixtures/inbox/EXPECTED.md` has the hand-worked answers.
+The blank forms are downloaded from their sources (listed with checksums in `forms/sources.json` and `forms/case-sources.json`) and are not kept in this repository. TexasLawHelp's terms ask anyone who would profit from their forms to contact Texas Legal Services Center first.

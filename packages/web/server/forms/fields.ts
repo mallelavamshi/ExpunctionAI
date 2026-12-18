@@ -23,6 +23,8 @@ export type ResolvedField = {
   kind: "text" | "check" | "radio";
   /** Text as typed; "Yes"/"Off" for a checkbox; the option's number in printed order ("1", "2"…) or "" for a radio group. */
   value: string;
+  /** A radio group's options as the form prints them, in order. */
+  options?: string[];
   source: FieldSource;
   quote?: string;
   /** Empty and needed from the lawyer: shown as [label] and blocks "ready". */
@@ -66,7 +68,7 @@ function resolveOne(inst: FormInstance, name: string, entry: MapEntry, data: Fil
   if ("radio" in entry) {
     const picked = entry.radio(data, inst.copy);
     const value = typed !== undefined ? typed : picked === null ? "" : String(picked + 1);
-    return { ...base, kind: "radio", value, source: typed !== undefined ? "lawyer" : picked === null ? "empty" : "fact", blank: false, optional: true };
+    return { ...base, kind: "radio", value, ...(entry.options ? { options: entry.options } : {}), source: typed !== undefined ? "lawyer" : picked === null ? "empty" : "fact", blank: false, optional: true };
   }
 
   // Order: the lawyer's own text, then the cause number filed with the clerk, then the case's value,

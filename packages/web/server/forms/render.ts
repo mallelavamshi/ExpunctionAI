@@ -33,7 +33,7 @@ export function renderPacketText(d: FilingData, fields: ResolvedField[], opts: {
     lines.push(shown);
   }
 
-  const exhibits = d.arrests.flatMap((a) => a.charges.map((c) => c.exhibit)).filter((e): e is NonNullable<typeof e> => !!e);
+  const exhibits = d.arrests.flatMap((a) => a.charges.flatMap((c) => c.exhibits));
   const unique = [...new Map(exhibits.map((e) => [`${e.file}:${e.pages.join(",")}`, e])).values()];
   if (unique.length) {
     lines.push("", "=== Exhibits (copied from the case file) ===");
@@ -46,12 +46,20 @@ export function renderPacketText(d: FilingData, fields: ResolvedField[], opts: {
   return lines.join("\n");
 }
 
+/**
+ * A label that prints a blank ("In the ___ (court)", "District Clerk of ___ County, Texas") reads
+ * as the form does once filled: the value in the blank, and the hint after it dropped.
+ */
+function inBlank(label: string, value: string): string | null {
+  return label.includes("___") ? label.replace(/___(\s*\([^)]*\))?/, value).replace(/\s*\([^)]*\)$/, "") : null;
+}
+
 /** One field as a line of text, or null when there is nothing to show (an unticked box, a slot that doesn't apply). */
 function show(f: ResolvedField): string | null {
   if (f.kind === "check") return f.value === "Yes" ? `[x] ${f.label}` : null;
-  if (f.kind === "radio") return f.value ? `${f.label}: option ${f.value}` : null;
-  if (f.value) return `${f.label}: ${f.value}`;
-  if (f.clerk) return `${f.label}: ${CLERK_TEXT[f.clerk]}`;
+  if (f.kind === "radio") return f.value ? `${f.label}: ${f.options?.[Number(f.value) - 1] ?? `option ${f.value}`}` : null;
+  if (f.value) return inBlank(f.label, f.value) ?? `${f.label}: ${f.value}`;
+  if (f.clerk) return inBlank(f.label, CLERK_TEXT[f.clerk]) ?? `${f.label}: ${CLERK_TEXT[f.clerk]}`;
   if (f.blank) return `${f.label}: [${f.label.replace(/[[\]]/g, "")}]`;
   return null;
 }

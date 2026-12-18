@@ -9,6 +9,7 @@ import { FORM } from "../server/forms/maps.ts";
 import { BASE, putCase } from "../server/repo.ts";
 import { openSqliteD1 } from "../server/sqlite-d1.ts";
 import type { Petition } from "../server/store.ts";
+import { confirmationsFor } from "../../../scripts/story-check.ts";
 
 const REPO = resolve(import.meta.dirname, "../../..");
 /** A dismissed case whose every fact is verified: eligible under art. 55A.054. */
@@ -62,8 +63,15 @@ function browser(t: Awaited<ReturnType<typeof setup>>) {
   return { req };
 }
 
+/** What a careful lawyer confirms before drafting: each fact read from a page image that the answer key bears out. */
+async function confirmFacts(req: (path: string, init?: RequestInit & { json?: unknown }) => Promise<Response>, caseId: string, result: CaseResult) {
+  const truth = JSON.parse(readFileSync(join(REPO, "fixtures", "truth", `${caseId}.json`), "utf8"));
+  for (const [key, answer] of Object.entries(confirmationsFor(result, truth))) expect((await req("/api/confirm", { json: { caseId, key, answer } })).status).toBe(200);
+}
+
 async function draft() {
   const b = browser(await setup());
+  await confirmFacts(b.req, CASE, JSON.parse(readFileSync(join(REPO, "seed", "cases", `${CASE}.json`), "utf8")) as CaseResult);
   const directory = JSON.parse(readFileSync(join(REPO, "seed", "directory.json"), "utf8"));
   expect((await b.req("/api/directory", { method: "PUT", json: directory })).status).toBe(200);
   const res = await b.req("/api/petitions", { json: { caseId: CASE, chargeId: "C1", remedy: "expunction" } });

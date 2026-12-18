@@ -151,9 +151,8 @@ export async function buildPacket({ data, caseId, fileDir = `pdf/${caseId}`, fie
   const seen = new Set<string>();
   let letter = 0;
   for (const arrest of data.arrests) {
-    for (const charge of arrest.charges) {
-      const ex = charge.exhibit;
-      if (!ex || seen.has(`${ex.file}:${ex.pages.join(",")}`)) continue;
+    for (const ex of arrest.charges.flatMap((c) => c.exhibits)) {
+      if (seen.has(`${ex.file}:${ex.pages.join(",")}`)) continue;
       seen.add(`${ex.file}:${ex.pages.join(",")}`);
       const bytes = await read(`${fileDir}/${ex.file}`);
       if (!bytes) continue;

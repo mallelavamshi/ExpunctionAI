@@ -1,29 +1,47 @@
 {
   "caseId": "duarte-rosa",
   "files": [
-    "arrest-report.pdf",
+    "cr-43-arrest-report.pdf",
+    "da-decline-letter.pdf",
     "intake-sheet.pdf",
-    "prosecutor-declination.pdf"
+    "jail-screening.pdf",
+    "magistrates-warning.pdf"
   ],
   "pages": [
     {
-      "file": "arrest-report.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "page": 1,
       "text": "",
       "hasTextLayer": false,
-      "png": "arrest-report-p1.png"
+      "png": "cr-43-arrest-report-p1.png"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "page": 1,
+      "text": "OFFICE OF THE CITY ATTORNEY\nCity of Pasadena - Municipal Prosecution Division\nJoan Valdivia, City Attorney - Pasadena, Texas\nAugust 14, 2026\nRe: State of Texas v. Rosa Duarte\nArrest date: July 25, 2026\nArresting agency: Pasadena Police Department\nOffense referred: Theft of Property under $100 (Class C Misdemeanor)\nAgency report no.: 2026-933599\nNOTICE OF DECLINATION\nAfter review of the arrest report submitted by the Pasadena Police Department, this office declines to\nprosecute Rosa Duarte for the offense referred above. No complaint will be filed in municipal court\nbased on this arrest.\nThis decision is based on the information available to this office at the time of review. Please direct\nany questions to the Intake Division.\nDolores Delacroix\nAssistant City Attorney\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true,
+      "imageContent": true,
+      "png": "da-decline-letter-p1.png"
     },
     {
       "file": "intake-sheet.pdf",
       "page": 1,
-      "text": "CLIENT INTAKE\n\nQuintavalle Defense Law (fictional)\n\nName:\nRosa Duarte\n\nDate of birth:\n12/03/2001\n\nSex:\nFemale\n\nRace:\nHispanic\n\nDriver's license (Texas):\n99127604\n\nSocial Security No.:\n000-55-8031\n\nAddress at the time of the arrest:\n2819 Saltgrass Way, Pasadena, TX 77502\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "text": "CLIENT INTAKE\nQuintavalle Defense Law (fictional)\nName: Rosa Duarte\nDate of birth: 12/03/2001\nSex: Female\nRace: Hispanic\nDriver's license (Texas): 99127604\nSocial Security No.: 000-55-8031\nAddress at the time of the arrest: 2819 Saltgrass Way, Pasadena, TX 77502\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
       "hasTextLayer": true
     },
     {
-      "file": "prosecutor-declination.pdf",
+      "file": "jail-screening.pdf",
       "page": 1,
-      "text": "OFFICE OF THE CITY ATTORNEY (FICTIONAL)\nCity of Pasadena, Harris County, Texas - Municipal Prosecution\n\nAugust 14, 2026\n\nRe: Rosa Duarte\nArrest date: July 25, 2026\nArresting agency: Pasadena Police Department\nOffense referred: Theft of Property under $100 (Class C Misdemeanor)\n\nNOTICE OF DECLINATION\n\nAfter review of the arrest report submitted by the Pasadena Police Department, this\noffice declines to prosecute Rosa Duarte for the offense referred above. No\ncomplaint will be filed in municipal court based on this arrest.\n\nAssistant City Attorney (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
-      "hasTextLayer": true
+      "text": "",
+      "hasTextLayer": false,
+      "png": "jail-screening-p1.png"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "magistrates-warning-p1.png"
     }
   ]
 }

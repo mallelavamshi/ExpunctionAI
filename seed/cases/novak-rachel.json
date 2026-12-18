@@ -1,11 +1,13 @@
 {
   "caseId": "novak-rachel",
-  "readAt": "2026-12-17T20:34:52.977Z",
+  "readAt": "2026-12-18T18:02:24.870Z",
   "files": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": 1,
-      "scannedPages": []
+      "scannedPages": [
+        1
+      ]
     },
     {
       "file": "da-decline-letter.pdf",
@@ -16,17 +18,33 @@
       "file": "intake-sheet.pdf",
       "pages": 1,
       "scannedPages": []
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
     }
   ],
   "segments": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.9,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
       "file": "da-decline-letter.pdf",
@@ -35,7 +53,9 @@
         1
       ],
       "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "NOTICE OF CHARGE REFUSAL",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -43,94 +63,250 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING (Art. 15.17)",
+      "rotation": 0
     }
   ],
   "facts": [
     {
-      "field": "person_name",
-      "value": "Rachel Novak",
-      "quote": "Name: NOVAK, RACHEL",
+      "field": "trn",
+      "value": "9534240567",
+      "quote": "TRN 9534240567",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "date_of_birth",
-      "value": "1993-01-17",
-      "quote": "Date of Birth: 01/17/1993",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "arrest_date",
       "value": "2021-04-15",
-      "quote": "Arrest Date: 04/15/2021",
+      "quote": "DATE OF ARREST (DOA) 4-15-2021",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
-      "field": "arresting_agency",
-      "value": "Austin Police Department",
-      "quote": "Arresting Agency: Austin Police Department",
+      "field": "sid",
+      "value": "TX71791073",
+      "quote": "DPS NO. (SID) TX71791073",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-21-0415-204",
-      "quote": "Booking Number: TEST-21-0415-204",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense",
-      "value": "Assault Causing Bodily Injury",
-      "quote": "Charge: Assault Causing Bodily Injury",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_a",
-      "quote": "Level: Class A Misdemeanor",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "person_name",
       "value": "Rachel Novak",
-      "quote": "Re: Rachel Novak",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) NOVAK, RACHEL",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1993-01-17",
+      "quote": "DATE OF BIRTH (DOB) 1-17-1993",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "SEX F",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "W",
+      "quote": "RACE W",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-81-5103",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-81-5103",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99345671",
+      "quote": "DRIVER LICENSE NO. (DLN) 99345671",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "1822 WILDFLOWER BEND, AUSTIN, TX 78749",
+      "quote": "ADDRESS 1822 WILDFLOWER BEND AUSTIN TX 78749",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "AUSTIN POLICE DEPARTMENT",
+      "quote": "CHARGING AGENCY NAME AUSTIN POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "ASSAULT CAUSES BODILY INJ",
+      "quote": "OFFENSE LITERAL (AOL) ASSAULT CAUSES BODILY INJ",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 22.01(A)(1)",
+      "quote": "STATUTE CITATION (CIT) PC 22.01(A)(1)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "MISDEMEANOR (A, B or C) A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2021-04-15",
+      "quote": "DATE OF OFFENSE (DOO) 4-15-2021",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-21-0415-204",
+      "quote": "BOOKING # TEST-21-0415-204",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Rachel Novak",
+      "quote": "Re: State of Texas v. Rachel Novak",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -142,6 +318,7 @@
       "quote": "Arrest date: April 15, 2021",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -153,6 +330,7 @@
       "quote": "Arresting agency: Austin Police Department",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -164,6 +342,7 @@
       "quote": "Travis County, Texas - Intake Division",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -175,6 +354,7 @@
       "quote": "Offense referred: Assault Causing Bodily Injury (Class A Misdemeanor)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -183,9 +363,10 @@
     {
       "field": "offense_level",
       "value": "class_a",
-      "quote": "Offense referred: Assault Causing Bodily Injury (Class A Misdemeanor)",
+      "quote": "Assault Causing Bodily Injury (Class A Misdemeanor)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -194,14 +375,14 @@
     {
       "field": "disposition",
       "value": "not_filed",
-      "quote": "this office has declined to file charges against Rachel Novak",
+      "quote": "this office has declined to file charges against Rachel Novak for the offense referred above",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified",
-      "note": "read as no_billed; the quote says not_filed"
+      "verification": "verified"
     },
     {
       "field": "disposition_date",
@@ -209,8 +390,33 @@
       "quote": "May 6, 2021",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Rachel Novak",
+      "quote": "Name: Rachel Novak",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1993-01-17",
+      "quote": "Date of birth: 01/17/1993",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
@@ -220,6 +426,7 @@
       "quote": "Sex: Female",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -231,6 +438,7 @@
       "quote": "Race: White",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -242,6 +450,7 @@
       "quote": "Driver's license (Texas): 99345671",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -253,6 +462,7 @@
       "quote": "Social Security No.: 000-81-5103",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -264,10 +474,141 @@
       "quote": "Address at the time of the arrest: 1822 Wildflower Bend, Austin, TX 78749",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "TRAVIS",
+      "quote": "County: TRAVIS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Rachel Novak",
+      "quote": "Inmate's Name: NOVAK, RACHEL",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Gender: F",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1993-01-27",
+      "quote": "DOB: 01/27/1993",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Austin Police Department",
+      "quote": "Law Enforcement Agency AUSTIN POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2021-04-15",
+      "quote": "Date of Arrest 04/15/2021",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Travis",
+      "quote": "Travis County, Texas",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Rachel Novak",
+      "quote": "appeared NOVAK, RACHEL",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "ASSAULT CAUSES BODILY INJ",
+      "quote": "You are charged with the offense of ASSAULT CAUSES BODILY INJ",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
     }
   ],
   "events": [
@@ -275,70 +616,107 @@
       "step": "classify",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 668,
-      "tokensIn": 778,
-      "tokensOut": 98,
+      "ms": 849,
+      "tokensIn": 995,
+      "tokensOut": 116,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "da-decline-letter.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 701,
-      "tokensIn": 830,
-      "tokensOut": 101,
+      "ms": 1035,
+      "tokensIn": 2102,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "booking-sheet.pdf p1",
+      "target": "cr-43-arrest-report.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 826,
-      "tokensIn": 806,
-      "tokensOut": 98,
+      "ms": 1085,
+      "tokensIn": 1879,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
-      "step": "extract",
-      "target": "booking-sheet.pdf p1",
+      "step": "classify",
+      "target": "jail-screening.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1008,
-      "tokensIn": 975,
-      "tokensOut": 533,
+      "ms": 1276,
+      "tokensIn": 1876,
+      "tokensOut": 125,
       "attempts": 1
     },
     {
-      "step": "extract",
-      "target": "da-decline-letter.pdf p1",
+      "step": "classify",
+      "target": "magistrates-warning.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1618,
-      "tokensIn": 1018,
-      "tokensOut": 1168,
+      "ms": 2359,
+      "tokensIn": 1877,
+      "tokensOut": 125,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1774,
-      "tokensIn": 929,
-      "tokensOut": 1002,
+      "ms": 1315,
+      "tokensIn": 1588,
+      "tokensOut": 388,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1351,
+      "tokensIn": 2499,
+      "tokensOut": 225,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "da-decline-letter.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1472,
+      "tokensIn": 2711,
+      "tokensOut": 455,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1808,
+      "tokensIn": 2496,
+      "tokensOut": 927,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2181,
+      "tokensIn": 2501,
+      "tokensOut": 340,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 2654,
-    "calls": 6,
-    "tokensIn": 5336,
-    "tokensOut": 3000,
+    "ms": 4719,
+    "calls": 10,
+    "tokensIn": 20524,
+    "tokensOut": 2939,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 6
+      "deepseek-v4p1-flash-1214-ultrafast": 10
     },
     "verification": {
-      "verified": 20,
-      "needs_confirmation": 0,
+      "verified": 15,
+      "needs_confirmation": 25,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 1
     }
   }
 }

@@ -1,11 +1,18 @@
 {
   "caseId": "ibarra-noemi",
-  "readAt": "2026-12-17T20:34:28.782Z",
+  "readAt": "2026-12-18T18:01:43.023Z",
   "files": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "complaint.pdf",
       "pages": 1,
       "scannedPages": []
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
     },
     {
       "file": "information.pdf",
@@ -18,20 +25,47 @@
       "scannedPages": []
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "jail-screening.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
       "pages": 1,
       "scannedPages": []
     }
   ],
   "segments": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "COMPLAINT",
+      "rotation": 0
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.78,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
       "file": "information.pdf",
@@ -39,8 +73,10 @@
       "pages": [
         1
       ],
-      "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "INFORMATION",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -48,83 +84,115 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
     },
     {
-      "file": "order-of-dismissal.pdf",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING",
+      "rotation": 0
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "pages": [
         1
       ],
-      "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Motion to Dismiss",
+      "rotation": 0
     }
   ],
   "facts": [
     {
       "field": "person_name",
       "value": "Noemi Ibarra",
-      "quote": "Name: IBARRA, NOEMI",
+      "quote": "NOEMI IBARRA",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "date_of_birth",
-      "value": "1997-12-05",
-      "quote": "Date of Birth: 12/05/1997",
+      "field": "cause_number",
+      "value": "2022CR04817",
+      "quote": "CAUSE NO. 2022CR04817",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "arrest_date",
-      "value": "2022-05-08",
-      "quote": "Arrest Date: 05/08/2022",
+      "field": "court",
+      "value": "County Court at Law No. 3",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 3 OF",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "arresting_agency",
-      "value": "Bexar County Sheriff's Office",
-      "quote": "Arresting Agency: Bexar County Sheriff's Office",
+      "field": "county",
+      "value": "Bexar",
+      "quote": "BEXAR COUNTY, TEXAS",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-22-0508-303",
-      "quote": "Booking Number: TEST-22-0508-303",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "offense",
-      "value": "Assault Causing Bodily Injury",
-      "quote": "Charge: Assault Causing Bodily Injury",
+      "value": "ASSAULT CAUSING BODILY INJURY",
+      "quote": "Charge: ASSAULT CAUSING BODILY INJURY",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 22.01(a)(1)",
+      "quote": "Statute: Penal Code § 22.01(a)(1)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
@@ -134,17 +202,300 @@
       "quote": "Level: Class A Misdemeanor",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "person_name",
-      "value": "Noemi Ibarra",
-      "quote": "NOEMI IBARRA",
+      "field": "offense_date",
+      "value": "2022-05-08",
+      "quote": "Date of offense: 05/08/2022",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2022-05-20",
+      "quote": "FILED MAY 20 2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Bexar County Sheriff's Office",
+      "quote": "Arresting agency: Bexar County Sheriff's Office",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX94103851",
+      "quote": "SID: TX94103851",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9691798849",
+      "quote": "TRN: 9691798849",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9691798849",
+      "quote": "TRN 9691798849",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2022-05-08",
+      "quote": "DATE OF ARREST (DOA) 5-8-2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sid",
+      "value": "TX94103851",
+      "quote": "DPS NO. (SID) TX94103851",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Noemi Ibarra",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) IBARRA, NOEMI",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1997-12-05",
+      "quote": "DATE OF BIRTH (DOB) 12-5-1997",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "SEX F",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "H",
+      "quote": "RACE H",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-38-6052",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-38-6052",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99744018",
+      "quote": "DRIVER LICENSE NO. (DLN) 99744018",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "6003 SILVER SAGE COURT, SAN ANTONIO, TX 78250",
+      "quote": "ADDRESS 6003 SILVER SAGE COURT, SAN ANTONIO, TX 78250",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Bexar County Sheriff's Office",
+      "quote": "CHARGING AGENCY NAME BEXAR COUNTY SHERIFF'S OFFICE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "cause_number",
+      "value": "2022-9296558",
+      "quote": "AGENCY CASE NO. (OCA) 2022-9296558",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "ASSAULT CAUSES BODILY INJ",
+      "quote": "OFFENSE LITERAL (AOL) ASSAULT CAUSES BODILY INJ",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 22.01(A)(1)",
+      "quote": "STATUTE CITATION (CIT) PC 22.01(A)(1)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "LEVEL FELONY (X,1,2,3 or S) MISDEMEANOR (A, B or C) A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2022-05-08",
+      "quote": "DATE OF OFFENSE (DOO) 5-8-2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-22-0508-303",
+      "quote": "BOOKING# TEST-22-0508-303",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Noemi Ibarra",
+      "quote": "NOEMI IBARRA §",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -156,6 +507,7 @@
       "quote": "CAUSE NO. 2022CR04817",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -164,9 +516,10 @@
     {
       "field": "court",
       "value": "County Court at Law No. 3",
-      "quote": "IN THE COUNTY COURT AT LAW NO. 3",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 3 OF",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -178,6 +531,7 @@
       "quote": "BEXAR COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -185,10 +539,11 @@
     },
     {
       "field": "offense",
-      "value": "Assault Causing Bodily Injury",
-      "quote": "Offense: Assault Causing Bodily Injury",
+      "value": "ASSAULT CAUSING BODILY INJURY",
+      "quote": "Charge: ASSAULT CAUSING BODILY INJURY",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -200,6 +555,7 @@
       "quote": "Statute: Penal Code § 22.01(a)(1)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -208,9 +564,10 @@
     {
       "field": "offense_level",
       "value": "class_a",
-      "quote": "Degree of Offense: Class A Misdemeanor",
+      "quote": "Level: Class A Misdemeanor",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -219,9 +576,10 @@
     {
       "field": "offense_date",
       "value": "2022-05-08",
-      "quote": "Date of Offense: May 8, 2022",
+      "quote": "Date of offense: 05/08/2022",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -230,20 +588,82 @@
     {
       "field": "filing_date",
       "value": "2022-05-20",
-      "quote": "Filed: May 20, 2022",
+      "quote": "FILED MAY 20 2022 AT 10:11 O'CLOCK A.M.",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "sex",
-      "value": "female",
-      "quote": "Sex:\nFemale",
+      "field": "sid",
+      "value": "TX94103851",
+      "quote": "SID: TX94103851",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9691798849",
+      "quote": "TRN: 9691798849",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Bexar County Sheriff's Office",
+      "quote": "Arresting agency: Bexar County Sheriff's Office",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Noemi Ibarra",
+      "quote": "Name: Noemi Ibarra",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1997-12-05",
+      "quote": "Date of birth: 12/05/1997",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Sex: Female",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -252,9 +672,10 @@
     {
       "field": "race",
       "value": "Hispanic",
-      "quote": "Race:\nHispanic",
+      "quote": "Race: Hispanic",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -263,9 +684,10 @@
     {
       "field": "dl_number",
       "value": "99744018",
-      "quote": "Driver's license (Texas):\n99744018",
+      "quote": "Driver's license (Texas): 99744018",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -274,9 +696,10 @@
     {
       "field": "ssn",
       "value": "000-38-6052",
-      "quote": "Social Security No.:\n000-38-6052",
+      "quote": "Social Security No.: 000-38-6052",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -285,13 +708,157 @@
     {
       "field": "address_at_arrest",
       "value": "6903 Silver Sage Court, San Antonio, TX 78250",
-      "quote": "Address at the time of the arrest:\n6903 Silver Sage Court, San Antonio, TX 78250",
+      "quote": "Address at the time of the arrest: 6903 Silver Sage Court, San Antonio, TX 78250",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "BEXAR",
+      "quote": "County: BEXAR",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Noemi Ibarra",
+      "quote": "Inmate's Name: IBARRA, NOEMI",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Gender: FEMALE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1997-12-05",
+      "quote": "DOB: 12/05/1997",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Noemi Ibarra",
+      "quote": "appeared IBARRA, NOEMI",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2022-05-08",
+      "quote": "Date of Arrest 05/08/2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Bexar County Sheriff's Office",
+      "quote": "Law Enforcement Agency BEXAR COUNTY SHERIFF'S OFFICE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Bexar",
+      "quote": "Bexar County, Texas",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "ASSAULT CAUSES BODILY INJ",
+      "quote": "You are charged with the offense of ASSAULT CAUSES BODILY INJ",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "Z. Haverford",
+      "quote": "Z. Haverford",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
     },
     {
       "field": "person_name",
@@ -299,7 +866,8 @@
       "quote": "NOEMI IBARRA",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
@@ -307,10 +875,11 @@
     {
       "field": "cause_number",
       "value": "2022CR04817",
-      "quote": "CAUSE NO. 2022CR04817",
+      "quote": "Cause No. 2022CR04817",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
@@ -318,13 +887,15 @@
     {
       "field": "court",
       "value": "County Court at Law No. 3",
-      "quote": "IN THE COUNTY COURT AT LAW NO. 3",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 3 OF BEXAR COUNTY, TEXAS",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "county",
@@ -332,62 +903,20 @@
       "quote": "BEXAR COUNTY, TEXAS",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "offense",
-      "value": "Assault Causing Bodily Injury",
-      "quote": "Offense: Assault Causing Bodily Injury",
+      "value": "ASSAULT CAUSING BODILY INJURY",
+      "quote": "charged with the offense of: ASSAULT CAUSING BODILY INJURY",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "statute",
-      "value": "Penal Code § 22.01(a)(1)",
-      "quote": "Statute: Penal Code § 22.01(a)(1)",
-      "page": 1,
-      "group": 1,
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_a",
-      "quote": "Degree of Offense: Class A Misdemeanor",
-      "page": 1,
-      "group": 1,
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_date",
-      "value": "2022-05-08",
-      "quote": "Date of Offense: May 8, 2022",
-      "page": 1,
-      "group": 1,
-      "file": "order-of-dismissal.pdf",
-      "docType": "dismissal_order",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "filing_date",
-      "value": "2022-05-20",
-      "quote": "Information filed: May 20, 2022",
-      "page": 1,
-      "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
@@ -395,10 +924,11 @@
     {
       "field": "disposition",
       "value": "dismissed",
-      "quote": "The motion is GRANTED and this cause is DISMISSED.",
+      "quote": "said above entitled and numbered cause be and the same is hereby dismissed",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
@@ -406,24 +936,39 @@
     {
       "field": "disposition_date",
       "value": "2022-09-14",
-      "quote": "SIGNED on September 14, 2022.",
+      "quote": "presented to me on this the 14th day of September , A.D. 20 22",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "dismissal_reason",
-      "value": "there was no probable cause for the arrest",
-      "quote": "reason: there was no probable cause for the arrest.",
+      "value": "There was no probable cause for the arrest.",
+      "quote": "There was no probable cause for the arrest.",
       "page": 1,
       "group": 1,
-      "file": "order-of-dismissal.pdf",
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "judge",
+      "value": "Q. Iverson",
+      "quote": "Q. Iverson",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from handwriting, a signature or a stamp on the page image; the quote does not show this value"
     }
   ],
   "events": [
@@ -431,88 +976,143 @@
       "step": "classify",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 665,
-      "tokensIn": 783,
-      "tokensOut": 96,
+      "ms": 768,
+      "tokensIn": 999,
+      "tokensOut": 116,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "order-of-dismissal.pdf p1",
+      "target": "complaint.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 714,
-      "tokensIn": 891,
-      "tokensOut": 106,
+      "ms": 1065,
+      "tokensIn": 2288,
+      "tokensOut": 113,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 726,
-      "tokensIn": 924,
-      "tokensOut": 93,
+      "ms": 1096,
+      "tokensIn": 2263,
+      "tokensOut": 112,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "booking-sheet.pdf p1",
+      "target": "cr-43-arrest-report.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 879,
-      "tokensIn": 814,
-      "tokensOut": 98,
+      "ms": 1269,
+      "tokensIn": 1879,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
-      "step": "extract",
-      "target": "booking-sheet.pdf p1",
+      "step": "classify",
+      "target": "magistrates-warning.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1035,
-      "tokensIn": 983,
-      "tokensOut": 511,
+      "ms": 1406,
+      "tokensIn": 1877,
+      "tokensOut": 118,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1534,
+      "tokensIn": 1876,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "motion-and-order-to-dismiss.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 883,
+      "tokensIn": 2288,
+      "tokensOut": 115,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1257,
-      "tokensIn": 934,
-      "tokensOut": 649,
+      "ms": 1152,
+      "tokensIn": 1592,
+      "tokensOut": 397,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1321,
-      "tokensIn": 1114,
-      "tokensOut": 879,
+      "ms": 1463,
+      "tokensIn": 2866,
+      "tokensOut": 676,
       "attempts": 1
     },
     {
       "step": "extract",
-      "target": "order-of-dismissal.pdf p1",
+      "target": "jail-screening.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1341,
-      "tokensIn": 1129,
-      "tokensOut": 1032,
+      "ms": 1479,
+      "tokensIn": 2499,
+      "tokensOut": 230,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "complaint.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1599,
+      "tokensIn": 2892,
+      "tokensOut": 664,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1876,
+      "tokensIn": 2493,
+      "tokensOut": 400,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2094,
+      "tokensIn": 2496,
+      "tokensOut": 1008,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "motion-and-order-to-dismiss.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1193,
+      "tokensIn": 2903,
+      "tokensOut": 528,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 2311,
-    "calls": 8,
-    "tokensIn": 7572,
-    "tokensOut": 3464,
+    "ms": 4090,
+    "calls": 14,
+    "tokensIn": 31211,
+    "tokensOut": 4721,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 8
+      "deepseek-v4p1-flash-1214-ultrafast": 14
     },
     "verification": {
-      "verified": 33,
-      "needs_confirmation": 0,
+      "verified": 38,
+      "needs_confirmation": 27,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 3
     }
   }
 }

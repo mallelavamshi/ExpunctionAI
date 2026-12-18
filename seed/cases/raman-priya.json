@@ -1,9 +1,9 @@
 {
   "caseId": "raman-priya",
-  "readAt": "2026-12-17T20:35:07.787Z",
+  "readAt": "2026-12-18T18:02:49.489Z",
   "files": [
     {
-      "file": "booking-record.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": 1,
       "scannedPages": [
         1
@@ -12,23 +12,41 @@
     {
       "file": "da-decline-letter.pdf",
       "pages": 1,
-      "scannedPages": []
+      "scannedPages": [
+        1
+      ]
     },
     {
       "file": "intake-sheet.pdf",
       "pages": 1,
       "scannedPages": []
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
     }
   ],
   "segments": [
     {
-      "file": "booking-record.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.78,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
       "file": "da-decline-letter.pdf",
@@ -37,7 +55,9 @@
         1
       ],
       "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "NOTICE OF CHARGE REFUSAL",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -45,18 +65,82 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING",
+      "rotation": 0
     }
   ],
   "facts": [
     {
-      "field": "person_name",
-      "value": "Priya Raman",
-      "quote": "NAME RAMAN, PRIYA",
+      "field": "trn",
+      "value": "9878807560",
+      "quote": "TRN 9878807560",
       "page": 1,
       "group": 1,
-      "file": "booking-record.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2025-12-18",
+      "quote": "DATE OF ARREST (DOA) 12-18-2025",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sid",
+      "value": "TX65972783",
+      "quote": "DPS NO. (SID) TX65972783",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Priya Raman",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) RAMAN, PRIYA",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -65,22 +149,76 @@
     {
       "field": "date_of_birth",
       "value": "1997-04-22",
-      "quote": "DOB 04/22/1997",
+      "quote": "DATE OF BIRTH (DOB) 4-22-1997",
       "page": 1,
       "group": 1,
-      "file": "booking-record.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
       "note": "read from a scan; confirm against the page"
     },
     {
-      "field": "arrest_date",
-      "value": "2025-12-18",
-      "quote": "ARREST DATE 12/18/2025",
+      "field": "sex",
+      "value": "female",
+      "quote": "SEX F",
       "page": 1,
       "group": 1,
-      "file": "booking-record.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "A",
+      "quote": "RACE A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-72-5968",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-72-5968",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99263054",
+      "quote": "DRIVER LICENSE NO. (DLN) 99263054",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "3407 RIVERSTONE LOOP SUGAR LAND, TX 77479",
+      "quote": "ADDRESS 3407 RIVERSTONE LOOP SUGAR LAND, TX 77479",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -88,23 +226,12 @@
     },
     {
       "field": "arresting_agency",
-      "value": "SUGAR LAND POLICE DEPT",
-      "quote": "ARRESTING AGENCY SUGAR LAND POLICE DEPT",
+      "value": "SUGAR LAND POLICE DEPARTMENT",
+      "quote": "CHARGING AGENCY NAME SUGAR LAND POLICE DEPARTMENT",
       "page": 1,
       "group": 1,
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from a scan; confirm against the page"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-25-1218-061",
-      "quote": "BOOKING NO TEST-25-1218-061",
-      "page": 1,
-      "group": 1,
-      "file": "booking-record.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -113,10 +240,24 @@
     {
       "field": "offense",
       "value": "CRIMINAL TRESPASS",
-      "quote": "CHARGE CRIMINAL TRESPASS",
+      "quote": "OFFENSE LITERAL (AOL) CRIMINAL TRESPASS",
       "page": 1,
       "group": 1,
-      "file": "booking-record.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 30.05",
+      "quote": "STATUTE CITATION (CIT) PC 30.05",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -125,10 +266,37 @@
     {
       "field": "offense_level",
       "value": "class_b",
-      "quote": "LEVEL CLASS B MISDEMEANOR",
+      "quote": "LEVEL & DEGREE MISDEMEANOR (A, B or C) B",
       "page": 1,
       "group": 1,
-      "file": "booking-record.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2025-12-18",
+      "quote": "DATE OF OFFENSE (DOO) 12-18-2025",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST 25-1210-001",
+      "quote": "BOOKING # TEST 25-1210-001",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "needs_confirmation",
@@ -137,13 +305,15 @@
     {
       "field": "person_name",
       "value": "Priya Raman",
-      "quote": "Re: Priya Raman",
+      "quote": "Re: State of Texas v. Priya Raman",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "arrest_date",
@@ -151,10 +321,12 @@
       "quote": "Arrest date: December 18, 2025",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "arresting_agency",
@@ -162,10 +334,12 @@
       "quote": "Arresting agency: Sugar Land Police Department",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "county",
@@ -173,10 +347,12 @@
       "quote": "Fort Bend County, Texas - Intake Division",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "offense",
@@ -184,10 +360,12 @@
       "quote": "Offense referred: Criminal Trespass (Class B Misdemeanor)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "offense_level",
@@ -195,22 +373,25 @@
       "quote": "Offense referred: Criminal Trespass (Class B Misdemeanor)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "disposition",
       "value": "not_filed",
-      "quote": "this office has declined to file charges against Priya Raman",
+      "quote": "this office has declined to file charges against Priya Raman for the offense referred above",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified",
-      "note": "read as no_billed; the quote says not_filed"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "disposition_date",
@@ -218,8 +399,34 @@
       "quote": "January 9, 2026",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "da-decline-letter.pdf",
       "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Priya Raman",
+      "quote": "Name: Priya Raman",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1997-04-22",
+      "quote": "Date of birth: 04/22/1997",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
@@ -229,6 +436,7 @@
       "quote": "Sex: Female",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -240,6 +448,7 @@
       "quote": "Race: Asian",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -251,6 +460,7 @@
       "quote": "Driver's license (Texas): 99263054",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -262,6 +472,7 @@
       "quote": "Social Security No.: 000-72-5968",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -273,10 +484,154 @@
       "quote": "Address at the time of the arrest: 3407 Riverstone Loop, Sugar Land, TX 77479",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "FORT BEND",
+      "quote": "County: FORT BEND",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Priya Raman",
+      "quote": "Inmate's Name: RAMAN, PRIYA",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Gender: FEMALE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1993-04-22",
+      "quote": "DOB: 04/22/1993",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Priya Raman",
+      "quote": "appeared RAMAN, PRIYA",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2025-12-18",
+      "quote": "Date of Arrest 12/18/2025",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Sugar Land Police Department",
+      "quote": "Law Enforcement Agency SUGAR LAND POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Fort Bend",
+      "quote": "COUNTY OF FORT BEND",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "Criminal Trespass",
+      "quote": "You are charged with the offense of CRIMINAL TRESPASS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "J. Haverford",
+      "quote": "J. Haverford Magistrate",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     }
   ],
   "events": [
@@ -284,70 +639,107 @@
       "step": "classify",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 666,
-      "tokensIn": 780,
-      "tokensOut": 96,
+      "ms": 841,
+      "tokensIn": 997,
+      "tokensOut": 116,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1105,
+      "tokensIn": 1879,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "da-decline-letter.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 708,
-      "tokensIn": 830,
-      "tokensOut": 100,
+      "ms": 1178,
+      "tokensIn": 1877,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "booking-record.pdf p1",
+      "target": "jail-screening.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 902,
-      "tokensIn": 1660,
-      "tokensOut": 104,
+      "ms": 1468,
+      "tokensIn": 1876,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1987,
+      "tokensIn": 1877,
+      "tokensOut": 118,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1089,
-      "tokensIn": 931,
-      "tokensOut": 450,
+      "ms": 999,
+      "tokensIn": 1590,
+      "tokensOut": 392,
       "attempts": 1
     },
     {
       "step": "extract",
-      "target": "booking-record.pdf p1",
+      "target": "jail-screening.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1356,
-      "tokensIn": 1833,
-      "tokensOut": 600,
+      "ms": 1497,
+      "tokensIn": 2499,
+      "tokensOut": 228,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "da-decline-letter.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1469,
-      "tokensIn": 1018,
-      "tokensOut": 854,
+      "ms": 1585,
+      "tokensIn": 2484,
+      "tokensOut": 453,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1944,
+      "tokensIn": 2493,
+      "tokensOut": 379,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2493,
+      "tokensIn": 2496,
+      "tokensOut": 919,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 2540,
-    "calls": 6,
-    "tokensIn": 7052,
-    "tokensOut": 2204,
+    "ms": 4629,
+    "calls": 10,
+    "tokensIn": 20068,
+    "tokensOut": 2968,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 6
+      "deepseek-v4p1-flash-1214-ultrafast": 10
     },
     "verification": {
-      "verified": 13,
-      "needs_confirmation": 7,
+      "verified": 7,
+      "needs_confirmation": 34,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 1
     }
   }
 }

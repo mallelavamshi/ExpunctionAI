@@ -1,36 +1,57 @@
 {
   "caseId": "alvarez-sofia",
   "files": [
-    "booking-sheet.pdf",
+    "complaint.pdf",
+    "cr-43-arrest-report.pdf",
     "information.pdf",
     "intake-sheet.pdf",
+    "jail-screening.pdf",
     "judgment-of-acquittal.pdf"
   ],
   "pages": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "complaint.pdf",
+      "page": 1,
+      "text": "Filed 4/24/2023 9:24 AM\nLorena Zelinski - District Clerk\nHarris County, Texas\nEnvelope No. 67851718\nBy: Beatriz Stanhope\nFiled: 4/24/2023 9:24 AM\nCAUSE NO. 2417852\nTHE STATE OF TEXAS § IN THE COUNTY CRIMINAL COURT\n§ AT LAW NO. 2 OF\nV. §\n§ HARRIS COUNTY, TEXAS\nSOFIA ALVAREZ §\nCharge: ASSAULT CAUSING BODILY INJURY\nStatute: Penal Code § 22.01(a)(1) Level: Class A Misdemeanor Date of offense: 04/09/2023\nSID: TX46125023 TRN: 9043339072 Arresting agency: Pasadena Police Department\nCOMPLAINT\nIN THE NAME AND BY AUTHORITY OF THE STATE OF TEXAS:\nBefore me, the undersigned Assistant District Attorney of Harris County, Texas, this day appeared\nthe undersigned affiant, who under oath says that he has good reason to believe and does believe that\nin Harris County, Texas, SOFIA ALVAREZ, hereafter styled the Defendant, heretofore on or about\nAPRIL 9, 2023, did then and there intentionally, knowingly and recklessly cause bodily injury to the\ncomplainant by striking the complainant with the Defendant's hand.\nAGAINST THE PEACE AND DIGNITY OF THE STATE.\nAFFIANT: Nadine Valdivia, Pasadena Police Department\nSworn to and subscribed before me on April 24, 2023.\nGordon Valdivia\nAssistant District Attorney\nHarris County, Texas\nState Bar No. 24553428\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true,
+      "imageContent": true,
+      "png": "complaint-p1.png"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "page": 1,
       "text": "",
       "hasTextLayer": false,
-      "png": "booking-sheet-p1.png"
+      "png": "cr-43-arrest-report-p1.png"
     },
     {
       "file": "information.pdf",
       "page": 1,
-      "text": "CAUSE NO. 2417852\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY CRIMINAL COURT AT LAW NO. 2\n§\nV.\n§\nOF\n§\nSOFIA ALVAREZ\n§\nHARRIS COUNTY, TEXAS\n\nINFORMATION\n\nIn the name and by the authority of the State of Texas: The undersigned Assistant\nDistrict Attorney of Harris County, Texas, presents in the County Criminal Court at\nLaw No. 2 of Harris County, Texas, that in Harris County, Texas, SOFIA ALVAREZ,\nhereafter styled the Defendant, heretofore on or about April 9, 2023, did then and\nthere commit the offense of Assault Causing Bodily Injury.\n\nOffense: Assault Causing Bodily Injury\nStatute: Penal Code § 22.01(a)(1)\nDegree of Offense: Class A Misdemeanor\nDate of Offense: April 9, 2023\nFiled: April 24, 2023\n\nAssistant District Attorney (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
-      "hasTextLayer": true
+      "text": "Filed 4/24/2023 10:21 AM\nLorena Zelinski - District Clerk\nHarris County, Texas\nEnvelope No. 88663516\nBy: Lorena Yarborough\nFiled: 4/24/2023 10:21 AM\nCAUSE NO. 2417852\nTHE STATE OF TEXAS § IN THE COUNTY CRIMINAL COURT\n§ AT LAW NO. 2 OF\nV. §\n§ HARRIS COUNTY, TEXAS\nSOFIA ALVAREZ §\nCharge: ASSAULT CAUSING BODILY INJURY\nStatute: Penal Code § 22.01(a)(1) Level: Class A Misdemeanor Date of offense: 04/09/2023\nSID: TX46125023 TRN: 9043339072 Arresting agency: Pasadena Police Department\nINFORMATION\nIN THE NAME AND BY AUTHORITY OF THE STATE OF TEXAS:\nThe undersigned Assistant District Attorney of Harris County, Texas, presents in and to the County\nCriminal Court at Law No. 2 of Harris County, Texas, that in Harris County, Texas, SOFIA\nALVAREZ, hereafter styled the Defendant, heretofore on or about APRIL 9, 2023, did then and\nthere intentionally, knowingly and recklessly cause bodily injury to the complainant by striking the\ncomplainant with the Defendant's hand.\nThis information is based on the complaint of the affiant filed in this cause.\nAGAINST THE PEACE AND DIGNITY OF THE STATE.\nGordon Valdivia\nAssistant District Attorney\nHarris County, Texas\nState Bar No. 24405989\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true,
+      "imageContent": true,
+      "png": "information-p1.png"
     },
     {
       "file": "intake-sheet.pdf",
       "page": 1,
-      "text": "CLIENT INTAKE\n\nQuintavalle Defense Law (fictional)\n\nName:\nSofia Alvarez\n\nDate of birth:\n08/27/1993\n\nSex:\nFemale\n\nRace:\nHispanic\n\nDriver's license (Texas):\n99410275\n\nSocial Security No.:\n000-31-8264\n\nAddress at the time of the arrest:\n3311 Saltgrass Way, Pasadena, TX 77502\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "text": "CLIENT INTAKE\nQuintavalle Defense Law (fictional)\nName: Sofia Alvarez\nDate of birth: 08/27/1993\nSex: Female\nRace: Hispanic\nDriver's license (Texas): 99410275\nSocial Security No.: 000-31-8264\nAddress at the time of the arrest: 3311 Saltgrass Way, Pasadena, TX 77502\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
       "hasTextLayer": true
+    },
+    {
+      "file": "jail-screening.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "jail-screening-p1.png"
     },
     {
       "file": "judgment-of-acquittal.pdf",
       "page": 1,
-      "text": "CAUSE NO. 2417852\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY CRIMINAL COURT AT LAW NO. 2\n§\nV.\n§\nOF\n§\nSOFIA ALVAREZ\n§\nHARRIS COUNTY, TEXAS\n\nJUDGMENT OF ACQUITTAL\n\nOn February 14, 2024, this cause was called for trial. The State appeared by her\nAssistant District Attorney and the Defendant, Sofia Alvarez, appeared in person\nwith counsel. The Defendant was charged by information filed April 24, 2023 with the\noffense of Assault Causing Bodily Injury, a class a misdemeanor, alleged to have\nbeen committed on or about April 9, 2023. A jury was selected, heard the evidence\nand returned a verdict of NOT GUILTY.\n\nIT IS THEREFORE ORDERED, ADJUDGED AND DECREED that the Defendant is ACQUITTED of the\noffense charged and is discharged.\n\nSIGNED on February 14, 2024.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
-      "hasTextLayer": true
+      "text": "Filed 2/14/2024 4:48 PM\nLorena Zelinski - District Clerk\nHarris County, Texas\nEnvelope No. 62307908\nBy: Royce Prewitt\nFiled: 2/14/2024 4:48 PM\nCASE NO. 2417852 INCIDENT NO. 9043339072\nCOUNT 1\nTHE STATE OF TEXAS § IN THE COUNTY CRIMINAL COURT\n§\nv. § AT LAW NO. 2\n§\nSOFIA ALVAREZ § HARRIS COUNTY, TEXAS\n§\nSTATE ID NO. TX46125023 §\nJUDGMENT OF ACQUITTAL BY JURY\nDate Judgment 02/14/2024\nJudge Presiding: HON. MIRELA CROWDER\nEntered:\nAttorney for\nAttorney for State: Gordon Valdivia Stuart Gallardo\nDefendant:\nCharged Offense:\nASSAULT CAUSING BODILY INJURY\nCharging Instrument: Statute for Offense:\nINFORMATION Penal Code § 22.01(a)(1)\nPlea to Offense:\nNOT GUILTY\nAll pertinent information, names and assessments indicated above are incorporated into the language of the judgment below by reference.\nThis cause was called for trial in Harris County, Texas. The State appeared by her District Attorney.\nCounsel / Waiver of Counsel (select one)\nX The Defendant appeared in person with Counsel.\nThe Defendant knowingly, intelligently, and voluntarily waived the right to representation by counsel in writing in open court.\nIt appeared to the Court that the Defendant was mentally competent and had pleaded as shown above to the charging\ninstrument. Both parties announced ready for trial. A jury was selected, impaneled, and sworn. The INFORMATION was read to the\njury, and the Defendant entered a plea of NOT GUILTY to the charged offense. The Court received the plea and entered it of record.\nThe jury heard the evidence submitted and the argument of counsel. The Court charged the jury as to its duty to determine\nthe guilt or innocence of the Defendant, and the jury retired to consider the evidence. Upon returning to open court, the jury\ndelivered its verdict. The Court received the jury’s verdict and ordered the verdict entered of record upon the minutes of the Court as\nfollows:\n“We the Jury find the defendant NOT GUILTY.”\nThe Court ORDERS, ADJUDGES, AND DECREES that the Defendant is NOT GUILTY of the charged offense as\nFOUND BY THE VERDICT OF THE JURY. The Court FURTHER ORDERS that the Defendant be immediately discharged.\nSigned and entered on February 14, 2024\nX\nJUDGE PRESIDING\nClerk: Fiona Kessler\nOCA Standard Judgment Form – Judgment of Acquittal by Jury\n(02/23/2023)\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true,
+      "imageContent": true,
+      "png": "judgment-of-acquittal-p1.png"
     }
   ]
 }

@@ -1,16 +1,32 @@
 {
   "caseId": "ferreira-sam",
-  "readAt": "2026-12-17T20:34:12.099Z",
+  "readAt": "2026-12-18T18:01:15.931Z",
   "files": [
     {
-      "file": "booking-record.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": 1,
-      "scannedPages": []
+      "scannedPages": [
+        1
+      ]
     },
     {
       "file": "intake-sheet.pdf",
       "pages": 1,
       "scannedPages": []
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
@@ -25,13 +41,15 @@
   ],
   "segments": [
     {
-      "file": "booking-record.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.72,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -39,8 +57,32 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING (Art. 15.17)",
+      "rotation": 0
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
@@ -49,8 +91,10 @@
         1,
         2
       ],
-      "confidence": 0.95,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "ORDER OF DEFERRED ADJUDICATION",
+      "rotation": 0
     },
     {
       "file": "order-of-discharge.pdf",
@@ -58,94 +102,265 @@
       "pages": [
         1
       ],
-      "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "ORDER OF DISCHARGE FROM COMMUNITY SUPERVISION (PROBATION)",
+      "rotation": 0
     }
   ],
   "facts": [
     {
-      "field": "person_name",
-      "value": "Sam Ferreira",
-      "quote": "Name: FERREIRA, SAM",
+      "field": "trn",
+      "value": "9368323577",
+      "quote": "TRN 9368323577",
       "page": 1,
       "group": 1,
-      "file": "booking-record.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2018-08-20",
+      "quote": "DATE OF ARREST (DOA) 8-20-2018",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sid",
+      "value": "TX38633202",
+      "quote": "DPS NO. (SID) TX38633202",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Sam Ferreira",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) FERREIRA, SAM",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1990-01-27",
+      "quote": "DATE OF BIRTH (DOB) 1-27-1990",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "W",
+      "quote": "RACE W",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-58-3107",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-58-3107",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99186402",
+      "quote": "DRIVER LICENSE NO. (DLN) 99186402",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "1408 MAGNOLIA BEND, CONROE, TX 77301",
+      "quote": "ADDRESS 1408 MAGNOLIA BEND, CONROE, TX 77301",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Conroe Police Department",
+      "quote": "CHARGING AGENCY NAME CONROE POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "cause_number",
+      "value": "2018-0532927",
+      "quote": "AGENCY CASE NO. (OCA) 2018-0532927",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "HSC 481.121(B)(1)",
+      "quote": "STATUTE CITATION (CIT) HSC 481.121(B)(1)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "POSS MARIJ <2OZ",
+      "quote": "OFFENSE LITERAL (AOL) POSS MARIJ <2OZ",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "MISDEMEANOR (A, B or C) B",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2018-08-20",
+      "quote": "DATE OF OFFENSE (DOO) 8-20-2018",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-18-0820-044",
+      "quote": "BOOKING# TEST-18-0820-044",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Sam Ferreira",
+      "quote": "Name: Sam Ferreira",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "date_of_birth",
       "value": "1990-01-27",
-      "quote": "Date of Birth: 01/27/1990",
+      "quote": "Date of birth: 01/27/1990",
       "page": 1,
       "group": 1,
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "arrest_date",
-      "value": "2018-08-20",
-      "quote": "Arrest Date: 08/20/2018",
-      "page": 1,
-      "group": 1,
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "arresting_agency",
-      "value": "Conroe Police Department",
-      "quote": "Arresting Agency: Conroe Police Department",
-      "page": 1,
-      "group": 1,
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-18-0820-044",
-      "quote": "Booking Number: TEST-18-0820-044",
-      "page": 1,
-      "group": 1,
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense",
-      "value": "POSS MARIJ <2OZ",
-      "quote": "Charge: POSS MARIJ <2OZ",
-      "page": 1,
-      "group": 1,
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_b",
-      "quote": "Level: Class B Misdemeanor",
-      "page": 1,
-      "group": 1,
-      "file": "booking-record.pdf",
-      "docType": "booking_sheet",
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
       "field": "sex",
       "value": "male",
-      "quote": "Sex:\nMale",
+      "quote": "Sex: Male",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -154,9 +369,10 @@
     {
       "field": "race",
       "value": "White",
-      "quote": "Race:\nWhite",
+      "quote": "Race: White",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -165,9 +381,10 @@
     {
       "field": "dl_number",
       "value": "99186402",
-      "quote": "Driver's license (Texas):\n99186402",
+      "quote": "Driver's license (Texas): 99186402",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -176,9 +393,10 @@
     {
       "field": "ssn",
       "value": "000-58-3107",
-      "quote": "Social Security No.:\n000-58-3107",
+      "quote": "Social Security No.: 000-58-3107",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -187,20 +405,165 @@
     {
       "field": "address_at_arrest",
       "value": "1408 Magnolia Bend, Conroe, TX 77301",
-      "quote": "Address at the time of the arrest:\n1408 Magnolia Bend, Conroe, TX 77301",
+      "quote": "Address at the time of the arrest: 1408 Magnolia Bend, Conroe, TX 77301",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "person_name",
-      "value": "Sam Ferreira",
-      "quote": "Defendant: SAM FERREIRA",
+      "field": "county",
+      "value": "MONTGOMERY",
+      "quote": "County: MONTGOMERY",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Sam Ferreira",
+      "quote": "Inmate's Name: FERREIRA, SAM",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Gender: M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1990-01-27",
+      "quote": "DOB: 01/27/1990",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Conroe Police Department",
+      "quote": "Law Enforcement Agency CONROE POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2018-08-20",
+      "quote": "Date of Arrest 08/20/2018",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Montgomery",
+      "quote": "Montgomery County, Texas",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Sam Ferreira",
+      "quote": "appeared FERREIRA, SAM",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "POSS MARIJ <2OZ",
+      "quote": "You are charged with the offense of POSS MARIJ <2OZ",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "misdemeanor",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "Fiona Thackeray",
+      "quote": "Fiona Thackeray Magistrate",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Sam Ferreira",
+      "quote": "SAM FERREIRA",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -209,9 +572,10 @@
     {
       "field": "cause_number",
       "value": "18-331206",
-      "quote": "CAUSE NO. 18-331206",
+      "quote": "CASE NO. 18-331206 COUNT NO. 1",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -223,10 +587,12 @@
       "quote": "IN THE COUNTY COURT AT LAW NO. 4",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "county",
@@ -234,6 +600,7 @@
       "quote": "MONTGOMERY COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -241,10 +608,11 @@
     },
     {
       "field": "offense",
-      "value": "Possession of Marijuana < 2 oz",
-      "quote": "Offense: Possession of Marijuana < 2 oz",
+      "value": "POSSESSION OF MARIJUANA < 2 OZ",
+      "quote": "Offense: POSSESSION OF MARIJUANA < 2 OZ",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -252,10 +620,11 @@
     },
     {
       "field": "statute",
-      "value": "Health and Safety Code 481.121(b)(1)",
-      "quote": "Statute: Health and Safety Code 481.121(b)(1)",
+      "value": "Health and Safety Code § 481.121(b)(1)",
+      "quote": "Statute for Offense: Health and Safety Code § 481.121(b)(1)",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -264,53 +633,62 @@
     {
       "field": "offense_level",
       "value": "class_b",
-      "quote": "Degree of Offense: Class B Misdemeanor",
+      "quote": "Degree of Offense: CLASS B MISDEMEANOR",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "offense_date",
       "value": "2018-08-20",
-      "quote": "Date of Offense: August 20, 2018",
+      "quote": "Date of Offense: 08/20/2018",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "plea",
-      "value": "Guilty",
-      "quote": "Plea to Offense: Guilty",
+      "value": "GUILTY",
+      "quote": "entered the plea below: GUILTY",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "plea_date",
       "value": "2018-11-02",
-      "quote": "Date Order Entered: November 2, 2018",
+      "quote": "Date Proceedings Deferred: 11/02/2018",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "supervision_period",
-      "value": "12 months",
-      "quote": "Period of Community Supervision: 12 months",
+      "value": "12 MONTHS",
+      "quote": "PERIOD OF DEFERRED ADJUDICATION COMMUNITY SUPERVISION: 12 MONTHS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -319,9 +697,71 @@
     {
       "field": "disposition",
       "value": "deferred_adjudication",
-      "quote": "ORDER OF DEFERRED ADJUDICATION",
+      "quote": "ADJUDICATION OF GUILT DEFERRED; DEFENDANT PLACED ON DEFERRED ADJUDICATION COMMUNITY SUPERVISION.",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "judge",
+      "value": "Everett Gallardo",
+      "quote": "Judge Presiding: HON. EVERETT GALLARDO",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sentence",
+      "value": "Fines: $ 300.00 Court Costs: $ 290.00",
+      "quote": "Fines: $ 300.00 Court Costs: $ 290.00",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "trn",
+      "value": "9368323577",
+      "quote": "INCIDENT NO./TRN: 9368323577",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX38633202",
+      "quote": "STATE ID NO.: TX38633202",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2018-11-02",
+      "quote": "Filed: 11/2/2018 4:01 PM",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -330,9 +770,10 @@
     {
       "field": "disposition_date",
       "value": "2018-11-02",
-      "quote": "Signed and entered on November 2, 2018.",
+      "quote": "Signed on November 2, 2018",
       "page": 2,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -341,9 +782,10 @@
     {
       "field": "person_name",
       "value": "Sam Ferreira",
-      "quote": "the Defendant, SAM FERREIRA",
+      "quote": "SAM FERREIRA, Defendant",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -352,9 +794,10 @@
     {
       "field": "cause_number",
       "value": "18-331206",
-      "quote": "CAUSE NO. 18-331206",
+      "quote": "CASE NO. 18-331206",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -366,6 +809,7 @@
       "quote": "IN THE COUNTY COURT AT LAW NO. 4",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -374,9 +818,10 @@
     {
       "field": "county",
       "value": "Montgomery",
-      "quote": "MONTGOMERY COUNTY, TEXAS",
+      "quote": "OF MONTGOMERY COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -384,10 +829,11 @@
     },
     {
       "field": "offense",
-      "value": "Possession of Marijuana < 2 oz",
-      "quote": "for the offense of Possession of Marijuana < 2 oz",
+      "value": "POSSESSION OF MARIJUANA < 2 OZ",
+      "quote": "Offense: POSSESSION OF MARIJUANA < 2 OZ",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -396,20 +842,35 @@
     {
       "field": "disposition",
       "value": "discharged",
-      "quote": "the Defendant is DISCHARGED",
+      "quote": "Defendant discharged from probation. The Court FURTHER ORDERS that the De- fendant's plea be withdrawn",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2019-11-04",
+      "quote": "SIGNED and ENTERED on November 4, 2019",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "disposition_date",
-      "value": "2019-11-04",
-      "quote": "On November 4, 2019, the Court finds",
+      "field": "judge",
+      "value": "Everett Gallardo",
+      "quote": "HON. EVERETT GALLARDO",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -419,99 +880,136 @@
   "events": [
     {
       "step": "classify",
-      "target": "order-of-discharge.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 669,
-      "tokensIn": 859,
-      "tokensOut": 93,
-      "attempts": 1
-    },
-    {
-      "step": "classify",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 721,
-      "tokensIn": 779,
-      "tokensOut": 98,
-      "attempts": 1
-    },
-    {
-      "step": "classify",
-      "target": "order-of-deferred-adjudication.pdf p2",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 752,
-      "tokensIn": 768,
-      "tokensOut": 117,
+      "ms": 730,
+      "tokensIn": 996,
+      "tokensOut": 116,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "order-of-deferred-adjudication.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 765,
-      "tokensIn": 913,
-      "tokensOut": 99,
+      "ms": 1002,
+      "tokensIn": 2607,
+      "tokensOut": 122,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "booking-record.pdf p1",
+      "target": "jail-screening.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 768,
-      "tokensIn": 802,
-      "tokensOut": 97,
+      "ms": 1222,
+      "tokensIn": 1876,
+      "tokensOut": 125,
       "attempts": 1
     },
     {
-      "step": "extract",
-      "target": "booking-record.pdf p1",
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1150,
-      "tokensIn": 971,
-      "tokensOut": 518,
+      "ms": 1251,
+      "tokensIn": 1879,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
-      "step": "extract",
+      "step": "classify",
+      "target": "order-of-deferred-adjudication.pdf p2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1274,
+      "tokensIn": 2568,
+      "tokensOut": 124,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1449,
+      "tokensIn": 1877,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
       "target": "order-of-discharge.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1143,
-      "tokensIn": 1026,
-      "tokensOut": 585,
-      "attempts": 1
-    },
-    {
-      "step": "extract",
-      "target": "order-of-deferred-adjudication.pdf p1,2",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1419,
-      "tokensIn": 1259,
-      "tokensOut": 1107,
+      "ms": 995,
+      "tokensIn": 2429,
+      "tokensOut": 125,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1924,
-      "tokensIn": 930,
-      "tokensOut": 649,
+      "ms": 1086,
+      "tokensIn": 1589,
+      "tokensOut": 390,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "order-of-discharge.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1305,
+      "tokensIn": 3041,
+      "tokensOut": 470,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1403,
+      "tokensIn": 2499,
+      "tokensOut": 229,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1803,
+      "tokensIn": 2496,
+      "tokensOut": 980,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1785,
+      "tokensIn": 2501,
+      "tokensOut": 385,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "order-of-deferred-adjudication.pdf p1,2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2699,
+      "tokensIn": 4916,
+      "tokensOut": 1043,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 2787,
-    "calls": 9,
-    "tokensIn": 8307,
-    "tokensOut": 3363,
+    "ms": 4554,
+    "calls": 13,
+    "tokensIn": 31274,
+    "tokensOut": 4353,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 9
+      "deepseek-v4p1-flash-1214-ultrafast": 13
     },
     "verification": {
-      "verified": 32,
-      "needs_confirmation": 0,
+      "verified": 29,
+      "needs_confirmation": 31,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 1
     }
   }
 }

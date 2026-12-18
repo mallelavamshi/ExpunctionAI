@@ -97,6 +97,8 @@ export type AgencyLine = {
 export type FirmInfo = { name: string; lawyer: string; barNumber: string; phone: string; address: string; email: string };
 
 /** One charge as the forms print it. */
+export type Exhibit = { file: string; pages: number[]; docType: Segment["docType"] };
+
 export type FilingCharge = {
   offense: Sourced | null;
   levelLabel: string | null;
@@ -111,8 +113,10 @@ export type FilingCharge = {
   ground: ChargeGround | null;
   /** The punishment assessed, as the judgment printed it. */
   sentence: Sourced | null;
-  /** The pages of the disposition document in the case file, for the exhibit. */
-  exhibit: { file: string; pages: number[] } | null;
+  /** The disposition papers' pages copied in as exhibits, in order. */
+  exhibits: Exhibit[];
+  /** The first of them, which the forms' "attached" lines and exhibit letters point at. */
+  exhibit: Exhibit | null;
 };
 
 export type FilingData = {
@@ -202,8 +206,9 @@ function factValue(input: FilingInput, field: string, match?: string, same?: (va
     if (!value || (DATE_FIELDS.has(field) && !isDay(value))) continue;
     if (match !== undefined && value !== match) continue;
     if (same && !same(value)) continue;
-    // The lawyer's confirmation wins; then verified facts from text-layer documents (their quotes are on the page).
-    const rank = answer ? 0 : fact.verification === "verified" && TEXTY.has(fact.docType) ? 1 : 2;
+    // The lawyer's correction wins; then verified facts from typed papers (their quotes are on the
+    // page); then any other trusted reading, a confirmed scan among them.
+    const rank = answer?.value !== undefined ? 0 : fact.verification === "verified" && TEXTY.has(fact.docType) ? 1 : 2;
     const sourced: Sourced = { value, origin: "fact", quote: fact.quote };
     if (!best || rank < best.rank) best = { rank, sourced };
   }
@@ -243,10 +248,22 @@ export function initialsOf(name: string | null): string | null {
 }
 
 /** "507 Pecan Crossing, Lake Jackson, TX 77566" → its parts; null when it doesn't parse (the parts stay blank). */
+/** The street types an address without commas is split after, as USPS abbreviates them and in full. */
+const STREET_TYPE =
+  "ST|STREET|AVE?|AVENUE|DR|DRIVE|RD|ROAD|LN|LANE|BLVD|BOULEVARD|CT|COURT|WAY|TRL|TRAIL|PKWY|PARKWAY|HWY|HIGHWAY|FWY|FREEWAY|LOOP|CIR|CIRCLE|PL|PLACE|XING|CROSSING|TER|TERRACE|PATH|RUN|ROW|SQ|SQUARE|PT|POINT|COVE|CV|BND|BEND|PASS|WALK|ALY|ALLEY|EXPY|EXPRESSWAY|PIKE|PLZ|PLAZA";
+const NO_COMMAS = new RegExp(`^(\\d.*\\b(?:${STREET_TYPE})\\.?(?:\\s+(?:APT|UNIT|STE|SUITE|LOT|BLDG|#)\\s*#?[A-Z0-9-]+)?)\\s+([A-Z][A-Z .'-]*?)\\s+(TX|TEXAS|[A-Z]{2})\\s+(\\d{5}(?:-\\d{4})?)$`, "i");
+
+/** Capitals as the forms print a name: "1209 W 34TH ST APT 4B" → "1209 W 34th St Apt 4B". */
+const capitalized = (s: string) => (s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s.'-])([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase()).replace(/\b(\d+[a-z]?)\b/gi, (w) => (/^\d+[a-z]$/i.test(w) && !/^\d+(st|nd|rd|th)$/i.test(w) ? w.toUpperCase() : w)) : s);
+
 export function parseAddress(s: string): Address | null {
+  const state = (v: string) => (v.toUpperCase() === "TEXAS" ? "TX" : v.toUpperCase());
   const m = /^(.+),\s*([^,]+),\s*(TX|Texas|[A-Z]{2})\.?\s+(\d{5}(?:-\d{4})?)\s*$/i.exec(s.trim());
-  if (!m) return null;
-  return { street: m[1]!.trim(), city: m[2]!.trim(), state: m[3]!.toUpperCase() === "TEXAS" ? "TX" : m[3]!.toUpperCase(), zip: m[4]! };
+  if (m) return { street: capitalized(m[1]!.trim()), city: capitalized(m[2]!.trim()), state: state(m[3]!), zip: m[4]! };
+  // An arrest report's address, often in capitals and without commas: the street ends at its type.
+  const n = NO_COMMAS.exec(s.trim().replace(/\s+/g, " "));
+  if (!n) return null;
+  return { street: capitalized(n[1]!), city: capitalized(n[2]!), state: state(n[3]!), zip: n[4]! };
 }
 
 /** The court's kind and number, read from its name as the documents wrote it. */
@@ -279,12 +296,17 @@ const EXHIBIT_TYPES: Record<string, Segment["docType"][]> = {
   convicted: ["judgment_of_conviction"],
 };
 
-function exhibitFor(charge: ChargeSummary, segments: Segment[]): { file: string; pages: number[] } | null {
+/** A deferred adjudication rests on two orders, the deferral and the discharge, and the petition attaches both; any other ending attaches the first paper found. */
+const ATTACH_ALL = new Set(["deferred"]);
+
+function exhibitsFor(charge: ChargeSummary, segments: Segment[]): Exhibit[] {
+  const out: Exhibit[] = [];
   for (const type of EXHIBIT_TYPES[charge.ended] ?? []) {
     const seg = segments.find((s) => s.docType === type && charge.files.includes(s.file));
-    if (seg) return { file: seg.file, pages: seg.pages };
+    if (seg) out.push({ file: seg.file, pages: seg.pages, docType: seg.docType });
+    if (out.length && !ATTACH_ALL.has(charge.ended)) break;
   }
-  return null;
+  return out;
 }
 
 /** The box the dismissal reason points at, mirroring the judge's GROUNDS list. */
@@ -345,6 +367,38 @@ const firmInfo = (dir: Directory): FirmInfo => ({
   email: FIRM.email,
 });
 
+/** The office a mailing line is addressed to, when it starts with one ("Brazoria County Information Systems, 237 E. Locust St., …"). */
+function officeOf(mail: string): string | null {
+  const first = mail.split(",")[0]!.trim();
+  return /\bcounty\b/i.test(first) && !/^\d|^(p\.?\s*o\.?|c\/o|attn)\b/i.test(first) ? first : null;
+}
+
+/** An address on one line as a letter would carry it ("507 Pecan Crossing, Lake Jackson, TX 77566"), when its parts can be told apart; its quote stays the page's. */
+function tidyAddress(address: Sourced | null): Sourced | null {
+  const a = address ? parseAddress(address.value) : null;
+  return address && a ? { ...address, value: `${a.street}, ${a.city}, ${a.state} ${a.zip}` } : address;
+}
+
+/** The race codes arrest and jail papers print (DPS's W, B, A, I, and H on many jail records), written out as the forms want them. */
+const RACE: Record<string, string> = { W: "White", B: "Black", A: "Asian", I: "American Indian", H: "Hispanic" };
+function raceOf(race: Sourced | null): Sourced | null {
+  const word = race && RACE[race.value.trim().toUpperCase()];
+  return race && word ? { ...race, value: word } : race;
+}
+
+/** A license is a Texas one when a trusted paper giving that same number says so ("Driver's license (Texas)", "TX DL"). */
+function texasLicense(input: FilingInput, number: string): boolean {
+  const digits = (v: string) => v.replace(/\D/g, "");
+  return input.facts.some(
+    ({ fact, key }) =>
+      fact.field === "dl_number" &&
+      (fact.verification === "verified" || !!input.confirmations[key]) &&
+      !input.confirmations[key]?.reject &&
+      digits(input.confirmations[key]?.value ?? fact.value) === digits(number) &&
+      /\btexas\b|\btx\s*(dl|d\.l\.|driver)/i.test(fact.quote),
+  );
+}
+
 /** Builds one FilingData for a petition: every value the sources above can give, nothing else. */
 export function filingData(input: FilingInput): FilingData {
   const { judgment, arrest, charge, finding, identity, segments, directory } = input;
@@ -352,7 +406,7 @@ export function filingData(input: FilingInput): FilingData {
   const countyName = county ? `${county.value} County` : null;
   const dismissalReason = factValue(input, "dismissal_reason");
   const dl = factValue(input, "dl_number");
-  const addressFact = factValue(input, "address_at_arrest");
+  const addressFact = tidyAddress(factValue(input, "address_at_arrest"));
 
   // Other arrests join the petition (on the extra-arrest exhibit) only when every charge on them
   // is eligible for expunction today too; anything else is not this petition's to ask for.
@@ -386,7 +440,8 @@ export function filingData(input: FilingInput): FilingData {
       dispositionDate: dated(input, "disposition_date", c.endedOn),
       sentence: factValue(input, "sentence"),
       ground: c.id === charge.id ? groundOf(charge, finding, dismissalReason) : groundOf(c, c.findings[0] ?? finding, dismissalReason),
-      exhibit: exhibitFor(c, segments),
+      exhibits: exhibitsFor(c, segments),
+      exhibit: exhibitsFor(c, segments)[0] ?? null,
     };
   }
 
@@ -411,7 +466,11 @@ export function filingData(input: FilingInput): FilingData {
     agency(directory, "county_it", it.name, it.also),
     agency(directory, "county_treasurer", inCounty("Treasurer").name),
     agency(directory, "pretrial", inCounty("Pretrial Services").name),
-  ].filter((a): a is AgencyLine => a !== null);
+  ]
+    .filter((a): a is AgencyLine => a !== null)
+    // Counties name their IT office differently ("Harris County Universal Services"); the directory's
+    // mailing line carries the real name, so the form names the office the same way.
+    .map((a) => (a.category === "county_it" && a.mail ? { ...a, name: officeOf(a.mail.value) ?? a.name } : a));
 
   const dispositionDate = dated(input, "disposition_date", charge.endedOn);
 
@@ -428,9 +487,9 @@ export function filingData(input: FilingInput): FilingData {
       initials: initialsOf(judgment.person.name ? titleCase(judgment.person.name) : null),
       aliases: factValue(input, "aliases"),
       sex: identity.sex === "Male" || identity.sex === "Female" ? identity.sex : null,
-      race: factValue(input, "race"),
+      race: raceOf(factValue(input, "race")),
       dob: dated(input, "date_of_birth", judgment.person.dateOfBirth),
-      dl: { number: dl, state: dl && /texas/i.test(dl.quote ?? "") ? "TX" : null },
+      dl: { number: dl, state: dl && texasLicense(input, dl.value) ? "TX" : null },
       sid: factValue(input, "sid"),
       ssn: factValue(input, "ssn"),
       address: { fact: addressFact, parsed: addressFact ? parseAddress(addressFact.value) : null },

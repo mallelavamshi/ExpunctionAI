@@ -169,7 +169,7 @@ function FindingBlock({ c, f }: { c: CaseView; f: Finding }) {
       {f.unconfirmed.length > 0 && (
         <div className="box amber">
           <div className="box-title">
-            <ScanText size={15} /> Read from a scan: check these against the page
+            <ScanText size={15} /> Read from a page image (a scan, handwriting or a signature): check these against the page
           </div>
           {paused && <PausedReason />}
           {f.unconfirmed.map((fact) => (
@@ -460,7 +460,7 @@ function HowRead({ c }: { c: CaseView }) {
       <div className="card-body" style={{ display: "flex", flexDirection: "column", gap: 12, fontSize: 13.5 }}>
         <div className="vcounts">
           <Pill tone="green">{v.verified} quotes found on the page</Pill>
-          {v.needs_confirmation > 0 && <Pill tone="amber">{v.needs_confirmation} from scans</Pill>}
+          {v.needs_confirmation > 0 && <Pill tone="amber">{v.needs_confirmation} read from page images</Pill>}
           {v.illegible > 0 && <Pill tone="amber">{v.illegible} couldn't be read</Pill>}
           {v.quote_not_found + v.value_mismatch > 0 && <Pill tone="pink">{v.quote_not_found + v.value_mismatch} didn't check out</Pill>}
         </div>

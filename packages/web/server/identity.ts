@@ -1,12 +1,13 @@
 /**
  * The client's identity facts, from any trusted document. A fact counts when the page's text layer
  * backs it, or when the lawyer confirms it (including typing a value for an illegible fact); a
- * rejected fact never counts. When documents disagree, the lawyer's confirmation wins, then the
- * intake sheet. Screens show only the last four digits of an ID number; the petition text alone
+ * rejected fact never counts. When documents disagree, the lawyer's correction wins, then the
+ * intake sheet, then other papers (a confirmed scan reading among them). Screens show only the last four digits of an ID number; the petition text alone
  * shows the full value.
  */
 import type { Confirmation } from "@expunction/judge";
 import type { Fact } from "@expunction/reader/core";
+import { parseAddress } from "./forms/data.ts";
 
 export type Identity = {
   sex: string | null;
@@ -36,8 +37,8 @@ export function identityFrom(facts: { fact: Fact; key: string }[], confirmations
       if (!trusted) continue;
       const value = (answer?.value ?? fact.value).trim();
       if (!value) continue;
-      // A lawyer's confirmation wins over a verified reading; among unconfirmed facts the intake sheet wins.
-      found.push({ value, rank: (answer ? 20 : 0) + (fact.docType === "intake_sheet" ? 10 : 0) });
+      // The lawyer's correction wins; then the typed intake sheet; then any other trusted reading.
+      found.push({ value, rank: (answer?.value !== undefined ? 20 : 0) + (fact.docType === "intake_sheet" ? 10 : 0) });
     }
     found.sort((a, b) => b.rank - a.rank);
     return found[0]?.value ?? null;
@@ -48,10 +49,16 @@ export function identityFrom(facts: { fact: Fact; key: string }[], confirmations
     race: valueOf("race"),
     dlNumber: valueOf("dl_number"),
     ssn: valueOf("ssn"),
-    address: valueOf("address_at_arrest"),
+    address: tidyAddress(valueOf("address_at_arrest")),
     sid: valueOf("sid"),
     aliases: valueOf("aliases"),
   };
+}
+
+/** An address as a letter would carry it, "507 Pecan Crossing, Lake Jackson, TX 77566", when its parts can be told apart. */
+function tidyAddress(address: string | null): string | null {
+  const a = address ? parseAddress(address) : null;
+  return a ? `${a.street}, ${a.city}, ${a.state} ${a.zip}` : address;
 }
 
 /** Every digit except the last four becomes a bullet: "000-41-2290" → "•••-••-2290". */

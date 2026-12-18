@@ -1,43 +1,89 @@
 {
   "caseId": "ortega-luis",
   "files": [
-    "dps-criminal-history.pdf",
-    "dwi-deferred-order.pdf",
-    "dwi-discharge.pdf",
+    "cr-43-arrest-report-2.pdf",
+    "cr-43-arrest-report.pdf",
+    "dps-history.pdf",
+    "indictment.pdf",
     "intake-sheet.pdf",
-    "possession-dismissal.pdf"
+    "magistrates-warning.pdf",
+    "motion-and-order-to-dismiss.pdf",
+    "order-of-deferred-adjudication.pdf",
+    "order-of-discharge.pdf"
   ],
   "pages": [
     {
-      "file": "dps-criminal-history.pdf",
+      "file": "cr-43-arrest-report-2.pdf",
       "page": 1,
       "text": "",
       "hasTextLayer": false,
-      "png": "dps-criminal-history-p1.png"
+      "png": "cr-43-arrest-report-2-p1.png"
     },
     {
-      "file": "dwi-deferred-order.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "page": 1,
-      "text": "CAUSE NO. MD-0091-2020\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY COURT AT LAW NO. 1\n§\nV.\n§\nOF\n§\nLUIS ORTEGA\n§\nGALVESTON COUNTY, TEXAS\n\nORDER OF DEFERRED ADJUDICATION\n\nOffense: Driving While Intoxicated\nStatute: Penal Code § 49.04\nDegree: Class B Misdemeanor\nDate of Offense: October 5, 2019\nPlea: Nolo Contendere\nDate of Order: January 10, 2020\nPeriod of Community Supervision: 12 months\nAlcohol concentration: 0.11\nIgnition interlock: Not required\n\nThe Court finds that the evidence substantiates the Defendant's guilt but defers\nfurther proceedings without entering an adjudication of guilt, and places the\nDefendant on community supervision for 12 months.\n\nSIGNED on January 10, 2020.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "text": "",
+      "hasTextLayer": false,
+      "png": "cr-43-arrest-report-p1.png"
+    },
+    {
+      "file": "dps-history.pdf",
+      "page": 1,
+      "text": "TEXAS DEPARTMENT OF PUBLIC SAFETY - CRIME RECORDS SERVICE\nCOMPUTERIZED CRIMINAL HISTORY (CCH) - FOR CRIMINAL JUSTICE PURPOSES ONLY PAGE 1\nREQ: CCH/QH ORI: TX2270000 PUR: C ATN: INGA JESSUP DATE: 10/27/2021\nIDENTIFICATION\nSID: TX90807391 FBI: 5329654AB3\nNAME: ORTEGA,LUIS\nALIAS NAMES: LUIS A. ORTEGA; LUIS ORTEGA-RAMOS\nDOB: 10/11/1992 SEX: M RACE: H POB: TX DL: 99250943 TX\nARREST/CHARGE/DISPOSITION CYCLE 001 TRN: 9429408583\nARREST DATE: 10/05/2019 AGENCY: TX08401100 GALVESTON POLICE DEPARTMENT\nTRS: A001 OFFENSE: DWI\nCITATION: PC 49.04 LEVEL/DEGREE: MB DOO: 10/05/2019\nCOURT: ORI TX084032J COUNTY COURT AT LAW NO. 1 CAUSE: MD-0091-2020\nDISPOSITION: DEFERRED ADJUDICATION DATE: 01/10/2020\nCOMMUNITY SUPERVISION: 12 MONTHS\nARREST/CHARGE/DISPOSITION CYCLE 002 TRN: 9557749622\nARREST DATE: 08/19/2023 AGENCY: TX08401200 TEXAS CITY POLICE DEPARTMENT\nTRS: A001 OFFENSE: POSS CS PG 1 < 1G\nCITATION: HSC 481.115(B) LEVEL/DEGREE: FS DOO: 08/19/2023\nPROSECUTION: ORI TX084015A ACTION: FILED DATE: 09/12/2023\nCOURT: ORI TX084042J 56TH DISTRICT COURT CAUSE: 23-CR-2210\nDISPOSITION: DISMISSED DATE: 03/01/2024\n*** END OF RECORD ***\nTHIS RECORD IS BASED ON FINGERPRINT SUBMISSIONS AND COURT REPORTS RECEIVED BY THE DEPARTMENT.\nA DISPOSITION NOT SHOWN MAY NOT HAVE BEEN REPORTED. VERIFY WITH THE COURT OF RECORD.\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
       "hasTextLayer": true
     },
     {
-      "file": "dwi-discharge.pdf",
+      "file": "indictment.pdf",
       "page": 1,
-      "text": "CAUSE NO. MD-0091-2020\n\nTHE STATE OF TEXAS\n§\nIN THE COUNTY COURT AT LAW NO. 1\n§\nV.\n§\nOF\n§\nLUIS ORTEGA\n§\nGALVESTON COUNTY, TEXAS\n\nORDER OF DISCHARGE AND DISMISSAL\n\nThe Defendant, Luis Ortega, having satisfactorily completed the period of community\nsupervision imposed on January 10, 2020 for the offense of Driving While\nIntoxicated, is hereby discharged, and the proceedings against the Defendant are\nDISMISSED.\n\nSIGNED on January 11, 2021.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
-      "hasTextLayer": true
+      "text": "CAUSE NO. 23-CR-2210\nTHE STATE OF TEXAS § IN THE 56TH DISTRICT\n§ COURT OF\nV. §\n§ GALVESTON COUNTY, TEXAS\nLUIS ORTEGA §\nCharge: POSSESSION OF A CONTROLLED SUBSTANCE, PENALTY GROUP 1, LESS THAN 1 GRAM\nStatute: Health and Safety Code § 481.115(b) Level: State Jail Felony Date of offense: 08/19/2023\nSID: TX90807391 TRN: 9557749622 Arresting agency: Texas City Police Department\nINDICTMENT\nIN THE NAME AND BY AUTHORITY OF THE STATE OF TEXAS:\nTHE GRAND JURY, for the County of Galveston, State of Texas, duly selected, impaneled, sworn,\ncharged, and organized as such at the July Term, A.D. 2023, of the 56th District Court for said\nCounty, upon their oaths present in and to said Court at said term that LUIS ORTEGA, hereinafter\nstyled Defendant, on or about AUGUST 19, 2023, in Galveston County, Texas, did then and there\nintentionally and knowingly possess a controlled substance in Penalty Group 1, namely, cocaine, in\nan amount of less than one gram by aggregate weight, including adulterants and dilutants.\nAGAINST THE PEACE AND DIGNITY OF THE STATE.\nA TRUE BILL\nFOREPERSON OF THE GRAND JURY Zane Thackeray\nAssistant Criminal District Attorney\nGalveston County, Texas\nState Bar No. 24052517\nFILED\nSEP 12 2023\nAT 1:39 O'CLOCK P.M.\nTHEA DUNLEAVY\nDISTRICT CLERK, GALVESTON CO., TEXAS\nBY DEPUTY\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true,
+      "imageContent": true,
+      "png": "indictment-p1.png"
     },
     {
       "file": "intake-sheet.pdf",
       "page": 1,
-      "text": "CLIENT INTAKE\n\nQuintavalle Defense Law (fictional)\n\nName:\nLuis Ortega\n\nDate of birth:\n10/11/1992\n\nSex:\nMale\n\nRace:\nHispanic\n\nDriver's license (Texas):\n99250943\n\nSocial Security No.:\n000-84-7361\n\nAddress at the time of the arrest:\n3308 Bayou Vista Drive, Texas City, TX 77590\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
+      "text": "CLIENT INTAKE\nQuintavalle Defense Law (fictional)\nName: Luis Ortega\nDate of birth: 10/11/1992\nSex: Male\nRace: Hispanic\nDriver's license (Texas): 99250943\nSocial Security No.: 000-84-7361\nAddress at the time of the arrest: 3308 Bayou Vista Drive, Texas City, TX 77590\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
       "hasTextLayer": true
     },
     {
-      "file": "possession-dismissal.pdf",
+      "file": "magistrates-warning.pdf",
       "page": 1,
-      "text": "CAUSE NO. 23-CR-2210\n\nTHE STATE OF TEXAS\n§\nIN THE 56TH DISTRICT COURT\n§\nV.\n§\nOF\n§\nLUIS ORTEGA\n§\nGALVESTON COUNTY, TEXAS\n\nORDER OF DISMISSAL\n\nOffense: Possession of a Controlled Substance, Penalty Group 1, less than 1 gram\nStatute: Health and Safety Code § 481.115(b)\nDegree: State Jail Felony\nDate of Offense: August 19, 2023\nIndictment filed: September 12, 2023\n\nOn March 1, 2024, the State moved to dismiss this cause for the following reason:\ninsufficient evidence; the laboratory was unable to confirm the substance. The\nmotion is GRANTED and this cause is DISMISSED.\n\nSIGNED on March 1, 2024.\n\nJudge Presiding (fictional)\n\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record\n\n",
-      "hasTextLayer": true
+      "text": "",
+      "hasTextLayer": false,
+      "png": "magistrates-warning-p1.png"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "page": 1,
+      "text": "FILED\nMAR 01 2024\nAT 9:15 O'CLOCK A.M.\nTHEA DUNLEAVY\nDISTRICT CLERK, GALVESTON CO., TEXAS\nBY DEPUTY\nCause No. 23-CR-2210\nThe State of Texas IN THE 56TH DISTRICT\nvs. COURT OF\nLUIS ORTEGA\nGALVESTON COUNTY, TEXAS\nMOTION TO DISMISS\nTO THE HONORABLE JUDGE OF SAID COURT:\nNOW COMES the State of Texas by and through her Attorney, and respectfully requests the Court to\ndismiss the above entitled and number criminal action in which the defendant is charged with the offense of:\nPOSSESSION OF A CONTROLLED SUBSTANCE, PENALTY GROUP 1, LESS THAN 1 GRAM For the reason:\nX The evidence is insufficient;\nThe defendant was convicted in another case;\nThe complaining witness has requested dismissal;\nThe case has been refiled;\nThe defendant is deceased;\nThe defendant has been granted immunity in light of their testimony;\nRestitution made;\nOther;\nand for cause would show the Court the following:\nthe laboratory was unable to confirm the substance\nWHEREFORE, it is prayed that the above entitled and numbered cause be dismissed\nRespectfully submitted\nZane Thackeray, Assistant Criminal District Attorney Attorney\n02/25/2024 Date Signed\nORDER\nThe foregoing motion having been presented to me on this the 1st day of March ,\nA.D. 20 24 , and the same having been considered, it is, therefore, ORDERED, ADJUDGED\nand DECREED that said above entitled and numbered cause be and the same is hereby dismissed.\nJudge of the 56th District Court\nof Galveston County, Texas\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true,
+      "imageContent": true,
+      "png": "motion-and-order-to-dismiss-p1.png"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "page": 1,
+      "text": "CASE NO. MD-0091-2020 COUNT NO. 1\nINCIDENT NO./TRN: 9429408583\nTHE STATE OF TEXAS § IN THE COUNTY COURT\n§\nV. § AT LAW NO. 1\n§\nLUIS ORTEGA § GALVESTON COUNTY, TEXAS\n§\nSTATE ID NO.: TX90807391 §\nORDER OF DEFERRED ADJUDICATION\nDate Proceedings 01/10/2020\nJudge Presiding: HON. DASHIELL LINDGREN\nDeferred:\nAttorney for\nAttorney for State: Dashiell Ashbury Dashiell Valdivia\nDefendant:\nOffense:\nDRIVING WHILE INTOXICATED\nCharging Instrument: INFORMATION Statute for Offense:\nPenal Code § 49.04\nDate of Offense: Defendant waived the right to trial by jury and entered the plea below:\n10/05/2019 NOLO CONTENDERE\nDegree of Offense: Findings on Deadly Weapon:\nCLASS B MISDEMEANOR N/A\n1st Enhancement Paragraph: Finding on 1st Enhancement Paragraph:\nN/A N/A\n2nd Enhancement Paragraph: Findings on 2nd Enhancement Paragraph:\nN/A N/A\nTerms of Plea Bargain (if any): or Terms of Plea Bargain are attached and incorporated herein by this reference.\nN/A\nADJUDICATION OF GUILT DEFERRED;\nDEFENDANT PLACED ON DEFERRED ADJUDICATION COMMUNITY SUPERVISION.\nPERIOD OF DEFERRED ADJUDICATION COMMUNITY SUPERVISION: 12 MONTHS .\nCONFINEMENT AS A CONDITION OF DEFERRED ADJUDICATION COMMUNITY SUPERVISION:\nThe Court ORDERS Defendant confined DAYS in THE COUNTY JAIL A STATE JAIL FACILITY as a condition of\ndeferred adjudication community supervision. The period of confinement as a condition of community supervision starts when\nDefendant arrives at the designated facility, absent a special order to the contrary.\nFines: Court Costs: Reimbursement Fees:\n$ 300.00 $ 304.00 $\nRestitution Payable to:\nRestitution:\n(See special finding or order of restitution which is incorporated herein by this\n$\nreference.)\nDefendant is required to register as sex offender in accordance with Chapter 62, Tex. Code Crim. Proc.\n(For sex offender registration purposes only) The age of the victim at the time of the offense was N/A .\nWas the victim impact statement returned to the attorney representing the State? N/A\nThis cause was called and the parties appeared. The State appeared by her District Attorney as named above.\nCounsel / Waiver of Counsel (select one)\nX Defendant appeared with Counsel.\nDefendant appeared without counsel and knowingly, intelligently, and voluntarily waived the right to representation by counsel\nin writing in open court.\nOCA Standard Order of Deferred Adjudication Form (Rev. 02/23/2023) Page 1 of 2\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true,
+      "imageContent": true,
+      "png": "order-of-deferred-adjudication-p1.png"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "page": 2,
+      "text": "Both parties announced ready for trial. Defendant waived the right of trial by jury and entered the plea indicated above.\nThe Court admonished Defendant. It appeared to the Court that Defendant was mentally competent to stand trial, made the plea\nfreely and voluntarily, and was aware of the consequences of the plea. The Court received the plea and entered it of record. Having\nheard the evidence submitted, the Court FINDS that such evidence substantiates Defendant’s guilt. However, the Court FINDS that it\nis in the best interest of society and Defendant to defer proceedings without entering an adjudication of guilt and to place Defendant\non deferred adjudication community supervision.\nTherefore, the Court ORDERS no judgment entered at this time. The Court further ORDERS Defendant placed on deferred\nadjudication community supervision for the period of time indicated above as long as Defendant abides by the conditions of the\ndeferred adjudication community supervision.\nThe Court FINDS that the Presentence Investigation, if so ordered, was done according to the applicable provisions of\nSubchapter F, Chapter 42A, Tex. Code Crim. Proc.\nThe Court ORDERS Defendant to pay the fines, court costs, reimbursement fees, and restitution as indicated above and\nfurther detailed below.\nThe document setting forth the conditions of deferred adjudication community supervision is attached and incorporated\nherein by this reference.\nFines Imposed Include (check each fine and enter each amount as pronounced by the court):\nX General Fine (§12.32, 12.33, 12.34, or 12.35, Penal Code, or any other Code) $ (not to exceed $10,000)\nAdd’l Monthly Fine for Sex Offenders (Art. 42A.653, Code Crim. Proc.) $ ($5.00/per month of community supervision)\nChild Abuse Prevention Fine (Art. 102.0186, Code Crim. Proc.) $ ($100)\nEMS, Trauma Fine (Art. 102.0185, Code Crim. Proc.) $ ($100)\nFamily Violence Fine (Art. 42A.504 (b), Code Crim. Proc.) $ ($100)\nJuvenile Delinquency Prevention Fine (Art. 102.0171(a), Code Crim. Proc.) $ ($50)\nState Traffic Fine (§542.4031, Transp. Code) $ ($50)\nChildren’s Advocacy Center Fine - as Cond of CS (Art. 42A.455, Code Crim. Proc.) $ (not toexceed$50)\nRepayment of Reward Fine (Art. 37.073/42.152, Code Crim. Proc.) $ (ToBeDeterminedby theCourt)\nPayment of Fine to Crime Stoppers Organization - as Cond of CS (Art. 42A.104, Code Crim. Proc.) $ (not toexceed $50)\nFurthermore, the following special findings or orders apply:\nAlcohol concentration at the time of the offense: 0.11. Ignition interlock: not required.\nSigned on January 10, 2020\nX\nJUDGE PRESIDING\nFILED\nJAN 10 2020\nAT 10:42 O'CLOCK A.M.\nKENDALL VALDIVIA\nCOUNTY CLERK, GALVESTON CO., TEXAS\nBY DEPUTY\nRight Thumbprint\nOCA Standard Order of Deferred Adjudication Form (Rev. 02/23/2023) Page 2 of 2\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true,
+      "imageContent": true,
+      "png": "order-of-deferred-adjudication-p2.png"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "page": 1,
+      "text": "CASE NO. MD-0091-2020\nTHE STATE OF TEXAS § IN THE COUNTY COURT\n§ AT LAW NO. 1\nV. §\n§\nLUIS ORTEGA, Defendant § OF GALVESTON COUNTY, TEXAS\n§\nOffense: DRIVING WHILE INTOXICATED\nORDER OF DISCHARGE FROM COMMUNITY SUPERVISION (PROBATION)\nDefendant has satisfactorily fulfilled the conditions of his/her community supervision\n(hereinafter “probation”), and the term of Defendant’s probation has expired.\nAccordingly, the Court hereby ORDERS:\n☐ Defendant discharged from probation; or\n☐ X Defendant discharged from probation. The Court FURTHER ORDERS that the De­\nfendant’s plea be withdrawn and the verdict be set aside. The Court FURTHER\nORDERS that the accusation, complaint, information, or indictment be dismissed,\nand that the Defendant be released from all penalties and disabilities resulting\nfrom the conviction or plea in the case, except that (1) proof of the Defendant’s\nconviction or plea shall be made known to the judge if the Defendant is convicted\nof any subsequent offense, and (2) if the Defendant is an applicant for or the holder\nof a license issued by the Department of Family and Protective Services (here­\ninafter “Department”), the Department may consider the fact that the Defendant\npreviously received probation in issuing, renewing, denying, or revoking a license\nunder Chapter 42, Human Resources Code.\nSIGNED and ENTERED on January 11, 2021\nFILED\nJAN112021\nAT11:53O'CLOCKA.M.\nKENDALLVALDIVIA JUDGE PRESIDING\nCOUNTYCLERK,GALVESTONCO.,TEXAS HON. DASHIELL LINDGREN\nBY DEPUTY\nTHIS FORM DOES NOT REPLACE THE CRIMINAL JUSTICE INFORMATION SYSTEM (CJIS) REPORTING FORM OR THE CURRENT ELECTRONIC REPORT­\nING THAT A CLERK OF THE COURT MAY USE IN REPORTING INFORMATION TO THE TEXAS DEPARTMENT OF PUBLIC SAFETY.\nOFFICE OF COURT ADMINISTRATION STANDARDIZED FORM\nFOR USE IN DISCHARGING A DEFENDANT FROM COMMUNITY SUPERVISION UNDER ARTICLE 42A.701, CCP DECEMBER 2017\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true,
+      "imageContent": true,
+      "png": "order-of-discharge-p1.png"
     }
   ]
 }

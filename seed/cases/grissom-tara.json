@@ -1,11 +1,13 @@
 {
   "caseId": "grissom-tara",
-  "readAt": "2026-12-17T20:34:20.690Z",
+  "readAt": "2026-12-18T18:01:28.376Z",
   "files": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": 1,
-      "scannedPages": []
+      "scannedPages": [
+        1
+      ]
     },
     {
       "file": "information.pdf",
@@ -18,8 +20,22 @@
       "scannedPages": []
     },
     {
-      "file": "order-of-deferred-adjudication.pdf",
+      "file": "jail-screening.pdf",
       "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "pages": 2,
       "scannedPages": []
     },
     {
@@ -30,13 +46,15 @@
   ],
   "segments": [
     {
-      "file": "booking-sheet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.9,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
     },
     {
       "file": "information.pdf",
@@ -44,8 +62,10 @@
       "pages": [
         1
       ],
-      "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "INFORMATION",
+      "rotation": 0
     },
     {
       "file": "intake-sheet.pdf",
@@ -53,17 +73,44 @@
       "pages": [
         1
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING (Art. 15.17)",
+      "rotation": 0
     },
     {
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "pages": [
-        1
+        1,
+        2
       ],
-      "confidence": 0.99,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "ORDER OF DEFERRED ADJUDICATION",
+      "rotation": 0
     },
     {
       "file": "order-of-discharge.pdf",
@@ -71,94 +118,228 @@
       "pages": [
         1
       ],
-      "confidence": 0.98,
-      "model": "deepseek-v4p1-flash-1214-ultrafast"
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "ORDER OF DISCHARGE FROM COMMUNITY SUPERVISION (PROBATION)",
+      "rotation": 0
     }
   ],
   "facts": [
     {
-      "field": "person_name",
-      "value": "Tara Grissom",
-      "quote": "Name: GRISSOM, TARA",
+      "field": "trn",
+      "value": "9226619818",
+      "quote": "TRN 9226619818",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "date_of_birth",
-      "value": "1986-06-25",
-      "quote": "Date of Birth: 06/25/1986",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "arrest_date",
       "value": "2019-04-02",
-      "quote": "Arrest Date: 04/02/2019",
+      "quote": "DATE OF ARREST (DOA) 20190402",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
-      "field": "arresting_agency",
-      "value": "Houston Police Department",
-      "quote": "Arresting Agency: Houston Police Department",
+      "field": "sid",
+      "value": "TX54505272",
+      "quote": "DPS NO. (SID) TX54505272",
       "page": 1,
       "group": 1,
-      "file": "booking-sheet.pdf",
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "booking_number",
-      "value": "TEST-19-0402-901",
-      "quote": "Booking Number: TEST-19-0402-901",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense",
-      "value": "Violation of Protective Order",
-      "quote": "Charge: Violation of Protective Order",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
-    },
-    {
-      "field": "offense_level",
-      "value": "class_a",
-      "quote": "Level: Class A Misdemeanor",
-      "page": 1,
-      "group": 1,
-      "file": "booking-sheet.pdf",
-      "docType": "booking_sheet",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "person_name",
       "value": "Tara Grissom",
-      "quote": "TARA GRISSOM",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) GRISSOM, TARA",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1986-06-25",
+      "quote": "DATE OF BIRTH (DOB) 19860625",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "SEX F",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "W",
+      "quote": "RACE W",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-88-3209",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-88-3209",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99104473",
+      "quote": "DRIVER LICENSE NO. (OLN) 99104473",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "9127 LONGHORN CREEK HOUSTON, TX 77040",
+      "quote": "ADDRESS 9127 LONGHORN CREEK CITY HOUSTON, TX 77040",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Houston Police Department",
+      "quote": "CHARGING AGENCY NAME HOUSTON POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-19-0402-901",
+      "quote": "BOOKING # TEST-19-0402-901",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "VIOL PROTECTIVE ORDER",
+      "quote": "OFFENSE LITERAL (AOL) VIOL PROTECTIVE ORDER",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 25.07",
+      "quote": "STATUTE CITATION (CIT) PC 25.07",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "LEVEL FELONY (X,1,2,3 or S) MISDEMEANOR (A, B or C) A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2019-04-02",
+      "quote": "DATE OF OFFENSE (DOO) 20190402",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Tara Grissom",
+      "quote": "TARA GRISSOM §",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -170,6 +351,7 @@
       "quote": "CAUSE NO. 2189362",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -178,9 +360,10 @@
     {
       "field": "court",
       "value": "County Criminal Court at Law No. 10",
-      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 10",
+      "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 10 OF",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -192,6 +375,7 @@
       "quote": "HARRIS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -199,10 +383,11 @@
     },
     {
       "field": "offense",
-      "value": "Violation of Protective Order",
-      "quote": "Offense: Violation of Protective Order",
+      "value": "VIOLATION OF PROTECTIVE ORDER",
+      "quote": "Charge: VIOLATION OF PROTECTIVE ORDER",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -214,6 +399,7 @@
       "quote": "Statute: Penal Code § 25.07",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -222,9 +408,10 @@
     {
       "field": "offense_level",
       "value": "class_a",
-      "quote": "Degree of Offense: Class A Misdemeanor",
+      "quote": "Level: Class A Misdemeanor",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -233,9 +420,10 @@
     {
       "field": "offense_date",
       "value": "2019-04-02",
-      "quote": "Date of Offense: April 2, 2019",
+      "quote": "Date of offense: 04/02/2019",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -244,11 +432,72 @@
     {
       "field": "filing_date",
       "value": "2019-04-16",
-      "quote": "Filed: April 16, 2019",
+      "quote": "Filed: 4/16/2019 11:00 AM",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "information.pdf",
       "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX54505272",
+      "quote": "SID: TX54505272",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9226619818",
+      "quote": "TRN: 9226619818",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Houston Police Department",
+      "quote": "Arresting agency: Houston Police Department",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Tara Grissom",
+      "quote": "Name: Tara Grissom",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1986-06-25",
+      "quote": "Date of birth: 06/25/1986",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
@@ -258,6 +507,7 @@
       "quote": "Sex: Female",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -269,6 +519,7 @@
       "quote": "Race: White",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -280,6 +531,7 @@
       "quote": "Driver's license (Texas): 99104473",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -291,6 +543,7 @@
       "quote": "Social Security No.: 000-88-3209",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -302,10 +555,154 @@
       "quote": "Address at the time of the arrest: 9127 Longhorn Creek, Houston, TX 77040",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "intake-sheet.pdf",
       "docType": "intake_sheet",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "HARRIS",
+      "quote": "County: HARRIS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Tara Grissom",
+      "quote": "Inmate's Name: GRISSOM, TARA",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Gender: FEMALE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1986-06-25",
+      "quote": "DOB: 06/25/1986",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Houston Police Department",
+      "quote": "Law Enforcement Agency HOUSTON POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2019-04-02",
+      "quote": "Date of Arrest 04/02/2019",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Harris",
+      "quote": "Harris County, Texas",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Tara Grissom",
+      "quote": "appeared GRISSOM, TARA",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "VIOL PROTECTIVE ORDER",
+      "quote": "You are charged with the offense of VIOL PROTECTIVE ORDER",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "misdemeanor",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "R. Rutledge",
+      "quote": "R. Rutledge magistrate",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
     },
     {
       "field": "person_name",
@@ -313,6 +710,7 @@
       "quote": "TARA GRISSOM",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -321,9 +719,10 @@
     {
       "field": "cause_number",
       "value": "2189362",
-      "quote": "CAUSE NO. 2189362",
+      "quote": "CASE NO. 2189362 COUNT NO. 1",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -335,10 +734,12 @@
       "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 10",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "county",
@@ -346,6 +747,7 @@
       "quote": "HARRIS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -354,9 +756,10 @@
     {
       "field": "offense",
       "value": "Violation of Protective Order",
-      "quote": "Offense: Violation of Protective Order",
+      "quote": "Offense: VIOLATION OF PROTECTIVE ORDER",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -365,9 +768,10 @@
     {
       "field": "statute",
       "value": "Penal Code § 25.07",
-      "quote": "Statute: Penal Code § 25.07",
+      "quote": "Statute for Offense: Penal Code § 25.07",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -376,53 +780,62 @@
     {
       "field": "offense_level",
       "value": "class_a",
-      "quote": "Degree of Offense: Class A Misdemeanor",
+      "quote": "Degree of Offense: CLASS A MISDEMEANOR",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "offense_date",
       "value": "2019-04-02",
-      "quote": "Date of Offense: April 2, 2019",
+      "quote": "Date of Offense: 04/02/2019",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "plea",
       "value": "Guilty",
-      "quote": "Plea: Guilty",
+      "quote": "entered the plea below: GUILTY",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
     },
     {
       "field": "plea_date",
       "value": "2019-08-19",
-      "quote": "Date of Order: August 19, 2019",
+      "quote": "Date Proceedings Deferred: 08/19/2019",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "verified"
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
     },
     {
       "field": "supervision_period",
       "value": "18 months",
-      "quote": "Period of Community Supervision: 18 months",
+      "quote": "PERIOD OF DEFERRED ADJUDICATION COMMUNITY SUPERVISION: 18 MONTHS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -431,9 +844,71 @@
     {
       "field": "disposition",
       "value": "deferred_adjudication",
-      "quote": "ORDER OF DEFERRED ADJUDICATION",
+      "quote": "ADJUDICATION OF GUILT DEFERRED; DEFENDANT PLACED ON DEFERRED ADJUDICATION COMMUNITY SUPERVISION.",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sentence",
+      "value": "Fine $200.00; Court Costs $304.00",
+      "quote": "Fines: $ 200.00 Court Costs: $ 304.00",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "judge",
+      "value": "Dolores Elmendorf",
+      "quote": "Judge Presiding: HON. DOLORES ELMENDORF",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX54505272",
+      "quote": "STATE ID NO.: TX54505272",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9226619818",
+      "quote": "INCIDENT NO./TRN: 9226619818",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2019-08-19",
+      "quote": "Filed: 8/19/2019 10:18 AM",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -442,9 +917,10 @@
     {
       "field": "disposition_date",
       "value": "2019-08-19",
-      "quote": "SIGNED on August 19, 2019.",
-      "page": 1,
+      "quote": "Signed on August 19, 2019",
+      "page": 2,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -453,9 +929,10 @@
     {
       "field": "person_name",
       "value": "Tara Grissom",
-      "quote": "TARA GRISSOM",
+      "quote": "TARA GRISSOM, Defendant",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -464,9 +941,10 @@
     {
       "field": "cause_number",
       "value": "2189362",
-      "quote": "CAUSE NO. 2189362",
+      "quote": "CASE NO. 2189362",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -474,10 +952,11 @@
     },
     {
       "field": "court",
-      "value": "COUNTY CRIMINAL COURT AT LAW NO. 10",
+      "value": "County Criminal Court at Law No. 10",
       "quote": "IN THE COUNTY CRIMINAL COURT AT LAW NO. 10",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -485,10 +964,11 @@
     },
     {
       "field": "county",
-      "value": "HARRIS",
-      "quote": "HARRIS COUNTY, TEXAS",
+      "value": "Harris",
+      "quote": "OF HARRIS COUNTY, TEXAS",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -496,10 +976,11 @@
     },
     {
       "field": "offense",
-      "value": "Violation of Protective Order",
-      "quote": "for the offense of Violation of Protective Order",
+      "value": "VIOLATION OF PROTECTIVE ORDER",
+      "quote": "Offense: VIOLATION OF PROTECTIVE ORDER",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -507,21 +988,36 @@
     },
     {
       "field": "disposition",
-      "value": "dismissed",
-      "quote": "the proceedings against the Defendant are DISMISSED",
+      "value": "discharged",
+      "quote": "Defendant discharged from probation. The Court FURTHER ORDERS that the De- fendant's plea be withdrawn and the verdict be set aside.",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2021-02-18",
+      "quote": "SIGNED and ENTERED on February 18, 2021",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
       "verification": "verified"
     },
     {
-      "field": "disposition_date",
-      "value": "2021-02-18",
-      "quote": "SIGNED on February 18, 2021.",
+      "field": "judge",
+      "value": "Dolores Elmendorf",
+      "quote": "HON. DOLORES ELMENDORF",
       "page": 1,
       "group": 1,
+      "legibility": "clear",
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
@@ -531,108 +1027,154 @@
   "events": [
     {
       "step": "classify",
-      "target": "order-of-deferred-adjudication.pdf p1",
+      "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 770,
-      "tokensIn": 909,
-      "tokensOut": 102,
+      "ms": 787,
+      "tokensIn": 997,
+      "tokensOut": 116,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 796,
-      "tokensIn": 910,
-      "tokensOut": 98,
+      "ms": 1055,
+      "tokensIn": 2261,
+      "tokensOut": 112,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "booking-sheet.pdf p1",
+      "target": "order-of-deferred-adjudication.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 798,
-      "tokensIn": 803,
-      "tokensOut": 97,
+      "ms": 1354,
+      "tokensIn": 2598,
+      "tokensOut": 122,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1408,
+      "tokensIn": 1877,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1572,
+      "tokensIn": 1876,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "order-of-deferred-adjudication.pdf p2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 958,
+      "tokensIn": 2568,
+      "tokensOut": 124,
       "attempts": 1
     },
     {
       "step": "classify",
       "target": "order-of-discharge.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1053,
-      "tokensIn": 854,
-      "tokensOut": 93,
+      "ms": 851,
+      "tokensIn": 2425,
+      "tokensOut": 125,
       "attempts": 1
     },
     {
       "step": "classify",
-      "target": "intake-sheet.pdf p1",
+      "target": "cr-43-arrest-report.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1154,
-      "tokensIn": 781,
-      "tokensOut": 98,
+      "ms": 1946,
+      "tokensIn": 1879,
+      "tokensOut": 119,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "intake-sheet.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1078,
-      "tokensIn": 932,
-      "tokensOut": 569,
-      "attempts": 1
-    },
-    {
-      "step": "extract",
-      "target": "booking-sheet.pdf p1",
-      "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1170,
-      "tokensIn": 972,
-      "tokensOut": 529,
+      "ms": 1107,
+      "tokensIn": 1590,
+      "tokensOut": 393,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "information.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1475,
-      "tokensIn": 1100,
-      "tokensOut": 927,
+      "ms": 1528,
+      "tokensIn": 2864,
+      "tokensOut": 647,
       "attempts": 1
     },
     {
       "step": "extract",
-      "target": "order-of-deferred-adjudication.pdf p1",
+      "target": "jail-screening.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1636,
-      "tokensIn": 1163,
-      "tokensOut": 1115,
+      "ms": 1585,
+      "tokensIn": 2499,
+      "tokensOut": 229,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1661,
+      "tokensIn": 2501,
+      "tokensOut": 379,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "order-of-deferred-adjudication.pdf p1,2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1769,
+      "tokensIn": 4907,
+      "tokensOut": 1018,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1982,
+      "tokensIn": 2496,
+      "tokensOut": 918,
       "attempts": 1
     },
     {
       "step": "extract",
       "target": "order-of-discharge.pdf p1",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "ms": 1930,
-      "tokensIn": 1021,
-      "tokensOut": 1228,
+      "ms": 1390,
+      "tokensIn": 3037,
+      "tokensOut": 470,
       "attempts": 1
     }
   ],
   "totals": {
-    "ms": 3206,
-    "calls": 10,
-    "tokensIn": 9445,
-    "tokensOut": 4856,
+    "ms": 4508,
+    "calls": 15,
+    "tokensIn": 36375,
+    "tokensOut": 5022,
     "models": {
-      "deepseek-v4p1-flash-1214-ultrafast": 10
+      "deepseek-v4p1-flash-1214-ultrafast": 15
     },
     "verification": {
       "verified": 41,
-      "needs_confirmation": 0,
+      "needs_confirmation": 30,
+      "illegible": 0,
       "quote_not_found": 0,
-      "value_mismatch": 0
+      "value_mismatch": 1
     }
   }
 }
