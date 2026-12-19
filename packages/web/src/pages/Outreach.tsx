@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CircleCheck, CircleX, ExternalLink, LoaderCircle, Mail, RotateCcw, Save, Send, ShieldCheck, Sparkles } from "lucide-react";
 import { call, type AppAiEvent, type CaseView, type Check, type Outreach as OutreachRec } from "../api.ts";
 import { dayOf, bestOf, fmtDay, initials, nameOf, plural, REMEDY, statusPill } from "../lib.ts";
-import { Content, ModelChip, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
+import { Content, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 
 const CHECK_LABEL: Record<string, string> = {
   greets_by_name: "Greets them by first name",
@@ -62,15 +62,15 @@ export function Outreach() {
 
   return (
     <>
-      <Top title="Outreach" sub="Nexus Auto drafts each first email, code checks it, and you approve it before it goes out" />
+      <Top title="Outreach" sub="One email the firm approves, with each client's first name in it. Nothing goes out until you send it" />
       <Content>
         <div className="box violet" style={{ marginTop: 0 }}>
           <div className="box-title">
             <ShieldCheck size={16} /> Private by design
           </div>
           <p style={{ margin: "6px 0 0", lineHeight: 1.55 }}>
-            The AI sees only the client's first name and the firm's name, never the case. Then code checks every draft for the cause number, court, county, dates, offense
-            words and legal terms before you can send it. The email links to a private page where the client confirms who they are first. Approving delivers the email to
+            Each email carries only the client's first name and the firm's name, never the case. Every email is checked for the cause number, court, county, dates,
+            offense words and legal terms before you can send it. The email links to a private page where the client confirms who they are first. Approving delivers the email to
             the client's mailbox in this app.
           </p>
         </div>
@@ -147,7 +147,7 @@ function ClientRow({ c, onDrafted }: { c: CaseView; onDrafted: () => void }) {
         <Pill tone={pill.tone}>{pill.text}</Pill>
         {c.lead.canContact && !o && (
           <button className="btn primary small" type="button" disabled={!!busy || paused} title={paused ? PAUSED_REASON : undefined} onClick={draft}>
-            {busy === "draft" ? <LoaderCircle size={15} className="spin" /> : <Sparkles size={15} />} Draft with Nexus Auto
+            {busy === "draft" ? <LoaderCircle size={15} className="spin" /> : <Sparkles size={15} />} Prepare email
           </button>
         )}
         {!c.lead.canContact && !o && <span className="muted" style={{ fontSize: 12.5 }}>Finish the case first</span>}
@@ -185,22 +185,7 @@ export function DraftEditor({
   const dirty = subject !== o.draft.subject || body !== o.draft.body;
   const passed = o.checks.filter((x) => x.ok).length;
   const allOk = passed === o.checks.length;
-  const nexus = data.firm?.nexusConfigured;
-  const draftsLeft = data.firm?.limits?.draftsLeft;
-  const sourceText =
-    o.source === "edited"
-      ? "Edited by you"
-      : o.source === "template"
-        ? o.limited
-          ? `Template: ${o.limited}`
-          : !nexus
-            ? "Template: no Nexus key is set, so no AI draft was made."
-            : "Fixed template (the AI drafts failed a check)"
-        : event?.outcome === "retried"
-          ? "Nexus Auto, second draft"
-          : "Nexus Auto";
-  const draftsLeftText =
-    nexus && draftsLeft !== undefined ? (draftsLeft > 0 ? `${plural(draftsLeft, "AI draft")} left today` : "Today's AI drafts are used. They reset at midnight US Central time.") : null;
+  const sourceText = o.source === "edited" ? "Edited for this client" : "The firm's email template";
 
   if (o.sentAt) {
     return (
@@ -259,7 +244,6 @@ export function DraftEditor({
           <button className="btn ghost small" type="button" disabled={!!busy || paused} title={paused ? PAUSED_REASON : undefined} onClick={redraft}>
             {busy === "draft" ? <LoaderCircle size={15} className="spin" /> : <RotateCcw size={15} />} New draft
           </button>
-          {draftsLeftText && <span className="row-sub">{draftsLeftText}</span>}
           {paused && <PausedReason />}
         </div>
       </div>
@@ -275,16 +259,9 @@ export function DraftEditor({
         </div>
         <div className="row-sub" style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
           {sourceText}
-          {o.model && <ModelChip model={o.model} />}
-          {event && o.source !== "edited" && (
-            <span>
-              {event.ms} ms · {event.tokensIn + event.tokensOut} tokens
-            </span>
-          )}
         </div>
-        {event?.note && o.source !== "edited" && <p className="row-sub" style={{ margin: "6px 0 0" }}>{event.note}</p>}
         <p className="row-sub" style={{ margin: "8px 0 0" }}>
-          {plural(o.checks.length, "check")} run by code, not AI. Editing reruns them.
+          Editing reruns the {plural(o.checks.length, "check")}.
         </p>
       </div>
     </div>

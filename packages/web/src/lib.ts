@@ -182,9 +182,6 @@ export function initials(name: string | null | undefined): string {
   return ((w[0]?.[0] ?? "?") + (w.length > 1 ? (w.at(-1)?.[0] ?? "") : "")).toUpperCase();
 }
 
-/** Models that are not open-weight models served on Fireworks. */
-export const isClosedModel = (m: string) => /^(claude|gpt-|o[1-9]-|anthropic|openai)/i.test(m);
-export const modelName = (m: string) => m.replace(/-\d{4}(?=-|$)/, "");
 
 export type Tone = "green" | "violet" | "blue" | "amber" | "pink" | "grey";
 

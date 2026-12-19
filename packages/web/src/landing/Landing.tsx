@@ -1,14 +1,12 @@
 import type { PublicStats } from "../../server/api.ts";
 import heroRaw from "../../../../seed/hero.json?raw";
 import pageImage from "../../../../seed/pages/bell-marcus/judgment-of-acquittal-p1.png";
-import { isClosedModel } from "../lib.ts";
 import {
   addDay,
   daysBetween,
   dispositionLabel,
   fmtDate,
   fmtMonthDay,
-  modelLabel,
   shortCite,
   type Hero,
   type HeroFact,
@@ -123,32 +121,6 @@ function EligibleChart({ stats }: { stats: PublicStats | null }) {
   );
 }
 
-// ---------- models ----------
-
-function openCalls(stats: PublicStats): number {
-  return stats.ai.models.filter((m) => !isClosedModel(m.model)).reduce((n, m) => n + m.calls, 0);
-}
-
-function Models({ stats }: { stats: PublicStats }) {
-  const max = Math.max(1, ...stats.ai.models.map((m) => m.calls));
-  return (
-    <div className="models" aria-label="Models that answered the sample firm's AI steps">
-      {stats.ai.models.map((m) => (
-        <div className="row" key={m.model}>
-          <span>{modelLabel(m.model)}</span>
-          <strong>{m.calls}</strong>
-          <div className="bar2">
-            <span style={{ width: `${(m.calls / max) * 100}%` }} />
-          </div>
-        </div>
-      ))}
-      <div className="cap">
-        {openCalls(stats)} of {stats.ai.steps} AI steps for the sample firm ran on open models.
-      </div>
-    </div>
-  );
-}
-
 // ---------- the page ----------
 
 export function Landing({ stats }: { stats: PublicStats | null }) {
@@ -157,14 +129,6 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
   const waitsOn = RESULT.unconfirmed === 1 ? "1 fact is" : `${RESULT.unconfirmed} facts are`;
   const statusText = RESULT.status === "eligible" ? "Eligible now" : RESULT.status === "confirm_facts" ? `Eligible once ${waitsOn} confirmed` : RESULT.title;
   const available = RESULT.status === "eligible" || RESULT.status === "confirm_facts";
-
-  const nexusCopy = [
-    "Each call asks Nexus Auto for the best model for that step and records which one answered.",
-    stats && median !== null ? `Reading a whole client file takes about ${Math.round(median)} seconds.` : "",
-    stats && openCalls(stats) === stats.ai.steps ? "None of it is sent to a closed model." : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
 
   return (
     <>
@@ -182,7 +146,6 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
           </a>
           <nav>
             <a href="#how">How it works</a>
-            <a href="#nexus">Nexus Auto</a>
             <a href={GITHUB}>GitHub</a>
             <a className="btn btn-go" href="/app/">
               Open the dashboard
@@ -244,8 +207,8 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
                 {RESULT.cite}, {RESULT.title}
               </div>
               <div className="how">
-                <span>Read by Nexus Auto in {hero.seconds} seconds</span>
-                <span>Rules checked in code</span>
+                <span>Read in {hero.seconds} seconds</span>
+                <span>Rule applied as written</span>
               </div>
             </div>
           </div>
@@ -265,7 +228,7 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
                 {stats.filed} petitions filed, {stats.granted} orders granted.
               </p>
               <p>
-                {stats.unread} more clients are waiting in Import, unread. Pick one and watch Nexus Auto read the file
+                {stats.unread} more clients are waiting in Import, unread. Pick one and watch the file being read
                 {median !== null ? ` in about ${Math.round(median)} seconds` : ""}.
               </p>
             </>
@@ -276,7 +239,7 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
                 qualify soon, and the firm is somewhere in the middle of every step: emails out, clients who said yes, petitions filed,
                 orders granted.
               </p>
-              <p>More clients are waiting in Import, unread. Pick one and watch Nexus Auto read the file.</p>
+              <p>More clients are waiting in Import, unread. Pick one and watch the file being read.</p>
             </>
           )}
         </div>
@@ -289,7 +252,7 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
           <div className="step">
             <div className="n">1</div>
             <h3>Read the file</h3>
-            <p>Nexus Auto sorts every page and pulls out each fact with the exact words that show it. Code then checks those words are really on the page.</p>
+            <p>Every page is sorted and each fact pulled out with the exact words that show it. Those words are then checked against the page itself.</p>
             <div className="art">
               <q>{DISPOSITION_QUOTE}</q>
               <br />
@@ -309,7 +272,7 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
           <div className="step">
             <div className="n">3</div>
             <h3>Reach the client</h3>
-            <p>Nexus Auto drafts the first email. Safety checks keep case details out of it, and nothing goes out until you approve it.</p>
+            <p>The firm approves one first email. Each client's copy carries only their first name, checks keep case details out, and nothing goes out until you send it.</p>
             <div className="art">
               <span className="ok">✓</span> No case details
               <br />
@@ -321,7 +284,7 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
           <div className="step">
             <div className="n">4</div>
             <h3>File and follow through</h3>
-            <p>The petition is drafted from verified facts, proofread by Nexus Auto, and tracked from filing to the judge's order.</p>
+            <p>Once the client has paid, the official forms are filled from verified facts, checked for consistency, and tracked from filing to the judge's order.</p>
             <div className="art">
               Petitioner was arrested on <span className="blank">[arrest date]</span>
               <br />
@@ -340,7 +303,7 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
               <dd>Each fact links to the PDF page and the quote it came from. Facts read from a scan wait for your confirmation before they count.</dd>
             </div>
             <div>
-              <dt>No AI decides eligibility</dt>
+              <dt>The law decides eligibility</dt>
               <dd>
                 The rules are written as code from the Code of Criminal Procedure and the Government Code. The same facts on the same day
                 always give the same answer.
@@ -349,20 +312,12 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
             <div>
               <dt>Nothing goes out unchecked</dt>
               <dd>
-                Emails and petitions wait for your approval. The plain explanation a client reads is checked in code against their result before
-                they see it, and every AI step is logged with the model that served it.
+                Emails and petitions wait for your approval. The plain explanation a client reads is checked against their result before they
+                see it.
               </dd>
             </div>
           </dl>
         </div>
-      </section>
-
-      <section className="nexus" id="nexus">
-        <div>
-          <h2>Every AI step runs on Fireworks Nexus Auto</h2>
-          <p>{nexusCopy}</p>
-        </div>
-        {stats && <Models stats={stats} />}
       </section>
 
       <section className="end">
@@ -375,7 +330,6 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
       </section>
       <footer>
         <span>Every person, case and document here is fictional. A screening aid: a lawyer reviews every result before anything is filed.</span>
-        <span>Built for the Fireworks Ultra-fast Buildathon, December 2026</span>
       </footer>
     </>
   );

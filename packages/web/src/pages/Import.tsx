@@ -11,7 +11,7 @@ const mb = (bytes: number) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 
 /**
  * A new client's papers from the lawyer's computer or phone: PDFs, photos and scans. The browser
- * prepares every page (src/upload/prepare.ts), the Worker keeps them and Nexus Auto reads them.
+ * prepares every page (src/upload/prepare.ts), the Worker keeps them and reads them.
  */
 function UploadPapers({ blocked, note }: { blocked: string | null; note: string }) {
   const { data, recheck, paused } = useApp();
@@ -152,11 +152,11 @@ function UploadPapers({ blocked, note }: { blocked: string | null; note: string 
           </div>
         )}
         <p className="row-sub" style={{ margin: 0 }}>
-          Nexus Auto reads every page; scans and photos are read from the image, and anything it can't read is left for you to type.
+          Every page is read; scans and photos are read from the image, and anything that can't be read is left for you to type.
         </p>
         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
           <button className="btn primary small" type="button" disabled={!!cantRead || busy || paused} onClick={read} title={paused ? PAUSED_REASON : cantRead ?? ""}>
-            {step ? <LoaderCircle size={15} className="spin" /> : <ScanText size={15} />} Read with Nexus Auto
+            {step ? <LoaderCircle size={15} className="spin" /> : <ScanText size={15} />} Read the papers
           </button>
           {step && <span className="row-sub" style={{ margin: 0 }}>{step}</span>}
         </div>
@@ -183,20 +183,20 @@ function UploadPapers({ blocked, note }: { blocked: string | null; note: string 
   );
 }
 
-/** Read a new client's papers with Nexus Auto, uploaded or from a waiting folder; the result joins the case library. */
+/** Read a new client's papers, uploaded or from a waiting folder; the result joins the case library. */
 export function Import() {
   const { data, asOf, recheck, paused } = useApp();
   const [folders, setFolders] = useState<Folder[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const jobs = data.firm.imports;
   const running = jobs.some((j) => j.status === "running");
-  const nexus = data.firm.nexusConfigured;
+  const ready = data.firm.readerReady;
   const importsLeft = data.firm.limits?.importsLeft ?? 0;
   const IMPORTS_USED = "Today's imports are used. They reset at midnight US Central time.";
-  const importNote = !nexus
+  const importNote = !ready
     ? data.firm.hosted
-      ? "Reading new files needs the site's Nexus key, which isn't set right now. Everything already read works as usual."
-      : "To read new files, put your Nexus key in packages/web/.dev.vars as NEXUS_API_KEY (see .dev.vars.example), then restart pnpm dev."
+      ? "Reading new files is switched off on this site right now. Everything already read works as usual."
+      : "To read new files, add the reading key to packages/web/.dev.vars as .dev.vars.example shows, then restart pnpm dev."
     : importsLeft > 0
       ? `${importsLeft} of 3 imports left today`
       : IMPORTS_USED;
@@ -231,16 +231,16 @@ export function Import() {
 
   return (
     <>
-      <Top title="Import" sub="Read a client's papers with Nexus Auto, then check them like any other case" />
+      <Top title="Import" sub="Read a client's papers, then check them like any other case" />
       <Content>
-        <UploadPapers blocked={!nexus ? importNote : importsLeft === 0 ? IMPORTS_USED : null} note={importNote} />
+        <UploadPapers blocked={!ready ? importNote : importsLeft === 0 ? IMPORTS_USED : null} note={importNote} />
         <section className="card" data-tour="import">
           <div className="card-head">
             <div>
               <h2>Folders waiting to be read</h2>
               <p>
-                Each folder is one client's file, its pages prepared ahead of time. Nexus Auto sorts every page, reads the facts, and code checks each
-                quote against the page.
+                Each folder is one client's file, its pages prepared ahead of time. Every page is sorted, the facts are read, and each quote is
+                checked against the page.
               </p>
             </div>
             {paused && <PausedReason />}
@@ -277,11 +277,11 @@ export function Import() {
                   <button
                     className="btn primary small"
                     type="button"
-                    disabled={!nexus || importsLeft === 0 || paused}
+                    disabled={!ready || importsLeft === 0 || paused}
                     onClick={() => start(f.caseId)}
-                    title={paused ? PAUSED_REASON : !nexus ? "NEXUS_API_KEY is not set" : importsLeft === 0 ? IMPORTS_USED : ""}
+                    title={paused ? PAUSED_REASON : !ready ? "Reading new files is switched off" : importsLeft === 0 ? IMPORTS_USED : ""}
                   >
-                    <ScanText size={15} /> Read with Nexus Auto
+                    <ScanText size={15} /> Read the file
                   </button>
                 )}
               </div>
@@ -294,7 +294,7 @@ export function Import() {
           <div className="card-head">
             <div>
               <h2>Recent imports</h2>
-              <p>What Nexus Auto did, step by step.</p>
+              <p>What was read, step by step.</p>
             </div>
           </div>
           <div className="rows">

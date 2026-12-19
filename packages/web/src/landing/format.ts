@@ -60,49 +60,6 @@ export function daysBetween(from: string, to: string): number {
   return Math.round((utc(to) - utc(from)) / DAY_MS);
 }
 
-// ---------- model names ----------
-
-const BRANDS: Record<string, string> = {
-  deepseek: "DeepSeek",
-  glm: "GLM",
-  qwen: "Qwen",
-  kimi: "Kimi",
-  llama: "Llama",
-  mistral: "Mistral",
-  "gpt-oss": "GPT-OSS",
-  claude: "Claude",
-  opus: "Opus",
-  sonnet: "Sonnet",
-  haiku: "Haiku",
-  anthropic: "Anthropic",
-};
-
-/** Tokens rendered after a comma, in lowercase, like "ultrafast" → ", ultra-fast". */
-const QUALIFIERS: Record<string, string> = { ultrafast: "ultra-fast" };
-
-function labelToken(token: string): string {
-  const brand = BRANDS[token];
-  if (brand) return brand;
-  for (const [id, name] of Object.entries(BRANDS)) {
-    if (token.startsWith(id) && /^\d+$/.test(token.slice(id.length))) return name + token.slice(id.length);
-  }
-  return token
-    .replace(/(\d)p(\d)/g, "$1.$2") // "v4p1" → "V4.1", "5p3" → "5.3"
-    .replace(/(^|[0-9])([a-z])/g, (_m, a: string, b: string) => a + b.toUpperCase()); // "k2" → "K2", "480b" → "480B"
-}
-
-/** "deepseek-v4p1-flash-1214-ultrafast" → "DeepSeek V4.1 Flash, ultra-fast". */
-export function modelLabel(id: string): string {
-  const main: string[] = [];
-  const extra: string[] = [];
-  for (const token of id.split("-")) {
-    if (/^\d{4}$/.test(token)) continue; // the date segment
-    if (QUALIFIERS[token]) extra.push(QUALIFIERS[token]);
-    else main.push(labelToken(token));
-  }
-  return extra.length ? `${main.join(" ")}, ${extra.join("-")}` : main.join(" ");
-}
-
 // ---------- the result ----------
 
 /** "Acquitted by a jury" when the judgment says jury, "Acquitted" when it doesn't. */

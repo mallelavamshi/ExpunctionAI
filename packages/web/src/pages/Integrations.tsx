@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CreditCard, Database, FileArchive, FolderOpen, Landmark, Mail, Scale, Sparkles } from "lucide-react";
+import { CreditCard, Database, FileArchive, FolderOpen, Landmark, Mail, Scale } from "lucide-react";
 import type { Tone } from "../lib.ts";
 import { Content, Pill, Top, useApp } from "../ui.tsx";
 
@@ -7,22 +7,14 @@ type Item = { title: string; icon: ReactNode; tint: string; sub: ReactNode; tone
 
 export function Integrations() {
   const { data } = useApp();
-  const { nexusConfigured, channels } = data.firm;
+  const { channels } = data.firm;
 
   const items: Item[] = [
-    {
-      title: "Fireworks Nexus Auto",
-      icon: <Sparkles size={16} color="#0B9F8A" />,
-      tint: "#E3F6F2",
-      sub: 'Reads case PDFs, drafts outreach emails and client explanations, and proofreads petitions. Model "auto" picks a model for each call; no Anthropic key is sent, so calls stay on open models. The key is never shown here.',
-      tone: nexusConfigured ? "green" : "pink",
-      status: nexusConfigured ? "Connected" : "Key missing",
-    },
     {
       title: "Eligibility rules",
       icon: <Scale size={16} color="#0B9F8A" />,
       tint: "#E3F6F2",
-      sub: "Texas Code of Criminal Procedure ch. 55A and Government Code ch. 411, subchapter E-1, written as code. No AI decides eligibility.",
+      sub: "Texas Code of Criminal Procedure ch. 55A and Government Code ch. 411, subchapter E-1, written as code, so every result shows the rule and the facts it rests on.",
       tone: "violet",
       status: "Built in",
     },

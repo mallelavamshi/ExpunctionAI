@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useReducer, useState } from "react";
 import { LoaderCircle } from "lucide-react";
 import type { Confirmation } from "@expunction/judge";
 import { call, runCheck, type CheckResponse, type Confirmations } from "./api.ts";
-import { AiActivity } from "./pages/AiActivity.tsx";
 import { CasePage } from "./pages/CasePage.tsx";
 import { Court } from "./pages/Court.tsx";
 import { Home } from "./pages/Home.tsx";
@@ -30,7 +29,6 @@ const SIMPLE: Record<string, Route["page"]> = {
   "#/court": "court",
   "#/inbox": "inbox",
   "#/payments": "payments",
-  "#/ai": "ai",
   "#/integrations": "integrations",
   "#/firm-settings": "firm-settings",
 };
@@ -167,9 +165,6 @@ function Firm({ route }: { route: Exclude<Route, { page: "portal" }> }) {
         break;
       case "payments":
         page = <Payments />;
-        break;
-      case "ai":
-        page = <AiActivity />;
         break;
       case "integrations":
         page = <Integrations />;

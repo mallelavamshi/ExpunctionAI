@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Check, ChevronRight, CircleCheck, ClipboardList, Clock, ExternalLink, FileText, Info, ListChecks, Scale, ScanText, TriangleAlert, Undo2, X } from "lucide-react";
 import type { FactRef, Finding } from "@expunction/judge";
 import { fileUrl, type CaseView, type KeyedFact } from "../api.ts";
-import { dayOf, bestOf, chargesOf, DOC, FIELD, fieldValue, fmtDay, maskQuote, modelName, nameOf, offenseLabel, plural, prettyDates, relative, REMEDY, sentence, statusPill, TRACK, whenText, type Tone } from "../lib.ts";
-import { Content, ModelChip, PAUSED_REASON, PausedReason, Pill, Top, useApp, type AppState } from "../ui.tsx";
+import { dayOf, bestOf, chargesOf, DOC, FIELD, fieldValue, fmtDay, maskQuote, nameOf, offenseLabel, plural, prettyDates, relative, REMEDY, sentence, statusPill, TRACK, whenText, type Tone } from "../lib.ts";
+import { Content, PAUSED_REASON, PausedReason, Pill, Top, useApp, type AppState } from "../ui.tsx";
 
 const HERO: Record<Tone, { bg: string; fg: string }> = {
   green: { bg: "#E3F8EF", fg: "#047857" },
@@ -419,7 +419,6 @@ function Documents({ c }: { c: CaseView }) {
                     {s.pages.length > 1 ? `pages ${s.pages.join("–")}` : `page ${s.pages[0]}`} · {Math.round(s.confidence * 100)}% sure
                     {s.rotation ? ` · turned ${s.rotation}°` : ""}
                   </span>
-                  <ModelChip model={s.model} />
                   {file.scannedPages.length > 0 && <Pill tone="amber">Scan</Pill>}
                   {s.unread && (
                     <p className="doc-unread">
@@ -447,14 +446,13 @@ function Documents({ c }: { c: CaseView }) {
 }
 
 function HowRead({ c }: { c: CaseView }) {
-  const { data } = useApp();
   const v = c.totals.verification;
   return (
     <section className="card" style={{ animationDelay: "140ms" }}>
       <div className="card-head">
         <div>
-          <h2>How this was read</h2>
-          <p>AI reads the pages; code checks every quote; the rules decide</p>
+          <h2>How the facts were checked</h2>
+          <p>Every fact carries the words it came from and its page</p>
         </div>
       </div>
       <div className="card-body" style={{ display: "flex", flexDirection: "column", gap: 12, fontSize: 13.5 }}>
@@ -465,17 +463,8 @@ function HowRead({ c }: { c: CaseView }) {
           {v.quote_not_found + v.value_mismatch > 0 && <Pill tone="pink">{v.quote_not_found + v.value_mismatch} didn't check out</Pill>}
         </div>
         <div className="muted">
-          {plural(c.totals.calls, "AI call")} · {c.totals.tokensIn.toLocaleString()} tokens in · {c.totals.tokensOut.toLocaleString()} out · Fireworks Nexus Auto
-        </div>
-        <div className="vcounts">
-          {Object.entries(c.totals.models).map(([m, n]) => (
-            <span key={m} className="chip" title={m}>
-              {modelName(m)} × {n}
-            </span>
-          ))}
-        </div>
-        <div className="muted">
-          Rules: {data.judgedInMs} ms for all cases, no AI.{c.judgment.ignored ? ` ${plural(c.judgment.ignored, "fact")} left out because the quote didn't check out.` : ""}
+          A fact read from a scan or a handwritten entry counts only after you confirm it against the page.
+          {c.judgment.ignored ? ` ${plural(c.judgment.ignored, "fact")} left out because the words weren't on the page.` : ""}
         </div>
       </div>
     </section>

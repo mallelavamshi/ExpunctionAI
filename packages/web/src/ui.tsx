@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import type { Confirmation } from "@expunction/judge";
 import { call, type CheckResponse, type Confirmations } from "./api.ts";
-import { addDays, daysBetween, fmtShort, inLibraryTab, initials, isClosedModel, lookingAhead, modelName, type Day, type Tone } from "./lib.ts";
+import { addDays, daysBetween, fmtShort, inLibraryTab, initials, lookingAhead, type Day, type Tone } from "./lib.ts";
 import { LIBRARY_TABS, libraryHref, libraryTab, sectionOf, SECTIONS, type Section, type SectionId } from "./nav.ts";
 
 export type Route =
@@ -41,7 +41,6 @@ export type Route =
   | { page: "inbox" }
   | { page: "mailbox"; caseId?: string }
   | { page: "payments" }
-  | { page: "ai" }
   | { page: "integrations" }
   | { page: "firm-settings" }
   | { page: "portal"; token: string };
@@ -72,11 +71,6 @@ export function useApp(): AppState {
 
 export const Pill = ({ tone, children }: { tone: Tone; children: ReactNode }) => <span className={`pill tone-${tone}`}>{children}</span>;
 
-export const ModelChip = ({ model }: { model: string }) => (
-  <span className={`chip${isClosedModel(model) ? " closed" : ""}`} title={model}>
-    {modelName(model)}
-  </span>
-);
 
 type Icon = typeof House;
 
@@ -86,7 +80,6 @@ const SECTION_ICON: Record<SectionId, Icon> = {
   clients: Users,
   filing: Landmark,
   firm: BriefcaseBusiness,
-  ai: Sparkles,
 };
 
 const PAGE_ICON: Record<Route["page"], Icon> = {
@@ -104,7 +97,6 @@ const PAGE_ICON: Record<Route["page"], Icon> = {
   payments: CreditCard,
   integrations: Plug,
   "firm-settings": Settings,
-  ai: Sparkles,
   portal: Scale,
 };
 
@@ -183,10 +175,9 @@ export function Rail({ route, data }: { route: Route; data: CheckResponse | null
       <a className="add" href="#/import" aria-label="Import cases" title="Import cases">
         <Plus size={20} strokeWidth={2.2} />
       </a>
-      {SECTIONS.filter((s) => s.id !== "ai").map(link)}
+      {SECTIONS.map(link)}
       <div className="gap" />
       <div className="sep" aria-hidden="true" />
-      {SECTIONS.filter((s) => s.id === "ai").map(link)}
       {data && (
         <div className="me" title={`${data.firm.firm.lawyer} · ${data.firm.firm.name}`}>
           {initials(data.firm.firm.lawyer)}

@@ -7,7 +7,6 @@ describe("navigation sections", () => {
     const pages = SECTIONS.flatMap((s) => s.pages.map((p) => p.page));
     expect(new Set(pages).size).toBe(pages.length);
     expect(pages.sort()).toEqual([
-      "ai",
       "court",
       "firm-settings",
       "home",

@@ -6,8 +6,8 @@ import { placeTour, scrollBlockFor } from "../src/tour/place.ts";
 import { OFFER, STEPS, tourReducer } from "../src/tour/steps.ts";
 
 describe("tour steps", () => {
-  it("has 10 steps with distinct ids in order", () => {
-    expect(STEPS).toHaveLength(10);
+  it("has 9 steps with distinct ids in order", () => {
+    expect(STEPS).toHaveLength(9);
     expect(STEPS.map((s) => s.id)).toEqual([
       "home-tiles",
       "home-chart",
@@ -18,10 +18,9 @@ describe("tour steps", () => {
       "inbox",
       "petition",
       "court",
-      "ai-log",
     ]);
-    expect(new Set(STEPS.map((s) => s.id)).size).toBe(10);
-    expect(new Set(STEPS.map((s) => s.target)).size).toBe(10);
+    expect(new Set(STEPS.map((s) => s.id)).size).toBe(9);
+    expect(new Set(STEPS.map((s) => s.target)).size).toBe(9);
   });
 
   it("has the approved titles in order", () => {
@@ -35,7 +34,6 @@ describe("tour steps", () => {
       "The client's side",
       "A petition from verified facts",
       "From filing to the judge's order",
-      "Every AI step, on the record",
     ]);
   });
 });
@@ -50,8 +48,8 @@ describe("tourReducer", () => {
 
   it("moves forward and closes after the last step", () => {
     expect(tourReducer({ open: true, i: 0 }, "next")).toEqual({ open: true, i: 1 });
-    expect(tourReducer({ open: true, i: 8 }, "next")).toEqual({ open: true, i: 9 });
-    expect(tourReducer({ open: true, i: 9 }, "next")).toEqual(closed);
+    expect(tourReducer({ open: true, i: 7 }, "next")).toEqual({ open: true, i: 8 });
+    expect(tourReducer({ open: true, i: 8 }, "next")).toEqual(closed);
   });
 
   it("steps back and stops at the first step", () => {

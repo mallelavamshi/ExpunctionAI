@@ -92,7 +92,7 @@ describe("workspaces", () => {
     expect(Object.fromEntries(r.cases.map((c) => [c.caseId, c.judgment.best?.status]))).toEqual(BASE_CASES);
     expect(r.cases.every((c) => c.source === "cases")).toBe(true);
     expect(r.firm.hosted).toBe(false);
-    expect(r.firm.nexusConfigured).toBe(false);
+    expect(r.firm.readerReady).toBe(false);
     expect(r.firm.workspace).toBe("private");
     expect(r.firm.limits).toEqual({ importsLeft: 3, draftsLeft: 20 });
   });
@@ -176,7 +176,7 @@ describe("AI limits", () => {
     expect(seen.calls).toBe(20);
     const check = await a.check();
     expect(check.firm.limits.draftsLeft).toBe(0);
-    expect(check.firm.nexusConfigured).toBe(true);
+    expect(check.firm.readerReady).toBe(true);
   });
 
   it("refuses a 4th import the same day", async () => {

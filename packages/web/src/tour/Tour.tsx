@@ -6,7 +6,7 @@ import "./tour.css";
 
 const WAIT_MS = 4000;
 
-/** The guided tour: an offer on each dashboard load, then 10 steps with a spotlight and a card beside it. */
+/** The guided tour: an offer on each dashboard load, then 9 steps with a spotlight and a card beside it. */
 export function Tour({ state, dispatch }: { state: TourState; dispatch: (a: TourAction) => void }) {
   const [offer, setOffer] = useState(true);
   const startRef = useRef<HTMLButtonElement>(null);

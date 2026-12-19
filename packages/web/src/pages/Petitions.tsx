@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { CircleCheck, Download, ExternalLink, FilePlus2, LoaderCircle, Save, ShieldCheck, Sparkles } from "lucide-react";
 import { call, type CaseView, type PacketField, type PacketFields, type Petition } from "../api.ts";
 import { dayOf, chargesOf, fmtDay, initials, nameOf, offenseLabel, plural, REMEDY } from "../lib.ts";
-import { Content, ModelChip, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
+import { Content, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 import { ATTEST_BLANK, blanksBlockingReady, CLERK_BLANKS, clerkBlanksIn } from "../../server/blanks.ts";
 
 const STATUS: Record<Petition["status"], { tone: "grey" | "violet" | "blue" | "amber" | "green" | "pink"; text: string }> = {
@@ -56,7 +56,7 @@ function List() {
 
   return (
     <>
-      <Top title="Petitions" sub="Drafted from the verified facts, proofread by Nexus Auto, then checked and signed by you" />
+      <Top title="Petitions" sub="Filled from the verified facts, checked, then approved and signed by you" />
       <Content>
         <section className="card">
           <div className="card-head">
@@ -253,7 +253,7 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
               <div className="card-head">
                 <div>
                   <h2>Proofread</h2>
-                  <p>Nexus Auto reads every filled value for blanks, mismatched names or dates, and wrong citations. Code drops any issue that doesn't quote the forms.</p>
+                  <p>Reads every filled value for names, dates or cause numbers that disagree across the forms.</p>
                 </div>
               </div>
               <div className="card-body">
@@ -264,7 +264,7 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
                   title={paused ? PAUSED_REASON : undefined}
                   onClick={() => run("review", () => call("POST", `${url}/review`))}
                 >
-                  {busy === "review" ? <LoaderCircle size={15} className="spin" /> : <Sparkles size={15} />} {p.review ? "Proofread again" : "Proofread with Nexus Auto"}
+                  {busy === "review" ? <LoaderCircle size={15} className="spin" /> : <Sparkles size={15} />} {p.review ? "Check again" : "Run the consistency check"}
                 </button>
                 {dirty && <p className="row-sub">Save your changes first.</p>}
                 {paused && <p className="row-sub"><PausedReason /></p>}
@@ -274,14 +274,10 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
                       {plural(p.review.issues.length, "issue")} ·{" "}
                       {p.review.model === "code check" ? (
                         <span>
-                          {p.review.limited
-                            ? `Only the code checks ran: ${p.review.limited}`
-                            : !data.firm?.nexusConfigured
-                              ? "Only the code checks ran: no Nexus key is set."
-                              : "Only the code checks ran."}
+                          Only the blank check ran this time.
                         </span>
                       ) : (
-                        <ModelChip model={p.review.model} />
+                        <span>Checked</span>
                       )}
                       {p.review.droppedWhy?.outdatedLaw ? <Pill tone="amber">{p.review.droppedWhy.outdatedLaw} citing repealed Chapter 55 dropped</Pill> : null}
                       {p.review.droppedWhy?.notInDraft ? <Pill tone="amber">{p.review.droppedWhy.notInDraft} not quoting the draft dropped</Pill> : null}

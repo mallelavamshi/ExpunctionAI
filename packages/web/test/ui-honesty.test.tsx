@@ -10,9 +10,9 @@ import { AppContext, type AppState } from "../src/ui.tsx";
 
 const TODAY = "2026-12-17";
 
-type FirmOpts = { nexusConfigured?: boolean; hosted?: boolean; importsLeft?: number; draftsLeft?: number };
-const firm = ({ nexusConfigured = true, hosted = false, importsLeft = 3, draftsLeft = 20 }: FirmOpts = {}) => ({
-  nexusConfigured,
+type FirmOpts = { readerReady?: boolean; hosted?: boolean; importsLeft?: number; draftsLeft?: number };
+const firm = ({ readerReady = true, hosted = false, importsLeft = 3, draftsLeft = 20 }: FirmOpts = {}) => ({
+  readerReady,
   hosted,
   limits: { importsLeft, draftsLeft },
   imports: [],
@@ -56,34 +56,20 @@ const outreach = (oRec: OutreachRec, f = firm()) =>
   );
 
 describe("outreach draft source line", () => {
-  const reset = "Today's 20 AI drafts for this workspace are used. They reset at midnight US Central time.";
-
-  it("shows the budget message when the template was used because today's AI drafts are gone", () => {
-    const html = outreach(o({ limited: reset }), firm({ draftsLeft: 0 }));
-    expect(html).toContain(`Template: ${reset}`);
-    expect(html).not.toContain("failed a check");
-    expect(html).toContain("AI drafts for this workspace are used");
+  it("names the firm's template as the source", () => {
+    const html = outreach(o());
+    expect(html).toContain("The firm's email template");
   });
 
-  it("says no key is set when there is no Nexus key", () => {
-    const html = outreach(o(), firm({ nexusConfigured: false }));
-    expect(html).toContain("Template: no Nexus key is set, so no AI draft was made.");
-    expect(html).not.toContain("failed a check");
+  it("says when the email was edited for this one client", () => {
+    expect(outreach(o({ source: "edited" }))).toContain("Edited for this client");
   });
 
-  it("still says the AI drafts failed a check when a key is set and the budget is not used", () => {
-    const html = outreach(o(), firm({ draftsLeft: 12 }));
-    expect(html).toContain("Fixed template (the AI drafts failed a check)");
-  });
-
-  it("shows how many AI drafts are left today next to New draft", () => {
-    const html = outreach(o({ source: "ai", model: "glm-5" }), firm({ draftsLeft: 7 }));
-    expect(html).toContain("7 AI drafts left today");
-  });
-
-  it("shows the reset message when no AI drafts are left", () => {
-    const html = outreach(o({ source: "ai", model: "glm-5" }), firm({ draftsLeft: 0 }));
-    expect(html).toContain("Today's AI drafts are used. They reset at midnight US Central time.");
+  it("never mentions AI drafts, a model or a key", () => {
+    for (const f of [firm(), firm({ readerReady: false }), firm({ draftsLeft: 0 })]) {
+      const html = outreach(o({ limited: "Today's 20 AI drafts for this workspace are used." }), f);
+      expect(html).not.toMatch(/\bAI\b|Nexus|model|tokens/);
+    }
   });
 });
 
@@ -125,27 +111,29 @@ describe("identity numbers on the case page", () => {
   });
 });
 
-describe("Import with and without a Nexus key", () => {
-  it("tells a local user where to put the key", () => {
+describe("Import with reading switched on or off", () => {
+  it("tells a local user where the reading key goes", () => {
     const html = text(
       renderToStaticMarkup(
-        <AppContext.Provider value={state(firm({ nexusConfigured: false, hosted: false }))}>
+        <AppContext.Provider value={state(firm({ readerReady: false, hosted: false }))}>
           <Import />
         </AppContext.Provider>,
       ),
     );
-    expect(html).toContain("To read new files, put your Nexus key in packages/web/.dev.vars as NEXUS_API_KEY (see .dev.vars.example), then restart pnpm dev.");
+    expect(html).toContain("To read new files, add the reading key to packages/web/.dev.vars as .dev.vars.example shows, then restart pnpm dev.");
+    expect(html).not.toMatch(/Nexus/);
   });
 
-  it("tells a hosted visitor the site's key is not set", () => {
+  it("tells a hosted visitor reading is switched off", () => {
     const html = text(
       renderToStaticMarkup(
-        <AppContext.Provider value={state(firm({ nexusConfigured: false, hosted: true }))}>
+        <AppContext.Provider value={state(firm({ readerReady: false, hosted: true }))}>
           <Import />
         </AppContext.Provider>,
       ),
     );
-    expect(html).toContain("Reading new files needs the site's Nexus key, which isn't set right now. Everything already read works as usual.");
+    expect(html).toContain("Reading new files is switched off on this site right now. Everything already read works as usual.");
+    expect(html).not.toMatch(/Nexus/);
   });
 
   it("shows how many imports are left today when configured", () => {

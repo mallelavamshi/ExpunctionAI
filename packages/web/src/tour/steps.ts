@@ -27,21 +27,21 @@ export const STEPS: TourStep[] = [
     route: "#/cases/hargrove-daniel",
     target: "case-facts",
     title: "Every fact quotes its page",
-    body: "Nexus Auto read these facts from the client's PDFs, and code checked that each quote is really on the page. Facts read from a scan wait for your confirmation before they count.",
+    body: "Each fact was read from the client's PDFs with the exact words it came from, and those words were checked against the page. Facts read from a scan wait for your confirmation before they count.",
   },
   {
     id: "import",
     route: "#/import",
     target: "import",
     title: "Read a new client's file live",
-    body: "These clients haven't been read yet. Pick one and Nexus Auto sorts every page and pulls out the facts in a few seconds. The result joins your library like any other case.",
+    body: "These clients haven't been read yet. Pick one and every page is sorted and its facts pulled out in a few seconds. The result joins your library like any other case.",
   },
   {
     id: "outreach-draft",
     route: "#/outreach?tab=drafts",
     target: "outreach-draft",
     title: "A first email that gives nothing away",
-    body: "Nexus Auto wrote this draft from the client's first name alone. Code checked it for case details, dates and legal words, and it goes nowhere until you approve it.",
+    body: "The firm approves one email once; each client's copy carries only their first name. It's checked for case details, dates and legal words, and nothing goes out until you send it.",
   },
   {
     id: "inbox",
@@ -55,7 +55,7 @@ export const STEPS: TourStep[] = [
     route: "#/petitions/whitfield-dana__c1__expunction",
     target: "petition",
     title: "A petition from verified facts",
-    body: "The official court forms are filled field by field from the verified facts and the firm's agency directory, with the dismissal order attached as an exhibit. Nexus Auto proofreads the filled values, and any field still waiting for you keeps it from being marked ready to file.",
+    body: "The official court forms are filled field by field from the verified facts and the firm's agency directory, with the dismissal order attached as an exhibit. A consistency check reads the filled values, and any field still waiting for you keeps it from being approved for filing.",
   },
   {
     id: "court",
@@ -64,20 +64,13 @@ export const STEPS: TourStep[] = [
     title: "From filing to the judge's order",
     body: "Filed petitions, hearing dates and the judge's orders, for every client the firm is helping.",
   },
-  {
-    id: "ai-log",
-    route: "#/ai",
-    target: "ai-log",
-    title: "Every AI step, on the record",
-    body: "Each call to Fireworks Nexus Auto is logged with the model that answered, how long it took and what code checked. Eligibility itself never uses AI.",
-  },
 ];
 
 /** The opening offer, worded as in the mock. */
 export const OFFER = {
   title: "Take a quick tour?",
-  body: "You're looking at a sample defense firm partway through its work. The tour shows how it finds former clients who can clear their record, reaches them and files, in 10 short steps.",
-  bullets: ["Read a new client's file live with Nexus Auto", "See each step from first email to the judge's order", "Skip or step back at any point"],
+  body: "You're looking at a sample defense firm partway through its work. The tour shows how it finds former clients who can clear their record, reaches them and files, in 9 short steps.",
+  bullets: ["Read a new client's file live", "See each step from first email to the judge's order", "Skip or step back at any point"],
 };
 
 export type TourAction = "start" | "next" | "back" | "skip" | "close";

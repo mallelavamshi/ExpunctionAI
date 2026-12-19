@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileSearch, Play, RefreshCw, ScanText, Scale, Upload } from "lucide-react";
+import { CircleDollarSign, Handshake, Inbox, Play, RefreshCw, Upload } from "lucide-react";
 import type { Finding } from "@expunction/judge";
 import type { CaseView } from "../api.ts";
 import { Donut, Sparkline, StepChart } from "../charts.tsx";
@@ -8,10 +8,10 @@ import {
   addDays,
   bucketOf,
   chargesOf,
+  dayOf,
   fmtDay,
   fmtShort,
   inLibraryTab,
-  isClosedModel,
   nameOf,
   offenseLabel,
   plural,
@@ -22,7 +22,7 @@ import {
   type Day,
 } from "../lib.ts";
 import { libraryHref } from "../nav.ts";
-import { Content, ModelChip, Top, useApp } from "../ui.tsx";
+import { Content, Top, useApp } from "../ui.tsx";
 
 type Item = { c: CaseView; offense: string; f: Finding };
 
@@ -129,18 +129,12 @@ export function Home() {
   const st = standing(cases.map((c) => bucketOf(c.judgment.best?.status)));
   const slices = LEGEND.map((l) => ({ label: l.label, value: st[l.id], color: l.color }));
 
-  // AI activity: every case event plus the firm's own AI calls that name a model.
-  const caseEvents = cases.flatMap((c) => c.events);
-  const firmEvents = data.firm.aiEvents.filter((e) => e.model);
-  const totalSteps = caseEvents.length + firmEvents.length;
-  const withModel = [...caseEvents, ...firmEvents].filter((e) => e.model);
-  const closedSteps = withModel.filter((e) => isClosedModel(e.model)).length;
-  const openPct = withModel.length ? Math.round(((withModel.length - closedSteps) / withModel.length) * 100) : 100;
-  const latest = cases
-    .slice()
-    .sort((a, b) => b.readAt.localeCompare(a.readAt))
-    .flatMap((c) => c.events.map((e) => ({ c, e })).reverse())
-    .slice(0, 3);
+  // What clients did last: yeses, payments and other replies from the portal, newest first.
+  const recent = data.firm.messages.filter((m) => m.direction === "in").slice(0, 5);
+  const clientName = (caseId: string) => {
+    const c = cases.find((x) => x.caseId === caseId);
+    return c ? nameOf(c) : caseId;
+  };
 
   const scrollTo = (id: string) => {
     setTab(id);
@@ -151,7 +145,7 @@ export function Home() {
     { id: "open", label: "Open items", count: todo.length },
     { id: "becoming", label: "Becoming eligible" },
     { id: "eligible", label: "Eligible now" },
-    { id: "ai", label: "AI activity" },
+    { id: "activity", label: "Client activity" },
   ];
 
   return (
@@ -296,40 +290,31 @@ export function Home() {
             )}
           </section>
 
-          <section className="panel" id="ai">
+          <section className="panel" id="activity">
             <div className="p-head">
-              <h2>AI activity</h2>
-              <span className="tag ok" style={{ marginLeft: "auto" }}>
-                {openPct}% open models
-              </span>
+              <h2>Client activity</h2>
+              <span className="note">What clients did in their portal</span>
+              <a className="p-link" href="#/inbox">
+                Inbox
+              </a>
             </div>
-            <div className="ai">
-              <div className="ai-meter">
-                <b className="num">{totalSteps}</b>
-                <span>AI steps so far</span>
-              </div>
-              <div className="ai-bar" role="img" aria-label={`${openPct}% open models, ${100 - openPct}% Claude`}>
-                <span style={{ width: `${openPct}%`, background: "var(--accent-2)" }} />
-                <span style={{ width: `${100 - openPct}%`, background: "#c3c8d2" }} />
-              </div>
-              <ul>
-                {latest.map(({ c, e }, i) => (
-                  <li key={`${c.caseId}-${i}`}>
-                    <span className="ic">{e.step === "classify" ? <ScanText size={16} /> : <FileSearch size={16} />}</span>
-                    <div>
-                      {e.step === "classify" ? "Sorted" : "Read facts from"} {e.target}
+            {recent.length === 0 ? (
+              <div className="empty">No replies from clients yet.</div>
+            ) : (
+              <ul className="activity">
+                {recent.map((m) => (
+                  <li key={m.id}>
+                    <span className="ic">{/^Payment|fee waived/i.test(m.subject) ? <CircleDollarSign size={16} /> : /said yes/i.test(m.subject) ? <Handshake size={16} /> : <Inbox size={16} />}</span>
+                    <a href={`#/cases/${m.caseId}`} style={{ color: "inherit" }}>
+                      {m.subject}
                       <small>
-                        {nameOf(c)} · {(e.ms / 1000).toFixed(1)} s
+                        {clientName(m.caseId)} · {fmtShort(dayOf(m.at), asOf)}
                       </small>
-                    </div>
-                    <ModelChip model={e.model} />
+                    </a>
                   </li>
                 ))}
               </ul>
-              <div className="ai-code">
-                <Scale size={15} /> The eligibility rules run in code: {data.judgedInMs} ms, no AI.
-              </div>
-            </div>
+            )}
           </section>
         </div>
 

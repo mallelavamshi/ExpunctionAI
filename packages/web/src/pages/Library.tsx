@@ -41,7 +41,7 @@ export function Library() {
               <b>
                 Check finished: {plural(cases.length, "case")} in {data.judgedInMs} ms
               </b>
-              <p>Judged against Chapter 55A and the nondisclosure rules in code. No AI calls; every finding is backed by a court document.</p>
+              <p>Judged against Chapter 55A and the nondisclosure rules. Every finding is backed by a court document.</p>
             </div>
             <div className="summary">
               <Pill tone="green">{count("now")} eligible now</Pill>

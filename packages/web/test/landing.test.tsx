@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { PublicStats } from "../server/api.ts";
 import { hero, Landing } from "../src/landing/Landing.tsx";
-import { modelLabel, searchTexts } from "../src/landing/format.ts";
+import { searchTexts } from "../src/landing/format.ts";
 
 const STATS: PublicStats = {
   firm: { name: "Quintavalle Defense", city: "Houston" },
@@ -37,7 +37,6 @@ describe("the landing page with live numbers", () => {
     expect(html).toContain("18 can file today");
     expect(html).toContain("4 more qualify");
     expect(html).toContain("8 more clients are waiting in Import");
-    expect(html).toContain("88 of 88 AI steps");
     expect(html).toContain("about 5 seconds");
   });
 
@@ -47,7 +46,11 @@ describe("the landing page with live numbers", () => {
   });
 
   it("shows the hero file's read time from the reader's log", () => {
-    expect(html).toContain(`Read by Nexus Auto in ${hero.seconds} seconds`);
+    expect(html).toContain(`Read in ${hero.seconds} seconds`);
+  });
+
+  it("names no AI vendor, model or step count", () => {
+    expect(html).not.toMatch(/Nexus|Fireworks|deepseek|glm|open models|AI step|closed model/i);
   });
 
   it("never says demo", () => {
@@ -101,30 +104,3 @@ describe("searchTexts", () => {
   });
 });
 
-describe("modelLabel", () => {
-  it("turns Fireworks model ids into readable names", () => {
-    expect(modelLabel("deepseek-v4p1-flash-1214-ultrafast")).toBe("DeepSeek V4.1 Flash, ultra-fast");
-    expect(modelLabel("glm-5p3")).toBe("GLM 5.3");
-    expect(modelLabel("glm-5-flash")).toBe("GLM 5 Flash");
-    expect(modelLabel("qwen3-coder-480b")).toBe("Qwen3 Coder 480B");
-    expect(modelLabel("kimi-k2")).toBe("Kimi K2");
-  });
-});
-
-describe("the open-models line", () => {
-  it("counts only the calls that ran on open models", () => {
-    const mixed: PublicStats = {
-      ...STATS,
-      ai: {
-        steps: 10,
-        models: [
-          { model: "claude-opus-5-5", calls: 2 },
-          { model: "deepseek-v4p1-flash-1214-ultrafast", calls: 8 },
-        ],
-        medianReadSeconds: 5,
-      },
-    };
-    const html = renderToStaticMarkup(<Landing stats={mixed} />);
-    expect(html).toContain("8 of 10");
-  });
-});

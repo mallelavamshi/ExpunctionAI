@@ -156,7 +156,7 @@ export function Portal({ token }: { token: string }) {
                   </a>
                 </div>
                 <p className="muted" style={{ fontSize: 12, marginTop: 14 }}>
-                  {details.explanation?.source === "ai" ? "Written with AI from your attorney's review and checked by our software." : "From your attorney's review."} {hello.firm.lawyer} reviews
+                  From your attorney's review. {hello.firm.lawyer} reviews
                   everything before anything is filed, and the court makes the final decision.
                 </p>
               </>

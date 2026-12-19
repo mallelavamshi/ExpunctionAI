@@ -99,7 +99,8 @@ export type Firm = {
   payments: Payment[];
   aiEvents: AppAiEvent[];
   imports: ImportJob[];
-  nexusConfigured: boolean;
+  /** Whether new files can be read: the reading key is set. */
+  readerReady: boolean;
   /** True on the public site. */
   hosted: boolean;
   /** What this workspace has left of today's AI budget. */
@@ -216,7 +217,7 @@ async function firm(): Promise<Firm> {
     payments: [...s.payments].reverse(),
     aiEvents: [...s.aiEvents].reverse(),
     imports: s.imports.map(importNow).reverse(),
-    nexusConfigured: !!env.NEXUS_API_KEY,
+    readerReady: !!env.NEXUS_API_KEY,
     hosted: env.HOSTED === "1",
     limits: await leftToday(env.DB, ws, today()),
     workspace: ws === BASE ? "base" : "private",
