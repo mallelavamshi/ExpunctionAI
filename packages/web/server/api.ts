@@ -169,7 +169,8 @@ function stageOf(caseId: string): Stage {
   if (court("filed")) return "filed";
   if (petitions.length) return "drafting";
   const portal = Object.values(s.portals).find((p) => p.caseId === caseId);
-  if (portal?.paidAt) return "paid";
+  // A check, cash or a waiver recorded by the firm counts the same as a portal payment.
+  if (portal?.paidAt || s.payments.some((p) => p.caseId === caseId)) return "paid";
   if (portal?.saidYesAt) return "said_yes";
   if (portal?.verifiedAt) return "verified";
   if (portal?.openedAt) return "opened";

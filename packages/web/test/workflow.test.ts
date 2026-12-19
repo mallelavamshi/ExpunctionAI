@@ -30,6 +30,12 @@ describe("a petition waits for payment", () => {
     expect(lead.payment!.method).toBe("waived");
   });
 
+  it("counts a client paid once a check, cash or waiver is recorded, with no portal payment", async () => {
+    expect((await leadOf("bhatt-anish")).stage).toBe("new");
+    expect((await a.req("/api/payments", { json: { caseId: "bhatt-anish", method: "check" } })).status).toBe(200);
+    expect((await leadOf("bhatt-anish")).stage).toBe("paid");
+  });
+
   it("records a check payment at the flat fee, once", async () => {
     const r = await a.req("/api/payments", { json: { caseId: "bhatt-anish", method: "check", note: "Check 1042" } });
     expect(r.status).toBe(200);

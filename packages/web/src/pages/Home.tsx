@@ -3,7 +3,7 @@ import { CircleDollarSign, Handshake, Inbox, Play, RefreshCw, Upload } from "luc
 import type { Finding } from "@expunction/judge";
 import type { CaseView } from "../api.ts";
 import { Donut, Sparkline, StepChart } from "../charts.tsx";
-import { countSeries, STAGE_LABEL, standing, stepSeries, type Upcoming } from "../homeData.ts";
+import { countSeries, funnelCounts, STAGE_LABEL, standing, stepSeries, type Upcoming } from "../homeData.ts";
 import {
   addDays,
   bucketOf,
@@ -366,28 +366,16 @@ export function Home() {
   );
 }
 
-/** Screened to granted: where every client stands, from the firm's records. */
-function Funnel() {
+/** Screened to granted: how many clients reached each step, from the firm's records. Leads shows the same numbers. */
+export function Funnel() {
   const { data } = useApp();
-  const cs = data.cases;
-  const reached = (stages: string[]) => cs.filter((c) => stages.includes(c.lead.stage)).length;
-  const after = (i: number) => STAGES.slice(i);
-  const rows = [
-    { label: "Screened", n: cs.length, href: "#/library" },
-    { label: "Have a result to offer", n: cs.filter((c) => c.lead.canContact).length, href: "#/outreach" },
-    { label: "Emailed", n: reached(after(2)), href: "#/inbox" },
-    { label: "Confirmed identity", n: reached(after(4)), href: "#/leads" },
-    { label: "Said yes", n: reached(after(5)), href: "#/leads" },
-    { label: "Paid", n: reached(after(6)), href: "#/payments" },
-    { label: "Filed in court", n: reached(after(8)), href: "#/court" },
-    { label: "Granted", n: reached(["granted"]), href: "#/court" },
-  ];
+  const rows = funnelCounts(data.cases);
   const max = Math.max(1, rows[0]!.n);
   return (
     <section className="panel">
       <div className="p-head">
         <h2>From file to order</h2>
-        <span className="note">Where every client stands. Each step moves by itself as clients act in the portal and you update the court tracker.</span>
+        <span className="note">How many clients reached each step. Each moves by itself as clients act in the portal and you update the court tracker.</span>
       </div>
       <div className="funnel">
         {rows.map((r) => (
@@ -405,9 +393,6 @@ function Funnel() {
     </section>
   );
 }
-
-/** Lead stages in order; "denied" counts as filed. */
-const STAGES = ["new", "drafted", "contacted", "opened", "verified", "said_yes", "paid", "drafting", "filed", "hearing_set", "granted", "denied"];
 
 function TodoRow({ c, offense, f }: Item) {
   const { asOf } = useApp();
