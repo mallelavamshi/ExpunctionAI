@@ -509,3 +509,30 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 
 @media (prefers-reduced-motion: reduce) { .stage-tile-chev { transition: none; } }
 .court-form { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-end; }
 .court-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--label); font-weight: 600; }
+
+/* Case page: the charges as a list; the picked one opens its result, its documents show beside it. */
+.charges { padding: 0 0 6px; }
+.charges .arrest-head { padding: 10px 18px 4px; }
+.charge-item { border-top: 1px solid var(--line); }
+.charge-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 18px; font: inherit; text-align: left; color: var(--ink); background: none; border: none; cursor: pointer; }
+.charge-row:hover, .charge-row.selected { background: #f4faf9; }
+.charge-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.charge-chev { flex: none; color: var(--muted); transition: transform 0.15s ease; }
+.charge-row.selected .charge-chev { transform: rotate(90deg); }
+.charge-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.charge-main b { font-size: 14px; }
+.charge-main small { font-size: 12.5px; color: var(--muted); }
+.charge-detail { padding: 0 18px 12px 43px; }
+.doc-toggle { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; padding: 0; font: inherit; text-align: left; color: var(--ink); background: none; border: none; cursor: pointer; }
+.doc-toggle .muted { font-size: 12.5px; margin-left: 4px; }
+.doc-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.doc-chev { flex: none; color: var(--muted); transition: transform 0.15s ease; }
+.doc.open .doc-chev { transform: rotate(90deg); }
+.doc-facts { margin-top: 6px; }
+.doc-group { padding: 12px 18px 4px; font-size: 12px; font-weight: 650; color: var(--label); }
+.pay-methods { display: flex; flex-wrap: wrap; gap: 8px; }
+.pay-method { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--line-2); border-radius: 8px; font-size: 13.5px; cursor: pointer; }
+.pay-method.on { border-color: var(--accent); background: var(--accent-soft); }
+.pay-method input { accent-color: var(--accent); }
+.pay-note { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--label); max-width: 420px; }
+@media (prefers-reduced-motion: reduce) { .charge-chev, .doc-chev { transition: none; } }

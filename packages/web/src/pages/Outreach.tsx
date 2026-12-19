@@ -79,11 +79,11 @@ const fill = (t: { subject: string; body: string }, firstName: string) => ({
 });
 const showLink = (body: string) => body.replaceAll("{{portal_link}}", "[their private link]");
 
-/** What the hash asks for: `#/outreach?tab=scheduled`, `#/outreach?template=open`. */
-function fromHash(hash: string): { tab: OutTab; template: boolean } {
+/** What the hash asks for: `#/outreach?tab=scheduled`, `#/outreach?template=open`, `#/outreach?open=<caseId>`. */
+function fromHash(hash: string): { tab: OutTab; template: boolean; open: string | null } {
   const q = new URLSearchParams(hash.split("?")[1] ?? "");
   const wanted = q.get("tab");
-  return { tab: TABS.some((t) => t.id === wanted) ? (wanted as OutTab) : "ready", template: q.get("template") === "open" };
+  return { tab: TABS.some((t) => t.id === wanted) ? (wanted as OutTab) : "ready", template: q.get("template") === "open", open: q.get("open") };
 }
 
 // ---------- the page ----------
@@ -103,7 +103,7 @@ export function Outreach() {
       <Top title="Outreach" sub="One email the firm approves, with each client's first name in it. Nothing goes out until you send it" />
       <Content>
         {error && <p className="err">{error}</p>}
-        <OutreachBoard cases={data.cases} template={template} onTemplate={setTemplate} initialTab={start.tab} initialTemplate={start.template} />
+        <OutreachBoard cases={data.cases} template={template} onTemplate={setTemplate} initialTab={start.tab} initialTemplate={start.template} initialOpen={start.open} />
       </Content>
     </>
   );
