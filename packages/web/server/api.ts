@@ -70,7 +70,7 @@ const CASE_FILE = /^\w[\w.-]{0,127}\.(pdf|jpe?g|png)$/i;
 const TOKEN = /^[a-z0-9_]{8,64}$/;
 
 export type KeyedFact = Fact & { key: string };
-export type Stage = "new" | "drafted" | "contacted" | "opened" | "verified" | "said_yes" | "paid" | "petition" | "filed" | "hearing_set" | "granted" | "denied";
+export type Stage = "new" | "drafted" | "contacted" | "opened" | "verified" | "said_yes" | "paid" | "drafting" | "filed" | "hearing_set" | "granted" | "denied";
 export type Lead = {
   stage: Stage;
   firstName: string;
@@ -162,7 +162,7 @@ function stageOf(caseId: string): Stage {
   if (court("denied")) return "denied";
   if (court("hearing_set")) return "hearing_set";
   if (court("filed")) return "filed";
-  if (petitions.length) return "petition";
+  if (petitions.length) return "drafting";
   const portal = Object.values(s.portals).find((p) => p.caseId === caseId);
   if (portal?.paidAt) return "paid";
   if (portal?.saidYesAt) return "said_yes";
@@ -241,6 +241,16 @@ function offer(j: CaseJudgment): { finding: Finding; chargeId: string } | null {
   const hit = findCharge(j, best.chargeId);
   const finding = hit?.charge.findings.find((f) => f.remedy === best.remedy);
   return finding ? { finding, chargeId: best.chargeId } : null;
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "2027-02-14" → "February 14, 2027". */
+export const longDay = (d: string) => `${MONTHS[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}, ${d.slice(0, 4)}`;
+
+/** Why a first email can't go yet to a client whose best result is still waiting; null when it can. */
+function scheduledReason(j: CaseJudgment, first: string): string | null {
+  const best = j.best;
+  return best?.status === "waiting" ? `Scheduled: ${first} qualifies on ${best.eligibleOn ? longDay(best.eligibleOn) : "a later date"}.` : null;
 }
 
 type AppEnv = { Bindings: Env };
@@ -421,6 +431,8 @@ app.post("/api/outreach/:caseId/draft", async (c) => {
   const found = await caseFor(c.req.param("caseId"));
   if (!found) return c.json({ error: "not found" }, 404);
   if (!offer(found.judgment)) return c.json({ error: "This client has no eligible or waiting result yet, so there is nothing to offer." }, 409);
+  const scheduled = scheduledReason(found.judgment, found.first);
+  if (scheduled) return c.json({ error: scheduled }, 409);
   if (load().outreach[found.result.caseId]?.sentAt) return c.json({ error: "Already sent." }, 409);
   const forbidden = forbiddenFromFacts(found.result.facts);
   const r = await draftOutreach(found.result.caseId, found.first, forbidden);
@@ -457,6 +469,8 @@ app.post("/api/outreach/:caseId/send", async (c) => {
   const caseId = found.result.caseId;
   const o = load().outreach[caseId];
   if (!o || o.sentAt) return c.json({ error: "Nothing to send." }, 409);
+  const scheduled = scheduledReason(found.judgment, found.first);
+  if (scheduled) return c.json({ error: scheduled }, 409);
   if (!o.checks.every((x) => x.ok)) return c.json({ error: "The draft fails a check. Fix it before sending." }, 409);
   const token = newId("p").toLowerCase();
   const origin = new URL(c.req.url).origin;
@@ -614,6 +628,28 @@ app.post("/api/portal/:token/yes", async (c) => {
   return c.json(await details({ ...found, p: { ...found.p, address } }));
 });
 
+const OFFLINE = { check: "Paid by check", cash: "Paid in cash", waived: "Fee waived" } as const;
+
+/** The lawyer records a payment taken outside the portal (check or cash) or waives the fee: the only way past the portal's checkout. */
+app.post("/api/payments", async (c) => {
+  const { caseId, method, note } = (await c.req.json().catch(() => ({}))) as { caseId?: unknown; method?: unknown; note?: unknown };
+  if (typeof caseId !== "string" || typeof method !== "string" || !Object.hasOwn(OFFLINE, method) || (note !== undefined && typeof note !== "string")) {
+    return c.json({ error: "Give caseId and a method: check, cash or waived." }, 400);
+  }
+  const found = await caseFor(caseId);
+  if (!found) return c.json({ error: "not found" }, 404);
+  if (!offer(found.judgment)) return c.json({ error: "This client has no eligible or waiting result, so there is nothing to take a payment for." }, 409);
+  if (load().payments.some((p) => p.caseId === found.result.caseId)) return c.json({ error: "This client has already paid." }, 409);
+  const how = method as keyof typeof OFFLINE;
+  const extra = typeof note === "string" && note.trim() ? `: ${note.trim().slice(0, 200)}` : "";
+  const payment: Payment = { id: newId("pay"), caseId: found.result.caseId, amount: how === "waived" ? 0 : FLAT_FEE, at: now(), method: how, note: `${OFFLINE[how]}${extra}` };
+  update((s) => {
+    s.payments.push(payment);
+  });
+  inbox(found.result.caseId, how === "waived" ? `${found.first}: fee waived` : paymentSubject(found.first, FLAT_FEE), `${OFFLINE[how]}${extra}.`);
+  return c.json(payment);
+});
+
 const paymentSubject = (first: string, amount: number) => `Payment from ${first}: $${amount.toLocaleString("en-US")}`;
 
 /**
@@ -765,6 +801,7 @@ app.post("/api/petitions", async (c) => {
   const found = await filingInputFor(caseId, chargeId, remedy);
   if (!found) return c.json({ error: "not found" }, 404);
   if (found.finding.status !== "eligible") return c.json({ error: "Draft petitions only for results that are eligible today." }, 409);
+  if (!load().payments.some((p) => p.caseId === found.caseId)) return c.json({ error: "Draft a petition only after the client has paid or you've recorded a waiver." }, 409);
   const id = `${found.caseId}__${chargeId}__${remedy}`.toLowerCase();
   const prev = load().petitions[id];
   if (prev && prev.status !== "draft" && prev.status !== "ready") return c.json({ error: "Already filed." }, 409);

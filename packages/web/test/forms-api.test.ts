@@ -10,6 +10,7 @@ import { BASE, putCase } from "../server/repo.ts";
 import { openSqliteD1 } from "../server/sqlite-d1.ts";
 import type { Petition } from "../server/store.ts";
 import { confirmationsFor } from "../../../scripts/story-check.ts";
+import { waive } from "./helpers.ts";
 
 const REPO = resolve(import.meta.dirname, "../../..");
 /** A dismissed case whose every fact is verified: eligible under art. 55A.054. */
@@ -74,6 +75,7 @@ async function draft() {
   await confirmFacts(b.req, CASE, JSON.parse(readFileSync(join(REPO, "seed", "cases", `${CASE}.json`), "utf8")) as CaseResult);
   const directory = JSON.parse(readFileSync(join(REPO, "seed", "directory.json"), "utf8"));
   expect((await b.req("/api/directory", { method: "PUT", json: directory })).status).toBe(200);
+  await waive(b.req, CASE);
   const res = await b.req("/api/petitions", { json: { caseId: CASE, chargeId: "C1", remedy: "expunction" } });
   expect(res.status).toBe(200);
   return { b, petition: (await res.json()) as Petition };

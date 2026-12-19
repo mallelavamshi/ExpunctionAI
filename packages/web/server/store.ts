@@ -78,7 +78,7 @@ export type Portal = {
 
 export type Explanation = { caseId: string; text: string; checks: Check[]; source: "ai" | "template"; model?: string; at: string; remedy: string; status: string };
 
-export type Payment = { id: string; caseId: string; amount: number; at: string; method: "in_app_checkout" | "stripe"; note: string };
+export type Payment = { id: string; caseId: string; amount: number; at: string; method: "in_app_checkout" | "stripe" | "check" | "cash" | "waived"; note: string };
 
 export type CourtStatus = "draft" | "ready" | "filed" | "hearing_set" | "granted" | "denied";
 

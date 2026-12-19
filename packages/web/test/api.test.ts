@@ -9,81 +9,10 @@ import { BASE, loadStore, putCase, saveStore } from "../server/repo.ts";
 import { openSqliteD1 } from "../server/sqlite-d1.ts";
 import { newId, type ImportJob, type Outreach } from "../server/store.ts";
 import worker from "../server/worker.ts";
+import { AS_OF, BASE_CASES, browser, memR2, setup, WITH_PDFS, type Setup } from "./helpers.ts";
 
 const REPO = resolve(import.meta.dirname, "../../..");
 const SERVER = resolve(import.meta.dirname, "../server");
-/** Judged as of this day, so "waiting" stays waiting whatever day the tests run. */
-const AS_OF = "2026-12-17";
-
-/** One client of each kind, from the sample firm: see fixtures/truth/<id>.json expectedResult. */
-const BASE_CASES = { "bhatt-anish": "eligible", "pacheco-veronica": "waiting", "grissom-tara": "not_eligible" } as const;
-const WITH_PDFS = "bhatt-anish";
-
-function memR2(): R2Like {
-  const map = new Map<string, Uint8Array>();
-  return {
-    async get(key) {
-      const v = map.get(key);
-      return v ? { arrayBuffer: async () => new Uint8Array(v).buffer } : null;
-    },
-    async put(key, body) {
-      map.set(key, typeof body === "string" ? new TextEncoder().encode(body) : body);
-    },
-  };
-}
-
-async function setup(extra: Partial<Env> = {}) {
-  const env: Env = { DB: openSqliteD1(":memory:"), FILES: memR2(), ...extra };
-  for (const id of Object.keys(BASE_CASES)) {
-    const result = JSON.parse(readFileSync(join(REPO, "seed", "cases", `${id}.json`), "utf8")) as CaseResult;
-    await putCase(env.DB, BASE, result, "cases");
-  }
-  const withPdfs = JSON.parse(readFileSync(join(REPO, "seed", "cases", `${WITH_PDFS}.json`), "utf8")) as CaseResult;
-  for (const f of withPdfs.files) await env.FILES.put(`pdf/${WITH_PDFS}/${f.file}`, new Uint8Array(readFileSync(join(REPO, "fixtures", "cases", WITH_PDFS, f.file))));
-  await env.FILES.put("pages/index.json", JSON.stringify({ folders: [{ caseId: "bell-marcus", files: ["booking-sheet.pdf", "intake-sheet.pdf", "judgment-of-acquittal.pdf"] }] }));
-  const pagesDir = join(REPO, "seed", "pages", "bell-marcus");
-  for (const name of readdirSync(pagesDir)) await env.FILES.put(`pages/bell-marcus/${name}`, new Uint8Array(readFileSync(join(pagesDir, name))));
-
-  const app = createApp();
-  const pending: Promise<unknown>[] = [];
-  const execCtx = { waitUntil: (p: Promise<unknown>) => void pending.push(p), passThroughOnException() {}, props: {} };
-  const settle = async () => {
-    while (pending.length) await Promise.allSettled(pending.splice(0));
-  };
-  return { env, app, settle, raw: (path: string, init: RequestInit = {}) => app.request(path, init, env, execCtx) };
-}
-
-type Setup = Awaited<ReturnType<typeof setup>>;
-
-/** A browser: keeps the xws cookie between requests. */
-function browser(t: Setup) {
-  let ws: string | undefined;
-  const req = async (path: string, init: RequestInit & { json?: unknown } = {}): Promise<Response> => {
-    // Like the dashboard, which opens with a check: that is what makes the visitor's copy of the firm.
-    if (!ws && path !== "/api/check") await req("/api/check", { json: {} });
-    const headers = new Headers(init.headers);
-    if (ws) headers.set("cookie", `xws=${ws}`);
-    const { json, ...rest } = init;
-    if (json !== undefined) {
-      headers.set("content-type", "application/json");
-      rest.body = JSON.stringify(json);
-      rest.method ??= "POST";
-    }
-    const res = await t.raw(path, { ...rest, headers });
-    const set = res.headers.get("set-cookie");
-    const m = set?.match(/xws=([^;]+)/);
-    if (m) ws = m[1];
-    return res;
-  };
-  return {
-    req,
-    get ws() {
-      return ws;
-    },
-    check: async () => (await (await req("/api/check", { json: { asOf: AS_OF } })).json()) as CheckResponse,
-  };
-}
-
 const countWorkspaces = async (env: Env) => (await env.DB.prepare("SELECT COUNT(*) AS n FROM workspaces").first<{ n: number }>())!.n;
 
 /** Answers every Nexus call with a usable tool call. Counts any request not made with test-key. */

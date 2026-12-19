@@ -50,7 +50,7 @@ export const STAGE_LABEL: Record<CaseView["lead"]["stage"], string> = {
   verified: "Identity confirmed",
   said_yes: "Said yes",
   paid: "Paid",
-  petition: "Petition drafted",
+  drafting: "Drafting the petition",
   filed: "Filed",
   hearing_set: "Hearing set",
   granted: "Granted",

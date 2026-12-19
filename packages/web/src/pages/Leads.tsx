@@ -9,11 +9,11 @@ const LANES: { id: string; label: string; stages: Stage[]; next: string }[] = [
   { id: "verified", label: "Saw result", stages: ["verified"], next: "Waiting for a yes" },
   { id: "said_yes", label: "Said yes", stages: ["said_yes"], next: "Waiting for payment" },
   { id: "paid", label: "Paid", stages: ["paid"], next: "Draft the petition" },
-  { id: "court", label: "In court", stages: ["petition", "filed", "hearing_set", "granted", "denied"], next: "" },
+  { id: "court", label: "In court", stages: ["drafting", "filed", "hearing_set", "granted", "denied"], next: "" },
 ];
 
 const COURT_TEXT: Partial<Record<Stage, string>> = {
-  petition: "Petition drafted",
+  drafting: "Drafting the petition",
   filed: "Filed, waiting",
   hearing_set: "Hearing set",
   granted: "Granted",

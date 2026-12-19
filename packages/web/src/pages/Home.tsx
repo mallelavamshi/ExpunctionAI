@@ -66,7 +66,7 @@ const STAGE_TONE: Record<CaseView["lead"]["stage"], "ok" | "acc" | "later" | "gr
   verified: "acc",
   said_yes: "acc",
   paid: "acc",
-  petition: "later",
+  drafting: "later",
   filed: "later",
   hearing_set: "later",
   granted: "ok",
@@ -422,7 +422,7 @@ function Funnel() {
 }
 
 /** Lead stages in order; "denied" counts as filed. */
-const STAGES = ["new", "drafted", "contacted", "opened", "verified", "said_yes", "paid", "petition", "filed", "hearing_set", "granted", "denied"];
+const STAGES = ["new", "drafted", "contacted", "opened", "verified", "said_yes", "paid", "drafting", "filed", "hearing_set", "granted", "denied"];
 
 function TodoRow({ c, offense, f }: Item) {
   const { asOf } = useApp();
