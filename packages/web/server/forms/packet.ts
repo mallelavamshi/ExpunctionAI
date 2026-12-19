@@ -10,7 +10,7 @@ import { ParseSpeeds, PDFCheckBox, PDFDict, PDFDocument, PDFDropdown, PDFName, P
 import { sniffKind } from "../upload-rules.ts";
 import type { FilingData } from "./data.ts";
 import { resolveFields, type FormInstance, type ResolvedField } from "./fields.ts";
-import { packetForms } from "./forms.ts";
+import { packetDocuments, packetForms } from "./forms.ts";
 
 export { formsFor, packetFields, packetForms } from "./forms.ts";
 
@@ -131,22 +131,27 @@ export type PacketInput = {
   fields: Record<string, string>;
   causeNumber?: string;
   read: Reader;
+  /** One document only: a form's key in the packet (e.g. "crt-acr-202#2"), or "exhibits" for the disposition pages. */
+  only?: string;
 };
 
 /** The whole packet as one PDF. Throws when a ready form is missing (the forms aren't uploaded). */
-export async function buildPacket({ data, caseId, fileDir = `pdf/${caseId}`, fields, causeNumber, read }: PacketInput): Promise<Uint8Array> {
+export async function buildPacket({ data, caseId, fileDir = `pdf/${caseId}`, fields, causeNumber, read, only }: PacketInput): Promise<Uint8Array> {
+  if (only !== undefined && !packetDocuments(data).includes(only)) throw new NotInPacket(only);
   const packet = await PDFDocument.create();
-  packet.setTitle(`Filing packet: ${data.petitioner.name?.value ?? caseId}`);
+  packet.setTitle(`${only && only !== "exhibits" ? only.replace("#", " copy ") : "Filing packet"}: ${data.petitioner.name?.value ?? caseId}`);
   packet.setProducer("Quintavalle Defense Law");
   const exhibitFont = await packet.embedFont(StandardFonts.HelveticaBold);
 
   for (const inst of packetForms(data)) {
+    if (only !== undefined && inst.form !== only) continue;
     const blank = await read(`forms/${inst.formId}.pdf`);
     if (!blank) throw new Error(`The form ${inst.formId} isn't uploaded. Run pnpm forms, then pnpm seed.`);
     const filled = await filledDoc(blank, inst, data, fields, causeNumber);
     await appendForm(packet, filled, inst.form.replace("#", "-"));
   }
 
+  if (only !== undefined && only !== "exhibits") return packet.save(SAVE);
   // The exhibits: the disposition documents' own pages, in the order of the charges.
   const seen = new Set<string>();
   let letter = 0;
@@ -173,6 +178,13 @@ export async function buildPacket({ data, caseId, fileDir = `pdf/${caseId}`, fie
     }
   }
   return packet.save(SAVE);
+}
+
+/** Asked for a document the packet doesn't hold. */
+export class NotInPacket extends Error {
+  constructor(doc: string) {
+    super(`The packet has no document ${doc.slice(0, 60)}.`);
+  }
 }
 
 /** A photographed or scanned page (JPG, PNG) added as a letter-size page, the image fitted inside half-inch margins. */

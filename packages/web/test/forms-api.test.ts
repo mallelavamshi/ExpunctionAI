@@ -157,6 +157,39 @@ describe("the packet-based petition API", { timeout: 60_000 }, () => {
     expect((await b.req(`/api/petitions/${PETITION}/fields`, { method: "PUT", json: { fields: {} } })).status).toBe(409);
   });
 
+  it("serves one filled form on its own, and 404 for a form the packet doesn't hold", async () => {
+    const { b } = await draft();
+    const res = await b.req(`/api/petitions/${PETITION}/forms/${FORM.notice}.pdf`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("application/pdf");
+    const one = await PDFDocument.load(new Uint8Array(await res.arrayBuffer()));
+    const blank = await PDFDocument.load(new Uint8Array(readFileSync(join(REPO, "forms", "ready", `${FORM.notice}.pdf`))));
+    expect(one.getPageCount()).toBe(blank.getPageCount());
+    expect(one.getForm().getTextField(`${FORM.notice}.Text1`)).toBeTruthy();
+    expect(one.getPageCount()).toBeLessThan((await packetOf(b)).getPageCount());
+    expect((await b.req(`/api/petitions/${PETITION}/forms/crt-acr-999.pdf`)).status).toBe(404);
+  });
+
+  it("serves the exhibits on their own", async () => {
+    const { b } = await draft();
+    const res = await b.req(`/api/petitions/${PETITION}/forms/exhibits.pdf`);
+    expect(res.status).toBe(200);
+    expect((await PDFDocument.load(new Uint8Array(await res.arrayBuffer()))).getPageCount()).toBeGreaterThan(0);
+  });
+
+  it("locks an approved petition's fields and attestation until it is reopened", async () => {
+    const { b } = await draft();
+    const blanks = (await fieldsOf(b)).fields.filter((f) => f.blank);
+    await b.req(`/api/petitions/${PETITION}/fields`, { method: "PUT", json: { fields: Object.fromEntries(blanks.map((f) => [f.key, "Filled by counsel"])) } });
+    expect((await b.req(`/api/petitions/${PETITION}/status`, { json: { status: "ready" } })).status).toBe(200);
+    const locked = await b.req(`/api/petitions/${PETITION}/fields`, { method: "PUT", json: { fields: { [`${FORM.petitionDismissed}/Text12`]: "W" } } });
+    expect(locked.status).toBe(409);
+    expect(((await locked.json()) as { error: string }).error).toBe("Reopen the petition to change it.");
+    expect((await b.req(`/api/petitions/${PETITION}/attest`, { method: "POST" })).status).toBe(409);
+    expect((await b.req(`/api/petitions/${PETITION}/status`, { json: { status: "draft" } })).status).toBe(200);
+    expect((await b.req(`/api/petitions/${PETITION}/fields`, { method: "PUT", json: { fields: { [`${FORM.petitionDismissed}/Text12`]: "W" } } })).status).toBe(200);
+  });
+
   it("opens a petition drafted before the forms, building its fields from the case data", async () => {
     const t = await setup();
     const b = browser(t);

@@ -175,7 +175,7 @@ describe("petition blanks", () => {
   const petitionText = (extra = "") =>
     `CAUSE NO. [assigned by the district clerk]\nIN THE DISTRICT COURT [court number, assigned at filing]\nPetitioner Kevin Tanaka asks the court.${extra}`;
   const editor = (body: string) => {
-    const p = { id: "tanaka-kevin__c1__expunction", caseId: "tanaka-kevin", chargeId: "c1", remedy: "expunction", cite: "art. 55A", text: body, draftedAt: TODAY, status: "draft", history: [] };
+    const p = { id: "tanaka-kevin__c1__expunction", caseId: "tanaka-kevin", chargeId: "c1", remedy: "expunction", cite: "art. 55A", forms: ["crt-acr-101", "crt-acr-102"], text: body, draftedAt: TODAY, status: "draft", history: [] };
     const kc = { caseId: "tanaka-kevin", judgment: { person: { name: "Kevin Tanaka" } }, lead: { stage: "paid", petitions: [p] } } as unknown as CaseView;
     const s = state();
     (s.data as unknown as { cases: CaseView[] }).cases = [kc];
@@ -187,20 +187,21 @@ describe("petition blanks", () => {
       ),
     );
   };
-  const readyButton = (html: string) => html.match(/<button[^>]*>(?:(?!<\/button>).)*Mark ready to file/s)?.[0] ?? "";
+  const readyButton = (html: string) => html.match(/<button[^>]*>(?:(?!<\/button>).)*Approve for filing/s)?.[0] ?? "";
 
-  it("can be marked ready when only the clerk's blanks are left, since the clerk fills them at filing", () => {
+  it("can be approved when only the clerk's blanks are left, since the clerk fills them at filing", () => {
     const html = editor(petitionText());
     expect(readyButton(html)).not.toContain("disabled");
-    expect(html).toContain("No fields left for you · The clerk fills: cause number, court number");
+    expect(html).toContain("No fields left for you");
+    expect(html).toContain("The clerk fills the cause number and court number");
   });
 
-  it("can't be marked ready while a blank for the lawyer is left, and offers the attestation that clears it", () => {
+  it("can't be approved while a blank for the lawyer is left, and offers the attestation that clears it", () => {
     const html = editor(petitionText("\n[lawyer to confirm against the client's full criminal history]"));
     expect(readyButton(html)).toContain("disabled");
-    expect(readyButton(html)).toContain("Fill every [blank] first");
+    expect(readyButton(html)).toContain("Fill every field for you first");
     expect(html).toContain("1 field for you");
-    expect(html).toContain("I checked the criminal history");
+    expect(html).toContain("I checked it");
   });
 
   it("shows the filled forms in the page, with Open and Download links", () => {

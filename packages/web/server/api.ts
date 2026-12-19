@@ -29,6 +29,7 @@ import { leftToday, networkKey, takeAi, takeCopy, TOO_MANY_COPIES } from "./limi
 import { formTitle } from "./forms/catalog.ts";
 import { filingData, type FilingInput } from "./forms/data.ts";
 import type { ResolvedField } from "./forms/fields.ts";
+import { packetDocuments } from "./forms/forms.ts";
 import { ATTEST_BLANK, ATTESTATION, blanksBlockingReady, findCharge, petitionPacket, withAttestation, withCauseNumber, type PetitionPacket, type PetitionState } from "./petition.ts";
 import { BASE, countPortalTry, createWorkspace, findPortalWorkspace, listCases, loadStore, lockPortal, putCase, resetWorkspace, saveStore, touchWorkspace } from "./repo.ts";
 import { CONTENT_TYPE, kindOfName } from "./upload-rules.ts";
@@ -897,6 +898,8 @@ const PETITION_NOT_FOUND = "This petition's case or charge is no longer in the f
 export type PacketField = Omit<ResolvedField, "formId" | "name"> & { formTitle: string };
 export type PacketFields = {
   forms: { form: string; title: string }[];
+  /** Whether the packet ends with exhibit pages from the case file (GET .../forms/exhibits.pdf). */
+  exhibits: boolean;
   fields: PacketField[];
   /** Fields waiting for the lawyer (each shows as a [blank] and blocks "ready"). */
   forLawyer: number;
@@ -909,6 +912,7 @@ function fieldsView(packet: PetitionPacket): PacketFields {
   const clerkKinds = new Set(packet.fields.filter((f) => f.clerk && !f.value).map((f) => f.clerk!));
   return {
     forms: packet.forms.map((form) => ({ form, title: formTitle(form) })),
+    exhibits: packetDocuments(packet.data).includes("exhibits"),
     fields,
     forLawyer: packet.fields.filter((f) => f.blank).length,
     clerk: [...(clerkKinds.has("cause") ? ["cause number"] : []), ...(clerkKinds.has("court") ? ["court number"] : [])],
@@ -947,9 +951,9 @@ app.post("/api/petitions", async (c) => {
   return c.json(p);
 });
 
-/** The filled packet as one PDF, the way the clerk will get it. */
-app.get("/api/petitions/:id/packet.pdf", async (c) => {
-  const p = load().petitions[c.req.param("id")];
+/** The filled packet, or one document of it (a form's key, or "exhibits"), as a PDF the way the clerk will get it. */
+async function packetPdf(c: Context<AppEnv>, id: string, only?: string): Promise<Response> {
+  const p = load().petitions[id];
   if (!p) return c.text("Not found", 404);
   const found = await filingInputFor(p.caseId, p.chargeId, p.remedy);
   if (!found) return c.text(PETITION_NOT_FOUND, 404);
@@ -960,20 +964,31 @@ app.get("/api/petitions/:id/packet.pdf", async (c) => {
     return obj ? new Uint8Array(await obj.arrayBuffer()) : null;
   };
   const fileDir = await caseFileDir(c.env.FILES, ctx().ws, p.caseId);
+  if (only !== undefined && !packetDocuments(data).includes(only)) return c.text("This packet has no such document.", 404);
   let pdf: Uint8Array;
   try {
     // pdf-lib loads only when a packet is drawn.
     const { buildPacket } = await import("./forms/packet.ts");
-    pdf = await buildPacket({ data, caseId: p.caseId, fileDir, fields: state.fields, ...(state.causeNumber ? { causeNumber: state.causeNumber } : {}), read });
+    pdf = await buildPacket({ data, caseId: p.caseId, fileDir, fields: state.fields, ...(state.causeNumber ? { causeNumber: state.causeNumber } : {}), read, ...(only !== undefined ? { only } : {}) });
   } catch (e) {
     return c.text(`The packet couldn't be built: ${(e as Error).message.slice(0, 200)}`, 500);
   }
+  const name = only === undefined ? p.id : `${p.id}-${only.replace("#", "-")}`;
   return c.body(new Uint8Array(pdf), 200, {
     "Content-Type": "application/pdf",
-    "Content-Disposition": `inline; filename="${p.id}.pdf"`,
+    "Content-Disposition": `inline; filename="${name}.pdf"`,
     "X-Content-Type-Options": "nosniff",
     "Cache-Control": "no-store",
   });
+}
+
+app.get("/api/petitions/:id/packet.pdf", (c) => packetPdf(c, c.req.param("id")));
+
+/** One form of the packet (its key, with "#" sent as %23), or the exhibits: /api/petitions/:id/forms/crt-acr-102.pdf */
+app.get("/api/petitions/:id/forms/:doc", async (c) => {
+  const doc = c.req.param("doc");
+  if (!/^[a-z0-9-]{1,40}(#\d{1,2})?\.pdf$/.test(doc)) return c.text("Not found", 404);
+  return packetPdf(c, c.req.param("id"), doc.slice(0, -4));
 });
 
 /** Every field of the packet: form, section, label, value, where the value came from and, for facts, the quote. */
@@ -990,7 +1005,8 @@ app.put("/api/petitions/:id/fields", async (c) => {
   const id = c.req.param("id");
   const p = load().petitions[id];
   if (!p) return c.json({ error: "not found" }, 404);
-  if (p.status !== "draft" && p.status !== "ready") return c.json({ error: `Can't change a ${p.status} petition.` }, 409);
+  if (p.status === "ready") return c.json({ error: "Reopen the petition to change it." }, 409);
+  if (p.status !== "draft") return c.json({ error: `Can't change a ${p.status} petition.` }, 409);
   const body = (await c.req.json().catch(() => ({}))) as { fields?: unknown };
   if (!body.fields || typeof body.fields !== "object" || Array.isArray(body.fields)) return c.json({ error: "fields must be an object." }, 400);
   const entries = Object.entries(body.fields as Record<string, unknown>);
@@ -1010,13 +1026,9 @@ app.put("/api/petitions/:id/fields", async (c) => {
   const state = { ...stateOf(p), fields };
   const packet = await packetOf(p, state);
   if (!packet) return c.json({ error: PETITION_NOT_FOUND }, 404);
-  // A changed packet needs a new proofread; a "ready" petition that now has a blank goes back to draft.
+  // A changed packet needs a new consistency check, which the page runs after each save.
   const { review: _old, ...rest } = p;
-  const back = p.status === "ready" && blanksBlockingReady(packet.text).length > 0;
-  const next: Petition = {
-    ...withPacket(rest, packet, state),
-    ...(back ? { status: "draft" as const, history: [...p.history, { at: now(), status: "draft" as const, note: "A field was emptied" }] } : {}),
-  };
+  const next: Petition = withPacket(rest, packet, state);
   update((s) => {
     s.petitions[id] = next;
   });
@@ -1084,7 +1096,8 @@ app.post("/api/petitions/:id/attest", async (c) => {
   const id = c.req.param("id");
   const p = load().petitions[id];
   if (!p) return c.json({ error: "not found" }, 404);
-  if (p.status !== "draft" && p.status !== "ready") return c.json({ error: `Can't attest a ${p.status} petition.` }, 409);
+  if (p.status === "ready") return c.json({ error: "Reopen the petition to change it." }, 409);
+  if (p.status !== "draft") return c.json({ error: `Can't attest a ${p.status} petition.` }, 409);
   if (!p.text.includes(ATTEST_BLANK)) return c.json({ error: "This petition has nothing to attest." }, 409);
   const state = { ...stateOf(p), attested: true };
   const packet = await packetOf(p, state);

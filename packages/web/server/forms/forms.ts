@@ -35,6 +35,12 @@ export function packetForms(d: FilingData): FormInstance[] {
   return [{ form: petition!, formId: petition!, copy: 1 }, ...exhibits, ...rest.map((id) => ({ form: id, formId: id, copy: 1 }))];
 }
 
+/** The packet's documents, in order: each form by its key, then "exhibits" when the case has disposition pages to attach. */
+export function packetDocuments(d: FilingData): string[] {
+  const exhibits = d.arrests.some((a) => a.charges.some((c) => c.exhibits.length));
+  return [...packetForms(d).map((f) => f.form), ...(exhibits ? ["exhibits"] : [])];
+}
+
 /** Every field of every form in the packet, resolved. */
 export function packetFields(d: FilingData, lawyer: Record<string, string>, causeNumber?: string): ResolvedField[] {
   return packetForms(d).flatMap((inst) => resolveFields(inst, d, lawyer, causeNumber));

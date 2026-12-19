@@ -481,3 +481,14 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 
 .template-col h3 { margin: 0; font-size: 14px; }
 .template-actions { grid-column: 1 / -1; }
 @media (max-width: 1100px) { .template-grid { grid-template-columns: minmax(0, 1fr); } .lrow-panel { padding-left: 18px; } }
+
+/* The petition's documents, one per form, and the checklist before approval. */
+.doclist { list-style: none; margin: 0; padding: 0 18px 10px; display: grid; gap: 4px; }
+.doclist li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); padding: 4px 0; border-top: 1px solid var(--line); }
+.doclist li:first-child { border-top: none; }
+.doclist li > svg { flex: none; color: var(--muted); }
+.doclist-name { flex: 1; min-width: 0; }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.checklist li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; }
+.checklist li > svg { flex: none; margin-top: 1px; }
+.checklist li .row-sub { margin-top: 3px; line-height: 1.45; white-space: normal; }
