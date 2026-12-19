@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { cloudflare } from "@cloudflare/vite-plugin";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
@@ -8,6 +9,9 @@ const page = (p: string) => resolve(import.meta.dirname, p);
 export default defineConfig({
   plugins: [react(), cloudflare()],
   server: { port: Number(process.env.PORT) || 5173 },
+  // Tests that copy the sample firm or parse court PDFs take ~0.5 s alone but several seconds when
+  // the whole suite runs at once; vitest's 5 s default made them fail at random under that load.
+  test: { testTimeout: 30_000 },
   // Two pages in the browser build: the landing page at / and the dashboard at /app/.
   environments: {
     client: { build: { rollupOptions: { input: { landing: page("index.html"), app: page("app/index.html") } } } },
