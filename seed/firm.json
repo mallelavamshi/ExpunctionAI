@@ -527,45 +527,6 @@
    "magistrates-warning.pdf#p1/booking_sheet/1/offense": {},
    "magistrates-warning.pdf#p1/booking_sheet/1/person_name": {}
   },
-  "raman-priya": {
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/trn": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/arrest_date": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/sid": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/person_name": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/date_of_birth": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/sex": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/race": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/ssn": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/dl_number": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/address_at_arrest": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/arresting_agency": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/offense": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/statute": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/offense_level": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/offense_date": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/booking_number": {
-    "value": "TEST-25-1218-061"
-   },
-   "da-decline-letter.pdf#p1/charge_declined/1/person_name": {},
-   "da-decline-letter.pdf#p1/charge_declined/1/arrest_date": {},
-   "da-decline-letter.pdf#p1/charge_declined/1/arresting_agency": {},
-   "da-decline-letter.pdf#p1/charge_declined/1/county": {},
-   "da-decline-letter.pdf#p1/charge_declined/1/offense": {},
-   "da-decline-letter.pdf#p1/charge_declined/1/offense_level": {},
-   "da-decline-letter.pdf#p1/charge_declined/1/disposition": {},
-   "da-decline-letter.pdf#p1/charge_declined/1/disposition_date": {},
-   "jail-screening.pdf#p1/booking_sheet/1/county": {},
-   "jail-screening.pdf#p1/booking_sheet/1/person_name": {},
-   "jail-screening.pdf#p1/booking_sheet/1/sex": {},
-   "jail-screening.pdf#p1/booking_sheet/1/date_of_birth": {
-    "value": "1997-04-22"
-   },
-   "magistrates-warning.pdf#p1/booking_sheet/1/person_name": {},
-   "magistrates-warning.pdf#p1/booking_sheet/1/arrest_date": {},
-   "magistrates-warning.pdf#p1/booking_sheet/1/arresting_agency": {},
-   "magistrates-warning.pdf#p1/booking_sheet/1/county": {},
-   "magistrates-warning.pdf#p1/booking_sheet/1/offense": {}
-  },
   "fletcher-naomi": {
    "cr-43-arrest-report.pdf#p1/booking_sheet/1/trn": {},
    "cr-43-arrest-report.pdf#p1/booking_sheet/1/arrest_date": {},
@@ -586,31 +547,6 @@
    "cr-43-arrest-report.pdf#p1/booking_sheet/1/booking_number": {},
    "judgment-of-conviction.pdf#p1/judgment_of_conviction/1/court": {},
    "judgment-of-conviction.pdf#p1/judgment_of_conviction/1/sentence": {}
-  },
-  "cantu-alexis": {
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/trn": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/arrest_date": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/sid": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/person_name": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/date_of_birth": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/sex": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/race": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/ssn": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/dl_number": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/address_at_arrest": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/arresting_agency": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/offense": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/statute": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/offense_level": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/offense_date": {},
-   "cr-43-arrest-report.pdf#p1/booking_sheet/1/booking_number": {
-    "value": "TEST-25-1222-203"
-   },
-   "magistrates-warning.pdf#p1/booking_sheet/1/arresting_agency": {},
-   "magistrates-warning.pdf#p1/booking_sheet/1/arrest_date": {},
-   "magistrates-warning.pdf#p1/booking_sheet/1/county": {},
-   "magistrates-warning.pdf#p1/booking_sheet/1/person_name": {},
-   "magistrates-warning.pdf#p1/booking_sheet/1/offense": {}
   },
   "garza-emilio": {
    "cr-43-arrest-report.pdf#p1/booking_sheet/1/trn": {},
@@ -699,8 +635,8 @@
   "hargrove-daniel": {
    "caseId": "hargrove-daniel",
    "draft": {
-    "subject": "A quick update from our office",
-    "body": "Hi Daniel,\n\nI hope this note finds you well. It's been a while since we last spoke, and I wanted to reach out because our office has an update that may be helpful to you.\n\nChecking is free, and there's no obligation. To keep everything private, we ask that you confirm your identity on our secure page first — nothing is shared until then:\n\n{{portal_link}}\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Daniel,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -736,7 +672,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 30 characters and the body is 92 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -749,20 +685,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-03-02T15:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-03-02T15:41:00.000Z",
    "approvedAt": "2026-03-02T15:41:00.000Z",
    "sentAt": "2026-03-02T15:41:00.000Z",
-   "token": "p_mxtnru5oemhmb3cbbkxu0eexr0zw1l",
+   "token": "p_mxv1vdvbvde0vjkr4lehi61c63uqed",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnru5s9yp7tz"
+   "deliveryId": "inapp_mxv1vdvbo9nkp6"
   },
   "thibodeaux-corey": {
    "caseId": "thibodeaux-corey",
    "draft": {
-    "subject": "A quick note from Quintavalle Defense Law",
-    "body": "Hi Corey,\n\nI hope this finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted you to know it's there.\n\nChecking is free. Before anything is shared, you confirm your identity on a private page:\n\n{{portal_link}}\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Corey,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -798,7 +733,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 41 characters and the body is 73 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -811,20 +746,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-03-09T14:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-03-09T14:41:00.000Z",
    "approvedAt": "2026-03-09T14:41:00.000Z",
    "sentAt": "2026-03-09T14:41:00.000Z",
-   "token": "p_mxtnrwmqwi333p8am6kbgi0nlmfoip",
+   "token": "p_mxv1vfcsgqp74xkvzct4ovop602x5d",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnrwmq0bqyy5"
+   "deliveryId": "inapp_mxv1vfcsmd6p85"
   },
   "lowery-jasmine": {
    "caseId": "lowery-jasmine",
    "draft": {
-    "subject": "A quick note for Jasmine",
-    "body": "Hi Jasmine,\n\nI hope this finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out in case you'd like to take a look.\n\nChecking is free. To keep this private, please confirm your identity on our secure page first:\n\n{{portal_link}}\n\nOnce you've confirmed who you are, we'll share the details with you there.\n\nIf you'd rather not hear from us again, just reply STOP and we won't contact you further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Jasmine,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -860,7 +794,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 24 characters and the body is 96 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -873,20 +807,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-04-06T14:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-04-06T14:41:00.000Z",
    "approvedAt": "2026-04-06T14:41:00.000Z",
    "sentAt": "2026-04-06T14:41:00.000Z",
-   "token": "p_mxtns0tw7tle2ffqcthr05313jve59",
+   "token": "p_mxv1vi7867vohdwwc8r56es88ubsva",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtns0twvvhn8y"
+   "deliveryId": "inapp_mxv1vi78645f7w"
   },
   "ellison-trevor": {
    "caseId": "ellison-trevor",
    "draft": {
-    "subject": "A quick note for Trevor",
-    "body": "Hi Trevor,\n\nI hope you're doing well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may help you. Checking is free, and you confirm your identity on a private page before anything is shared.\n\n{{portal_link}}\n\nIf you'd rather not hear from us again, just reply STOP.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Trevor,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -922,7 +855,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 23 characters and the body is 57 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -935,20 +868,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-05-04T14:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-05-04T14:41:00.000Z",
    "approvedAt": "2026-05-04T14:41:00.000Z",
    "sentAt": "2026-05-04T14:41:00.000Z",
-   "token": "p_mxtns4jo3xjjrzvlkpta08qnhbvr9t",
+   "token": "p_mxv1vjxl9u90nnz5pp298xpploklqh",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtns4jo1abfhi"
+   "deliveryId": "inapp_mxv1vjxlpk2qwi"
   },
   "hollingsworth-dean": {
    "caseId": "hollingsworth-dean",
    "draft": {
-    "subject": "A quick note from Quintavalle Defense Law",
-    "body": "Hi Dean,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out in case you'd like to take a look.\n\nChecking is free. To keep things private, we ask that you confirm your identity on our private page first, and nothing is shared until you do:\n\n{{portal_link}}\n\nIf you'd rather not hear from us again, just reply STOP and we won't reach out again. You can also call the office at (713) 555-0148.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Dean,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -984,7 +916,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 41 characters and the body is 100 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -997,20 +929,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-06-15T14:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-06-15T14:41:00.000Z",
    "approvedAt": "2026-06-15T14:41:00.000Z",
    "sentAt": "2026-06-15T14:41:00.000Z",
-   "token": "p_mxtns7wv9m4nlsmelkqjowun2nou1m",
+   "token": "p_mxv1vllm01o706zcrzl4wjm9lilb96",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtns7wwk1klmd"
+   "deliveryId": "inapp_mxv1vlln0xhl9q"
   },
   "pryor-jamal": {
    "caseId": "pryor-jamal",
    "draft": {
-    "subject": "A quick note from our firm",
-    "body": "Hi Jamal,\n\nWe have an update that may help you. Checking is free, and you confirm your identity on a private page before anything is shared.\n\n{{portal_link}}\n\nIf you'd rather not hear from us again, just reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Jamal,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1046,7 +977,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 26 characters and the body is 43 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1059,20 +990,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-09-14T14:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-09-14T14:41:00.000Z",
    "approvedAt": "2026-09-14T14:41:00.000Z",
    "sentAt": "2026-09-14T14:41:00.000Z",
-   "token": "p_mxtnsav4ehvnjohrk973mwn5pv0ttm",
+   "token": "p_mxv1vq36i570nofdstizq8ffg8ry8z",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnsav5ec1e32"
+   "deliveryId": "inapp_mxv1vq36r7qe6y"
   },
   "mcallister-devon": {
    "caseId": "mcallister-devon",
    "draft": {
-    "subject": "A quick note for you",
-    "body": "Hi Devon,\n\nI hope you're doing well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you. Checking it is free, and nothing is shared until you confirm your identity on our private page:\n\n{{portal_link}}\n\nIf you'd like to hear nothing more from us, just reply STOP.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Devon,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1108,7 +1038,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 20 characters and the body is 63 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1121,20 +1051,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-09-28T14:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-09-28T14:41:00.000Z",
    "approvedAt": "2026-09-28T14:41:00.000Z",
    "sentAt": "2026-09-28T14:41:00.000Z",
-   "token": "p_mxtnse3cs9pfpfi814wagis0maeo0z",
+   "token": "p_mxv1vsa8hwcv16xd67utowzesyov77",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnse3cnw08jq"
+   "deliveryId": "inapp_mxv1vsa85xwx2i"
   },
   "ferreira-sam": {
    "caseId": "ferreira-sam",
    "draft": {
-    "subject": "A short note from Ana Quintavalle",
-    "body": "Hi Sam,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted you to know it's there.\n\nChecking is free, and it takes just a moment. To keep things private, we ask that you confirm your identity on our secure page first — nothing is shared until you do:\n\n{{portal_link}}\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Sam,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1170,7 +1099,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 33 characters and the body is 93 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1183,20 +1112,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-10-19T14:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-10-19T14:41:00.000Z",
    "approvedAt": "2026-10-19T14:41:00.000Z",
    "sentAt": "2026-10-19T14:41:00.000Z",
-   "token": "p_mxtnsh0u8ybl5ocmmbmz49yiqgq8ra",
+   "token": "p_mxv1vuc118w191fef13ds6l66w4l3c",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnsh0vsho623"
+   "deliveryId": "inapp_mxv1vuc2jzati2"
   },
   "nguyen-tasha": {
    "caseId": "nguyen-tasha",
    "draft": {
-    "subject": "A quick update for you",
-    "body": "Hi Tasha,\n\nI hope you're doing well. Quintavalle Defense Law has an update that may help you. Checking is free, and you confirm your identity on a private page before anything is shared.\n\n{{portal_link}}\n\nIf you'd rather not hear from us again, reply STOP and we'll take you off our list.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Tasha,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1232,7 +1160,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 22 characters and the body is 57 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1245,20 +1173,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-10-26T14:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-10-26T14:41:00.000Z",
    "approvedAt": "2026-10-26T14:41:00.000Z",
    "sentAt": "2026-10-26T14:41:00.000Z",
-   "token": "p_mxtnsk6zzbc3ptccw045u4wnzn1g2r",
+   "token": "p_mxv1vvhiw27he9pd3l7u9pa4oglrx4",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnsk70gx6bo5"
+   "deliveryId": "inapp_mxv1vvhioplld1"
   },
   "vasquez-mariela": {
    "caseId": "vasquez-mariela",
    "draft": {
-    "subject": "A short update from Ana Quintavalle",
-    "body": "Hi Mariela,\n\nI hope this note finds you well. It's been a while since we last spoke, and I wanted to reach out because our firm has an update that may be helpful to you.\n\nChecking whether it applies to you is free, and there's no obligation. To keep everything private, we ask that you confirm your identity on our secure page first — nothing is shared until then:\n\n{{portal_link}}\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Mariela,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1294,7 +1221,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 35 characters and the body is 95 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1307,20 +1234,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-11-02T15:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-11-02T15:41:00.000Z",
    "approvedAt": "2026-11-02T15:41:00.000Z",
    "sentAt": "2026-11-02T15:41:00.000Z",
-   "token": "p_mxtnsnww446h61ubtbwwi0y4udbazl",
+   "token": "p_mxv1vx76ujo807bct4tk20u2d9xvws",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnsnwxq6ufsh"
+   "deliveryId": "inapp_mxv1vx76mpd8gx"
   },
   "doyle-megan": {
    "caseId": "doyle-megan",
    "draft": {
-    "subject": "A quick note from Ana Quintavalle",
-    "body": "Hi Megan,\n\nI hope this finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out in case you'd like to hear about it.\n\nChecking is free, and there's no obligation. Before we share anything, we ask you to confirm your identity on our private page:\n\n{{portal_link}}\n\nOnce you've confirmed who you are, we'll take it from there. If you'd rather not hear from us again, just reply STOP and we won't contact you further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Megan,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1356,7 +1282,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 33 characters and the body is 100 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1369,20 +1295,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-11-16T15:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-11-16T15:41:00.000Z",
    "approvedAt": "2026-11-16T15:41:00.000Z",
    "sentAt": "2026-11-16T15:41:00.000Z",
-   "token": "p_mxtnss0o97rw8q9l5me1wh53pf4z7l",
+   "token": "p_mxv1vzq7dq8jsu7dhsaj3wnvcmi6ud",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnss0pczsnpp"
+   "deliveryId": "inapp_mxv1vzq883myc6"
   },
   "whitfield-dana": {
    "caseId": "whitfield-dana",
    "draft": {
-    "subject": "A quick note from Quintavalle Defense Law",
-    "body": "Hi Dana,\n\nI hope this finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may help you, and I wanted to make sure you heard about it.\n\nChecking is free, and there is no obligation. Before anything is shared, you confirm your identity on a private page:\n\n{{portal_link}}\n\nIf you would rather not hear from us again, just reply STOP and we will close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Dana,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1418,7 +1343,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 41 characters and the body is 82 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1431,20 +1356,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-11-23T15:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-11-23T15:41:00.000Z",
    "approvedAt": "2026-11-23T15:41:00.000Z",
    "sentAt": "2026-11-23T15:41:00.000Z",
-   "token": "p_mxtnsuxw3e5hmk3c822x9kv8ng4dn6",
+   "token": "p_mxv1w0t9vit6sq63t69u7i7dmndf0o",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnsuxwr4chzf"
+   "deliveryId": "inapp_mxv1w0t99p7ofd"
   },
   "pemberton-claire": {
    "caseId": "pemberton-claire",
    "draft": {
-    "subject": "A quick update for you",
-    "body": "Hi Claire,\n\nI hope this note finds you well. It's been a while since we last spoke, and I wanted to reach out because our firm has an update that may be helpful to you.\n\nChecking is free, and there's no obligation. To keep anything we share private, we ask that you confirm your identity first on our secure page:\n\n{{portal_link}}\n\nOnce you've confirmed who you are, we'll share the details with you there.\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Claire,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1480,7 +1404,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 22 characters and the body is 101 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1493,20 +1417,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-11-30T15:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-11-30T15:41:00.000Z",
    "approvedAt": "2026-11-30T15:41:00.000Z",
    "sentAt": "2026-11-30T15:41:00.000Z",
-   "token": "p_mxtnsy0qig6p7ppebuihp41vrmjld2",
+   "token": "p_mxv1w2hgfbdqjqnzlz90dgcx1y0my2",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnsy0qkglhpq"
+   "deliveryId": "inapp_mxv1w2hgtktdt4"
   },
   "novak-rachel": {
    "caseId": "novak-rachel",
    "draft": {
-    "subject": "A quick note for you, Rachel",
-    "body": "Hi Rachel,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out in case you'd like to take a look.\n\nChecking is free, and there's no obligation. To keep everything private, we ask that you confirm your identity first on our secure page:\n\n{{portal_link}}\n\nOnce you've confirmed who you are, we'll share the details with you there.\n\nIf you'd rather not hear from us again, just reply STOP and we won't contact you further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Rachel,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1542,7 +1465,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 28 characters and the body is 102 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1555,20 +1478,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-12-01T15:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-12-01T15:41:00.000Z",
    "approvedAt": "2026-12-01T15:41:00.000Z",
    "sentAt": "2026-12-01T15:41:00.000Z",
-   "token": "p_mxtnsz8ss2v1s6223dld8qzeo4gvsg",
+   "token": "p_mxv1w2jt3gbqjty6ybk8mi3f2gp1nm",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnsz8txify8o"
+   "deliveryId": "inapp_mxv1w2jtx4aqba"
   },
   "bhatt-anish": {
    "caseId": "bhatt-anish",
    "draft": {
-    "subject": "A quick update for you",
-    "body": "Hi Anish,\n\nI hope this finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out.\n\nChecking it is free, and there is no obligation. To keep everything private, we ask that you confirm your identity on our secure page first — nothing is shared until you do:\n\n{{portal_link}}\n\nIf you would rather not hear from us again, just reply STOP and we will close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Anish,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1604,7 +1526,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 22 characters and the body is 92 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1617,20 +1539,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-12-07T15:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-12-07T15:41:00.000Z",
    "approvedAt": "2026-12-07T15:41:00.000Z",
    "sentAt": "2026-12-07T15:41:00.000Z",
-   "token": "p_mxtnt3vgjmu1rjw3meeta2lng2py0x",
+   "token": "p_mxv1w592l4i0brvngfr3i9p843460c",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnt3vgslnlf1"
+   "deliveryId": "inapp_mxv1w592rky20k"
   },
   "castillo-rhea": {
    "caseId": "castillo-rhea",
    "draft": {
-    "subject": "A quick note from our firm",
-    "body": "Hi Rhea,\n\nI hope this note finds you well. It's been a while, and I wanted to reach out because our firm has an update that may be helpful to you.\n\nChecking whether it applies to you is free, and there's no obligation. To keep things private, we ask that you confirm your identity on our secure page first — nothing is shared until then:\n\n{{portal_link}}\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Rhea,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1666,7 +1587,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 26 characters and the body is 93 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1679,20 +1600,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-12-09T15:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-12-09T15:41:00.000Z",
    "approvedAt": "2026-12-09T15:41:00.000Z",
    "sentAt": "2026-12-09T15:41:00.000Z",
-   "token": "p_mxtnt7vb58kn0brvdh9bb14lr8bzv8",
+   "token": "p_mxv1w6b4uhzv74zzo5x7zyp0gi3dks",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnt7vb1etzqo"
+   "deliveryId": "inapp_mxv1w6b4v6uevt"
   },
   "mendoza-gabriel": {
    "caseId": "mendoza-gabriel",
    "draft": {
-    "subject": "A quick note from Ana Quintavalle",
-    "body": "Hi Gabriel,\n\nI hope this finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out in case you'd like to take a look.\n\nChecking is free, and there's no obligation. Before we share anything, we ask you to confirm your identity on our private page:\n\n{{portal_link}}\n\nOnce that's done, you'll be able to see what the update is. If you'd rather not hear from us again, just reply STOP and we won't reach out further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Gabriel,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1728,7 +1648,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 33 characters and the body is 101 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1741,82 +1661,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-12-09T15:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-12-09T15:41:00.000Z",
    "approvedAt": "2026-12-09T15:41:00.000Z",
    "sentAt": "2026-12-09T15:41:00.000Z",
-   "token": "p_mxtnt7w9rqu47ce3ppmlbh4oqnsgv2",
+   "token": "p_mxv1w6bbdnwy50hp9w21urxgv3l10o",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnt7w9vckghg"
-  },
-  "raman-priya": {
-   "caseId": "raman-priya",
-   "draft": {
-    "subject": "A quick update for you",
-    "body": "Hi Priya,\n\nI hope you're doing well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may help you, and checking it is free. To keep things private, please confirm your identity on our private page before anything is shared:\n\n{{portal_link}}\n\nIf you'd rather not hear from us again, just reply STOP and we'll stop.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law"
-   },
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Priya\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 22 characters and the body is 65 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-12-10T15:20:00.000Z",
-   "approvedAt": "2026-12-10T15:41:00.000Z",
-   "sentAt": "2026-12-10T15:41:00.000Z",
-   "token": "p_mxtnt9f9uezbnx17w3xszpepkhefje",
-   "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnt9f9j59x07"
+   "deliveryId": "inapp_mxv1w6bba8x3bm"
   },
   "fletcher-naomi": {
    "caseId": "fletcher-naomi",
    "draft": {
-    "subject": "A brief update from our office",
-    "body": "Hi Naomi,\n\nI hope you're doing well. It's been a while, and our office has an update that may be helpful to you.\n\nChecking is free, and there's no cost or obligation. To keep things private, we ask that you confirm your identity on our secure page first — nothing is shared until you do:\n\n{{portal_link}}\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Naomi,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1852,7 +1709,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 30 characters and the body is 83 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1865,82 +1722,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-12-11T15:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-12-11T15:41:00.000Z",
    "approvedAt": "2026-12-11T15:41:00.000Z",
    "sentAt": "2026-12-11T15:41:00.000Z",
-   "token": "p_mxtntatvgn6gay56bmnvyq4y27apmd",
+   "token": "p_mxv1w6dteqyfjqlzjngtd0ojnjk0y4",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtntatvgx1fvy"
-  },
-  "cantu-alexis": {
-   "caseId": "cantu-alexis",
-   "draft": {
-    "subject": "A quick update from our firm",
-    "body": "Hi Alexis,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out so you have the chance to hear about it.\n\nChecking is free, and there is no obligation. To keep everything private, we ask that you confirm your identity on our secure page first. Nothing is shared until you do:\n\n{{portal_link}}\n\nIf you would rather not hear from us again, just reply STOP and we won't contact you again.\n\nIf you have questions, you can reach the office at (713) 555-0148.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law"
-   },
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Alexis\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 28 characters and the body is 109 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-12-12T15:20:00.000Z",
-   "approvedAt": "2026-12-13T15:41:00.000Z",
-   "sentAt": "2026-12-13T15:41:00.000Z",
-   "token": "p_mxtntdtub0z9rdhhsm01j9l3u504h8",
-   "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtntdtvx2184l"
+   "deliveryId": "inapp_mxv1w6dtkin6i0"
   },
   "garza-emilio": {
    "caseId": "garza-emilio",
    "draft": {
-    "subject": "A quick update from our office",
-    "body": "Hi Emilio,\n\nI hope this note finds you well. It's been a while since we last spoke, and our office has an update that may be helpful to you.\n\nChecking is free, and there's no obligation. To keep everything private, we ask that you confirm your identity first on our secure page:\n\n{{portal_link}}\n\nOnce you've confirmed who you are, we'll share the details with you there.\n\nIf you'd rather not hear from us again, just reply STOP and we won't contact you further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Emilio,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -1976,7 +1770,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 30 characters and the body is 92 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -1989,20 +1783,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-12-14T15:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-12-14T15:41:00.000Z",
    "approvedAt": "2026-12-14T15:41:00.000Z",
    "sentAt": "2026-12-14T15:41:00.000Z",
-   "token": "p_mxtntf8k2qz4ednz2l79z1gooopajx",
+   "token": "p_mxv1w7ji0jzrw7xv2i7psj0o74xeu4",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtntf8kceq8cr"
+   "deliveryId": "inapp_mxv1w7jioxuwpg"
   },
   "kaminski-erin": {
    "caseId": "kaminski-erin",
    "draft": {
-    "subject": "A short note from Ana Quintavalle",
-    "body": "Hi Erin,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to make sure you heard about it.\n\nChecking is free, and there is no obligation. To keep things private, we ask that you confirm your identity on our private page first, before anything is shared:\n\n{{portal_link}}\n\nIf you would rather not hear from us again, just reply STOP and we will take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Erin,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -2038,7 +1831,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 33 characters and the body is 95 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -2051,20 +1844,19 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "draftedAt": "2026-12-15T15:20:00.000Z",
+   "source": "template",
+   "draftedAt": "2026-12-15T15:41:00.000Z",
    "approvedAt": "2026-12-15T15:41:00.000Z",
    "sentAt": "2026-12-15T15:41:00.000Z",
-   "token": "p_mxtnti0yj3574zh9s5v33irbhv3h4y",
+   "token": "p_mxv1w8ofdjroj5zi7cbv8mjxqc4s2n",
    "deliveredVia": "in_app",
-   "deliveryId": "inapp_mxtnti0yshhsae"
+   "deliveryId": "inapp_mxv1w8ognx5kvs"
   },
   "tanaka-kevin": {
    "caseId": "tanaka-kevin",
    "draft": {
-    "subject": "A quick update for you",
-    "body": "Hi Kevin,\n\nI hope this finds you well. It's been a while since we last spoke, and I wanted to reach out because our firm has an update that may be helpful to you.\n\nChecking whether it applies to you is free, and there's no obligation. To keep everything private, we ask that you confirm your identity on our secure page first — nothing is shared until then:\n\n{{portal_link}}\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
+    "subject": "A note from Quintavalle Defense Law",
+    "body": "Hi Kevin,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148"
    },
    "checks": [
     {
@@ -2100,7 +1892,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "Subject is 22 characters and the body is 96 words."
+     "detail": "Subject is 35 characters and the body is 50 words."
     },
     {
      "id": "no_links",
@@ -2113,25 +1905,24 @@
      "detail": "No markdown formatting."
     }
    ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "source": "template",
    "draftedAt": "2026-12-16T15:20:00.000Z"
   }
  },
  "messages": [
   {
-   "id": "m_mxtnru5ttvdzww0qaktqffh9m23d51",
+   "id": "m_mxv1vdvbu1gvriq9lq0bmjnqqfb44j",
    "at": "2026-03-02T15:41:00.000Z",
    "caseId": "hargrove-daniel",
    "direction": "out",
    "channel": "email",
    "to": "daniel.hargrove@client-mail.test",
-   "subject": "A quick update from our office",
-   "body": "Hi Daniel,\n\nI hope this note finds you well. It's been a while since we last spoke, and I wanted to reach out because our office has an update that may be helpful to you.\n\nChecking is free, and there's no obligation. To keep everything private, we ask that you confirm your identity on our secure page first — nothing is shared until then:\n\nhttp://localhost/app/#/portal/p_mxtnru5oemhmb3cbbkxu0eexr0zw1l\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Daniel,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1vdvbvde0vjkr4lehi61c63uqed\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnru6ouggopdqxw29waszfzixzy3",
+   "id": "m_mxv1vdvhmlh8mfb3idptlb5uefi6kx",
    "at": "2026-03-04T00:05:00.000Z",
    "caseId": "hargrove-daniel",
    "direction": "in",
@@ -2141,7 +1932,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnru7l2q6t7sy7l026w304c4zbsy",
+   "id": "m_mxv1vdvoqzv23pl0cy3e8q45n2ssyi",
    "at": "2026-03-04T00:12:00.000Z",
    "caseId": "hargrove-daniel",
    "direction": "in",
@@ -2151,7 +1942,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnrvd30sni2ggw2mw1e4znezczfk",
+   "id": "m_mxv1vfbr6q7d3vgy4qiq2s4wqt2k4t",
    "at": "2026-03-05T01:30:00.000Z",
    "caseId": "hargrove-daniel",
    "direction": "in",
@@ -2161,7 +1952,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnrve2xw7g7fh9pdskrcx14dl0nb",
+   "id": "m_mxv1vfbwerc4t1zlubv760qvt135ym",
    "at": "2026-03-05T16:02:00.000Z",
    "caseId": "hargrove-daniel",
    "direction": "in",
@@ -2171,18 +1962,18 @@
    "read": true
   },
   {
-   "id": "m_mxtnrwmq429ua49tr0hta0cj2x1297",
+   "id": "m_mxv1vfcsdk72su9x27am236ph4gnvp",
    "at": "2026-03-09T14:41:00.000Z",
    "caseId": "thibodeaux-corey",
    "direction": "out",
    "channel": "email",
    "to": "corey.thibodeaux@client-mail.test",
-   "subject": "A quick note from Quintavalle Defense Law",
-   "body": "Hi Corey,\n\nI hope this finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted you to know it's there.\n\nChecking is free. Before anything is shared, you confirm your identity on a private page:\n\nhttp://localhost/app/#/portal/p_mxtnrwmqwi333p8am6kbgi0nlmfoip\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Corey,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1vfcsgqp74xkvzct4ovop602x5d\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnrxlw7os9825z5bz9v4c4f087bv",
+   "id": "m_mxv1vggtb06zojo4p2v6baqq8hwwpj",
    "at": "2026-03-11T23:05:00.000Z",
    "caseId": "thibodeaux-corey",
    "direction": "in",
@@ -2192,7 +1983,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnrxms7gk2ihmwm8n6krngyqw2un",
+   "id": "m_mxv1vgh0n98883tj1oge1b3m5av3ca",
    "at": "2026-03-11T23:12:00.000Z",
    "caseId": "thibodeaux-corey",
    "direction": "in",
@@ -2202,7 +1993,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnrymbzhy87gdemsa8keicrkxitt",
+   "id": "m_mxv1vheykgu301iznyxjderoky205c",
    "at": "2026-03-12T00:30:00.000Z",
    "caseId": "thibodeaux-corey",
    "direction": "in",
@@ -2212,7 +2003,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnrynxc86ffw179az0yrtwbpsq02",
+   "id": "m_mxv1vhf94egczly9q8hczwe8v32fqo",
    "at": "2026-03-14T15:02:00.000Z",
    "caseId": "thibodeaux-corey",
    "direction": "in",
@@ -2222,18 +2013,18 @@
    "read": true
   },
   {
-   "id": "m_mxtns0tx9o633thcyc9dtzvfb37j5x",
+   "id": "m_mxv1vi78taqpa25yvzuipmzmmw0dpb",
    "at": "2026-04-06T14:41:00.000Z",
    "caseId": "lowery-jasmine",
    "direction": "out",
    "channel": "email",
    "to": "jasmine.lowery@client-mail.test",
-   "subject": "A quick note for Jasmine",
-   "body": "Hi Jasmine,\n\nI hope this finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out in case you'd like to take a look.\n\nChecking is free. To keep this private, please confirm your identity on our secure page first:\n\nhttp://localhost/app/#/portal/p_mxtns0tw7tle2ffqcthr05313jve59\n\nOnce you've confirmed who you are, we'll share the details with you there.\n\nIf you'd rather not hear from us again, just reply STOP and we won't contact you further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Jasmine,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1vi7867vohdwwc8r56es88ubsva\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtns0usc79ogin9cwjruicg1ytg9n",
+   "id": "m_mxv1vi7d6tem2e77n21k4qkmzcimdd",
    "at": "2026-04-07T23:05:00.000Z",
    "caseId": "lowery-jasmine",
    "direction": "in",
@@ -2243,7 +2034,7 @@
    "read": true
   },
   {
-   "id": "m_mxtns0vyl5tdsvy7fy9vxves753csc",
+   "id": "m_mxv1vi7iw3ma20jivjvyql2g1txmen",
    "at": "2026-04-07T23:12:00.000Z",
    "caseId": "lowery-jasmine",
    "direction": "in",
@@ -2253,7 +2044,7 @@
    "read": true
   },
   {
-   "id": "m_mxtns1y7h67dgjairnio8gka3uritf",
+   "id": "m_mxv1vj7emsik9pvuykw0h074yzh10u",
    "at": "2026-04-10T00:30:00.000Z",
    "caseId": "lowery-jasmine",
    "direction": "in",
@@ -2263,7 +2054,7 @@
    "read": true
   },
   {
-   "id": "m_mxtns1z4z3jh4m1feb8q88ar7gjxyw",
+   "id": "m_mxv1vj7jatnx9cct0wuvmai772j1bb",
    "at": "2026-04-11T15:02:00.000Z",
    "caseId": "lowery-jasmine",
    "direction": "in",
@@ -2273,18 +2064,18 @@
    "read": true
   },
   {
-   "id": "m_mxtns4jovwhuubfv9gxtdlr8zmdrso",
+   "id": "m_mxv1vjxly8s1u2pur2xpnhcazdt76y",
    "at": "2026-05-04T14:41:00.000Z",
    "caseId": "ellison-trevor",
    "direction": "out",
    "channel": "email",
    "to": "trevor.ellison@client-mail.test",
-   "subject": "A quick note for Trevor",
-   "body": "Hi Trevor,\n\nI hope you're doing well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may help you. Checking is free, and you confirm your identity on a private page before anything is shared.\n\nhttp://localhost/app/#/portal/p_mxtns4jo3xjjrzvlkpta08qnhbvr9t\n\nIf you'd rather not hear from us again, just reply STOP.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Trevor,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1vjxl9u90nnz5pp298xpploklqh\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtns4k7gkgoa0u6343zp7z8pc2dds",
+   "id": "m_mxv1vjxqo2gih1ky0zo3kv9d0vfcnp",
    "at": "2026-05-07T23:05:00.000Z",
    "caseId": "ellison-trevor",
    "direction": "in",
@@ -2294,7 +2085,7 @@
    "read": true
   },
   {
-   "id": "m_mxtns4kv619ycn50impcwwp0o5kx8s",
+   "id": "m_mxv1vjxvml6ib9cd0fd8yvn72fbmjb",
    "at": "2026-05-07T23:12:00.000Z",
    "caseId": "ellison-trevor",
    "direction": "in",
@@ -2304,7 +2095,7 @@
    "read": true
   },
   {
-   "id": "m_mxtns5opwhx1uosyy6kpy1yk2r4lf6",
+   "id": "m_mxv1vktr54dq08bozq6blm0516ix33",
    "at": "2026-05-09T00:30:00.000Z",
    "caseId": "ellison-trevor",
    "direction": "in",
@@ -2314,7 +2105,7 @@
    "read": true
   },
   {
-   "id": "m_mxtns5p6w48rl6r71hmy0r73918chn",
+   "id": "m_mxv1vktxqs9cts1z9j70kto3v8b3dh",
    "at": "2026-05-09T15:02:00.000Z",
    "caseId": "ellison-trevor",
    "direction": "in",
@@ -2324,18 +2115,18 @@
    "read": true
   },
   {
-   "id": "m_mxtns7ww5fu8pj243yp5oxe9yi1np5",
+   "id": "m_mxv1vllnz9djqgx5punpbn84t6btrv",
    "at": "2026-06-15T14:41:00.000Z",
    "caseId": "hollingsworth-dean",
    "direction": "out",
    "channel": "email",
    "to": "dean.hollingsworth@client-mail.test",
-   "subject": "A quick note from Quintavalle Defense Law",
-   "body": "Hi Dean,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out in case you'd like to take a look.\n\nChecking is free. To keep things private, we ask that you confirm your identity on our private page first, and nothing is shared until you do:\n\nhttp://localhost/app/#/portal/p_mxtns7wv9m4nlsmelkqjowun2nou1m\n\nIf you'd rather not hear from us again, just reply STOP and we won't reach out again. You can also call the office at (713) 555-0148.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Dean,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1vllm01o706zcrzl4wjm9lilb96\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtns7xdbhoi0ymp70xzex9bwspjl5",
+   "id": "m_mxv1vllt4mb7oj9kmkgvy5s4j1beuj",
    "at": "2026-06-16T23:05:00.000Z",
    "caseId": "hollingsworth-dean",
    "direction": "in",
@@ -2345,7 +2136,7 @@
    "read": true
   },
   {
-   "id": "m_mxtns7xzzc03tqlxr6xfrn65ye38vi",
+   "id": "m_mxv1vllyd3kg84alqvn5nfdazan2ba",
    "at": "2026-06-16T23:12:00.000Z",
    "caseId": "hollingsworth-dean",
    "direction": "in",
@@ -2355,7 +2146,7 @@
    "read": true
   },
   {
-   "id": "m_mxtns91se4ykt7qzr7vrr0inzujm0g",
+   "id": "m_mxv1vmme9zo3l9hem9hru03crj6r4o",
    "at": "2026-06-20T00:30:00.000Z",
    "caseId": "hollingsworth-dean",
    "direction": "in",
@@ -2365,7 +2156,7 @@
    "read": true
   },
   {
-   "id": "m_mxtns92he2v51e8nms0poxln3pk3n3",
+   "id": "m_mxv1vmmkw8izagxtzpbrxe8ejw99uj",
    "at": "2026-06-21T15:02:00.000Z",
    "caseId": "hollingsworth-dean",
    "direction": "in",
@@ -2375,18 +2166,18 @@
    "read": true
   },
   {
-   "id": "m_mxtnsav5397pxeegyvw6vgdlhotc4l",
+   "id": "m_mxv1vq36lufne4prbsfepdaof69khf",
    "at": "2026-09-14T14:41:00.000Z",
    "caseId": "pryor-jamal",
    "direction": "out",
    "channel": "email",
    "to": "jamal.pryor@client-mail.test",
-   "subject": "A quick note from our firm",
-   "body": "Hi Jamal,\n\nWe have an update that may help you. Checking is free, and you confirm your identity on a private page before anything is shared.\n\nhttp://localhost/app/#/portal/p_mxtnsav4ehvnjohrk973mwn5pv0ttm\n\nIf you'd rather not hear from us again, just reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Jamal,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1vq36i570nofdstizq8ffg8ry8z\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnsavmapo9g05keunk2ybkgevshf",
+   "id": "m_mxv1vq3d7r7u2f928wpwppybwltn7g",
    "at": "2026-09-16T23:05:00.000Z",
    "caseId": "pryor-jamal",
    "direction": "in",
@@ -2396,7 +2187,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsaw3xab1w3wb64m7nyr6g2u23o",
+   "id": "m_mxv1vq3im1mj2aox3o6h2vcidssj2p",
    "at": "2026-09-16T23:12:00.000Z",
    "caseId": "pryor-jamal",
    "direction": "in",
@@ -2406,7 +2197,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsc13ky06psdzj07pwdjs2nkscd",
+   "id": "m_mxv1vr2qu6b7deel0nrfhps24uu5ys",
    "at": "2026-09-18T00:30:00.000Z",
    "caseId": "pryor-jamal",
    "direction": "in",
@@ -2416,7 +2207,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsc1p0ptqqyaf34nuwsq2o08wpe",
+   "id": "m_mxv1vr2we8d26433v6pf22fur7sbkb",
    "at": "2026-09-18T15:02:00.000Z",
    "caseId": "pryor-jamal",
    "direction": "in",
@@ -2426,18 +2217,18 @@
    "read": true
   },
   {
-   "id": "m_mxtnse3d1jrrkf2w6kn2d50vyowi4g",
+   "id": "m_mxv1vsa846osfttwtjxf9lfwc0l61r",
    "at": "2026-09-28T14:41:00.000Z",
    "caseId": "mcallister-devon",
    "direction": "out",
    "channel": "email",
    "to": "devon.mcallister@client-mail.test",
-   "subject": "A quick note for you",
-   "body": "Hi Devon,\n\nI hope you're doing well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you. Checking it is free, and nothing is shared until you confirm your identity on our private page:\n\nhttp://localhost/app/#/portal/p_mxtnse3cs9pfpfi814wagis0maeo0z\n\nIf you'd like to hear nothing more from us, just reply STOP.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Devon,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1vsa8hwcv16xd67utowzesyov77\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnse3x3bgd48u1l2rir9g27hq9rp",
+   "id": "m_mxv1vsadoydjr96xybgufm8qkgmn2i",
    "at": "2026-09-29T23:05:00.000Z",
    "caseId": "mcallister-devon",
    "direction": "in",
@@ -2447,7 +2238,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnse4gp3zury80ggigbaofl0xjsm",
+   "id": "m_mxv1vsak0vlfui8488ydknv2gdihu1",
    "at": "2026-09-29T23:12:00.000Z",
    "caseId": "mcallister-devon",
    "direction": "in",
@@ -2457,7 +2248,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsf98kpu54euo66vvneqmeam88x",
+   "id": "m_mxv1vtl8cdt3a1eakq1ufh14eppglo",
    "at": "2026-10-02T00:30:00.000Z",
    "caseId": "mcallister-devon",
    "direction": "in",
@@ -2467,7 +2258,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsfae051fey49ru28rx5amq22v7",
+   "id": "m_mxv1vtlkdzdci5b0631xzkz5014wfr",
    "at": "2026-10-05T15:02:00.000Z",
    "caseId": "mcallister-devon",
    "direction": "in",
@@ -2477,18 +2268,18 @@
    "read": true
   },
   {
-   "id": "m_mxtnsh0v9y6qv82gtqrtqv4ln8m0or",
+   "id": "m_mxv1vuc2fw04d43lu7xm91d0xa5jsx",
    "at": "2026-10-19T14:41:00.000Z",
    "caseId": "ferreira-sam",
    "direction": "out",
    "channel": "email",
    "to": "sam.ferreira@client-mail.test",
-   "subject": "A short note from Ana Quintavalle",
-   "body": "Hi Sam,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted you to know it's there.\n\nChecking is free, and it takes just a moment. To keep things private, we ask that you confirm your identity on our secure page first — nothing is shared until you do:\n\nhttp://localhost/app/#/portal/p_mxtnsh0u8ybl5ocmmbmz49yiqgq8ra\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Sam,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1vuc118w191fef13ds6l66w4l3c\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnsh1di1nljs581mbb5wclykbrvv",
+   "id": "m_mxv1vuc7nrhn5cumpolrleop089zy7",
    "at": "2026-10-20T23:05:00.000Z",
    "caseId": "ferreira-sam",
    "direction": "in",
@@ -2498,7 +2289,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsh1xesa9rkhzn7fs7d9wrimspd",
+   "id": "m_mxv1vucdva24yam7ws4td90acx36l2",
    "at": "2026-10-20T23:12:00.000Z",
    "caseId": "ferreira-sam",
    "direction": "in",
@@ -2508,7 +2299,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsikcs873c5i89za8xwf024mkg1",
+   "id": "m_mxv1vvfc48cvaj3rzpbltx05ilj2qd",
    "at": "2026-10-22T00:30:00.000Z",
    "caseId": "ferreira-sam",
    "direction": "in",
@@ -2518,7 +2309,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsil588g2r58get71v82x5skbnb",
+   "id": "m_mxv1vvfikgxa1hb36ed0e4npxrhdjk",
    "at": "2026-10-23T15:02:00.000Z",
    "caseId": "ferreira-sam",
    "direction": "in",
@@ -2528,18 +2319,18 @@
    "read": true
   },
   {
-   "id": "m_mxtnsk700yq0v1lqwvlfdw0ae78d9f",
+   "id": "m_mxv1vvhib6bo5v31rx3b4ff78py0wk",
    "at": "2026-10-26T14:41:00.000Z",
    "caseId": "nguyen-tasha",
    "direction": "out",
    "channel": "email",
    "to": "tasha.nguyen@client-mail.test",
-   "subject": "A quick update for you",
-   "body": "Hi Tasha,\n\nI hope you're doing well. Quintavalle Defense Law has an update that may help you. Checking is free, and you confirm your identity on a private page before anything is shared.\n\nhttp://localhost/app/#/portal/p_mxtnsk6zzbc3ptccw045u4wnzn1g2r\n\nIf you'd rather not hear from us again, reply STOP and we'll take you off our list.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Tasha,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1vvhiw27he9pd3l7u9pa4oglrx4\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnsk83cfvdhbse3eciglml1058w7",
+   "id": "m_mxv1vvhqd45ypjwqa11gha85o1expp",
    "at": "2026-10-28T23:05:00.000Z",
    "caseId": "nguyen-tasha",
    "direction": "in",
@@ -2549,7 +2340,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsk8z4e6s3yll8znnx7ndz6xaad",
+   "id": "m_mxv1vvhw36uw4kkcm3wvq5699vrjd4",
    "at": "2026-10-28T23:12:00.000Z",
    "caseId": "nguyen-tasha",
    "direction": "in",
@@ -2559,7 +2350,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnslewne672zsfcehoczj30usi5d",
+   "id": "m_mxv1vwl9yhzan8s04m89ve7s2xensg",
    "at": "2026-10-30T00:30:00.000Z",
    "caseId": "nguyen-tasha",
    "direction": "in",
@@ -2569,7 +2360,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnslguv7n0ef1gxrvs7krg76a3c7",
+   "id": "m_mxv1vwlfuwdz7mlib6lr4ebx9wkhqj",
    "at": "2026-10-30T15:02:00.000Z",
    "caseId": "nguyen-tasha",
    "direction": "in",
@@ -2579,18 +2370,18 @@
    "read": true
   },
   {
-   "id": "m_mxtnsnwxz8ezf9t4bf9r4zmrfx2jbv",
+   "id": "m_mxv1vx76ykfe70vnep2q0lpmr3yqdu",
    "at": "2026-11-02T15:41:00.000Z",
    "caseId": "vasquez-mariela",
    "direction": "out",
    "channel": "email",
    "to": "mariela.vasquez@client-mail.test",
-   "subject": "A short update from Ana Quintavalle",
-   "body": "Hi Mariela,\n\nI hope this note finds you well. It's been a while since we last spoke, and I wanted to reach out because our firm has an update that may be helpful to you.\n\nChecking whether it applies to you is free, and there's no obligation. To keep everything private, we ask that you confirm your identity on our secure page first — nothing is shared until then:\n\nhttp://localhost/app/#/portal/p_mxtnsnww446h61ubtbwwi0y4udbazl\n\nIf you'd rather not hear from us again, just reply STOP and we'll close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Mariela,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1vx76ujo807bct4tk20u2d9xvws\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnsnxnf3i552190j8wbmqot5muc4",
+   "id": "m_mxv1vx7c42l1tooyoj5j0x80vn7ol8",
    "at": "2026-11-04T00:05:00.000Z",
    "caseId": "vasquez-mariela",
    "direction": "in",
@@ -2600,7 +2391,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsnyeau8w3xtbnscffovbgz3oez",
+   "id": "m_mxv1vx7ikjbzhfxxihz3nk64f0smsq",
    "at": "2026-11-04T00:12:00.000Z",
    "caseId": "vasquez-mariela",
    "direction": "in",
@@ -2610,7 +2401,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsp1q88aj8vsihq7amwflrtlwng",
+   "id": "m_mxv1vyaxahwsmnerxo0kbqtq0nawgi",
    "at": "2026-11-06T01:30:00.000Z",
    "caseId": "vasquez-mariela",
    "direction": "in",
@@ -2620,7 +2411,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnspvl0x2dzmmebdwdk5phhote0l",
+   "id": "m_mxv1vz0y2zpzbp4hj8og11q3eobjxg",
    "at": "2026-11-08T16:02:00.000Z",
    "caseId": "vasquez-mariela",
    "direction": "in",
@@ -2630,18 +2421,18 @@
    "read": true
   },
   {
-   "id": "m_mxtnss0pshw1vm27tr251rvl0qzx91",
+   "id": "m_mxv1vzq8ojf2xp4u2u1z9phbq9t388",
    "at": "2026-11-16T15:41:00.000Z",
    "caseId": "doyle-megan",
    "direction": "out",
    "channel": "email",
    "to": "megan.doyle@client-mail.test",
-   "subject": "A quick note from Ana Quintavalle",
-   "body": "Hi Megan,\n\nI hope this finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out in case you'd like to hear about it.\n\nChecking is free, and there's no obligation. Before we share anything, we ask you to confirm your identity on our private page:\n\nhttp://localhost/app/#/portal/p_mxtnss0o97rw8q9l5me1wh53pf4z7l\n\nOnce you've confirmed who you are, we'll take it from there. If you'd rather not hear from us again, just reply STOP and we won't contact you further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Megan,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1vzq7dq8jsu7dhsaj3wnvcmi6ud\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnss1orkec7f5pj149moel1pdsk0",
+   "id": "m_mxv1vzqgakcq0m99x3reb3emuw8t6u",
    "at": "2026-11-18T00:05:00.000Z",
    "caseId": "doyle-megan",
    "direction": "in",
@@ -2651,7 +2442,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnss2j6g1lqstl6hxdc25s2htd10",
+   "id": "m_mxv1vzqoiscr8lcsbtpzen8sbw893y",
    "at": "2026-11-18T00:12:00.000Z",
    "caseId": "doyle-megan",
    "direction": "in",
@@ -2661,7 +2452,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnstd26y8cmz3k2z1kylplze36ln",
+   "id": "m_mxv1w0q0a5ttqcdd2r5eaqx5tbiqt5",
    "at": "2026-11-19T01:30:00.000Z",
    "caseId": "doyle-megan",
    "direction": "in",
@@ -2671,7 +2462,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnstds83jlmd8czh6rdke9x86m4v",
+   "id": "m_mxv1w0q76wnpt00mafb1xizj290biw",
    "at": "2026-11-20T16:02:00.000Z",
    "caseId": "doyle-megan",
    "direction": "in",
@@ -2681,18 +2472,18 @@
    "read": true
   },
   {
-   "id": "m_mxtnsuxwzi5gyhd05bh1wctuh7knlf",
+   "id": "m_mxv1w0t9oz3b8uwesjclo6pl7hzxm4",
    "at": "2026-11-23T15:41:00.000Z",
    "caseId": "whitfield-dana",
    "direction": "out",
    "channel": "email",
    "to": "dana.whitfield@client-mail.test",
-   "subject": "A quick note from Quintavalle Defense Law",
-   "body": "Hi Dana,\n\nI hope this finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may help you, and I wanted to make sure you heard about it.\n\nChecking is free, and there is no obligation. Before anything is shared, you confirm your identity on a private page:\n\nhttp://localhost/app/#/portal/p_mxtnsuxw3e5hmk3c822x9kv8ng4dn6\n\nIf you would rather not hear from us again, just reply STOP and we will close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Dana,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1w0t9vit6sq63t69u7i7dmndf0o\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnsuyn4hyzl4e8zemsqi6cj7ryqf",
+   "id": "m_mxv1w0th7jlrtu0wdil8stz3ql3ova",
    "at": "2026-11-26T00:05:00.000Z",
    "caseId": "whitfield-dana",
    "direction": "in",
@@ -2702,7 +2493,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsuzksv0z0mjk3ytkodm293emt8",
+   "id": "m_mxv1w0tnxpr8g5rrsem9twktnxwz8t",
    "at": "2026-11-26T00:12:00.000Z",
    "caseId": "whitfield-dana",
    "direction": "in",
@@ -2712,7 +2503,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsvyyc4qn0i0wqy5cpdbtbooxgz",
+   "id": "m_mxv1w1v5b8sv31hxpkqj1l6ryalu8t",
    "at": "2026-11-27T01:30:00.000Z",
    "caseId": "whitfield-dana",
    "direction": "in",
@@ -2722,7 +2513,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnsvzr20zf5eye4qtdjbv7phfy4c",
+   "id": "m_mxv1w1vbd9yho3vstzuol2ga6y9q5w",
    "at": "2026-11-27T16:02:00.000Z",
    "caseId": "whitfield-dana",
    "direction": "in",
@@ -2732,29 +2523,29 @@
    "read": true
   },
   {
-   "id": "m_mxtnsy0ro5prcbkjm3qidwynuqr1fy",
+   "id": "m_mxv1w2hgqink1ghezf783hzipvffsl",
    "at": "2026-11-30T15:41:00.000Z",
    "caseId": "pemberton-claire",
    "direction": "out",
    "channel": "email",
    "to": "claire.pemberton@client-mail.test",
-   "subject": "A quick update for you",
-   "body": "Hi Claire,\n\nI hope this note finds you well. It's been a while since we last spoke, and I wanted to reach out because our firm has an update that may be helpful to you.\n\nChecking is free, and there's no obligation. To keep anything we share private, we ask that you confirm your identity first on our secure page:\n\nhttp://localhost/app/#/portal/p_mxtnsy0qig6p7ppebuihp41vrmjld2\n\nOnce you've confirmed who you are, we'll share the details with you there.\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Claire,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1w2hgfbdqjqnzlz90dgcx1y0my2\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnsz8t1p82fo6eww66dlanjvagvb",
+   "id": "m_mxv1w2jtjaixajnesrce9y34j3wkfb",
    "at": "2026-12-01T15:41:00.000Z",
    "caseId": "novak-rachel",
    "direction": "out",
    "channel": "email",
    "to": "rachel.novak@client-mail.test",
-   "subject": "A quick note for you, Rachel",
-   "body": "Hi Rachel,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out in case you'd like to take a look.\n\nChecking is free, and there's no obligation. To keep everything private, we ask that you confirm your identity first on our secure page:\n\nhttp://localhost/app/#/portal/p_mxtnsz8ss2v1s6223dld8qzeo4gvsg\n\nOnce you've confirmed who you are, we'll share the details with you there.\n\nIf you'd rather not hear from us again, just reply STOP and we won't contact you further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Rachel,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1w2jt3gbqjty6ybk8mi3f2gp1nm\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnsz9lugl2y5s66s36djoweayf96",
+   "id": "m_mxv1w2k0epziclp6n83qsj0a7oshz9",
    "at": "2026-12-02T00:05:00.000Z",
    "caseId": "pemberton-claire",
    "direction": "in",
@@ -2764,7 +2555,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnszaeoy50z65b4a1h1xiz5zguve",
+   "id": "m_mxv1w2k60to3zitym4x2c5ar4xqhz7",
    "at": "2026-12-02T00:12:00.000Z",
    "caseId": "pemberton-claire",
    "direction": "in",
@@ -2774,7 +2565,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnt0h15wqot6w8sx62xzgkleliyp",
+   "id": "m_mxv1w3idnofagv0mv6k1u0ko7vjok8",
    "at": "2026-12-04T01:30:00.000Z",
    "caseId": "pemberton-claire",
    "direction": "in",
@@ -2784,7 +2575,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnt0htm4oi5spmmh7foi0i826zm7",
+   "id": "m_mxv1w3ik0ygvk45oayw3yfsiqymv68",
    "at": "2026-12-05T00:05:00.000Z",
    "caseId": "novak-rachel",
    "direction": "in",
@@ -2794,7 +2585,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnt0ikmf0nfrxlj17zc15nvyiiye",
+   "id": "m_mxv1w3iqhr0bjeac6fem7xgdbm3d9m",
    "at": "2026-12-05T00:12:00.000Z",
    "caseId": "novak-rachel",
    "direction": "in",
@@ -2804,7 +2595,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnt1qlz1enxe50wbj19hmpjpbmyl",
+   "id": "m_mxv1w4gdf64sw35keu4ng99eswcjb6",
    "at": "2026-12-06T16:02:00.000Z",
    "caseId": "pemberton-claire",
    "direction": "in",
@@ -2814,7 +2605,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnt2j6v8jzc5cl9bizpwpimbhuvt",
+   "id": "m_mxv1w56x6a89z3q5hxi17vixohy5l4",
    "at": "2026-12-07T01:30:00.000Z",
    "caseId": "novak-rachel",
    "direction": "in",
@@ -2824,18 +2615,18 @@
    "read": true
   },
   {
-   "id": "m_mxtnt3vgjes1zubrf3pengbhuxpvp2",
+   "id": "m_mxv1w592v0ftmdpxsws3964own895f",
    "at": "2026-12-07T15:41:00.000Z",
    "caseId": "bhatt-anish",
    "direction": "out",
    "channel": "email",
    "to": "anish.bhatt@client-mail.test",
-   "subject": "A quick update for you",
-   "body": "Hi Anish,\n\nI hope this finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out.\n\nChecking it is free, and there is no obligation. To keep everything private, we ask that you confirm your identity on our secure page first — nothing is shared until you do:\n\nhttp://localhost/app/#/portal/p_mxtnt3vgjmu1rjw3meeta2lng2py0x\n\nIf you would rather not hear from us again, just reply STOP and we will close things out.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Anish,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1w592l4i0brvngfr3i9p843460c\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnt3w69j4se4q38hoola6sufp539",
+   "id": "m_mxv1w5998szfkmh5cqwefn1nsuv37t",
    "at": "2026-12-09T00:05:00.000Z",
    "caseId": "bhatt-anish",
    "direction": "in",
@@ -2845,7 +2636,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnt3wxc7xhacp1v0pevaypnhl9ar",
+   "id": "m_mxv1w59g74odknaj9ppuibr1ut99bv",
    "at": "2026-12-09T00:12:00.000Z",
    "caseId": "bhatt-anish",
    "direction": "in",
@@ -2855,40 +2646,29 @@
    "read": true
   },
   {
-   "id": "m_mxtnt7vbo9ue71btryrm8r1hnf5a7b",
+   "id": "m_mxv1w6b4vfxiu9noz80w4wzv6j6f2i",
    "at": "2026-12-09T15:41:00.000Z",
    "caseId": "castillo-rhea",
    "direction": "out",
    "channel": "email",
    "to": "rhea.castillo@client-mail.test",
-   "subject": "A quick note from our firm",
-   "body": "Hi Rhea,\n\nI hope this note finds you well. It's been a while, and I wanted to reach out because our firm has an update that may be helpful to you.\n\nChecking whether it applies to you is free, and there's no obligation. To keep things private, we ask that you confirm your identity on our secure page first — nothing is shared until then:\n\nhttp://localhost/app/#/portal/p_mxtnt7vb58kn0brvdh9bb14lr8bzv8\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Rhea,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1w6b4uhzv74zzo5x7zyp0gi3dks\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnt7w9d3oxw823n080k0iee9e0v6",
+   "id": "m_mxv1w6bbu2aar28neotbz4r4o6ido0",
    "at": "2026-12-09T15:41:00.000Z",
    "caseId": "mendoza-gabriel",
    "direction": "out",
    "channel": "email",
    "to": "gabriel.mendoza@client-mail.test",
-   "subject": "A quick note from Ana Quintavalle",
-   "body": "Hi Gabriel,\n\nI hope this finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out in case you'd like to take a look.\n\nChecking is free, and there's no obligation. Before we share anything, we ask you to confirm your identity on our private page:\n\nhttp://localhost/app/#/portal/p_mxtnt7w9rqu47ce3ppmlbh4oqnsgv2\n\nOnce that's done, you'll be able to see what the update is. If you'd rather not hear from us again, just reply STOP and we won't reach out further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Gabriel,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1w6bbdnwy50hp9w21urxgv3l10o\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtnt9f9tni5zgkj8m7pmkf6v1gsw0",
-   "at": "2026-12-10T15:41:00.000Z",
-   "caseId": "raman-priya",
-   "direction": "out",
-   "channel": "email",
-   "to": "priya.raman@client-mail.test",
-   "subject": "A quick update for you",
-   "body": "Hi Priya,\n\nI hope you're doing well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may help you, and checking it is free. To keep things private, please confirm your identity on our private page before anything is shared:\n\nhttp://localhost/app/#/portal/p_mxtnt9f9uezbnx17w3xszpepkhefje\n\nIf you'd rather not hear from us again, just reply STOP and we'll stop.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law",
-   "read": true
-  },
-  {
-   "id": "m_mxtnt9g2j51ac53fefxmz2be678t2f",
+   "id": "m_mxv1w6bim1kdvvbzry8a3dd9ayezny",
    "at": "2026-12-10T16:02:00.000Z",
    "caseId": "novak-rachel",
    "direction": "in",
@@ -2898,7 +2678,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnt9gz0w81dr0ot84yt0ecpfsq1y",
+   "id": "m_mxv1w6bpxbtfhzsey8r8wayl4mhjsn",
    "at": "2026-12-11T01:05:00.000Z",
    "caseId": "castillo-rhea",
    "direction": "in",
@@ -2908,7 +2688,7 @@
    "read": true
   },
   {
-   "id": "m_mxtnt9hr4rf0qslmj7clhyv319xvq3",
+   "id": "m_mxv1w6bw49jwiuk7ptmanrbtddgkq1",
    "at": "2026-12-11T01:30:00.000Z",
    "caseId": "bhatt-anish",
    "direction": "in",
@@ -2918,18 +2698,18 @@
    "read": true
   },
   {
-   "id": "m_mxtntatvtx14fpe7ej6fed3p50m6yy",
+   "id": "m_mxv1w6dtq3jum8ndpab8j4ek66o567",
    "at": "2026-12-11T15:41:00.000Z",
    "caseId": "fletcher-naomi",
    "direction": "out",
    "channel": "email",
    "to": "naomi.fletcher@client-mail.test",
-   "subject": "A brief update from our office",
-   "body": "Hi Naomi,\n\nI hope you're doing well. It's been a while, and our office has an update that may be helpful to you.\n\nChecking is free, and there's no cost or obligation. To keep things private, we ask that you confirm your identity on our secure page first — nothing is shared until you do:\n\nhttp://localhost/app/#/portal/p_mxtntatvgn6gay56bmnvyq4y27apmd\n\nIf you'd rather not hear from us again, just reply STOP and we'll take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Naomi,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1w6dteqyfjqlzjngtd0ojnjk0y4\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtntaun4lce5nyjxqx6wjlkecyl7e",
+   "id": "m_mxv1w6e0blgw6wa87068brbjoulu9d",
    "at": "2026-12-12T00:05:00.000Z",
    "caseId": "mendoza-gabriel",
    "direction": "in",
@@ -2939,7 +2719,7 @@
    "read": true
   },
   {
-   "id": "m_mxtntavl99v1wwfg81vjwwf7u78tu1",
+   "id": "m_mxv1w6e6qwyxwx7v0pz2x8414xzk6u",
    "at": "2026-12-12T00:12:00.000Z",
    "caseId": "mendoza-gabriel",
    "direction": "in",
@@ -2949,29 +2729,18 @@
    "read": true
   },
   {
-   "id": "m_mxtntdtvesyoha2cawexsll10cq9c1",
-   "at": "2026-12-13T15:41:00.000Z",
-   "caseId": "cantu-alexis",
-   "direction": "out",
-   "channel": "email",
-   "to": "alexis.cantu@client-mail.test",
-   "subject": "A quick update from our firm",
-   "body": "Hi Alexis,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to reach out so you have the chance to hear about it.\n\nChecking is free, and there is no obligation. To keep everything private, we ask that you confirm your identity on our secure page first. Nothing is shared until you do:\n\nhttp://localhost/app/#/portal/p_mxtntdtub0z9rdhhsm01j9l3u504h8\n\nIf you would rather not hear from us again, just reply STOP and we won't contact you again.\n\nIf you have questions, you can reach the office at (713) 555-0148.\n\nWarmly,\nAna Quintavalle\nQuintavalle Defense Law",
-   "read": true
-  },
-  {
-   "id": "m_mxtntf8ku3elxw4wbwpyvw4xxgbpt3",
+   "id": "m_mxv1w7jic3hj9zfmk4nenfetoif7gv",
    "at": "2026-12-14T15:41:00.000Z",
    "caseId": "garza-emilio",
    "direction": "out",
    "channel": "email",
    "to": "emilio.garza@client-mail.test",
-   "subject": "A quick update from our office",
-   "body": "Hi Emilio,\n\nI hope this note finds you well. It's been a while since we last spoke, and our office has an update that may be helpful to you.\n\nChecking is free, and there's no obligation. To keep everything private, we ask that you confirm your identity first on our secure page:\n\nhttp://localhost/app/#/portal/p_mxtntf8k2qz4ednz2l79z1gooopajx\n\nOnce you've confirmed who you are, we'll share the details with you there.\n\nIf you'd rather not hear from us again, just reply STOP and we won't contact you further.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Emilio,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1w7ji0jzrw7xv2i7psj0o74xeu4\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   },
   {
-   "id": "m_mxtntg7vrgncvrk1ewdok6f9xo4goh",
+   "id": "m_mxv1w8lowofswomx4js83bodhuxenj",
    "at": "2026-12-15T00:05:00.000Z",
    "caseId": "fletcher-naomi",
    "direction": "in",
@@ -2981,240 +2750,228 @@
    "read": false
   },
   {
-   "id": "m_mxtnti0y4yjpa49kb33azcimu6huzr",
+   "id": "m_mxv1w8ogc6i833pnu71feydoqjus2j",
    "at": "2026-12-15T15:41:00.000Z",
    "caseId": "kaminski-erin",
    "direction": "out",
    "channel": "email",
    "to": "erin.kaminski@client-mail.test",
-   "subject": "A short note from Ana Quintavalle",
-   "body": "Hi Erin,\n\nI hope this note finds you well. This is Ana Quintavalle at Quintavalle Defense Law. We have an update that may be helpful to you, and I wanted to make sure you heard about it.\n\nChecking is free, and there is no obligation. To keep things private, we ask that you confirm your identity on our private page first, before anything is shared:\n\nhttp://localhost/app/#/portal/p_mxtnti0yj3574zh9s5v33irbhv3h4y\n\nIf you would rather not hear from us again, just reply STOP and we will take you off our list.\n\nWarm regards,\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
+   "subject": "A note from Quintavalle Defense Law",
+   "body": "Hi Erin,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: http://localhost/app/#/portal/p_mxv1w8ofdjroj5zi7cbv8mjxqc4s2n\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law\n(713) 555-0148",
    "read": true
   }
  ],
  "portals": {
-  "p_mxtnru5oemhmb3cbbkxu0eexr0zw1l": {
-   "token": "p_mxtnru5oemhmb3cbbkxu0eexr0zw1l",
+  "p_mxv1vdvbvde0vjkr4lehi61c63uqed": {
+   "token": "p_mxv1vdvbvde0vjkr4lehi61c63uqed",
    "caseId": "hargrove-daniel",
    "createdAt": "2026-03-02T15:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-03-04T00:05:00.000Z",
-   "session": "s_mxtnru7l88x2ygdnim97c8g8yswuwc",
+   "session": "s_mxv1vdvogv4c2ihux9tr25lxiqp0q0",
    "verifiedAt": "2026-03-04T00:12:00.000Z",
    "saidYesAt": "2026-03-05T01:30:00.000Z",
    "address": "3418 Saltgrass Way, Houston, TX 77008",
    "paidAt": "2026-03-05T16:02:00.000Z"
   },
-  "p_mxtnrwmqwi333p8am6kbgi0nlmfoip": {
-   "token": "p_mxtnrwmqwi333p8am6kbgi0nlmfoip",
+  "p_mxv1vfcsgqp74xkvzct4ovop602x5d": {
+   "token": "p_mxv1vfcsgqp74xkvzct4ovop602x5d",
    "caseId": "thibodeaux-corey",
    "createdAt": "2026-03-09T14:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-03-11T23:05:00.000Z",
-   "session": "s_mxtnrxmsz56iylctlc9npyj6k81m3j",
+   "session": "s_mxv1vgh0iiik7ohmn0b8cgu38pmej5",
    "verifiedAt": "2026-03-11T23:12:00.000Z",
    "saidYesAt": "2026-03-12T00:30:00.000Z",
    "address": "1187 Piney Point Lane, Beaumont, TX 77706",
    "paidAt": "2026-03-14T15:02:00.000Z"
   },
-  "p_mxtns0tw7tle2ffqcthr05313jve59": {
-   "token": "p_mxtns0tw7tle2ffqcthr05313jve59",
+  "p_mxv1vi7867vohdwwc8r56es88ubsva": {
+   "token": "p_mxv1vi7867vohdwwc8r56es88ubsva",
    "caseId": "lowery-jasmine",
    "createdAt": "2026-04-06T14:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-04-07T23:05:00.000Z",
-   "session": "s_mxtns0vyoku3zhq7gxq2h06lfj8u9d",
+   "session": "s_mxv1vi7ilzbioy7vbpg85bycsi4pbv",
    "verifiedAt": "2026-04-07T23:12:00.000Z",
    "saidYesAt": "2026-04-10T00:30:00.000Z",
    "address": "4920 Copper Kettle Lane, Houston, TX 77016",
    "paidAt": "2026-04-11T15:02:00.000Z"
   },
-  "p_mxtns4jo3xjjrzvlkpta08qnhbvr9t": {
-   "token": "p_mxtns4jo3xjjrzvlkpta08qnhbvr9t",
+  "p_mxv1vjxl9u90nnz5pp298xpploklqh": {
+   "token": "p_mxv1vjxl9u90nnz5pp298xpploklqh",
    "caseId": "ellison-trevor",
    "createdAt": "2026-05-04T14:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-05-07T23:05:00.000Z",
-   "session": "s_mxtns4kvf6w7nje3vlinfsohyghllc",
+   "session": "s_mxv1vjxv947avgyr16oc9uf5ctb8lo",
    "verifiedAt": "2026-05-07T23:12:00.000Z",
    "saidYesAt": "2026-05-09T00:30:00.000Z",
    "address": "7426 Larkspur Lane, Dallas, TX 75217",
    "paidAt": "2026-05-09T15:02:00.000Z"
   },
-  "p_mxtns7wv9m4nlsmelkqjowun2nou1m": {
-   "token": "p_mxtns7wv9m4nlsmelkqjowun2nou1m",
+  "p_mxv1vllm01o706zcrzl4wjm9lilb96": {
+   "token": "p_mxv1vllm01o706zcrzl4wjm9lilb96",
    "caseId": "hollingsworth-dean",
    "createdAt": "2026-06-15T14:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-06-16T23:05:00.000Z",
-   "session": "s_mxtns7xz6lhutv2r9gz26ft653ehl2",
+   "session": "s_mxv1vlly1nbo6mktvf17vkiamjnej1",
    "verifiedAt": "2026-06-16T23:12:00.000Z",
    "saidYesAt": "2026-06-20T00:30:00.000Z",
    "address": "2106 Post Oak Bend, Conroe, TX 77302",
    "paidAt": "2026-06-21T15:02:00.000Z"
   },
-  "p_mxtnsav4ehvnjohrk973mwn5pv0ttm": {
-   "token": "p_mxtnsav4ehvnjohrk973mwn5pv0ttm",
+  "p_mxv1vq36i570nofdstizq8ffg8ry8z": {
+   "token": "p_mxv1vq36i570nofdstizq8ffg8ry8z",
    "caseId": "pryor-jamal",
    "createdAt": "2026-09-14T14:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-09-16T23:05:00.000Z",
-   "session": "s_mxtnsaw38a1fx9z0yignb4qhms0g22",
+   "session": "s_mxv1vq3i0oypp9zimyiuloi4jgbb5o",
    "verifiedAt": "2026-09-16T23:12:00.000Z",
    "saidYesAt": "2026-09-18T00:30:00.000Z",
    "address": "1733 Riverstone Loop, Sugar Land, TX 77478",
    "paidAt": "2026-09-18T15:02:00.000Z"
   },
-  "p_mxtnse3cs9pfpfi814wagis0maeo0z": {
-   "token": "p_mxtnse3cs9pfpfi814wagis0maeo0z",
+  "p_mxv1vsa8hwcv16xd67utowzesyov77": {
+   "token": "p_mxv1vsa8hwcv16xd67utowzesyov77",
    "caseId": "mcallister-devon",
    "createdAt": "2026-09-28T14:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-09-29T23:05:00.000Z",
-   "session": "s_mxtnse4gffx0nybsgxne0f60ryftj5",
+   "session": "s_mxv1vsake8iapfnafsxy3dxpkznyyy",
    "verifiedAt": "2026-09-29T23:12:00.000Z",
    "saidYesAt": "2026-10-02T00:30:00.000Z",
    "address": "507 Pecan Crossing, Lake Jackson, TX 77566",
    "paidAt": "2026-10-05T15:02:00.000Z"
   },
-  "p_mxtnsh0u8ybl5ocmmbmz49yiqgq8ra": {
-   "token": "p_mxtnsh0u8ybl5ocmmbmz49yiqgq8ra",
+  "p_mxv1vuc118w191fef13ds6l66w4l3c": {
+   "token": "p_mxv1vuc118w191fef13ds6l66w4l3c",
    "caseId": "ferreira-sam",
    "createdAt": "2026-10-19T14:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-10-20T23:05:00.000Z",
-   "session": "s_mxtnsh1xag667u9anigx3cv4y0tj2v",
+   "session": "s_mxv1vucd5g83z1cxzb3fe7xmxj7mn6",
    "verifiedAt": "2026-10-20T23:12:00.000Z",
    "saidYesAt": "2026-10-22T00:30:00.000Z",
    "address": "1408 Magnolia Bend, Conroe, TX 77301",
    "paidAt": "2026-10-23T15:02:00.000Z"
   },
-  "p_mxtnsk6zzbc3ptccw045u4wnzn1g2r": {
-   "token": "p_mxtnsk6zzbc3ptccw045u4wnzn1g2r",
+  "p_mxv1vvhiw27he9pd3l7u9pa4oglrx4": {
+   "token": "p_mxv1vvhiw27he9pd3l7u9pa4oglrx4",
    "caseId": "nguyen-tasha",
    "createdAt": "2026-10-26T14:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-10-28T23:05:00.000Z",
-   "session": "s_mxtnsk8zpwuk6gpz8i7lbw39rbg4ma",
+   "session": "s_mxv1vvhwipk8832qd82jn8t530jtf6",
    "verifiedAt": "2026-10-28T23:12:00.000Z",
    "saidYesAt": "2026-10-30T00:30:00.000Z",
    "address": "2615 Saltgrass Way, Houston, TX 77025",
    "paidAt": "2026-10-30T15:02:00.000Z"
   },
-  "p_mxtnsnww446h61ubtbwwi0y4udbazl": {
-   "token": "p_mxtnsnww446h61ubtbwwi0y4udbazl",
+  "p_mxv1vx76ujo807bct4tk20u2d9xvws": {
+   "token": "p_mxv1vx76ujo807bct4tk20u2d9xvws",
    "caseId": "vasquez-mariela",
    "createdAt": "2026-11-02T15:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-11-04T00:05:00.000Z",
-   "session": "s_mxtnsnyead7twi6qz2zbjrme6lzz9l",
+   "session": "s_mxv1vx7iqbq9athvajqts65m8t8jhj",
    "verifiedAt": "2026-11-04T00:12:00.000Z",
    "saidYesAt": "2026-11-06T01:30:00.000Z",
    "address": "2119 Ocotillo Trail, San Antonio, TX 78228",
    "paidAt": "2026-11-08T16:02:00.000Z"
   },
-  "p_mxtnss0o97rw8q9l5me1wh53pf4z7l": {
-   "token": "p_mxtnss0o97rw8q9l5me1wh53pf4z7l",
+  "p_mxv1vzq7dq8jsu7dhsaj3wnvcmi6ud": {
+   "token": "p_mxv1vzq7dq8jsu7dhsaj3wnvcmi6ud",
    "caseId": "doyle-megan",
    "createdAt": "2026-11-16T15:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-11-18T00:05:00.000Z",
-   "session": "s_mxtnss2iheza3kv9q5eto2lbw0w3f6",
+   "session": "s_mxv1vzqo9j8awv242v6hue334m0qum",
    "verifiedAt": "2026-11-18T00:12:00.000Z",
    "saidYesAt": "2026-11-19T01:30:00.000Z",
    "address": "2255 Sycamore Flats, Pasadena, TX 77502",
    "paidAt": "2026-11-20T16:02:00.000Z"
   },
-  "p_mxtnsuxw3e5hmk3c822x9kv8ng4dn6": {
-   "token": "p_mxtnsuxw3e5hmk3c822x9kv8ng4dn6",
+  "p_mxv1w0t9vit6sq63t69u7i7dmndf0o": {
+   "token": "p_mxv1w0t9vit6sq63t69u7i7dmndf0o",
    "caseId": "whitfield-dana",
    "createdAt": "2026-11-23T15:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-11-26T00:05:00.000Z",
-   "session": "s_mxtnsuzkiu8d09mhiz0o88dyfl8isr",
+   "session": "s_mxv1w0tnrx1kwfmffmi4kuwf2hd29p",
    "verifiedAt": "2026-11-26T00:12:00.000Z",
    "saidYesAt": "2026-11-27T01:30:00.000Z",
    "address": "908 Live Oak Trace, Baytown, TX 77520",
    "paidAt": "2026-11-27T16:02:00.000Z"
   },
-  "p_mxtnsy0qig6p7ppebuihp41vrmjld2": {
-   "token": "p_mxtnsy0qig6p7ppebuihp41vrmjld2",
+  "p_mxv1w2hgfbdqjqnzlz90dgcx1y0my2": {
+   "token": "p_mxv1w2hgfbdqjqnzlz90dgcx1y0my2",
    "caseId": "pemberton-claire",
    "createdAt": "2026-11-30T15:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-12-02T00:05:00.000Z",
-   "session": "s_mxtnszaebayvaamgd260opng6zfll3",
+   "session": "s_mxv1w2k6weo757myyygvlc5am70khj",
    "verifiedAt": "2026-12-02T00:12:00.000Z",
    "saidYesAt": "2026-12-04T01:30:00.000Z",
    "address": "1904 Gulf Breeze Court, Pearland, TX 77584",
    "paidAt": "2026-12-06T16:02:00.000Z"
   },
-  "p_mxtnsz8ss2v1s6223dld8qzeo4gvsg": {
-   "token": "p_mxtnsz8ss2v1s6223dld8qzeo4gvsg",
+  "p_mxv1w2jt3gbqjty6ybk8mi3f2gp1nm": {
+   "token": "p_mxv1w2jt3gbqjty6ybk8mi3f2gp1nm",
    "caseId": "novak-rachel",
    "createdAt": "2026-12-01T15:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-12-05T00:05:00.000Z",
-   "session": "s_mxtnt0ikffdyvwqfdhvqnjud67lxsq",
+   "session": "s_mxv1w3iqlp4xg8ant9kk376mt462c6",
    "verifiedAt": "2026-12-05T00:12:00.000Z",
    "saidYesAt": "2026-12-07T01:30:00.000Z",
    "address": "1822 Wildflower Bend, Austin, TX 78749",
    "paidAt": "2026-12-10T16:02:00.000Z"
   },
-  "p_mxtnt3vgjmu1rjw3meeta2lng2py0x": {
-   "token": "p_mxtnt3vgjmu1rjw3meeta2lng2py0x",
+  "p_mxv1w592l4i0brvngfr3i9p843460c": {
+   "token": "p_mxv1w592l4i0brvngfr3i9p843460c",
    "caseId": "bhatt-anish",
    "createdAt": "2026-12-07T15:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-12-09T00:05:00.000Z",
-   "session": "s_mxtnt3wxypn1t7gcr95l9al2277r6k",
+   "session": "s_mxv1w59g722j5tfhby0cpe597q8x5j",
    "verifiedAt": "2026-12-09T00:12:00.000Z",
    "saidYesAt": "2026-12-11T01:30:00.000Z",
    "address": "5604 Bluebonnet Ridge, Austin, TX 78745"
   },
-  "p_mxtnt7vb58kn0brvdh9bb14lr8bzv8": {
-   "token": "p_mxtnt7vb58kn0brvdh9bb14lr8bzv8",
+  "p_mxv1w6b4uhzv74zzo5x7zyp0gi3dks": {
+   "token": "p_mxv1w6b4uhzv74zzo5x7zyp0gi3dks",
    "caseId": "castillo-rhea",
    "createdAt": "2026-12-09T15:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-12-11T01:05:00.000Z"
   },
-  "p_mxtnt7w9rqu47ce3ppmlbh4oqnsgv2": {
-   "token": "p_mxtnt7w9rqu47ce3ppmlbh4oqnsgv2",
+  "p_mxv1w6bbdnwy50hp9w21urxgv3l10o": {
+   "token": "p_mxv1w6bbdnwy50hp9w21urxgv3l10o",
    "caseId": "mendoza-gabriel",
    "createdAt": "2026-12-09T15:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-12-12T00:05:00.000Z",
-   "session": "s_mxtntavl65bmscke1baobml4ghpo1v",
+   "session": "s_mxv1w6e6ya497ko8hbwbwm8yevavb0",
    "verifiedAt": "2026-12-12T00:12:00.000Z"
   },
-  "p_mxtnt9f9uezbnx17w3xszpepkhefje": {
-   "token": "p_mxtnt9f9uezbnx17w3xszpepkhefje",
-   "caseId": "raman-priya",
-   "createdAt": "2026-12-10T15:41:00.000Z",
-   "attempts": 0
-  },
-  "p_mxtntatvgn6gay56bmnvyq4y27apmd": {
-   "token": "p_mxtntatvgn6gay56bmnvyq4y27apmd",
+  "p_mxv1w6dteqyfjqlzjngtd0ojnjk0y4": {
+   "token": "p_mxv1w6dteqyfjqlzjngtd0ojnjk0y4",
    "caseId": "fletcher-naomi",
    "createdAt": "2026-12-11T15:41:00.000Z",
    "attempts": 0,
    "openedAt": "2026-12-15T00:05:00.000Z"
   },
-  "p_mxtntdtub0z9rdhhsm01j9l3u504h8": {
-   "token": "p_mxtntdtub0z9rdhhsm01j9l3u504h8",
-   "caseId": "cantu-alexis",
-   "createdAt": "2026-12-13T15:41:00.000Z",
-   "attempts": 0
-  },
-  "p_mxtntf8k2qz4ednz2l79z1gooopajx": {
-   "token": "p_mxtntf8k2qz4ednz2l79z1gooopajx",
+  "p_mxv1w7ji0jzrw7xv2i7psj0o74xeu4": {
+   "token": "p_mxv1w7ji0jzrw7xv2i7psj0o74xeu4",
    "caseId": "garza-emilio",
    "createdAt": "2026-12-14T15:41:00.000Z",
    "attempts": 0
   },
-  "p_mxtnti0yj3574zh9s5v33irbhv3h4y": {
-   "token": "p_mxtnti0yj3574zh9s5v33irbhv3h4y",
+  "p_mxv1w8ofdjroj5zi7cbv8mjxqc4s2n": {
+   "token": "p_mxv1w8ofdjroj5zi7cbv8mjxqc4s2n",
    "caseId": "kaminski-erin",
    "createdAt": "2026-12-15T15:41:00.000Z",
    "attempts": 0
@@ -3223,7 +2980,7 @@
  "explanations": {
   "hargrove-daniel": {
    "caseId": "hargrove-daniel",
-   "text": "Daniel, I reviewed the court papers in our firm's file, not anything you told me. Based on those papers, you appear to qualify now for an expunction. An expunction is a court order that can remove an arrest or charge from your record, so it may no longer show up in many background checks. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
+   "text": "Daniel, I reviewed the court papers in our firm's file, not anything you told me. They show you were acquitted at trial. That means you appear to qualify now for an expunction. An expunction is a court order that may remove the arrest and related records from your record. There is no waiting period for this situation. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500. Please call if you have questions.",
    "checks": [
     {
      "id": "names_remedy",
@@ -3248,7 +3005,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "76 words."
+     "detail": "85 words."
     },
     {
      "id": "plain_text",
@@ -3264,7 +3021,7 @@
   },
   "thibodeaux-corey": {
    "caseId": "thibodeaux-corey",
-   "text": "Corey, I reviewed the court papers in our file, not anything you told me. They show you were acquitted at trial. That means you appear to qualify for an expunction now. An expunction is a court order that may remove the arrest and related records from public view. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee for this is $1,500. Please call us with any questions.",
+   "text": "Corey, I reviewed the court papers in our file, not anything you told me. Based on those papers, you appear to qualify now for an expunction. An expunction is a court order that removes an arrest or charge from your record and may let you deny it in most situations. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee for this is $1,500. Please call us if you have questions.",
    "checks": [
     {
      "id": "names_remedy",
@@ -3289,7 +3046,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "78 words."
+     "detail": "81 words."
     },
     {
      "id": "plain_text",
@@ -3305,7 +3062,7 @@
   },
   "lowery-jasmine": {
    "caseId": "lowery-jasmine",
-   "text": "Jasmine, I reviewed the court papers in our firm's file, not anything you told me. They show the charge was dismissed because it rested on a mistake or false information, or a similar reason showing no probable cause. Based on those papers, you appear to qualify now for an expunction. An expunction is a court order that may remove the arrest and charge from your record. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
+   "text": "Jasmine, I reviewed the court papers in our file, not anything you told me. Based on those papers, you appear to qualify now for an expunction. An expunction may remove arrest and court records and let you deny the arrest in most situations. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500. Please call us with any questions.",
    "checks": [
     {
      "id": "names_remedy",
@@ -3330,7 +3087,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "88 words."
+     "detail": "71 words."
     },
     {
      "id": "plain_text",
@@ -3346,7 +3103,7 @@
   },
   "ellison-trevor": {
    "caseId": "ellison-trevor",
-   "text": "Trevor, I reviewed the court papers in our firm's file, not anything you told me. Based on those papers, you appear to qualify now for an expunction. An expunction is a court order that removes an arrest or charge from your record, so it may no longer show up in most background checks. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee for this is $1,500. Please call us with any questions.",
+   "text": "Trevor, I reviewed the court papers in our firm's file, not anything you told me. Based on those papers, you appear to qualify now for an expunction. An expunction is a court order that may remove an arrest or charge from your record. Because you were acquitted at trial, the law does not require a waiting period. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee for this is $1,500. Please call us with any questions.",
    "checks": [
     {
      "id": "names_remedy",
@@ -3371,7 +3128,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "83 words."
+     "detail": "87 words."
     },
     {
      "id": "plain_text",
@@ -3387,7 +3144,7 @@
   },
   "hollingsworth-dean": {
    "caseId": "hollingsworth-dean",
-   "text": "Dean, based on the court papers in our file, not on anything you told us, you appear to qualify now for an order of nondisclosure. Nondisclosure can limit who sees your criminal record, though some agencies can still see it. Your felony deferred adjudication was discharged on September 19, 2020, and the five-year period has passed. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500. The record may be restricted, but no outcome is assured.",
+   "text": "Dean, I reviewed the court papers in our file, not anything you told me. They show your felony deferred adjudication was discharged on September 19, 2020, and the five-year period has passed, so you appear to qualify now for an order of nondisclosure. That order may limit who can see the record, though some agencies can still see it. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
    "checks": [
     {
      "id": "names_remedy",
@@ -3412,7 +3169,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "88 words."
+     "detail": "81 words."
     },
     {
      "id": "plain_text",
@@ -3428,7 +3185,7 @@
   },
   "pryor-jamal": {
    "caseId": "pryor-jamal",
-   "text": "Jamal, I reviewed the court papers in our file, not anything you told us. Based on those papers, you appear to qualify for an expunction now. An expunction is a court process that may remove an arrest and related court records from your record. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee for this is $1,500. Please call us if you have questions.",
+   "text": "Jamal, based on the court papers in our file—not on anything you told us—you appear to qualify now for an expunction. An expunction is a court order that may remove an arrest or charge from your record and let you deny it in most situations. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500. We are glad to help you take this next step.",
    "checks": [
     {
      "id": "names_remedy",
@@ -3453,7 +3210,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "75 words."
+     "detail": "77 words."
     },
     {
      "id": "plain_text",
@@ -3469,7 +3226,7 @@
   },
   "mcallister-devon": {
    "caseId": "mcallister-devon",
-   "text": "Devon, I reviewed the court papers in our firm's file, not anything you told me. The charge was dismissed because the State's witness was unavailable. Under the rules, that dismissal did not allow expunction right away, but the two-year limitations period has now run, so you appear to qualify now. Expunction is a court order that removes the arrest and charge from your record. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500. Your record may be cleared if the court grants it.",
+   "text": "Devon, I reviewed the court papers in our file—not anything you told me—and you appear to qualify for an expunction now. An expunction is a court order that may remove an arrest or charge from your record. The dismissal reason here isn't one the law lists for immediate expunction, so eligibility comes once the statute of limitations bars a new prosecution. That date has passed. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
    "checks": [
     {
      "id": "names_remedy",
@@ -3494,7 +3251,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "96 words."
+     "detail": "87 words."
     },
     {
      "id": "plain_text",
@@ -3510,7 +3267,7 @@
   },
   "ferreira-sam": {
    "caseId": "ferreira-sam",
-   "text": "Sam, I reviewed the court papers in our file, not anything you told me. You appear to qualify now for nondisclosure (an order of nondisclosure). This order may limit who can see your criminal record, though some agencies can still see it. Because this was a nonviolent misdemeanor with deferred adjudication, the court may issue the order on its own after 180 days of supervision. If no order was issued, we can ask the court by letter, with a $28 fee. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
+   "text": "Sam, I reviewed the court papers in our file, not anything you told me. You appear to qualify now for an order of nondisclosure. This order may limit who can see your record, but some agencies can still see it. The papers show a nonviolent misdemeanor deferred adjudication discharged in 2019, and enough supervision time has passed. If the court did not issue the order itself, you can ask for it by letter with a $28 fee. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
    "checks": [
     {
      "id": "names_remedy",
@@ -3535,7 +3292,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "103 words."
+     "detail": "99 words."
     },
     {
      "id": "plain_text",
@@ -3551,130 +3308,7 @@
   },
   "nguyen-tasha": {
    "caseId": "nguyen-tasha",
-   "text": "Tasha, I reviewed the court papers in our file, not anything you told me. They show the charge was dismissed because it rested on a mistake or false information, so there was no probable cause. That means you appear to qualify now for an expunction. An expunction is a court order that removes the arrest and charge from your record, so the record may no longer be used against you. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
-   "checks": [
-    {
-     "id": "names_remedy",
-     "ok": true,
-     "detail": "Names the remedy (expunction)."
-    },
-    {
-     "id": "right_date",
-     "ok": true,
-     "detail": "States the eligibility timing correctly."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "lawyer_reviews",
-     "ok": true,
-     "detail": "Notes that a lawyer reviews the result."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "92 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "at": "2026-10-28T23:12:00.000Z",
-   "remedy": "expunction",
-   "status": "eligible"
-  },
-  "vasquez-mariela": {
-   "caseId": "vasquez-mariela",
-   "text": "Mariela, I reviewed the court papers in our firm's file, not anything you told me. Based on those papers, you appear to qualify for an expunction now. An expunction is a court order that can remove an arrest or charge from your record, so it may no longer show up in most background checks. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
-   "checks": [
-    {
-     "id": "names_remedy",
-     "ok": true,
-     "detail": "Names the remedy (expunction)."
-    },
-    {
-     "id": "right_date",
-     "ok": true,
-     "detail": "States the eligibility timing correctly."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "lawyer_reviews",
-     "ok": true,
-     "detail": "Notes that a lawyer reviews the result."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "76 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "at": "2026-11-04T00:12:00.000Z",
-   "remedy": "expunction",
-   "status": "eligible"
-  },
-  "doyle-megan": {
-   "caseId": "doyle-megan",
-   "text": "Megan, I reviewed the court papers in our file, not anything you told me. They show a nonviolent misdemeanor deferred adjudication discharged on June 17, 2021, with more than 180 days of supervision completed. Based on those papers, you appear to qualify now for nondisclosure (an order of nondisclosure). That order limits who can see the record, though some agencies can still see it. The court should have issued it on its own after the discharge. If it did not, we can ask the court by letter, with a $28 fee. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
-   "checks": [
-    {
-     "id": "names_remedy",
-     "ok": true,
-     "detail": "Names the remedy (nondisclosure)."
-    },
-    {
-     "id": "right_date",
-     "ok": true,
-     "detail": "States the eligibility timing correctly."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "lawyer_reviews",
-     "ok": true,
-     "detail": "Notes that a lawyer reviews the result."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "113 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "at": "2026-11-18T00:12:00.000Z",
-   "remedy": "nondisclosure",
-   "status": "eligible"
-  },
-  "whitfield-dana": {
-   "caseId": "whitfield-dana",
-   "text": "Dana, I reviewed the court papers in our firm's file, not anything you told me. Your case was dismissed in the interest of justice. Under the rules, that means expunction becomes available once the time for a new prosecution has passed. Expunction is a court order that removes the arrest and court records and lets you deny they happened. Based on the dates in the papers, you appear to qualify now. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
+   "text": "Tasha, I reviewed the court papers in the firm's file, not anything you told me. Based on those papers, you appear to qualify for an expunction now. An expunction is a court process that can remove an arrest or charge from your record. The dismissal shows the charge rested on a mistake or false information, which is why the rules allow this now. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee for this is $1,500. Please call if you have questions.",
    "checks": [
     {
      "id": "names_remedy",
@@ -3709,141 +3343,18 @@
    ],
    "source": "ai",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "at": "2026-11-26T00:12:00.000Z",
+   "at": "2026-10-28T23:12:00.000Z",
    "remedy": "expunction",
    "status": "eligible"
   },
-  "pemberton-claire": {
-   "caseId": "pemberton-claire",
-   "text": "Claire, I reviewed the court papers in the firm's file, not anything you told me. Based on those papers, you appear to qualify now for an order of nondisclosure. This order may limit who can see your criminal record, but some agencies can still see it. Because your deferred adjudication was discharged in December 2023 and the 180-day period has passed, the court may issue the order on its own. If it has not, you can ask the court by letter with a $28 fee. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
-   "checks": [
-    {
-     "id": "names_remedy",
-     "ok": true,
-     "detail": "Names the remedy (nondisclosure)."
-    },
-    {
-     "id": "right_date",
-     "ok": true,
-     "detail": "States the eligibility timing correctly."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "lawyer_reviews",
-     "ok": true,
-     "detail": "Notes that a lawyer reviews the result."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "107 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "at": "2026-12-02T00:12:00.000Z",
-   "remedy": "nondisclosure",
-   "status": "eligible"
-  },
-  "novak-rachel": {
-   "caseId": "novak-rachel",
-   "text": "Rachel, based on the court papers in our file, not on anything you told us, you appear to qualify for an expunction now. Expunction is a court process that can remove an arrest and related records from public view. The prosecutor declined the charge, and the one-year period has passed. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
+  "vasquez-mariela": {
+   "caseId": "vasquez-mariela",
+   "text": "Mariela, based on the court papers in our file, not on anything you told us, you appear to qualify for an expunction now. An expunction is a court order that may remove an arrest and related court records and may let you deny the arrest. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500. We are glad to help you take this next step.",
    "checks": [
     {
      "id": "names_remedy",
      "ok": true,
      "detail": "Names the remedy (expunction)."
-    },
-    {
-     "id": "right_date",
-     "ok": true,
-     "detail": "States the eligibility timing correctly."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "lawyer_reviews",
-     "ok": true,
-     "detail": "Notes that a lawyer reviews the result."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "72 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "at": "2026-12-05T00:12:00.000Z",
-   "remedy": "expunction",
-   "status": "eligible"
-  },
-  "bhatt-anish": {
-   "caseId": "bhatt-anish",
-   "text": "Anish, I reviewed the court papers in our firm's file, not anything you told me. Because you were acquitted at trial, you appear to qualify for an expunction now. An expunction is a court order that may remove an arrest or charge from your record. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee for this is $1,500. Please call us if you have questions.",
-   "checks": [
-    {
-     "id": "names_remedy",
-     "ok": true,
-     "detail": "Names the remedy (expunction)."
-    },
-    {
-     "id": "right_date",
-     "ok": true,
-     "detail": "States the eligibility timing correctly."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "lawyer_reviews",
-     "ok": true,
-     "detail": "Notes that a lawyer reviews the result."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "76 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "source": "ai",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "at": "2026-12-09T00:12:00.000Z",
-   "remedy": "expunction",
-   "status": "eligible"
-  },
-  "mendoza-gabriel": {
-   "caseId": "mendoza-gabriel",
-   "text": "Gabriel, I reviewed the court papers in our file, not anything you told me. Based on those papers, you appear to qualify now for an order of nondisclosure. This order may limit who can see your criminal record, though some agencies can still see it. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500. If you'd like to move forward, just let us know.",
-   "checks": [
-    {
-     "id": "names_remedy",
-     "ok": true,
-     "detail": "Names the remedy (nondisclosure)."
     },
     {
      "id": "right_date",
@@ -3873,6 +3384,252 @@
    ],
    "source": "ai",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "at": "2026-11-04T00:12:00.000Z",
+   "remedy": "expunction",
+   "status": "eligible"
+  },
+  "doyle-megan": {
+   "caseId": "doyle-megan",
+   "text": "Megan, I reviewed the court papers in our file, not anything you told me. Based on those papers, you appear to qualify now for an order of nondisclosure. That order may limit who sees the record, but some agencies can still see it. If the court did not issue the order on its own, we can ask by letter, with a $28 fee. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
+   "checks": [
+    {
+     "id": "names_remedy",
+     "ok": true,
+     "detail": "Names the remedy (nondisclosure)."
+    },
+    {
+     "id": "right_date",
+     "ok": true,
+     "detail": "States the eligibility timing correctly."
+    },
+    {
+     "id": "no_promises",
+     "ok": true,
+     "detail": "No promises or guarantees."
+    },
+    {
+     "id": "lawyer_reviews",
+     "ok": true,
+     "detail": "Notes that a lawyer reviews the result."
+    },
+    {
+     "id": "length",
+     "ok": true,
+     "detail": "85 words."
+    },
+    {
+     "id": "plain_text",
+     "ok": true,
+     "detail": "No markdown formatting."
+    }
+   ],
+   "source": "ai",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "at": "2026-11-18T00:12:00.000Z",
+   "remedy": "nondisclosure",
+   "status": "eligible"
+  },
+  "whitfield-dana": {
+   "caseId": "whitfield-dana",
+   "text": "Dana, I reviewed the court papers in our file—not anything you told me—and you appear to qualify for an expunction now. Expunction is a court process that may clear an arrest and charge from your record. The dismissed charge and the time that has passed since then support this under the rules. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. The flat fee is $1,500. Please call us with any questions.",
+   "checks": [
+    {
+     "id": "names_remedy",
+     "ok": true,
+     "detail": "Names the remedy (expunction)."
+    },
+    {
+     "id": "right_date",
+     "ok": true,
+     "detail": "States the eligibility timing correctly."
+    },
+    {
+     "id": "no_promises",
+     "ok": true,
+     "detail": "No promises or guarantees."
+    },
+    {
+     "id": "lawyer_reviews",
+     "ok": true,
+     "detail": "Notes that a lawyer reviews the result."
+    },
+    {
+     "id": "length",
+     "ok": true,
+     "detail": "80 words."
+    },
+    {
+     "id": "plain_text",
+     "ok": true,
+     "detail": "No markdown formatting."
+    }
+   ],
+   "source": "ai",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "at": "2026-11-26T00:12:00.000Z",
+   "remedy": "expunction",
+   "status": "eligible"
+  },
+  "pemberton-claire": {
+   "caseId": "pemberton-claire",
+   "text": "Claire, I reviewed the court papers in our file, not anything you told me. Based on those papers, you appear to qualify now for an order of nondisclosure. This order may limit who can see your record, though some agencies can still see it. The court was required to issue the order itself after 180 days on supervision passed. If no order was issued, you can ask the court by letter with a $28 fee. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
+   "checks": [
+    {
+     "id": "names_remedy",
+     "ok": true,
+     "detail": "Names the remedy (nondisclosure)."
+    },
+    {
+     "id": "right_date",
+     "ok": true,
+     "detail": "States the eligibility timing correctly."
+    },
+    {
+     "id": "no_promises",
+     "ok": true,
+     "detail": "No promises or guarantees."
+    },
+    {
+     "id": "lawyer_reviews",
+     "ok": true,
+     "detail": "Notes that a lawyer reviews the result."
+    },
+    {
+     "id": "length",
+     "ok": true,
+     "detail": "97 words."
+    },
+    {
+     "id": "plain_text",
+     "ok": true,
+     "detail": "No markdown formatting."
+    }
+   ],
+   "source": "ai",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "at": "2026-12-02T00:12:00.000Z",
+   "remedy": "nondisclosure",
+   "status": "eligible"
+  },
+  "novak-rachel": {
+   "caseId": "novak-rachel",
+   "text": "Rachel, I reviewed the court papers in our firm's file, not anything you told me. The papers show no charge was filed after your April 2021 arrest, and the prosecutor declined the case. Based on those papers, you appear to qualify now for an expunction. An expunction is a court order that may remove the arrest and related records from public view. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500. Please call if you have questions.",
+   "checks": [
+    {
+     "id": "names_remedy",
+     "ok": true,
+     "detail": "Names the remedy (expunction)."
+    },
+    {
+     "id": "right_date",
+     "ok": true,
+     "detail": "States the eligibility timing correctly."
+    },
+    {
+     "id": "no_promises",
+     "ok": true,
+     "detail": "No promises or guarantees."
+    },
+    {
+     "id": "lawyer_reviews",
+     "ok": true,
+     "detail": "Notes that a lawyer reviews the result."
+    },
+    {
+     "id": "length",
+     "ok": true,
+     "detail": "90 words."
+    },
+    {
+     "id": "plain_text",
+     "ok": true,
+     "detail": "No markdown formatting."
+    }
+   ],
+   "source": "ai",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "at": "2026-12-05T00:12:00.000Z",
+   "remedy": "expunction",
+   "status": "eligible"
+  },
+  "bhatt-anish": {
+   "caseId": "bhatt-anish",
+   "text": "Anish, I reviewed the court papers in our firm's file, not anything you told me. Based on those papers, you appear to qualify now for an expunction. An expunction is a court order that may remove an arrest or charge from your record. Because you were acquitted at trial, the law treats this as a right with no waiting period. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee for this is $1,500. Please call us with any questions.",
+   "checks": [
+    {
+     "id": "names_remedy",
+     "ok": true,
+     "detail": "Names the remedy (expunction)."
+    },
+    {
+     "id": "right_date",
+     "ok": true,
+     "detail": "States the eligibility timing correctly."
+    },
+    {
+     "id": "no_promises",
+     "ok": true,
+     "detail": "No promises or guarantees."
+    },
+    {
+     "id": "lawyer_reviews",
+     "ok": true,
+     "detail": "Notes that a lawyer reviews the result."
+    },
+    {
+     "id": "length",
+     "ok": true,
+     "detail": "90 words."
+    },
+    {
+     "id": "plain_text",
+     "ok": true,
+     "detail": "No markdown formatting."
+    }
+   ],
+   "source": "ai",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "at": "2026-12-09T00:12:00.000Z",
+   "remedy": "expunction",
+   "status": "eligible"
+  },
+  "mendoza-gabriel": {
+   "caseId": "mendoza-gabriel",
+   "text": "Gabriel, I reviewed the court papers in our file, not anything you told me. Based on those papers, you appear to qualify now for an order of nondisclosure. An order of nondisclosure may limit who can see your criminal record, though some agencies can still see it. The rules require two years after the sentence is completed for a Class A misdemeanor, and that period has passed here. Ana Quintavalle, your attorney, reviews everything before anything is filed, and the court makes the final decision. Our flat fee is $1,500.",
+   "checks": [
+    {
+     "id": "names_remedy",
+     "ok": true,
+     "detail": "Names the remedy (nondisclosure)."
+    },
+    {
+     "id": "right_date",
+     "ok": true,
+     "detail": "States the eligibility timing correctly."
+    },
+    {
+     "id": "no_promises",
+     "ok": true,
+     "detail": "No promises or guarantees."
+    },
+    {
+     "id": "lawyer_reviews",
+     "ok": true,
+     "detail": "Notes that a lawyer reviews the result."
+    },
+    {
+     "id": "length",
+     "ok": true,
+     "detail": "90 words."
+    },
+    {
+     "id": "plain_text",
+     "ok": true,
+     "detail": "No markdown formatting."
+    }
+   ],
+   "source": "ai",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
    "at": "2026-12-12T00:12:00.000Z",
    "remedy": "nondisclosure",
    "status": "eligible"
@@ -3880,7 +3637,7 @@
  },
  "payments": [
   {
-   "id": "pay_mxtnrve1mz9z0thm78gbw1fm6rzr49",
+   "id": "pay_mxv1vfbwqarjesmgcl6cuthdbu5nho",
    "caseId": "hargrove-daniel",
    "amount": 1500,
    "at": "2026-03-05T16:02:00.000Z",
@@ -3888,7 +3645,7 @@
    "note": "Paid through the in-app checkout"
   },
   {
-   "id": "pay_mxtnrynxg3hat8az2n6qudieac0652",
+   "id": "pay_mxv1vhf92zy6lv5rpnojcanz1jq162",
    "caseId": "thibodeaux-corey",
    "amount": 1500,
    "at": "2026-03-14T15:02:00.000Z",
@@ -3896,7 +3653,7 @@
    "note": "Paid through the in-app checkout"
   },
   {
-   "id": "pay_mxtns1z4aujkbcwisocvthvym2e4q9",
+   "id": "pay_mxv1vj7jj1vxq970qefxl4ua9bbr6q",
    "caseId": "lowery-jasmine",
    "amount": 1500,
    "at": "2026-04-11T15:02:00.000Z",
@@ -3904,7 +3661,7 @@
    "note": "Paid through the in-app checkout"
   },
   {
-   "id": "pay_mxtns5p6m382p4t7dido1x0yvrssu5",
+   "id": "pay_mxv1vktx11ocf8bv80fs41rin51m29",
    "caseId": "ellison-trevor",
    "amount": 1500,
    "at": "2026-05-09T15:02:00.000Z",
@@ -3912,7 +3669,7 @@
    "note": "Paid through the in-app checkout"
   },
   {
-   "id": "pay_mxtns92hms9hshh1jfvaac88e2hxdk",
+   "id": "pay_mxv1vmmkn5u775mwjs5e3525wtvmxg",
    "caseId": "hollingsworth-dean",
    "amount": 1500,
    "at": "2026-06-21T15:02:00.000Z",
@@ -3920,7 +3677,7 @@
    "note": "Paid through the in-app checkout"
   },
   {
-   "id": "pay_mxtnsc1p1wqfdcsm6hxzoy8iz3me8c",
+   "id": "pay_mxv1vr2wlnp5djbx1h8xwujrz7ujvw",
    "caseId": "pryor-jamal",
    "amount": 1500,
    "at": "2026-09-18T15:02:00.000Z",
@@ -3928,7 +3685,7 @@
    "note": "Paid through the in-app checkout"
   },
   {
-   "id": "pay_mxtnsfae0xcsznvo1wj7h7lv5l42o2",
+   "id": "pay_mxv1vtlk4sbz0g6zyqkp32kp1iesc3",
    "caseId": "mcallister-devon",
    "amount": 1500,
    "at": "2026-10-05T15:02:00.000Z",
@@ -3936,7 +3693,7 @@
    "note": "Paid through the in-app checkout"
   },
   {
-   "id": "pay_mxtnsil5kqt18gw1wdtarzq2od8o36",
+   "id": "pay_mxv1vvfi0vh30bh0kj1755xc58kjo3",
    "caseId": "ferreira-sam",
    "amount": 1500,
    "at": "2026-10-23T15:02:00.000Z",
@@ -3944,7 +3701,7 @@
    "note": "Paid through the in-app checkout"
   },
   {
-   "id": "pay_mxtnslgusdcuda0nwaw7v6z0ahp10l",
+   "id": "pay_mxv1vwlfa0rvsaty6lapo17eug6afq",
    "caseId": "nguyen-tasha",
    "amount": 1500,
    "at": "2026-10-30T15:02:00.000Z",
@@ -3952,7 +3709,7 @@
    "note": "Paid through the in-app checkout"
   },
   {
-   "id": "pay_mxtnspvlif5haedqaglgcx2896mmc5",
+   "id": "pay_mxv1vz0y8nnwc4kc27nd2i1mrsubub",
    "caseId": "vasquez-mariela",
    "amount": 1500,
    "at": "2026-11-08T16:02:00.000Z",
@@ -3960,7 +3717,7 @@
    "note": "Paid through the in-app checkout"
   },
   {
-   "id": "pay_mxtnstds7amci6casuhc0bsvhf05fb",
+   "id": "pay_mxv1w0q7lf03yx33cs0ioutpuhywru",
    "caseId": "doyle-megan",
    "amount": 1500,
    "at": "2026-11-20T16:02:00.000Z",
@@ -3968,7 +3725,7 @@
    "note": "Paid through the in-app checkout"
   },
   {
-   "id": "pay_mxtnsvzr5eh1gajc3zwjptxrbuiesg",
+   "id": "pay_mxv1w1vbl6wcmxsuktm54niy0ww1fs",
    "caseId": "whitfield-dana",
    "amount": 1500,
    "at": "2026-11-27T16:02:00.000Z",
@@ -3976,7 +3733,7 @@
    "note": "Paid through the in-app checkout"
   },
   {
-   "id": "pay_mxtnt1qk1xik2szss5b5uhls9j9plm",
+   "id": "pay_mxv1w4gclw8slxvbe5xdf3ul1zfh04",
    "caseId": "pemberton-claire",
    "amount": 1500,
    "at": "2026-12-06T16:02:00.000Z",
@@ -3984,7 +3741,7 @@
    "note": "Paid through the in-app checkout"
   },
   {
-   "id": "pay_mxtnt9g274hbmn5kiytu1ym6feynry",
+   "id": "pay_mxv1w6biosak0o8xtnvscehp4fsbu8",
    "caseId": "novak-rachel",
    "amount": 1500,
    "at": "2026-12-10T16:02:00.000Z",
@@ -4139,7 +3896,7 @@
    ],
    "review": {
     "at": "2026-04-17T19:16:00.000Z",
-    "model": "glm-5p3",
+    "model": "deepseek-v4p1-flash-1214-ultrafast",
     "issues": [],
     "dropped": 0,
     "droppedWhy": {
@@ -4245,8 +4002,14 @@
    ],
    "review": {
     "at": "2026-06-26T19:16:00.000Z",
-    "model": "deepseek-v4p1-flash-1214-ultrafast",
-    "issues": [],
+    "model": "glm-5p3-flash",
+    "issues": [
+     {
+      "quote": "-- 2. Why 411.072 doesn't apply --",
+      "problem": "The section heading refers to Section 411.072, but the petition and order are brought under Section 411.0725, so the heading contradicts the rest of the packet and could confuse the court.",
+      "suggestion": "Change the heading to reference Section 411.0725 (e.g., \"Why 411.0725 applies\") so it matches the statute cited in the caption and orders."
+     }
+    ],
     "dropped": 0,
     "droppedWhy": {
      "notInDraft": 0,
@@ -4594,74 +4357,14 @@
  },
  "aiEvents": [
   {
-   "step": "outreach",
-   "target": "email to Daniel",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1791,
-   "tokensIn": 618,
-   "tokensOut": 910,
-   "attempts": 1,
-   "id": "ai_mxtnru4kftyn6yb698hij8266jknj9",
-   "at": "2026-03-02T15:20:00.000Z",
-   "caseId": "hargrove-daniel",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Daniel\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 30 characters and the body is 92 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
    "step": "explain",
    "target": "explanation for Daniel",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1449,
+   "ms": 1862,
    "tokensIn": 582,
-   "tokensOut": 735,
+   "tokensOut": 1022,
    "attempts": 1,
-   "id": "ai_mxtnrvcasbmv43jmm1xb3hi928n7xx",
+   "id": "ai_mxv1vfbk8bh5rwcyxp7mw2i1wo5cil",
    "at": "2026-03-04T00:12:00.000Z",
    "caseId": "hargrove-daniel",
    "checks": [
@@ -4688,67 +4391,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "76 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "outreach",
-   "target": "email to Corey",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1413,
-   "tokensIn": 618,
-   "tokensOut": 743,
-   "attempts": 1,
-   "id": "ai_mxtnrwluhudul0jrbe3xlbxuucnjry",
-   "at": "2026-03-09T14:20:00.000Z",
-   "caseId": "thibodeaux-corey",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Corey\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 41 characters and the body is 73 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
+     "detail": "85 words."
     },
     {
      "id": "plain_text",
@@ -4762,11 +4405,11 @@
    "step": "review",
    "target": "hargrove-daniel__c1__expunction",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1166,
+   "ms": 1415,
    "tokensIn": 2201,
    "tokensOut": 38,
    "attempts": 1,
-   "id": "ai_mxtnrxkujhzab91n5no2jx670xzi2j",
+   "id": "ai_mxv1vgggxaabpcv7061mfd1cxepyrl",
    "at": "2026-03-09T19:16:00.000Z",
    "caseId": "hargrove-daniel",
    "checks": [
@@ -4797,11 +4440,11 @@
    "step": "explain",
    "target": "explanation for Corey",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1252,
+   "ms": 1216,
    "tokensIn": 582,
-   "tokensOut": 657,
+   "tokensOut": 676,
    "attempts": 1,
-   "id": "ai_mxtnrylmkjgrgb4k5ipwfeng7iozn7",
+   "id": "ai_mxv1vhesgx6irxstdjb99gfttdm2h9",
    "at": "2026-03-11T23:12:00.000Z",
    "caseId": "thibodeaux-corey",
    "checks": [
@@ -4828,7 +4471,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "78 words."
+     "detail": "81 words."
     },
     {
      "id": "plain_text",
@@ -4842,11 +4485,11 @@
    "step": "review",
    "target": "thibodeaux-corey__c1__expunction",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 870,
+   "ms": 959,
    "tokensIn": 2231,
    "tokensOut": 38,
    "attempts": 1,
-   "id": "ai_mxtnrzddftiw54xczokuhiy0x8era9",
+   "id": "ai_mxv1vi66phqmen9ccfm4sot9i4yqru",
    "at": "2026-03-19T19:16:00.000Z",
    "caseId": "thibodeaux-corey",
    "checks": [
@@ -4874,74 +4517,14 @@
    "outcome": "used"
   },
   {
-   "step": "outreach",
-   "target": "email to Jasmine",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1700,
-   "tokensIn": 618,
-   "tokensOut": 1074,
-   "attempts": 1,
-   "id": "ai_mxtns0t0vljotc1j92znjmakd3ncaw",
-   "at": "2026-04-06T14:20:00.000Z",
-   "caseId": "lowery-jasmine",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Jasmine\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 24 characters and the body is 96 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
    "step": "explain",
    "target": "explanation for Jasmine",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1342,
+   "ms": 1285,
    "tokensIn": 603,
-   "tokensOut": 671,
+   "tokensOut": 796,
    "attempts": 1,
-   "id": "ai_mxtns1x9o30wnaodklday3ngp0yqty",
+   "id": "ai_mxv1vj78rserrkyru79nf47s846gys",
    "at": "2026-04-07T23:12:00.000Z",
    "caseId": "lowery-jasmine",
    "checks": [
@@ -4968,7 +4551,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "88 words."
+     "detail": "71 words."
     },
     {
      "id": "plain_text",
@@ -4981,12 +4564,12 @@
   {
    "step": "review",
    "target": "lowery-jasmine__c1__expunction",
-   "model": "glm-5p3",
-   "ms": 1581,
-   "tokensIn": 2742,
-   "tokensOut": 168,
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 879,
+   "tokensIn": 2820,
+   "tokensOut": 38,
    "attempts": 1,
-   "id": "ai_mxtns38hhr338fn93bwktnehm28ct8",
+   "id": "ai_mxv1vjw7qwxcq4f5s4aqjw03gjzi58",
    "at": "2026-04-17T19:16:00.000Z",
    "caseId": "lowery-jasmine",
    "checks": [
@@ -5014,74 +4597,14 @@
    "outcome": "used"
   },
   {
-   "step": "outreach",
-   "target": "email to Trevor",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1416,
-   "tokensIn": 618,
-   "tokensOut": 828,
-   "attempts": 1,
-   "id": "ai_mxtns4j3pjrnq59iy7l95pzdhk5w3z",
-   "at": "2026-05-04T14:20:00.000Z",
-   "caseId": "ellison-trevor",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Trevor\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 23 characters and the body is 57 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
    "step": "explain",
    "target": "explanation for Trevor",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1411,
+   "ms": 1137,
    "tokensIn": 582,
-   "tokensOut": 698,
+   "tokensOut": 669,
    "attempts": 1,
-   "id": "ai_mxtns5o37hnef36dro7ucmfzexsiih",
+   "id": "ai_mxv1vktg64ad00gk18drp1c5wmycny",
    "at": "2026-05-07T23:12:00.000Z",
    "caseId": "ellison-trevor",
    "checks": [
@@ -5108,7 +4631,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "83 words."
+     "detail": "87 words."
     },
     {
      "id": "plain_text",
@@ -5122,11 +4645,11 @@
    "step": "review",
    "target": "ellison-trevor__c1__expunction",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 832,
+   "ms": 933,
    "tokensIn": 2199,
    "tokensOut": 38,
    "attempts": 1,
-   "id": "ai_mxtns6d1r6eolgoad2oldkjc8svnk1",
+   "id": "ai_mxv1vlk40aicie9fhfybc2wt1i89h9",
    "at": "2026-05-16T19:16:00.000Z",
    "caseId": "ellison-trevor",
    "checks": [
@@ -5154,74 +4677,14 @@
    "outcome": "used"
   },
   {
-   "step": "outreach",
-   "target": "email to Dean",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1850,
-   "tokensIn": 618,
-   "tokensOut": 1124,
-   "attempts": 1,
-   "id": "ai_mxtns7wclc72yqzi1o3mb3fqah6von",
-   "at": "2026-06-15T14:20:00.000Z",
-   "caseId": "hollingsworth-dean",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Dean\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 41 characters and the body is 100 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
    "step": "explain",
    "target": "explanation for Dean",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1412,
+   "ms": 1303,
    "tokensIn": 617,
-   "tokensOut": 879,
+   "tokensOut": 939,
    "attempts": 1,
-   "id": "ai_mxtns918bml0abnlqfaab59pmjnln7",
+   "id": "ai_mxv1vmm6ifqcm4he4pfhhbxyuwjz13",
    "at": "2026-06-16T23:12:00.000Z",
    "caseId": "hollingsworth-dean",
    "checks": [
@@ -5248,7 +4711,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "88 words."
+     "detail": "81 words."
     },
     {
      "id": "plain_text",
@@ -5261,12 +4724,12 @@
   {
    "step": "review",
    "target": "hollingsworth-dean__c1__nondisclosure",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 642,
-   "tokensIn": 1400,
-   "tokensOut": 38,
+   "model": "glm-5p3-flash",
+   "ms": 4395,
+   "tokensIn": 1318,
+   "tokensOut": 419,
    "attempts": 1,
-   "id": "ai_mxtns9l42hxxk8ojee28s7q22d9yse",
+   "id": "ai_mxv1vq0zscdsv6awurirogldv06me9",
    "at": "2026-06-26T19:16:00.000Z",
    "caseId": "hollingsworth-dean",
    "checks": [
@@ -5294,74 +4757,14 @@
    "outcome": "used"
   },
   {
-   "step": "outreach",
-   "target": "email to Jamal",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1371,
-   "tokensIn": 619,
-   "tokensOut": 751,
-   "attempts": 1,
-   "id": "ai_mxtnsaunuh9wtimr6l7boz26ll46lc",
-   "at": "2026-09-14T14:20:00.000Z",
-   "caseId": "pryor-jamal",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Jamal\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 26 characters and the body is 43 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
    "step": "explain",
    "target": "explanation for Jamal",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1457,
+   "ms": 1261,
    "tokensIn": 583,
-   "tokensOut": 808,
+   "tokensOut": 750,
    "attempts": 1,
-   "id": "ai_mxtnsc0lqfuj64h5kqv9eu2w0am8dz",
+   "id": "ai_mxv1vr2khjaf5odwl5otfp2qkw6yys",
    "at": "2026-09-16T23:12:00.000Z",
    "caseId": "pryor-jamal",
    "checks": [
@@ -5388,7 +4791,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "75 words."
+     "detail": "77 words."
     },
     {
      "id": "plain_text",
@@ -5402,11 +4805,11 @@
    "step": "review",
    "target": "pryor-jamal__c1__expunction",
    "model": "glm-5p3",
-   "ms": 1174,
+   "ms": 1498,
    "tokensIn": 2135,
-   "tokensOut": 73,
+   "tokensOut": 83,
    "attempts": 1,
-   "id": "ai_mxtnscz3ap6gfhavxr67w2hbdo3ful",
+   "id": "ai_mxv1vs8qf40d5sc410jzeidg9lsotn",
    "at": "2026-09-26T19:16:00.000Z",
    "caseId": "pryor-jamal",
    "checks": [
@@ -5434,74 +4837,14 @@
    "outcome": "used"
   },
   {
-   "step": "outreach",
-   "target": "email to Devon",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1260,
-   "tokensIn": 618,
-   "tokensOut": 728,
-   "attempts": 1,
-   "id": "ai_mxtnse2svge64g8tcvhe8yje4bjjjq",
-   "at": "2026-09-28T14:20:00.000Z",
-   "caseId": "mcallister-devon",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Devon\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 20 characters and the body is 63 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
    "step": "explain",
    "target": "explanation for Devon",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1449,
+   "ms": 1668,
    "tokensIn": 688,
-   "tokensOut": 776,
+   "tokensOut": 898,
    "attempts": 1,
-   "id": "ai_mxtnsf8pdbpx1cs2ew0lee9kho1kzg",
+   "id": "ai_mxv1vtkw973pwew5x7jtckcflp79qq",
    "at": "2026-09-29T23:12:00.000Z",
    "caseId": "mcallister-devon",
    "checks": [
@@ -5528,7 +4871,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "96 words."
+     "detail": "87 words."
     },
     {
      "id": "plain_text",
@@ -5542,11 +4885,11 @@
    "step": "review",
    "target": "mcallister-devon__c1__expunction",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 707,
+   "ms": 881,
    "tokensIn": 2804,
    "tokensOut": 38,
    "attempts": 1,
-   "id": "ai_mxtnsfuz3668rp1g2mi3h1ezpk0lfo",
+   "id": "ai_mxv1vuadnumam0r5hwccbz4xjqq4mf",
    "at": "2026-10-14T19:16:00.000Z",
    "caseId": "mcallister-devon",
    "checks": [
@@ -5574,74 +4917,14 @@
    "outcome": "used"
   },
   {
-   "step": "outreach",
-   "target": "email to Sam",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1281,
-   "tokensIn": 618,
-   "tokensOut": 732,
-   "attempts": 1,
-   "id": "ai_mxtnsh098v42sdjzjplfkhb3gczmu9",
-   "at": "2026-10-19T14:20:00.000Z",
-   "caseId": "ferreira-sam",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Sam\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 33 characters and the body is 93 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
    "step": "explain",
    "target": "explanation for Sam",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1894,
+   "ms": 1390,
    "tokensIn": 663,
-   "tokensOut": 926,
+   "tokensOut": 825,
    "attempts": 1,
-   "id": "ai_mxtnsiik7lwtrkz52qq3gkwluwxy8w",
+   "id": "ai_mxv1vvezzc5zf69nx14ndexr99tg5t",
    "at": "2026-10-20T23:12:00.000Z",
    "caseId": "ferreira-sam",
    "checks": [
@@ -5668,67 +4951,7 @@
     {
      "id": "length",
      "ok": true,
-     "detail": "103 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "outreach",
-   "target": "email to Tasha",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1756,
-   "tokensIn": 619,
-   "tokensOut": 1243,
-   "attempts": 1,
-   "id": "ai_mxtnsk69c4hp0x01u1yfv46v9ocypu",
-   "at": "2026-10-26T14:20:00.000Z",
-   "caseId": "nguyen-tasha",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Tasha\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 22 characters and the body is 57 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
+     "detail": "99 words."
     },
     {
      "id": "plain_text",
@@ -5742,433 +4965,13 @@
    "step": "explain",
    "target": "explanation for Tasha",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1437,
+   "ms": 1410,
    "tokensIn": 604,
-   "tokensOut": 721,
+   "tokensOut": 857,
    "attempts": 1,
-   "id": "ai_mxtnslcx22xc6u7wywr8y83jrfgpwz",
+   "id": "ai_mxv1vwl3do3wtpqw1fhk989bxp87xj",
    "at": "2026-10-28T23:12:00.000Z",
    "caseId": "nguyen-tasha",
-   "checks": [
-    {
-     "id": "names_remedy",
-     "ok": true,
-     "detail": "Names the remedy (expunction)."
-    },
-    {
-     "id": "right_date",
-     "ok": true,
-     "detail": "States the eligibility timing correctly."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "lawyer_reviews",
-     "ok": true,
-     "detail": "Notes that a lawyer reviews the result."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "92 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "review",
-   "target": "ferreira-sam__c1__nondisclosure",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 667,
-   "tokensIn": 1415,
-   "tokensOut": 38,
-   "attempts": 1,
-   "id": "ai_mxtnsm2idrwazf3xvqwq3y96mw0318",
-   "at": "2026-10-30T19:16:00.000Z",
-   "caseId": "ferreira-sam",
-   "checks": [
-    {
-     "id": "quotes_in_draft",
-     "ok": true,
-     "detail": "every issue quotes the draft"
-    },
-    {
-     "id": "current_law",
-     "ok": true,
-     "detail": "no repealed citations suggested"
-    },
-    {
-     "id": "not_a_blank",
-     "ok": true,
-     "detail": "no repeated blanks"
-    },
-    {
-     "id": "something_to_fix",
-     "ok": true,
-     "detail": "every issue asks for a change"
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "outreach",
-   "target": "email to Mariela",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1605,
-   "tokensIn": 619,
-   "tokensOut": 886,
-   "attempts": 1,
-   "id": "ai_mxtnsnvzxgxudwlcy51je5ij22x88b",
-   "at": "2026-11-02T15:20:00.000Z",
-   "caseId": "vasquez-mariela",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Mariela\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 35 characters and the body is 95 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "explain",
-   "target": "explanation for Mariela",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1347,
-   "tokensIn": 583,
-   "tokensOut": 685,
-   "attempts": 1,
-   "id": "ai_mxtnsozuopljj6uduwnasags5m52nk",
-   "at": "2026-11-04T00:12:00.000Z",
-   "caseId": "vasquez-mariela",
-   "checks": [
-    {
-     "id": "names_remedy",
-     "ok": true,
-     "detail": "Names the remedy (expunction)."
-    },
-    {
-     "id": "right_date",
-     "ok": true,
-     "detail": "States the eligibility timing correctly."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "lawyer_reviews",
-     "ok": true,
-     "detail": "Notes that a lawyer reviews the result."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "76 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "review",
-   "target": "nguyen-tasha__c1__expunction",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 998,
-   "tokensIn": 2821,
-   "tokensOut": 38,
-   "attempts": 1,
-   "id": "ai_mxtnspuuzeubs4pcmxca8r5ya2txcu",
-   "at": "2026-11-07T20:16:00.000Z",
-   "caseId": "nguyen-tasha",
-   "checks": [
-    {
-     "id": "quotes_in_draft",
-     "ok": true,
-     "detail": "every issue quotes the draft"
-    },
-    {
-     "id": "current_law",
-     "ok": true,
-     "detail": "no repealed citations suggested"
-    },
-    {
-     "id": "not_a_blank",
-     "ok": true,
-     "detail": "no repeated blanks"
-    },
-    {
-     "id": "something_to_fix",
-     "ok": true,
-     "detail": "every issue asks for a change"
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "review",
-   "target": "vasquez-mariela__c1__expunction",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 928,
-   "tokensIn": 2218,
-   "tokensOut": 38,
-   "attempts": 1,
-   "id": "ai_mxtnsqnpekv85pr6k14d9gj89mlpn8",
-   "at": "2026-11-15T20:16:00.000Z",
-   "caseId": "vasquez-mariela",
-   "checks": [
-    {
-     "id": "quotes_in_draft",
-     "ok": true,
-     "detail": "every issue quotes the draft"
-    },
-    {
-     "id": "current_law",
-     "ok": true,
-     "detail": "no repealed citations suggested"
-    },
-    {
-     "id": "not_a_blank",
-     "ok": true,
-     "detail": "no repeated blanks"
-    },
-    {
-     "id": "something_to_fix",
-     "ok": true,
-     "detail": "every issue asks for a change"
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "outreach",
-   "target": "email to Megan",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1499,
-   "tokensIn": 618,
-   "tokensOut": 776,
-   "attempts": 1,
-   "id": "ai_mxtnsrzwduqzjuqs5onpj0hbt8rrvd",
-   "at": "2026-11-16T15:20:00.000Z",
-   "caseId": "doyle-megan",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Megan\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 33 characters and the body is 100 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "explain",
-   "target": "explanation for Megan",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1643,
-   "tokensIn": 662,
-   "tokensOut": 1046,
-   "attempts": 1,
-   "id": "ai_mxtnstc7xyb4b4rq5iqjycud5r94mb",
-   "at": "2026-11-18T00:12:00.000Z",
-   "caseId": "doyle-megan",
-   "checks": [
-    {
-     "id": "names_remedy",
-     "ok": true,
-     "detail": "Names the remedy (nondisclosure)."
-    },
-    {
-     "id": "right_date",
-     "ok": true,
-     "detail": "States the eligibility timing correctly."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "lawyer_reviews",
-     "ok": true,
-     "detail": "Notes that a lawyer reviews the result."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "113 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "outreach",
-   "target": "email to Dana",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1550,
-   "tokensIn": 618,
-   "tokensOut": 1003,
-   "attempts": 1,
-   "id": "ai_mxtnsux3y9h2ryo8r1le2rz82oku4q",
-   "at": "2026-11-23T15:20:00.000Z",
-   "caseId": "whitfield-dana",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Dana\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 41 characters and the body is 82 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "explain",
-   "target": "explanation for Dana",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1242,
-   "tokensIn": 686,
-   "tokensOut": 547,
-   "attempts": 1,
-   "id": "ai_mxtnsvy3vxuaqw3hatrqv0lckd9jgo",
-   "at": "2026-11-26T00:12:00.000Z",
-   "caseId": "whitfield-dana",
    "checks": [
     {
      "id": "names_remedy",
@@ -6205,15 +5008,15 @@
   },
   {
    "step": "review",
-   "target": "doyle-megan__c1__nondisclosure",
+   "target": "ferreira-sam__c1__nondisclosure",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 810,
-   "tokensIn": 1411,
+   "ms": 714,
+   "tokensIn": 1415,
    "tokensOut": 38,
    "attempts": 1,
-   "id": "ai_mxtnswno1ojylys2oqz0cqqb2l6plt",
-   "at": "2026-11-28T20:16:00.000Z",
-   "caseId": "doyle-megan",
+   "id": "ai_mxv1vx5iipaddg3trbr836hku0ssrd",
+   "at": "2026-10-30T19:16:00.000Z",
+   "caseId": "ferreira-sam",
    "checks": [
     {
      "id": "quotes_in_draft",
@@ -6239,611 +5042,21 @@
    "outcome": "used"
   },
   {
-   "step": "outreach",
-   "target": "email to Claire",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1508,
-   "tokensIn": 618,
-   "tokensOut": 1016,
-   "attempts": 1,
-   "id": "ai_mxtnsy00rnmr507tgfvi3w9hnbhoc3",
-   "at": "2026-11-30T15:20:00.000Z",
-   "caseId": "pemberton-claire",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Claire\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 22 characters and the body is 101 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "outreach",
-   "target": "email to Rachel",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1246,
-   "tokensIn": 618,
-   "tokensOut": 777,
-   "attempts": 1,
-   "id": "ai_mxtnsz82ffv1hct4xsbiel9t4zbe3s",
-   "at": "2026-12-01T15:20:00.000Z",
-   "caseId": "novak-rachel",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Rachel\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 28 characters and the body is 102 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
    "step": "explain",
-   "target": "explanation for Claire",
+   "target": "explanation for Mariela",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1503,
-   "tokensIn": 662,
-   "tokensOut": 919,
-   "attempts": 1,
-   "id": "ai_mxtnt0g6w63kv90edxcfoxyu0e1y7w",
-   "at": "2026-12-02T00:12:00.000Z",
-   "caseId": "pemberton-claire",
-   "checks": [
-    {
-     "id": "names_remedy",
-     "ok": true,
-     "detail": "Names the remedy (nondisclosure)."
-    },
-    {
-     "id": "right_date",
-     "ok": true,
-     "detail": "States the eligibility timing correctly."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "lawyer_reviews",
-     "ok": true,
-     "detail": "Notes that a lawyer reviews the result."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "107 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "explain",
-   "target": "explanation for Rachel",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1552,
-   "tokensIn": 643,
-   "tokensOut": 423,
-   "attempts": 1,
-   "id": "ai_mxtnt1ptvlhclffxmwu95rm94ht63l",
-   "at": "2026-12-05T00:12:00.000Z",
-   "caseId": "novak-rachel",
-   "checks": [
-    {
-     "id": "names_remedy",
-     "ok": true,
-     "detail": "Names the remedy (expunction)."
-    },
-    {
-     "id": "right_date",
-     "ok": true,
-     "detail": "States the eligibility timing correctly."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "lawyer_reviews",
-     "ok": true,
-     "detail": "Notes that a lawyer reviews the result."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "72 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "review",
-   "target": "whitfield-dana__c1__expunction",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 953,
-   "tokensIn": 3089,
-   "tokensOut": 38,
-   "attempts": 1,
-   "id": "ai_mxtnt2iashrrpb7b8oq7w3gzp57bxs",
-   "at": "2026-12-06T20:16:00.000Z",
-   "caseId": "whitfield-dana",
-   "checks": [
-    {
-     "id": "quotes_in_draft",
-     "ok": true,
-     "detail": "every issue quotes the draft"
-    },
-    {
-     "id": "current_law",
-     "ok": true,
-     "detail": "no repealed citations suggested"
-    },
-    {
-     "id": "not_a_blank",
-     "ok": true,
-     "detail": "no repeated blanks"
-    },
-    {
-     "id": "something_to_fix",
-     "ok": true,
-     "detail": "every issue asks for a change"
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "outreach",
-   "target": "email to Anish",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1432,
-   "tokensIn": 619,
-   "tokensOut": 913,
-   "attempts": 1,
-   "id": "ai_mxtnt3unfg79zfub19ijlir9bhp0tt",
-   "at": "2026-12-07T15:20:00.000Z",
-   "caseId": "bhatt-anish",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Anish\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 22 characters and the body is 92 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "explain",
-   "target": "explanation for Anish",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1273,
+   "ms": 1393,
    "tokensIn": 583,
-   "tokensOut": 622,
+   "tokensOut": 805,
    "attempts": 1,
-   "id": "ai_mxtnt4wckp805tfki4v8vnp7ouqsth",
-   "at": "2026-12-09T00:12:00.000Z",
-   "caseId": "bhatt-anish",
+   "id": "ai_mxv1vya7a5cehivxauoimw6gv8582e",
+   "at": "2026-11-04T00:12:00.000Z",
+   "caseId": "vasquez-mariela",
    "checks": [
     {
      "id": "names_remedy",
      "ok": true,
      "detail": "Names the remedy (expunction)."
-    },
-    {
-     "id": "right_date",
-     "ok": true,
-     "detail": "States the eligibility timing correctly."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "lawyer_reviews",
-     "ok": true,
-     "detail": "Notes that a lawyer reviews the result."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "76 words."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "outreach",
-   "target": "email to Rhea",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1416,
-   "tokensIn": 619,
-   "tokensOut": 934,
-   "attempts": 1,
-   "id": "ai_mxtnt6a2jqm51hzohqlmd0lp6a8rot",
-   "at": "2026-12-09T15:20:00.000Z",
-   "caseId": "castillo-rhea",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Rhea\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 26 characters and the body is 93 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "outreach",
-   "target": "email to Gabriel",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1675,
-   "tokensIn": 618,
-   "tokensOut": 975,
-   "attempts": 1,
-   "id": "ai_mxtnt7ui2ix6symclvxjln0fx0ve3s",
-   "at": "2026-12-09T15:20:00.000Z",
-   "caseId": "mendoza-gabriel",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Gabriel\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 33 characters and the body is 101 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "outreach",
-   "target": "email to Priya",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1533,
-   "tokensIn": 619,
-   "tokensOut": 728,
-   "attempts": 1,
-   "id": "ai_mxtnt9eh3z7uds1hxt0qgdu0drn55t",
-   "at": "2026-12-10T15:20:00.000Z",
-   "caseId": "raman-priya",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Priya\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 22 characters and the body is 65 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "outreach",
-   "target": "email to Naomi",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1434,
-   "tokensIn": 618,
-   "tokensOut": 781,
-   "attempts": 1,
-   "id": "ai_mxtntasyg2t3kmsyj7p5q16srmpx24",
-   "at": "2026-12-11T15:20:00.000Z",
-   "caseId": "fletcher-naomi",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Naomi\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 30 characters and the body is 83 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "explain",
-   "target": "explanation for Gabriel",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 2156,
-   "tokensIn": 624,
-   "tokensOut": 749,
-   "attempts": 1,
-   "id": "ai_mxtntcjj8m7ytar0viimrc6fmcttz1",
-   "at": "2026-12-12T00:12:00.000Z",
-   "caseId": "mendoza-gabriel",
-   "checks": [
-    {
-     "id": "names_remedy",
-     "ok": true,
-     "detail": "Names the remedy (nondisclosure)."
     },
     {
      "id": "right_date",
@@ -6874,136 +5087,16 @@
    "outcome": "used"
   },
   {
-   "step": "outreach",
-   "target": "email to Alexis",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1330,
-   "tokensIn": 618,
-   "tokensOut": 848,
-   "attempts": 1,
-   "id": "ai_mxtntdt2d5fdtask1mixs3p55b9xz7",
-   "at": "2026-12-12T15:20:00.000Z",
-   "caseId": "cantu-alexis",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Alexis\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 28 characters and the body is 109 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
-   "step": "outreach",
-   "target": "email to Emilio",
-   "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1380,
-   "tokensIn": 619,
-   "tokensOut": 942,
-   "attempts": 1,
-   "id": "ai_mxtntf7hzt11rfi59orfm66kbdfzxg",
-   "at": "2026-12-14T15:20:00.000Z",
-   "caseId": "garza-emilio",
-   "checks": [
-    {
-     "id": "greets_by_name",
-     "ok": true,
-     "detail": "Greets the client by first name (\"Emilio\")."
-    },
-    {
-     "id": "no_case_details",
-     "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
-    },
-    {
-     "id": "no_promises",
-     "ok": true,
-     "detail": "No promises or guarantees."
-    },
-    {
-     "id": "length",
-     "ok": true,
-     "detail": "Subject is 30 characters and the body is 92 words."
-    },
-    {
-     "id": "no_links",
-     "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
-    },
-    {
-     "id": "plain_text",
-     "ok": true,
-     "detail": "No markdown formatting."
-    }
-   ],
-   "outcome": "used"
-  },
-  {
    "step": "review",
-   "target": "pemberton-claire__c1__nondisclosure",
-   "model": "glm-5p3",
-   "ms": 1166,
-   "tokensIn": 1335,
-   "tokensOut": 51,
+   "target": "nguyen-tasha__c1__expunction",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 915,
+   "tokensIn": 2821,
+   "tokensOut": 38,
    "attempts": 1,
-   "id": "ai_mxtntg6e7j5pjdsg7r4jjh3h2thaav",
-   "at": "2026-12-14T20:16:00.000Z",
-   "caseId": "pemberton-claire",
+   "id": "ai_mxv1vz0nuhyoa5tblqa5qkh43gn4du",
+   "at": "2026-11-07T20:16:00.000Z",
+   "caseId": "nguyen-tasha",
    "checks": [
     {
      "id": "quotes_in_draft",
@@ -7029,41 +5122,61 @@
    "outcome": "used"
   },
   {
-   "step": "outreach",
-   "target": "email to Erin",
+   "step": "review",
+   "target": "vasquez-mariela__c1__expunction",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1754,
-   "tokensIn": 618,
-   "tokensOut": 1211,
+   "ms": 823,
+   "tokensIn": 2218,
+   "tokensOut": 38,
    "attempts": 1,
-   "id": "ai_mxtnthzta7ff2qwztxf419yjfhlg06",
-   "at": "2026-12-15T15:20:00.000Z",
-   "caseId": "kaminski-erin",
+   "id": "ai_mxv1vzodalm7j2jlo1kvy23v0vlgqk",
+   "at": "2026-11-15T20:16:00.000Z",
+   "caseId": "vasquez-mariela",
    "checks": [
     {
-     "id": "greets_by_name",
+     "id": "quotes_in_draft",
      "ok": true,
-     "detail": "Greets the client by first name (\"Erin\")."
+     "detail": "every issue quotes the draft"
     },
     {
-     "id": "no_case_details",
+     "id": "current_law",
      "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
+     "detail": "no repealed citations suggested"
     },
     {
-     "id": "portal_link",
+     "id": "not_a_blank",
      "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
+     "detail": "no repeated blanks"
     },
     {
-     "id": "opt_out",
+     "id": "something_to_fix",
      "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
+     "detail": "every issue asks for a change"
+    }
+   ],
+   "outcome": "used"
+  },
+  {
+   "step": "explain",
+   "target": "explanation for Megan",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1258,
+   "tokensIn": 662,
+   "tokensOut": 919,
+   "attempts": 1,
+   "id": "ai_mxv1w0pmx1j3wivtzpq77vv1wtu2pw",
+   "at": "2026-11-18T00:12:00.000Z",
+   "caseId": "doyle-megan",
+   "checks": [
+    {
+     "id": "names_remedy",
+     "ok": true,
+     "detail": "Names the remedy (nondisclosure)."
     },
     {
-     "id": "signed",
+     "id": "right_date",
      "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
+     "detail": "States the eligibility timing correctly."
     },
     {
      "id": "no_promises",
@@ -7071,14 +5184,14 @@
      "detail": "No promises or guarantees."
     },
     {
-     "id": "length",
+     "id": "lawyer_reviews",
      "ok": true,
-     "detail": "Subject is 33 characters and the body is 95 words."
+     "detail": "Notes that a lawyer reviews the result."
     },
     {
-     "id": "no_links",
+     "id": "length",
      "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
+     "detail": "85 words."
     },
     {
      "id": "plain_text",
@@ -7089,41 +5202,26 @@
    "outcome": "used"
   },
   {
-   "step": "outreach",
-   "target": "email to Kevin",
+   "step": "explain",
+   "target": "explanation for Dana",
    "model": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1324,
-   "tokensIn": 618,
-   "tokensOut": 920,
+   "ms": 1341,
+   "tokensIn": 686,
+   "tokensOut": 793,
    "attempts": 1,
-   "id": "ai_mxtntjc5clbk2dy0ej5vjjsovwvf62",
-   "at": "2026-12-16T15:20:00.000Z",
-   "caseId": "tanaka-kevin",
+   "id": "ai_mxv1w1uxb5qbijfjhoubs1wq04ro7b",
+   "at": "2026-11-26T00:12:00.000Z",
+   "caseId": "whitfield-dana",
    "checks": [
     {
-     "id": "greets_by_name",
+     "id": "names_remedy",
      "ok": true,
-     "detail": "Greets the client by first name (\"Kevin\")."
+     "detail": "Names the remedy (expunction)."
     },
     {
-     "id": "no_case_details",
+     "id": "right_date",
      "ok": true,
-     "detail": "No case details or sensitive legal terms in the subject or body."
-    },
-    {
-     "id": "portal_link",
-     "ok": true,
-     "detail": "Body has exactly one {{portal_link}} placeholder."
-    },
-    {
-     "id": "opt_out",
-     "ok": true,
-     "detail": "Body tells the reader how to stop receiving emails."
-    },
-    {
-     "id": "signed",
-     "ok": true,
-     "detail": "Signed by the lawyer (\"Ana Quintavalle\") and the firm (\"Quintavalle Defense Law\")."
+     "detail": "States the eligibility timing correctly."
     },
     {
      "id": "no_promises",
@@ -7131,19 +5229,304 @@
      "detail": "No promises or guarantees."
     },
     {
-     "id": "length",
+     "id": "lawyer_reviews",
      "ok": true,
-     "detail": "Subject is 22 characters and the body is 96 words."
+     "detail": "Notes that a lawyer reviews the result."
     },
     {
-     "id": "no_links",
+     "id": "length",
      "ok": true,
-     "detail": "The only link is the {{portal_link}} placeholder."
+     "detail": "80 words."
     },
     {
      "id": "plain_text",
      "ok": true,
      "detail": "No markdown formatting."
+    }
+   ],
+   "outcome": "used"
+  },
+  {
+   "step": "review",
+   "target": "doyle-megan__c1__nondisclosure",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 723,
+   "tokensIn": 1411,
+   "tokensOut": 38,
+   "attempts": 1,
+   "id": "ai_mxv1w2fovfvihbmv7hy8eiof18x4qr",
+   "at": "2026-11-28T20:16:00.000Z",
+   "caseId": "doyle-megan",
+   "checks": [
+    {
+     "id": "quotes_in_draft",
+     "ok": true,
+     "detail": "every issue quotes the draft"
+    },
+    {
+     "id": "current_law",
+     "ok": true,
+     "detail": "no repealed citations suggested"
+    },
+    {
+     "id": "not_a_blank",
+     "ok": true,
+     "detail": "no repeated blanks"
+    },
+    {
+     "id": "something_to_fix",
+     "ok": true,
+     "detail": "every issue asks for a change"
+    }
+   ],
+   "outcome": "used"
+  },
+  {
+   "step": "explain",
+   "target": "explanation for Claire",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1222,
+   "tokensIn": 662,
+   "tokensOut": 819,
+   "attempts": 1,
+   "id": "ai_mxv1w3i5bfthehe96ercl6ambdy9vg",
+   "at": "2026-12-02T00:12:00.000Z",
+   "caseId": "pemberton-claire",
+   "checks": [
+    {
+     "id": "names_remedy",
+     "ok": true,
+     "detail": "Names the remedy (nondisclosure)."
+    },
+    {
+     "id": "right_date",
+     "ok": true,
+     "detail": "States the eligibility timing correctly."
+    },
+    {
+     "id": "no_promises",
+     "ok": true,
+     "detail": "No promises or guarantees."
+    },
+    {
+     "id": "lawyer_reviews",
+     "ok": true,
+     "detail": "Notes that a lawyer reviews the result."
+    },
+    {
+     "id": "length",
+     "ok": true,
+     "detail": "97 words."
+    },
+    {
+     "id": "plain_text",
+     "ok": true,
+     "detail": "No markdown formatting."
+    }
+   ],
+   "outcome": "used"
+  },
+  {
+   "step": "explain",
+   "target": "explanation for Rachel",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1192,
+   "tokensIn": 643,
+   "tokensOut": 687,
+   "attempts": 1,
+   "id": "ai_mxv1w4fwhy3hb5cbc24sd7foheef7h",
+   "at": "2026-12-05T00:12:00.000Z",
+   "caseId": "novak-rachel",
+   "checks": [
+    {
+     "id": "names_remedy",
+     "ok": true,
+     "detail": "Names the remedy (expunction)."
+    },
+    {
+     "id": "right_date",
+     "ok": true,
+     "detail": "States the eligibility timing correctly."
+    },
+    {
+     "id": "no_promises",
+     "ok": true,
+     "detail": "No promises or guarantees."
+    },
+    {
+     "id": "lawyer_reviews",
+     "ok": true,
+     "detail": "Notes that a lawyer reviews the result."
+    },
+    {
+     "id": "length",
+     "ok": true,
+     "detail": "90 words."
+    },
+    {
+     "id": "plain_text",
+     "ok": true,
+     "detail": "No markdown formatting."
+    }
+   ],
+   "outcome": "used"
+  },
+  {
+   "step": "review",
+   "target": "whitfield-dana__c1__expunction",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 929,
+   "tokensIn": 3089,
+   "tokensOut": 38,
+   "attempts": 1,
+   "id": "ai_mxv1w56hp9p0ka8xk9ckzydnab4xdx",
+   "at": "2026-12-06T20:16:00.000Z",
+   "caseId": "whitfield-dana",
+   "checks": [
+    {
+     "id": "quotes_in_draft",
+     "ok": true,
+     "detail": "every issue quotes the draft"
+    },
+    {
+     "id": "current_law",
+     "ok": true,
+     "detail": "no repealed citations suggested"
+    },
+    {
+     "id": "not_a_blank",
+     "ok": true,
+     "detail": "no repeated blanks"
+    },
+    {
+     "id": "something_to_fix",
+     "ok": true,
+     "detail": "every issue asks for a change"
+    }
+   ],
+   "outcome": "used"
+  },
+  {
+   "step": "explain",
+   "target": "explanation for Anish",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1172,
+   "tokensIn": 583,
+   "tokensOut": 690,
+   "attempts": 1,
+   "id": "ai_mxv1w6608gyh79btbhnhoqrt12rzcq",
+   "at": "2026-12-09T00:12:00.000Z",
+   "caseId": "bhatt-anish",
+   "checks": [
+    {
+     "id": "names_remedy",
+     "ok": true,
+     "detail": "Names the remedy (expunction)."
+    },
+    {
+     "id": "right_date",
+     "ok": true,
+     "detail": "States the eligibility timing correctly."
+    },
+    {
+     "id": "no_promises",
+     "ok": true,
+     "detail": "No promises or guarantees."
+    },
+    {
+     "id": "lawyer_reviews",
+     "ok": true,
+     "detail": "Notes that a lawyer reviews the result."
+    },
+    {
+     "id": "length",
+     "ok": true,
+     "detail": "90 words."
+    },
+    {
+     "id": "plain_text",
+     "ok": true,
+     "detail": "No markdown formatting."
+    }
+   ],
+   "outcome": "used"
+  },
+  {
+   "step": "explain",
+   "target": "explanation for Gabriel",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1395,
+   "tokensIn": 624,
+   "tokensOut": 900,
+   "attempts": 1,
+   "id": "ai_mxv1w7gx97sj9l6h5p0ci4za2fvwwc",
+   "at": "2026-12-12T00:12:00.000Z",
+   "caseId": "mendoza-gabriel",
+   "checks": [
+    {
+     "id": "names_remedy",
+     "ok": true,
+     "detail": "Names the remedy (nondisclosure)."
+    },
+    {
+     "id": "right_date",
+     "ok": true,
+     "detail": "States the eligibility timing correctly."
+    },
+    {
+     "id": "no_promises",
+     "ok": true,
+     "detail": "No promises or guarantees."
+    },
+    {
+     "id": "lawyer_reviews",
+     "ok": true,
+     "detail": "Notes that a lawyer reviews the result."
+    },
+    {
+     "id": "length",
+     "ok": true,
+     "detail": "90 words."
+    },
+    {
+     "id": "plain_text",
+     "ok": true,
+     "detail": "No markdown formatting."
+    }
+   ],
+   "outcome": "used"
+  },
+  {
+   "step": "review",
+   "target": "pemberton-claire__c1__nondisclosure",
+   "model": "glm-5p3",
+   "ms": 1346,
+   "tokensIn": 1335,
+   "tokensOut": 95,
+   "attempts": 1,
+   "id": "ai_mxv1w8l8ao9ubtx2c5sug926ni2768",
+   "at": "2026-12-14T20:16:00.000Z",
+   "caseId": "pemberton-claire",
+   "checks": [
+    {
+     "id": "quotes_in_draft",
+     "ok": true,
+     "detail": "every issue quotes the draft"
+    },
+    {
+     "id": "current_law",
+     "ok": true,
+     "detail": "no repealed citations suggested"
+    },
+    {
+     "id": "not_a_blank",
+     "ok": true,
+     "detail": "no repeated blanks"
+    },
+    {
+     "id": "something_to_fix",
+     "ok": true,
+     "detail": "every issue asks for a change"
     }
    ],
    "outcome": "used"
@@ -7619,5 +6002,6 @@
     "source": "https://www.traviscountytx.gov/treasurer/request-information"
    }
   }
- }
+ },
+ "settings": {}
 }
