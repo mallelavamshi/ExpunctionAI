@@ -314,7 +314,7 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
             <div className="card-head">
               <div>
                 <h2>Filled forms</h2>
-                <p>The official forms, filled from verified facts, the firm directory and the firm. The disposition pages from the case file follow as exhibits.</p>
+                <p>The cover letter to the clerk, then the official forms, filled from verified facts, the firm directory and the firm, then the disposition pages from the case file as exhibits.</p>
               </div>
               <span className="right">
                 <Pill tone={STATUS[p.status].tone}>{STATUS[p.status].text}</Pill>
@@ -333,30 +333,19 @@ function Editor({ c, p }: { c: CaseView; p: Petition }) {
                 </div>
               </div>
               <ul className="doclist">
-                {(view?.forms ?? (p.forms ?? []).map((form) => ({ form, title: form }))).map(({ form, title }) => (
-                  <li key={form}>
+                {/* Until the fields load, the cover letter and the form keys stand in for the full list. */}
+                {(view?.documents ?? [{ doc: "cover-letter", title: "Cover letter to the clerk" }, ...(p.forms ?? []).map((form) => ({ doc: form, title: form }))]).map(({ doc, title }) => (
+                  <li key={doc}>
                     <FileText size={16} />
                     <span className="doclist-name">{title}</span>
-                    <a className="btn ghost small" href={docUrl(form)} target="_blank" rel="noreferrer">
+                    <a className="btn ghost small" href={docUrl(doc)} target="_blank" rel="noreferrer">
                       <ExternalLink size={14} /> Open
                     </a>
-                    <a className="btn ghost small" href={docUrl(form)} download={`${p.id}-${form.replace("#", "-")}.pdf`}>
+                    <a className="btn ghost small" href={docUrl(doc)} download={`${p.id}-${doc.replace("#", "-")}.pdf`}>
                       <Download size={14} /> Download
                     </a>
                   </li>
                 ))}
-                {view?.exhibits && (
-                  <li>
-                    <FileText size={16} />
-                    <span className="doclist-name">Exhibits: the disposition pages from the case file</span>
-                    <a className="btn ghost small" href={docUrl("exhibits")} target="_blank" rel="noreferrer">
-                      <ExternalLink size={14} /> Open
-                    </a>
-                    <a className="btn ghost small" href={docUrl("exhibits")} download={`${p.id}-exhibits.pdf`}>
-                      <Download size={14} /> Download
-                    </a>
-                  </li>
-                )}
               </ul>
               <div className="card-body">
                 <a className="btn small" href={packet} download={`${p.id}.pdf`}>

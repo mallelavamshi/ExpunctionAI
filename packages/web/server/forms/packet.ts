@@ -10,7 +10,9 @@ import { ParseSpeeds, PDFCheckBox, PDFDict, PDFDocument, PDFDropdown, PDFName, P
 import { sniffKind } from "../upload-rules.ts";
 import type { FilingData } from "./data.ts";
 import { resolveFields, type FormInstance, type ResolvedField } from "./fields.ts";
-import { packetDocuments, packetForms } from "./forms.ts";
+import { hasExhibits, packetDocuments, packetForms } from "./forms.ts";
+import { drawLetter } from "./letter-pdf.ts";
+import { clerkCoverLetter } from "./letters.ts";
 
 export { formsFor, packetFields, packetForms } from "./forms.ts";
 
@@ -131,16 +133,25 @@ export type PacketInput = {
   fields: Record<string, string>;
   causeNumber?: string;
   read: Reader;
-  /** One document only: a form's key in the packet (e.g. "crt-acr-202#2"), or "exhibits" for the disposition pages. */
+  /** One document only: a form's key in the packet (e.g. "crt-acr-202#2"), "cover-letter", or "exhibits" for the disposition pages. */
   only?: string;
+  /** The cover letter's date; today when not given. */
+  today?: string;
 };
 
 /** The whole packet as one PDF. Throws when a ready form is missing (the forms aren't uploaded). */
-export async function buildPacket({ data, caseId, fileDir = `pdf/${caseId}`, fields, causeNumber, read, only }: PacketInput): Promise<Uint8Array> {
+export async function buildPacket({ data, caseId, fileDir = `pdf/${caseId}`, fields, causeNumber, read, only, today }: PacketInput): Promise<Uint8Array> {
   if (only !== undefined && !packetDocuments(data).includes(only)) throw new NotInPacket(only);
   const packet = await PDFDocument.create();
   packet.setTitle(`${only && only !== "exhibits" ? only.replace("#", " copy ") : "Filing packet"}: ${data.petitioner.name?.value ?? caseId}`);
-  packet.setProducer("Quintavalle Defense Law");
+  packet.setProducer(data.firm.name);
+
+  // The cover letter to the clerk leads the packet.
+  if (only === undefined || only === "cover-letter") {
+    const day = today ?? new Date().toISOString().slice(0, 10);
+    await drawLetter(packet, clerkCoverLetter(data, { today: day, exhibits: hasExhibits(data), ...(causeNumber ? { causeNumber } : {}) }));
+    if (only === "cover-letter") return packet.save(SAVE);
+  }
   const exhibitFont = await packet.embedFont(StandardFonts.HelveticaBold);
 
   for (const inst of packetForms(data)) {

@@ -117,6 +117,8 @@ export type Petition = {
   history: { at: string; status: CourtStatus; note?: string; date?: string }[];
   hearingOn?: string;
   causeNumber?: string;
+  /** After a grant: the firm's letter to each office (and background-check companies), keyed as letters.ts keys them. */
+  notices?: Record<string, { sentOn?: string; confirmedOn?: string }>;
 };
 
 export type ImportJob = {

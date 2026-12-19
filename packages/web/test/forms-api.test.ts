@@ -190,6 +190,46 @@ describe("the packet-based petition API", { timeout: 60_000 }, () => {
     expect((await b.req(`/api/petitions/${PETITION}/fields`, { method: "PUT", json: { fields: { [`${FORM.petitionDismissed}/Text12`]: "W" } } })).status).toBe(200);
   });
 
+  it("puts the cover letter to the clerk first among the documents, and serves it on its own", async () => {
+    const { b } = await draft();
+    const view = (await fieldsOf(b)) as PacketFields & { documents: { doc: string; title: string }[] };
+    expect(view.documents[0]).toEqual({ doc: "cover-letter", title: "Cover letter to the district clerk" });
+    expect(view.documents.map((d) => d.doc)).toEqual(["cover-letter", FORM.petitionDismissed, FORM.notice, FORM.orderDismissed, "exhibits"]);
+    const res = await b.req(`/api/petitions/${PETITION}/forms/cover-letter.pdf`);
+    expect(res.status).toBe(200);
+    expect((await PDFDocument.load(new Uint8Array(await res.arrayBuffer()))).getPageCount()).toBeGreaterThanOrEqual(1);
+  });
+
+  it("offers a letter per agency once the petition is granted, and records each one sent and confirmed", async () => {
+    const { b } = await draft();
+    expect(((await (await b.req(`/api/petitions/${PETITION}/letters`)).json()) as unknown[]).length).toBe(0);
+    const blanks = (await fieldsOf(b)).fields.filter((f) => f.blank);
+    await b.req(`/api/petitions/${PETITION}/fields`, { method: "PUT", json: { fields: Object.fromEntries(blanks.map((f) => [f.key, "Filled by counsel"])) } });
+    await b.req(`/api/petitions/${PETITION}/status`, { json: { status: "ready" } });
+    await b.req(`/api/petitions/${PETITION}/status`, { json: { status: "filed", date: "2026-12-01", causeNumber: "2026-CV-0417" } });
+    expect((await b.req(`/api/petitions/${PETITION}/notices`, { json: { key: "dps", event: "sent", date: "2026-12-16" } })).status).toBe(409);
+    await b.req(`/api/petitions/${PETITION}/status`, { json: { status: "granted", date: "2026-12-15" } });
+
+    type L = { key: string; kind: string; to: string; sentOn?: string; confirmedOn?: string };
+    const letters = (await (await b.req(`/api/petitions/${PETITION}/letters`)).json()) as L[];
+    const dps = letters.find((l) => l.key === "dps")!;
+    expect(dps.to).toMatch(/Department of Public Safety/);
+    expect(letters.some((l) => l.kind === "background")).toBe(true);
+    const pdf = await b.req(`/api/petitions/${PETITION}/letters/dps.pdf`);
+    expect(pdf.status).toBe(200);
+    expect(pdf.headers.get("content-type")).toBe("application/pdf");
+    expect((await b.req(`/api/petitions/${PETITION}/letters/nope.pdf`)).status).toBe(404);
+
+    expect((await b.req(`/api/petitions/${PETITION}/notices`, { json: { key: "dps", event: "confirmed", date: "2026-12-20" } })).status).toBe(409);
+    const sent = await b.req(`/api/petitions/${PETITION}/notices`, { json: { key: "dps", event: "sent", date: "2026-12-16" } });
+    expect(sent.status).toBe(200);
+    expect(((await sent.json()) as Petition).history.at(-1)).toMatchObject({ date: "2026-12-16", note: `Sent to ${dps.to}` });
+    const confirmed = await b.req(`/api/petitions/${PETITION}/notices`, { json: { key: "dps", event: "confirmed", date: "2026-12-28" } });
+    expect(((await confirmed.json()) as Petition).history.at(-1)).toMatchObject({ date: "2026-12-28", note: `Confirmed by ${dps.to}` });
+    const after = (await (await b.req(`/api/petitions/${PETITION}/letters`)).json()) as L[];
+    expect(after.find((l) => l.key === "dps")).toMatchObject({ sentOn: "2026-12-16", confirmedOn: "2026-12-28" });
+  });
+
   it("opens a petition drafted before the forms, building its fields from the case data", async () => {
     const t = await setup();
     const b = browser(t);

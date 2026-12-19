@@ -27,9 +27,10 @@ import { identityFrom } from "./identity.ts";
 import { CHECK_NAMES, checkOutreach, forbiddenFromFacts, type Check } from "./checks.ts";
 import { leftToday, networkKey, takeAi, takeCopy, TOO_MANY_COPIES } from "./limits.ts";
 import { formTitle } from "./forms/catalog.ts";
-import { filingData, type FilingInput } from "./forms/data.ts";
+import { filingData, type FilingData, type FilingInput } from "./forms/data.ts";
 import type { ResolvedField } from "./forms/fields.ts";
 import { packetDocuments } from "./forms/forms.ts";
+import { afterOrderLetters, coverLetterTitle, grantedOn, type Letter } from "./forms/letters.ts";
 import { ATTEST_BLANK, ATTESTATION, blanksBlockingReady, findCharge, petitionPacket, withAttestation, withCauseNumber, type PetitionPacket, type PetitionState } from "./petition.ts";
 import { BASE, countPortalTry, createWorkspace, findPortalWorkspace, listCases, loadStore, lockPortal, putCase, resetWorkspace, saveStore, touchWorkspace } from "./repo.ts";
 import { CONTENT_TYPE, kindOfName } from "./upload-rules.ts";
@@ -902,6 +903,8 @@ const PETITION_NOT_FOUND = "This petition's case or charge is no longer in the f
 export type PacketField = Omit<ResolvedField, "formId" | "name"> & { formTitle: string };
 export type PacketFields = {
   forms: { form: string; title: string }[];
+  /** The packet's documents in filing order, each served on its own at GET .../forms/<doc>.pdf: the cover letter, the forms, the exhibits. */
+  documents: { doc: string; title: string }[];
   /** Whether the packet ends with exhibit pages from the case file (GET .../forms/exhibits.pdf). */
   exhibits: boolean;
   fields: PacketField[];
@@ -911,11 +914,14 @@ export type PacketFields = {
   clerk: string[];
 };
 
+const documentTitle = (doc: string, data: FilingData) => (doc === "cover-letter" ? coverLetterTitle(data) : doc === "exhibits" ? "Exhibits from the case file" : formTitle(doc));
+
 function fieldsView(packet: PetitionPacket): PacketFields {
   const fields = packet.fields.map(({ formId: _id, name: _name, ...f }) => ({ ...f, formTitle: formTitle(f.form) }));
   const clerkKinds = new Set(packet.fields.filter((f) => f.clerk && !f.value).map((f) => f.clerk!));
   return {
     forms: packet.forms.map((form) => ({ form, title: formTitle(form) })),
+    documents: packetDocuments(packet.data).map((doc) => ({ doc, title: documentTitle(doc, packet.data) })),
     exhibits: packetDocuments(packet.data).includes("exhibits"),
     fields,
     forLawyer: packet.fields.filter((f) => f.blank).length,
@@ -973,7 +979,7 @@ async function packetPdf(c: Context<AppEnv>, id: string, only?: string): Promise
   try {
     // pdf-lib loads only when a packet is drawn.
     const { buildPacket } = await import("./forms/packet.ts");
-    pdf = await buildPacket({ data, caseId: p.caseId, fileDir, fields: state.fields, ...(state.causeNumber ? { causeNumber: state.causeNumber } : {}), read, ...(only !== undefined ? { only } : {}) });
+    pdf = await buildPacket({ data, caseId: p.caseId, fileDir, fields: state.fields, ...(state.causeNumber ? { causeNumber: state.causeNumber } : {}), read, today: today(), ...(only !== undefined ? { only } : {}) });
   } catch (e) {
     return c.text(`The packet couldn't be built: ${(e as Error).message.slice(0, 200)}`, 500);
   }
@@ -993,6 +999,63 @@ app.get("/api/petitions/:id/forms/:doc", async (c) => {
   const doc = c.req.param("doc");
   if (!/^[a-z0-9-]{1,40}(#\d{1,2})?\.pdf$/.test(doc)) return c.text("Not found", 404);
   return packetPdf(c, c.req.param("id"), doc.slice(0, -4));
+});
+
+// ---------- after the order: letters to each office, and whether each was sent and confirmed ----------
+
+export type LetterView = { key: string; kind: Letter["kind"]; title: string; to: string; sentOn?: string; confirmedOn?: string };
+
+/** The petition's letters once the order is granted; [] before. Null when the petition or its case is gone. */
+async function lettersOf(p: Petition): Promise<Letter[] | null> {
+  if (p.status !== "granted") return [];
+  const found = await filingInputFor(p.caseId, p.chargeId, p.remedy);
+  if (!found) return null;
+  return afterOrderLetters(filingData(found.input), { today: today(), grantedOn: grantedOn(p.history) ?? today(), ...(p.causeNumber ? { causeNumber: p.causeNumber } : {}) });
+}
+
+const recipient = (l: Letter) => (l.kind === "background" ? "a background-check company" : l.to[0]!);
+
+app.get("/api/petitions/:id/letters", async (c) => {
+  const p = load().petitions[c.req.param("id")];
+  if (!p) return c.json({ error: "not found" }, 404);
+  const letters = await lettersOf(p);
+  if (!letters) return c.json({ error: PETITION_NOT_FOUND }, 404);
+  return c.json(letters.map((l): LetterView => ({ key: l.key, kind: l.kind, title: l.title, to: recipient(l), ...p.notices?.[l.key] })));
+});
+
+app.get("/api/petitions/:id/letters/:file", async (c) => {
+  const p = load().petitions[c.req.param("id")];
+  const file = c.req.param("file");
+  if (!p || !/^[a-z_-]{1,40}.pdf$/.test(file)) return c.text("Not found", 404);
+  const letter = (await lettersOf(p))?.find((l) => l.key === file.slice(0, -4));
+  if (!letter) return c.text("Not found", 404);
+  const { letterPdf } = await import("./forms/letter-pdf.ts");
+  return c.body(new Uint8Array(await letterPdf(letter)), 200, { "content-type": "application/pdf", "content-disposition": `inline; filename="${p.id}-${letter.key}.pdf"` });
+});
+
+/** Records a letter sent, or the office's confirmation that it complied; both go on the petition's history. */
+app.post("/api/petitions/:id/notices", async (c) => {
+  const id = c.req.param("id");
+  const p = load().petitions[id];
+  if (!p) return c.json({ error: "not found" }, 404);
+  const { key, event, date } = (await c.req.json().catch(() => ({}))) as { key?: string; event?: string; date?: string };
+  if (typeof key !== "string" || (event !== "sent" && event !== "confirmed") || (date !== undefined && !isDay(date))) return c.json({ error: "bad request" }, 400);
+  if (p.status !== "granted") return c.json({ error: "Letters go out once the order is granted." }, 409);
+  const letter = (await lettersOf(p))?.find((l) => l.key === key);
+  if (!letter) return c.json({ error: "This order has no such letter." }, 404);
+  const was = p.notices?.[key] ?? {};
+  if (event === "confirmed" && !was.sentOn) return c.json({ error: "Record the letter as sent first." }, 409);
+  const day = date ?? today();
+  const note = event === "sent" ? `Sent to ${recipient(letter)}` : `Confirmed by ${recipient(letter)}`;
+  const next: Petition = {
+    ...p,
+    notices: { ...p.notices, [key]: { ...was, ...(event === "sent" ? { sentOn: day } : { confirmedOn: day }) } },
+    history: [...p.history, { at: now(), status: p.status, date: day, note }],
+  };
+  update((s) => {
+    s.petitions[id] = next;
+  });
+  return c.json(next);
 });
 
 /** Every field of the packet: form, section, label, value, where the value came from and, for facts, the quote. */

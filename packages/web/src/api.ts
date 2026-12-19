@@ -1,6 +1,6 @@
 import type { CheckResponse } from "../server/api.ts";
 
-export type { CaseView, CheckResponse, Firm, KeyedFact, Lead, PacketField, PacketFields, Stage } from "../server/api.ts";
+export type { CaseView, CheckResponse, Firm, KeyedFact, LetterView, Lead, PacketField, PacketFields, Stage } from "../server/api.ts";
 export type { AppAiEvent, CourtStatus, ImportJob, Message, Outreach, Payment, Petition, PetitionIssue } from "../server/store.ts";
 export type { Check } from "../server/checks.ts";
 import type { Check } from "../server/checks.ts";

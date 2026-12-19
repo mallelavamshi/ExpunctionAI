@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { CalendarClock, FileText, Gavel, Send } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CalendarClock, ExternalLink, FileText, Gavel, Send } from "lucide-react";
 import { call } from "../api.ts";
-import type { CaseView, CourtStatus, Petition } from "../api.ts";
+import type { CaseView, CourtStatus, LetterView, Petition } from "../api.ts";
 import { dayOf, daysBetween, fmtDay, initials, plural, nameOf, type Tone, REMEDY } from "../lib.ts";
 import { Content, ListRow, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 
@@ -158,7 +158,8 @@ function CourtPanel({ c, p }: { c: CaseView; p: Petition }) {
   const off = !!busy || paused || !date;
   const tip = paused ? PAUSED_REASON : undefined;
   const filedOn = p.history.find((h) => h.status === "filed")?.date;
-  const decided = [...p.history].reverse().find((h) => h.status === p.status);
+  // The first entry with the decided status: letters sent after a grant are recorded under "granted" too.
+  const decided = p.history.find((h) => h.status === p.status);
 
   return (
     <div className="panel-body">
@@ -212,12 +213,81 @@ function CourtPanel({ c, p }: { c: CaseView; p: Petition }) {
           <a href={`#/petitions/${encodeURIComponent(p.id)}`}>Open the petition</a> · <a href={`#/cases/${c.caseId}`}>Open the case</a>
         </p>
       </div>
+      {p.status === "granted" && <Letters p={p} />}
       <ul className="timeline">
-        {p.history.map((h, i) => (
-          <li key={i}>
-            {fmtDay(dayOf(h.at))} · {COURT[h.status].text}
-            {h.date && ` · ${fmtDay(h.date)}`}
-            {h.note && ` · ${h.note}`}
+        {p.history.map((h, i) => {
+          // A letter after the grant keeps the "granted" status; its note says what happened.
+          const same = i > 0 && p.history[i - 1]!.status === h.status && !!h.note;
+          const parts = [fmtDay(dayOf(h.at)), ...(same ? [] : [COURT[h.status].text]), ...(h.date && h.date !== dayOf(h.at) ? [fmtDay(h.date)] : []), ...(h.note ? [h.note] : [])];
+          return <li key={i}>{parts.join(" · ")}</li>;
+        })}
+      </ul>
+      {error && <p className="err">{error}</p>}
+    </div>
+  );
+}
+
+/**
+ * After a grant: the firm's letter to each office the order names, and one for background-check
+ * companies (Gov't Code § 411.0851). The clerk sends the order itself; these ask each office to
+ * confirm it complied, and the lawyer marks each one sent, then confirmed.
+ */
+export function Letters({ p, initial }: { p: Petition; initial?: LetterView[] }) {
+  const { asOf, recheck, paused } = useApp();
+  const [letters, setLetters] = useState<LetterView[] | null>(initial ?? null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const id = encodeURIComponent(p.id);
+
+  useEffect(() => {
+    if (initial) return;
+    call<LetterView[]>("GET", `/api/petitions/${id}/letters`).then(setLetters, (e: Error) => setError(e.message));
+  }, [id, p.history.length, initial]);
+
+  const mark = async (key: string, event: "sent" | "confirmed") => {
+    setBusy(key);
+    setError(null);
+    try {
+      await call("POST", `/api/petitions/${id}/notices`, { key, event, date: asOf });
+      recheck();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  if (!letters) return error ? <p className="err">{error}</p> : <p className="muted">Loading the letters…</p>;
+  const sent = letters.filter((l) => l.sentOn).length;
+  const confirmed = letters.filter((l) => l.confirmedOn).length;
+  return (
+    <div className="letters">
+      <div className="letters-head">
+        <h3>Letters after the order</h3>
+        <span className="muted">
+          {sent} of {letters.length} sent, {confirmed} confirmed
+        </span>
+      </div>
+      <p className="muted">The clerk sends the order to every office it names. The firm's letter asks each one to confirm it complied; mark each as it goes out and as the office answers.</p>
+      <ul className="doclist">
+        {letters.map((l) => (
+          <li key={l.key}>
+            <FileText size={16} />
+            <span className="doclist-name">{l.to}</span>
+            {l.confirmedOn ? <Pill tone="green">Confirmed {fmtDay(l.confirmedOn)}</Pill> : l.sentOn ? <Pill tone="blue">Sent {fmtDay(l.sentOn)}</Pill> : <Pill tone="grey">Not sent</Pill>}
+            <a className="btn ghost small" href={`/api/petitions/${id}/letters/${l.key}.pdf`} target="_blank" rel="noreferrer">
+              <ExternalLink size={14} /> Open
+            </a>
+            {!l.sentOn && (
+              <button className="btn small" type="button" disabled={!!busy || paused} title={paused ? PAUSED_REASON : undefined} onClick={() => mark(l.key, "sent")}>
+                Mark sent
+              </button>
+            )}
+            {l.sentOn && !l.confirmedOn && (
+              <button className="btn small" type="button" disabled={!!busy || paused} title={paused ? PAUSED_REASON : undefined} onClick={() => mark(l.key, "confirmed")}>
+                Mark confirmed
+              </button>
+            )}
           </li>
         ))}
       </ul>

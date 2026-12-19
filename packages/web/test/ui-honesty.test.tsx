@@ -189,6 +189,12 @@ describe("petition blanks", () => {
   };
   const readyButton = (html: string) => html.match(/<button[^>]*>(?:(?!<\/button>).)*Approve for filing/s)?.[0] ?? "";
 
+  it("lists the cover letter to the clerk first among the documents, even before the fields load", () => {
+    const html = editor(petitionText());
+    expect(html).toContain("Cover letter to the clerk");
+    expect(html.indexOf("Cover letter to the clerk")).toBeLessThan(html.indexOf("crt-acr-101"));
+  });
+
   it("can be approved when only the clerk's blanks are left, since the clerk fills them at filing", () => {
     const html = editor(petitionText());
     expect(readyButton(html)).not.toContain("disabled");

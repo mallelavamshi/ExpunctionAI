@@ -488,6 +488,11 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 
 .doclist li:first-child { border-top: none; }
 .doclist li > svg { flex: none; color: var(--muted); }
 .doclist-name { flex: 1; min-width: 0; }
+.letters { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 6px; }
+.letters-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.letters-head h3 { margin: 0; font-size: 14px; }
+.letters > p { margin: 0; font-size: 13px; }
+.letters .doclist { padding: 0; }
 .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .checklist li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; }
 .checklist li > svg { flex: none; margin-top: 1px; }
