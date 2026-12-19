@@ -31,6 +31,7 @@ const emptyStore = (): Store => ({
   aiEvents: [],
   imports: [],
   directory: emptyDirectory(),
+  settings: {},
 });
 
 const message = (id: string, body = "Hello"): Message => ({

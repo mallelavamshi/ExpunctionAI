@@ -23,6 +23,7 @@ const emptyStore = (): Store => ({
   aiEvents: [],
   imports: [],
   directory: emptyDirectory(),
+  settings: {},
 });
 
 function literal(v: unknown): string {

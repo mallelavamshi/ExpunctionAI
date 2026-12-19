@@ -16,14 +16,15 @@ import { getCookie, setCookie } from "hono/cookie";
 import { addDays, isDay, judgeCase, keyFacts, NOTICE, type Day } from "@expunction/judge";
 import type { CaseJudgment, Confirmation, Finding } from "@expunction/judge";
 import { loadPreparedPages, readPages, type CaseResult, type Fact, type PageManifest } from "@expunction/reader/core";
-import { draftOutreach, explainForClient, FIRM, reviewPetition } from "./ai.ts";
+import { DEFAULT_TEMPLATE, explainForClient, fillTemplate, FIRM, reviewPetition } from "./ai.ts";
+import { MAX_REMINDERS } from "./followup.ts";
 import { emailTransport } from "./channels/email.ts";
 import { stripeCheckout, verifyStripeSignature } from "./channels/payments.ts";
 import { clockFrom } from "./clock.ts";
 import { agencyKey, type Directory } from "./directory.ts";
 import type { Env } from "./env.ts";
 import { identityFrom } from "./identity.ts";
-import { checkOutreach, forbiddenFromFacts } from "./checks.ts";
+import { CHECK_NAMES, checkOutreach, forbiddenFromFacts, type Check } from "./checks.ts";
 import { leftToday, networkKey, takeAi, takeCopy, TOO_MANY_COPIES } from "./limits.ts";
 import { formTitle } from "./forms/catalog.ts";
 import { filingData, type FilingInput } from "./forms/data.ts";
@@ -43,10 +44,12 @@ import {
   type AppAiEvent,
   type CaseRow,
   type CourtStatus,
+  type Draft,
   type Explanation,
   type ImportJob,
   type Message,
   type Outreach,
+  type OutreachTemplate,
   type Payment,
   type Petition,
   type Portal,
@@ -427,32 +430,142 @@ async function caseFor(caseId: string) {
   return { result, judgment, ...nameParts(judgment.person.name) };
 }
 
+const TEMPLATE_CHECK_NAME = "Alex";
+
+/** The firm's two emails as they stand, defaults until it edits them. */
+function templates(): OutreachTemplate {
+  return load().settings.template ?? { ...DEFAULT_TEMPLATE };
+}
+
+/** The checks for one email: a client's (with their case details forbidden) or a template's (with a stand-in first name). */
+function emailChecks(draft: Draft, firstName: string, forbidden: string[]) {
+  return checkOutreach(draft, { firstName, firmName: FIRM.name, lawyerName: FIRM.lawyer, forbidden });
+}
+
+const templateView = (t: OutreachTemplate) => ({
+  first: t.first,
+  reminder: t.reminder,
+  ...(t.updatedAt ? { updatedAt: t.updatedAt } : {}),
+  checks: {
+    first: emailChecks(fillTemplate(t.first, TEMPLATE_CHECK_NAME), TEMPLATE_CHECK_NAME, []),
+    reminder: emailChecks(fillTemplate(t.reminder, TEMPLATE_CHECK_NAME), TEMPLATE_CHECK_NAME, []),
+  },
+});
+
+app.get("/api/outreach/template", (c) => c.json(templateView(templates())));
+
+const isDraft = (x: unknown): x is Draft =>
+  !!x && typeof x === "object" && typeof (x as Draft).subject === "string" && typeof (x as Draft).body === "string" && (x as Draft).subject.length <= 200 && (x as Draft).body.length <= 4000;
+
+/** The firm edits either email. It is saved even while it fails a check; nothing is sent until it passes. */
+app.put("/api/outreach/template", async (c) => {
+  const body = (await c.req.json().catch(() => ({}))) as { first?: unknown; reminder?: unknown };
+  if ((body.first !== undefined && !isDraft(body.first)) || (body.reminder !== undefined && !isDraft(body.reminder)) || (body.first === undefined && body.reminder === undefined)) {
+    return c.json({ error: "Give first and/or reminder, each { subject, body }: a subject of at most 200 characters and a body of at most 4,000." }, 400);
+  }
+  const next: OutreachTemplate = { ...templates(), ...(body.first ? { first: body.first as Draft } : {}), ...(body.reminder ? { reminder: body.reminder as Draft } : {}), updatedAt: now() };
+  update((s) => {
+    s.settings.template = next;
+  });
+  return c.json(templateView(next));
+});
+
+type Found = NonNullable<Awaited<ReturnType<typeof caseFor>>>;
+
+/** Why this client can't get a first email now; null when they can. */
+function cantEmail(found: Found): string | null {
+  if (!offer(found.judgment)) return "This client has no eligible or waiting result yet, so there is nothing to offer.";
+  return scheduledReason(found.judgment, found.first) ?? (load().outreach[found.result.caseId]?.sentAt ? "Already emailed." : null);
+}
+
+/** The client's email from the firm's template, checked against their case details. */
+function fromTemplate(found: Found): Outreach {
+  const draft = fillTemplate(templates().first, found.first);
+  return { caseId: found.result.caseId, draft, checks: emailChecks(draft, found.first, forbiddenFromFacts(found.result.facts)), source: "template", draftedAt: now() };
+}
+
+const failedCheck = (checks: Check[]) => {
+  const bad = checks.find((x) => !x.ok);
+  return bad ? `The email fails a check: ${CHECK_NAMES[bad.id] ?? bad.id}${bad.detail ? ` (${bad.detail})` : ""}.` : null;
+};
+
+/** Delivers one email and records it; throws with the reason when the channel refuses it. */
+async function deliver(c: Context<AppEnv>, caseId: string, to: string, subject: string, body: string) {
+  const transport = emailTransport(c.env);
+  let delivery: { id: string };
+  try {
+    delivery = await transport.send({ to, subject, text: body });
+  } catch (e) {
+    throw new Error(`The email couldn't be sent: ${(e as Error).message.slice(0, 300)}`);
+  }
+  const at = now();
+  update((s) => {
+    s.messages.push({ id: newId("m"), at, caseId, direction: "out", channel: "email", to, subject, body, read: true });
+  });
+  return { at, via: transport.name, id: delivery.id };
+}
+
+/** The first email, with a new private portal link. Uses the client's own edited draft when there is one, else the template. */
+async function sendFirst(c: Context<AppEnv>, found: Found): Promise<{ token: string; link: string }> {
+  const why = cantEmail(found);
+  if (why) throw new Error(why);
+  const caseId = found.result.caseId;
+  const saved = load().outreach[caseId];
+  const o = saved?.source === "edited" ? saved : fromTemplate(found);
+  const failed = failedCheck(o.checks);
+  if (failed) throw new Error(failed);
+  const token = newId("p").toLowerCase();
+  const link = `${new URL(c.req.url).origin}/app/#/portal/${token}`;
+  const lead = leadOf(caseId, found.judgment);
+  const sent = await deliver(c, caseId, lead.email, o.draft.subject, o.draft.body.replace("{{portal_link}}", link));
+  update((s) => {
+    s.portals[token] = { token, caseId, createdAt: sent.at, attempts: 0 };
+    s.outreach[caseId] = { ...o, approvedAt: sent.at, sentAt: sent.at, token, deliveredVia: sent.via, deliveryId: sent.id };
+  });
+  return { token, link };
+}
+
+/** A reminder with the same portal link as the first email. */
+async function sendReminder(c: Context<AppEnv>, found: Found): Promise<void> {
+  const caseId = found.result.caseId;
+  const o = load().outreach[caseId];
+  if (!o?.sentAt || !o.token) throw new Error("Send the first email before a reminder.");
+  if (load().portals[o.token]?.saidYesAt) throw new Error("They already said yes.");
+  if ((o.reminders?.length ?? 0) >= MAX_REMINDERS) throw new Error("Already reminded twice.");
+  const draft = fillTemplate(templates().reminder, found.first);
+  const failed = failedCheck(emailChecks(draft, found.first, forbiddenFromFacts(found.result.facts)));
+  if (failed) throw new Error(failed);
+  const link = `${new URL(c.req.url).origin}/app/#/portal/${o.token}`;
+  const sent = await deliver(c, caseId, leadOf(caseId, found.judgment).email, draft.subject, draft.body.replace("{{portal_link}}", link));
+  update((s) => {
+    const cur = s.outreach[caseId]!;
+    s.outreach[caseId] = { ...cur, reminders: [...(cur.reminders ?? []), { at: sent.at }] };
+  });
+}
+
+/** The client's email, ready to read or edit before sending: the firm's template with their first name. */
 app.post("/api/outreach/:caseId/draft", async (c) => {
   const found = await caseFor(c.req.param("caseId"));
   if (!found) return c.json({ error: "not found" }, 404);
-  if (!offer(found.judgment)) return c.json({ error: "This client has no eligible or waiting result yet, so there is nothing to offer." }, 409);
-  const scheduled = scheduledReason(found.judgment, found.first);
-  if (scheduled) return c.json({ error: scheduled }, 409);
-  if (load().outreach[found.result.caseId]?.sentAt) return c.json({ error: "Already sent." }, 409);
-  const forbidden = forbiddenFromFacts(found.result.facts);
-  const r = await draftOutreach(found.result.caseId, found.first, forbidden);
-  const o: Outreach = { caseId: found.result.caseId, draft: r.draft, checks: r.checks, source: r.source, ...(r.model ? { model: r.model } : {}), ...(r.limited ? { limited: r.limited } : {}), draftedAt: now() };
+  const why = cantEmail(found);
+  if (why) return c.json({ error: why === "Already emailed." ? "Already sent." : why }, 409);
+  const o = fromTemplate(found);
   update((s) => {
     s.outreach[o.caseId] = o;
   });
   return c.json(o);
 });
 
+/** The lawyer changes this one client's email; the firm's template is untouched. */
 app.put("/api/outreach/:caseId", async (c) => {
   const found = await caseFor(c.req.param("caseId"));
   if (!found) return c.json({ error: "not found" }, 404);
   const prev = load().outreach[found.result.caseId];
-  if (!prev || prev.sentAt) return c.json({ error: "Nothing to edit." }, 409);
+  if (prev?.sentAt) return c.json({ error: "Nothing to edit." }, 409);
   const { subject, body } = (await c.req.json().catch(() => ({}))) as { subject?: unknown; body?: unknown };
   if (typeof subject !== "string" || typeof body !== "string" || subject.length > 200 || body.length > 4000) return c.json({ error: "bad request" }, 400);
   const draft = { subject, body };
-  const checks = checkOutreach(draft, { firstName: found.first, firmName: FIRM.name, lawyerName: FIRM.lawyer, forbidden: forbiddenFromFacts(found.result.facts) });
-  const o: Outreach = { ...prev, draft, checks, source: "edited", draftedAt: now() };
+  const o: Outreach = { ...(prev ?? fromTemplate(found)), draft, checks: emailChecks(draft, found.first, forbiddenFromFacts(found.result.facts)), source: "edited", draftedAt: now() };
   update((s) => {
     s.outreach[o.caseId] = o;
   });
@@ -460,38 +573,44 @@ app.put("/api/outreach/:caseId", async (c) => {
 });
 
 /**
- * The lawyer approves the draft: it goes to the client with a private portal link, through the
- * in-app mailbox or Resend when its key is set. Nothing is recorded if delivery fails.
+ * One client's first email, approved: it goes with a private portal link, through the in-app
+ * mailbox or Resend when its key is set. Nothing is recorded if delivery fails.
  */
 app.post("/api/outreach/:caseId/send", async (c) => {
   const found = await caseFor(c.req.param("caseId"));
   if (!found) return c.json({ error: "not found" }, 404);
-  const caseId = found.result.caseId;
-  const o = load().outreach[caseId];
-  if (!o || o.sentAt) return c.json({ error: "Nothing to send." }, 409);
-  const scheduled = scheduledReason(found.judgment, found.first);
-  if (scheduled) return c.json({ error: scheduled }, 409);
-  if (!o.checks.every((x) => x.ok)) return c.json({ error: "The draft fails a check. Fix it before sending." }, 409);
-  const token = newId("p").toLowerCase();
-  const origin = new URL(c.req.url).origin;
-  const link = `${origin}/app/#/portal/${token}`;
-  const lead = leadOf(caseId, found.judgment);
-  const body = o.draft.body.replace("{{portal_link}}", link);
-  const transport = emailTransport(c.env);
-  let delivery: { id: string };
   try {
-    delivery = await transport.send({ to: lead.email, subject: o.draft.subject, text: body });
+    return c.json({ ok: true, ...(await sendFirst(c, found)) });
   } catch (e) {
-    return c.json({ error: `The email couldn't be sent: ${(e as Error).message.slice(0, 300)}` }, 502);
+    const msg = (e as Error).message;
+    return c.json({ error: msg === "Already emailed." ? "Nothing to send." : msg }, msg.startsWith("The email couldn't be sent") ? 502 : 409);
   }
-  const at = now();
-  update((s) => {
-    s.portals[token] = { token, caseId, createdAt: at, attempts: 0 };
-    s.outreach[caseId] = { ...o, approvedAt: at, sentAt: at, token, deliveredVia: transport.name, deliveryId: delivery.id };
-    s.messages.push({ id: newId("m"), at, caseId, direction: "out", channel: "email", to: lead.email, subject: o.draft.subject, body, read: true });
-  });
-  return c.json({ ok: true, token, link });
 });
+
+/** First emails or reminders to many clients at once. Each client's result says whether it went and, if not, why. */
+app.post("/api/outreach/send", async (c) => {
+  const { caseIds, kind } = (await c.req.json().catch(() => ({}))) as { caseIds?: unknown; kind?: unknown };
+  if (!Array.isArray(caseIds) || caseIds.length === 0 || caseIds.length > 500 || !caseIds.every((x) => typeof x === "string") || (kind !== "first" && kind !== "reminder")) {
+    return c.json({ error: "Give caseIds (1 to 500) and kind: first or reminder." }, 400);
+  }
+  const results: { caseId: string; ok: boolean; error?: string }[] = [];
+  for (const caseId of caseIds as string[]) {
+    const found = await caseFor(caseId);
+    if (!found) {
+      results.push({ caseId, ok: false, error: "No such client." });
+      continue;
+    }
+    try {
+      if (kind === "first") await sendFirst(c, found);
+      else await sendReminder(c, found);
+      results.push({ caseId, ok: true });
+    } catch (e) {
+      results.push({ caseId, ok: false, error: (e as Error).message });
+    }
+  }
+  return c.json({ results });
+});
+
 
 // ---------- client portal ----------
 

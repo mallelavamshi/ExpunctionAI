@@ -9,10 +9,20 @@ import { BASE, loadStore, putCase, saveStore } from "../server/repo.ts";
 import { openSqliteD1 } from "../server/sqlite-d1.ts";
 import { newId, type ImportJob, type Outreach } from "../server/store.ts";
 import worker from "../server/worker.ts";
-import { AS_OF, BASE_CASES, browser, memR2, setup, WITH_PDFS, type Setup } from "./helpers.ts";
+import { AS_OF, BASE_CASES, browser, memR2, setup, waive, WITH_PDFS, type Setup } from "./helpers.ts";
 
 const REPO = resolve(import.meta.dirname, "../../..");
 const SERVER = resolve(import.meta.dirname, "../server");
+/** A petition for bhatt-anish, fee waived, for the AI-limit tests: its consistency check is a model call. */
+async function petitionFor(req: (path: string, init?: RequestInit & { json?: unknown }) => Promise<Response>): Promise<string> {
+  await waive(req, "bhatt-anish");
+  const best = ((await (await req("/api/check", { json: {} })).json()) as CheckResponse).cases.find((c) => c.caseId === "bhatt-anish")!.judgment.best!;
+  const r = await req("/api/petitions", { json: { caseId: "bhatt-anish", chargeId: best.chargeId, remedy: best.remedy } });
+  if (r.status !== 200) throw new Error(`petition: ${r.status} ${await r.text()}`);
+  return ((await r.json()) as { id: string }).id;
+}
+type Reviewed = { review: { model: string }; limited?: string };
+
 const countWorkspaces = async (env: Env) => (await env.DB.prepare("SELECT COUNT(*) AS n FROM workspaces").first<{ n: number }>())!.n;
 
 /** Answers every Nexus call with a usable tool call. Counts any request not made with test-key. */
@@ -149,30 +159,24 @@ describe("client portal", () => {
 });
 
 describe("AI limits", () => {
-  it("allows 20 drafts a day, then gives the template with a limit message", async () => {
+  it("allows 20 consistency checks a day, then runs only the code checks with a limit message", async () => {
     const t = await setup({ NEXUS_API_KEY: "test-key" });
     const seen = stubNexus();
     const a = browser(t);
+    const id = await petitionFor(a.req);
     for (let i = 0; i < 20; i++) {
-      const r = await a.req("/api/outreach/bhatt-anish/draft", { method: "POST" });
-      expect(r.status).toBe(200);
-      const o = (await r.json()) as Outreach & { limited?: string };
-      expect(o.source).toBe("ai");
-      expect(o.limited).toBeUndefined();
+      const r = (await (await a.req(`/api/petitions/${id}/review`, { method: "POST" })).json()) as Reviewed;
+      expect(r.review.model).not.toBe("code check");
+      expect(r.limited).toBeUndefined();
     }
-    const r = await a.req("/api/outreach/bhatt-anish/draft", { method: "POST" });
-    expect(r.status).toBe(200);
-    const o = (await r.json()) as Outreach & { limited?: string };
-    expect(o.source).toBe("template");
-    expect(o.checks.every((c) => c.ok)).toBe(true);
-    expect(o.limited).toContain("midnight US Central");
+    const r = (await (await a.req(`/api/petitions/${id}/review`, { method: "POST" })).json()) as Reviewed;
+    expect(r.review.model).toBe("code check");
+    expect(r.limited).toContain("midnight US Central");
     expect(seen.badAuth).toBe(0);
     expect(seen.calls).toBe(20);
     const check = await a.check();
     expect(check.firm.limits.draftsLeft).toBe(0);
     expect(check.firm.nexusConfigured).toBe(true);
-    // The draft keeps why it is a template, so the page can say so after a reload.
-    expect(check.cases.find((c) => c.caseId === "bhatt-anish")!.lead.outreach!.limited).toContain("midnight US Central");
   });
 
   it("refuses a 4th import the same day", async () => {
@@ -197,11 +201,10 @@ describe("AI limits", () => {
     });
     vi.stubGlobal("fetch", fetchStub);
     const a = browser(t);
-    const r = await a.req("/api/outreach/bhatt-anish/draft", { method: "POST" });
-    expect(r.status).toBe(200);
-    const o = (await r.json()) as Outreach & { limited?: string };
-    expect(o.source).toBe("template");
-    expect(o.limited).toBeUndefined();
+    const id = await petitionFor(a.req);
+    const r = (await (await a.req(`/api/petitions/${id}/review`, { method: "POST" })).json()) as Reviewed;
+    expect(r.review.model).toBe("code check");
+    expect(r.limited).toBeUndefined();
     const imp = await a.req("/api/imports", { json: { caseId: "bell-marcus" } });
     expect(imp.status).toBe(409);
     expect(((await imp.json()) as { error: string }).error).toContain("NEXUS_API_KEY is not set");
@@ -444,7 +447,7 @@ describe("one visitor can't hurt the others", () => {
     expect((await open("198.51.100.4")).status).toBe(200);
   });
 
-  it("one network gets 60 AI drafts a day, however many copies it opens", async () => {
+  it("one network gets 60 AI checks a day, however many copies it opens", async () => {
     const t = await setup({ NEXUS_API_KEY: "test-key" });
     const seen = stubNexus();
     const visitor = async () => {
@@ -460,13 +463,19 @@ describe("one visitor can't hurt the others", () => {
       await req("/api/check", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
       return req;
     };
+    const asJson = (req: (path: string, init?: RequestInit) => Promise<Response>) => (path: string, init: RequestInit & { json?: unknown } = {}) => {
+      const { json, ...rest } = init;
+      return json === undefined ? req(path, rest) : req(path, { ...rest, method: rest.method ?? "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(json) });
+    };
     for (let v = 0; v < 3; v++) {
-      const req = await visitor();
-      for (let i = 0; i < 20; i++) expect(((await (await req("/api/outreach/bhatt-anish/draft", { method: "POST" })).json()) as Outreach).source).toBe("ai");
+      const req = asJson(await visitor());
+      const id = await petitionFor(req);
+      for (let i = 0; i < 20; i++) expect(((await (await req(`/api/petitions/${id}/review`, { method: "POST" })).json()) as Reviewed).review.model).not.toBe("code check");
     }
-    const fourth = await visitor();
-    const o = (await (await fourth("/api/outreach/bhatt-anish/draft", { method: "POST" })).json()) as Outreach;
-    expect(o.source).toBe("template");
+    const fourth = asJson(await visitor());
+    const id = await petitionFor(fourth);
+    const o = (await (await fourth(`/api/petitions/${id}/review`, { method: "POST" })).json()) as Reviewed;
+    expect(o.review.model).toBe("code check");
     expect(o.limited).toContain("this network");
     expect(seen.calls).toBe(60);
   });

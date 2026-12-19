@@ -46,7 +46,15 @@ export type Outreach = {
   /** How the email reached the client, and that channel's id for it. */
   deliveredVia?: "in_app" | "resend";
   deliveryId?: string;
+  /** Reminders sent after the first email, with the same portal link. */
+  reminders?: { at: string }[];
 };
+
+/** The firm's outreach emails, approved once: {{first_name}} and {{portal_link}} are filled per client. */
+export type OutreachTemplate = { first: Draft; reminder: Draft; updatedAt?: string };
+
+/** Firm-wide settings, one record each. */
+export type Settings = { template?: OutreachTemplate };
 
 export type Message = {
   id: string;
@@ -134,6 +142,7 @@ export type Store = {
   aiEvents: AppAiEvent[];
   imports: ImportJob[];
   directory: Directory;
+  settings: Settings;
 };
 
 /** A workspace's cases, as listCases returns them. */

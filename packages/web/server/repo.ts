@@ -15,7 +15,7 @@ import type { Store } from "./store.ts";
 export const BASE = "base";
 
 /** Parts of Store that are maps; the row id is the map key. */
-const MAPS = ["confirmations", "outreach", "portals", "explanations", "petitions"] as const;
+const MAPS = ["confirmations", "outreach", "portals", "explanations", "petitions", "settings"] as const;
 /** Parts of Store that are arrays; the row id is the record's id, the order is kept by seq. */
 const LISTS = ["messages", "payments", "aiEvents", "imports"] as const;
 const DIRECTORY = "directory";
@@ -119,6 +119,7 @@ export async function loadStore(db: Db, ws: string): Promise<Store> {
     aiEvents: [],
     imports: [],
     directory: emptyDirectory(),
+    settings: {},
   };
   const { results } = await db
     .prepare("SELECT kind, id, json FROM records WHERE workspace_id = ? ORDER BY seq, id")

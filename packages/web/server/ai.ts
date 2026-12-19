@@ -120,52 +120,23 @@ async function draftChecked<T>(opts: {
 
 // ---------- 1. First-contact email ----------
 
-const EmailSchema = z.object({
-  subject: z.string().describe("Short subject line, 3 to 70 characters, no legal words."),
-  body: z.string().describe("Plain-text email body, at most 120 words."),
-});
-
-export function templateEmail(firstName: string): Draft {
-  return {
+/** The firm's emails until it edits them: nothing about any case, a private link, a way to opt out. */
+export const DEFAULT_TEMPLATE: { first: Draft; reminder: Draft } = {
+  first: {
     subject: `A note from ${FIRM.name}`,
-    body: `Hi ${firstName},\n\nIt's ${FIRM.lawyer} from ${FIRM.name}. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\n${FIRM.lawyer}\n${FIRM.name}\n${FIRM.phone}`,
-  };
-}
+    body: `Hi {{first_name}},\n\nIt's ${FIRM.lawyer} from ${FIRM.name}. We have an update that may help you, and checking it costs nothing. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\n${FIRM.lawyer}\n${FIRM.name}\n${FIRM.phone}`,
+  },
+  reminder: {
+    subject: `Following up from ${FIRM.name}`,
+    body: `Hi {{first_name}},\n\nJust following up on my last note. The update is still waiting for you, and checking it costs nothing. Please confirm it's you here first: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\n${FIRM.lawyer}\n${FIRM.name}\n${FIRM.phone}`,
+  },
+};
 
-/**
- * The model is given only the client's first name and the firm's details: nothing about the case.
- * The checks still look for every case detail (cause number, court, dates, offense words) in case
- * the model invents one.
- */
-export async function draftOutreach(caseId: string, firstName: string, forbidden: string[]) {
-  const messages: Message[] = [
-    {
-      role: "system",
-      content: [
-        `You write first-contact emails for ${FIRM.name}, a Texas law firm, to people it represented years ago.`,
-        "The email goes out before the reader has proved who they are, and someone else may read it first.",
-        "So it must not hint at any legal matter: no arrest, charge, court, record, criminal, police, jail, expunction, nondisclosure, offense, case details, dates or places.",
-        "Say only that the firm has an update that may help them, that checking is free, and that they confirm their identity on a private page before anything is shared.",
-        "Rules: greet them by first name; include the exact placeholder {{portal_link}} once, on its own; no other links; tell them they can reply STOP to hear nothing more;",
-        `sign off with "${FIRM.lawyer}" and "${FIRM.name}"; plain text only, no markdown; at most 120 words; warm, short and human, not salesy.`,
-        'Do not use the words "promise", "guarantee", "definitely" or "certain" at all, not even to say you cannot promise something.',
-      ].join(" "),
-    },
-    { role: "user", content: `First name: ${firstName}\nLawyer: ${FIRM.lawyer}\nFirm: ${FIRM.name}\nFirm phone: ${FIRM.phone}\nWrite the email. Call write_email.` },
-  ];
-  return draftChecked({
-    caseId,
-    step: "outreach",
-    target: `email to ${firstName}`,
-    tool: "write_email",
-    description: "Return the subject and plain-text body of the email.",
-    schema: EmailSchema,
-    messages,
-    check: (d) => checkOutreach(d, { firstName, firmName: FIRM.name, lawyerName: FIRM.lawyer, forbidden }),
-    fallback: () => templateEmail(firstName),
-    show: (d) => `${d.subject}\n\n${d.body}`,
-  });
-}
+/** A template with the client's first name in it; the portal link is filled at sending. */
+export const fillTemplate = (t: Draft, firstName: string): Draft => ({ subject: t.subject.replaceAll("{{first_name}}", firstName), body: t.body.replaceAll("{{first_name}}", firstName) });
+
+/** The firm's first email for one client, with the default wording. */
+export const templateEmail = (firstName: string): Draft => fillTemplate(DEFAULT_TEMPLATE.first, firstName);
 
 // ---------- 2. Plain-language explanation for the client portal ----------
 

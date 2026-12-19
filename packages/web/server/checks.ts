@@ -4,6 +4,19 @@
 
 export type Check = { id: string; ok: boolean; detail: string };
 
+/** What each outreach check means, in the words the Outreach page shows. */
+export const CHECK_NAMES: Record<string, string> = {
+  greets_by_name: "Greets them by first name",
+  no_case_details: "Says nothing about the case",
+  portal_link: "One private portal link",
+  opt_out: "Easy way to opt out",
+  signed: "Signed by the lawyer and firm",
+  no_promises: "Promises no result",
+  length: "Short",
+  no_links: "No other links",
+  plain_text: "Plain text",
+};
+
 export const allOk = (checks: Check[]): boolean => checks.every((c) => c.ok);
 
 // ---------------------------------------------------------------------------
