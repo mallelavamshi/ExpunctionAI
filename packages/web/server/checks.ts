@@ -372,6 +372,40 @@ const BLANK = /\[[^\]\n]{2,120}\]/;
 const NO_CHANGE = /\bno (?:change|changes|correction|action|fix)(?: is)? (?:needed|required|necessary)\b|\bnothing (?:to (?:change|fix|correct)|needs changing)\b/i;
 const ENDS_NO_ISSUE = /\bno (?:issue|problem)\.?\s*$/i;
 
+/** A fix that removes text: its quoted words are the ones to take out, so they are in the line. */
+const REMOVES = /\b(?:delete|remove|drop|strike|omit|cut)\b/i;
+const QUOTED = /"([^"\n]{3,})"|“([^”\n]{3,})”/g;
+
+/** The fix asks for wording the flagged line already has, so it would change nothing. */
+function fixIsTheLine(quote: string, suggestion: string): boolean {
+  if (REMOVES.test(suggestion)) return false;
+  const wanted = [...suggestion.matchAll(QUOTED)].map((m) => normalizeForQuote(m[1] ?? m[2] ?? "").replace(/[.,;:]+$/, ""));
+  const line = normalizeForQuote(quote);
+  return wanted.length > 0 && wanted.every((w) => w.length >= 3 && line.includes(w));
+}
+
+/** A court as kind and number: "County Court number: 7" (a form's label) and "County Criminal Court at Law No. 7" are one court. */
+const COUNTY_COURT = /\bcounty\s+(?:criminal\s+)?court(?:\s+at\s+law)?\s*(?:no\.?|number:?|#)\s*(\d+)/gi;
+const DISTRICT_COURT = /\b(\d+)(?:st|nd|rd|th)\s+(?:judicial\s+)?district\s+court\b|\bdistrict\s+court\s*(?:no\.?|number:?|#)\s*(\d+)/gi;
+const COUNTY_NAME = /\b([A-Z][a-z]+)\s+County\b/g;
+
+/** Every court the flag names is the same court, and it names no two counties: the forms only label it differently. */
+function oneCourt(text: string): boolean {
+  const courts = [
+    ...[...text.matchAll(COUNTY_COURT)].map((m) => `county ${m[1]}`),
+    ...[...text.matchAll(DISTRICT_COURT)].map((m) => `district ${m[1] ?? m[2]}`),
+  ];
+  const counties = new Set([...text.matchAll(COUNTY_NAME)].map((m) => m[1]));
+  return courts.length >= 2 && new Set(courts).size === 1 && counties.size <= 1;
+}
+
+/**
+ * A claim that the wait or limitations period hasn't run yet. A petition is drafted only once the
+ * rules engine finds the client eligible that day, counting the wait from the verified dates, so the
+ * proofreader's own arithmetic doesn't overrule it.
+ */
+const WAIT_NOT_RUN = /\b(?:wait(?:ing)?(?: period)?|limitations(?: period)?|period)\b[^.]*\b(?:has not|hasn't|have not|haven't|not yet|did not|didn't)\s+(?:yet\s+)?(?:elapsed|run|passed|expired|ended)\b/i;
+
 export function screenReviewIssues<T extends { quote: string; problem: string; suggestion?: string }>(
   issues: T[],
   draft: string,
@@ -385,6 +419,9 @@ export function screenReviewIssues<T extends { quote: string; problem: string; s
     if (OLD_CHAPTER_55.test(`${i.problem} ${i.suggestion ?? ""}`)) outdatedLaw.push(i);
     else if (BLANK.test(i.quote)) blanks.push(i);
     else if (NO_CHANGE.test(i.suggestion ?? "") || ENDS_NO_ISSUE.test(i.problem)) cleared.push(i);
+    else if (fixIsTheLine(i.quote, i.suggestion ?? "")) cleared.push(i);
+    else if (/\bcourt\b/i.test(i.problem) && oneCourt(`${i.quote}\n${i.problem}\n${i.suggestion ?? ""}`)) cleared.push(i);
+    else if (WAIT_NOT_RUN.test(i.problem)) cleared.push(i);
     else kept.push(i);
   }
   return { kept, notInDraft, outdatedLaw, blanks, cleared };

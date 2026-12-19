@@ -554,6 +554,103 @@ describe("screenReviewIssues", () => {
     expect(r.kept).toHaveLength(0);
   });
 
+  describe("flags whose own fix changes nothing", () => {
+    const packet = [
+      "In the County Criminal Court at Law No. 1",
+      "1st offense: County Court number: 7",
+      "1st offense: court: County Criminal Court at Law No. 7",
+      "2nd offense: date dismissed, month: 6",
+      "2nd offense: date dismissed, day: 2",
+      "2nd offense: date dismissed, year: 2021",
+      "The wait before filing: 5 years (felony)",
+      "The evidence is insufficent.",
+    ].join("\n");
+
+    it("sets aside a fix that asks for the wording the line already has", () => {
+      const r = screenReviewIssues(
+        [
+          issue(
+            "In the County Criminal Court at Law No. 1",
+            "The caption names the court as \"County Criminal Court at Law No. 1,\" which is not a real court name.",
+            "Use the same court name throughout, e.g., \"County Criminal Court at Law No. 1\" as given in the letter.",
+          ),
+          issue(
+            "2nd offense: date dismissed, month: 6\n2nd offense: date dismissed, day: 2\n2nd offense: date dismissed, year: 2021",
+            "The second offense's dismissal date is cut off mid-field: the month line ends at \"6\" with no value.",
+            "Complete the month field (e.g., \"2nd offense: date dismissed, month: 6\") so it matches the first offense.",
+          ),
+        ],
+        packet,
+      );
+      expect(r.cleared).toHaveLength(2);
+      expect(r.kept).toHaveLength(0);
+    });
+
+    it("keeps a fix that asks for new wording, or to delete what the line says", () => {
+      const r = screenReviewIssues(
+        [
+          issue("The evidence is insufficent.", "Misspelled.", "Spell it \"insufficient\"."),
+          issue("The evidence is insufficent.", "A stray word.", "Delete \"insufficent\"."),
+        ],
+        packet,
+      );
+      expect(r.kept).toHaveLength(2);
+    });
+
+    it("sets aside a court named once by the form's label and once in full, when kind and number agree", () => {
+      const r = screenReviewIssues(
+        [
+          issue(
+            "1st offense: County Court number: 7",
+            "The petition gives the charge's court only as \"County Court number: 7\", which does not identify the court the way the order does (\"County Criminal Court at Law No. 7\").",
+            "State the court consistently on both forms.",
+          ),
+          issue(
+            "1st offense: court: County Criminal Court at Law No. 7",
+            "The order names the court as \"County Criminal Court at Law No. 7\" while the petition's court field reads only \"County Court number: 7\", so the two forms disagree on the court's identity.",
+            "Use the same court name in both the petition and the order.",
+          ),
+        ],
+        packet,
+      );
+      expect(r.cleared).toHaveLength(2);
+    });
+
+    it("keeps two courts with different numbers, kinds or counties", () => {
+      const r = screenReviewIssues(
+        [
+          issue("1st offense: County Court number: 7", "The petition says County Court number: 7 but the order says County Criminal Court at Law No. 9.", "Use No. 9."),
+          issue("1st offense: County Court number: 7", "The petition says County Court number: 7 but the order is from the 7th District Court.", "Name the district court."),
+          issue("1st offense: court: County Criminal Court at Law No. 7", "County Criminal Court at Law No. 7 is in Harris County, but the caption says Brazoria County for County Court number: 7.", "Fix the county."),
+        ],
+        packet,
+      );
+      expect(r.kept).toHaveLength(3);
+    });
+
+    it("sets aside a claim that the wait hasn't run: drafting needs the rules to find it has", () => {
+      const r = screenReviewIssues(
+        [
+          issue(
+            "The wait before filing: 5 years (felony)",
+            "The deferred adjudication ended 9/19/2020 and the petition is filed 6/26/2026, which is less than 5 years and 9 months after discharge, so the stated wait period has not elapsed.",
+            "Confirm the applicable wait period and correct it.",
+          ),
+        ],
+        packet,
+      );
+      expect(r.cleared).toHaveLength(1);
+    });
+
+    it("keeps a wait the draft states two ways", () => {
+      const r = screenReviewIssues(
+        [issue("The wait before filing: 5 years (felony)", "This line says 5 years, but section II says 2 years.", "Use one wait.")],
+        packet,
+      );
+      expect(r.kept).toHaveLength(1);
+    });
+  });
+
   it("keeps an issue that only mentions \"no issue\" on the way to a real fix", () => {
     const r = screenReviewIssues([issue("The evidence is insufficent.", "The date is no issue, but insufficent is misspelled.", "Spell it insufficient.")], draft);
     expect(r.kept).toHaveLength(1);
