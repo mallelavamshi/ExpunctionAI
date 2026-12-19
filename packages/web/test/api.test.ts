@@ -158,7 +158,9 @@ describe("client portal", () => {
   });
 });
 
-describe("AI limits", () => {
+// Imports run the reader over a case three times; alone that is half a second, but beside the
+// forms tests (which parse large court PDFs) under the full suite it can pass five seconds.
+describe("AI limits", { timeout: 30_000 }, () => {
   it("allows 20 consistency checks a day, then runs only the code checks with a limit message", async () => {
     const t = await setup({ NEXUS_API_KEY: "test-key" });
     const seen = stubNexus();
