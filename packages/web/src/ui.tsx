@@ -16,7 +16,6 @@ import {
   Mail,
   Plug,
   Plus,
-  RotateCcw,
   Scale,
   Search,
   Send,
@@ -384,54 +383,6 @@ function LookAheadBanner() {
   );
 }
 
-/** "Start over": copy the sample firm over this browser's changes, after a confirmation. */
-function ResetWorkspace() {
-  const { data, recheck } = useApp();
-  const [ask, setAsk] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  if (data.firm.workspace === "base") return null;
-
-  const reset = async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      await call("POST", "/api/workspace/reset");
-      setAsk(false);
-      recheck();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <>
-      <button className="btn" type="button" onClick={() => setAsk(true)} title="Discard this browser's changes and start from the sample firm">
-        <RotateCcw size={16} /> Reset workspace
-      </button>
-      {ask && (
-        <div className="dialog-dim" onMouseDown={(e) => e.target === e.currentTarget && setAsk(false)}>
-          <div className="dialog" role="dialog" aria-modal="true" aria-labelledby="reset-workspace-title">
-            <h2 id="reset-workspace-title">Start over?</h2>
-            <p>Start over with the sample firm? Your changes in this browser are discarded.</p>
-            {error && <p className="err">{error}</p>}
-            <div className="dialog-row">
-              <button className="btn primary small" type="button" disabled={busy} onClick={reset}>
-                {busy ? "Resetting…" : "Reset workspace"}
-              </button>
-              <button className="btn small" type="button" disabled={busy} onClick={() => setAsk(false)}>
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
-
 export function Top({ title, sub, back, tabs, children }: { title: ReactNode; sub?: ReactNode; back?: { href: string; label: string }; tabs?: ReactNode; children?: ReactNode }) {
   const { query, setQuery, startTour } = useApp();
   return (
@@ -464,7 +415,6 @@ export function Top({ title, sub, back, tabs, children }: { title: ReactNode; su
           <button className="btn" type="button" onClick={startTour} title="Take the tour of the dashboard">
             <Compass size={16} /> Tour
           </button>
-          <ResetWorkspace />
           {children}
         </div>
         {tabs && <div className="top-tabs">{tabs}</div>}

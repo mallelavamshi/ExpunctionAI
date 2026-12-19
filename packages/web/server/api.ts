@@ -108,6 +108,8 @@ export type Firm = {
   limits: { importsLeft: number; draftsLeft: number };
   /** "base" only for the sample firm itself (seeding); a visitor's copy is "private". */
   workspace: "base" | "private";
+  /** This browser works in its own copy of the sample firm, which it can start over (Firm settings). */
+  visitorCopy: boolean;
   fee: number;
   firm: typeof FIRM;
   directory: Directory;
@@ -223,6 +225,7 @@ async function firm(): Promise<Firm> {
     hosted: env.HOSTED === "1",
     limits: await leftToday(env.DB, ws, today()),
     workspace: ws === BASE ? "base" : "private",
+    visitorCopy: ws !== BASE,
     fee: FLAT_FEE,
     firm: FIRM,
     directory: s.directory,

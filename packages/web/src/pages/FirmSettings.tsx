@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ExternalLink, Plus, Save, Trash2 } from "lucide-react";
+import { ExternalLink, Plus, RotateCcw, Save, Trash2 } from "lucide-react";
 import { call, type Directory } from "../api.ts";
 import { Content, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 import { titleCase } from "../../server/directory.ts";
@@ -9,6 +9,63 @@ type Row = { key: string; mail: string; email: string; source: string };
 /** Keys are stored lower case for matching; show them as petitions print agency names. */
 const rowsOf = (d: Directory): Row[] => Object.entries(d.agencies).map(([key, a]) => ({ key: titleCase(key), ...a }));
 const isUrl = (s: string) => /^https?:\/\//.test(s.trim());
+
+/** On a visitor's copy of the sample firm: start over from the sample firm, after a confirmation. */
+function SampleFirm() {
+  const { data, recheck } = useApp();
+  const [ask, setAsk] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  if (!data.firm.visitorCopy) return null;
+
+  const reset = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      await call("POST", "/api/workspace/reset");
+      setAsk(false);
+      recheck();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // The dialog sits beside the card, not in it: the card's entry animation would trap a fixed overlay inside it.
+  return (
+    <>
+    <section className="card">
+      <div className="card-head">
+        <div>
+          <h2>Sample firm</h2>
+          <p>This browser works in its own copy of {data.firm.firm?.name ?? "the sample firm"}. Starting over discards what you changed here and brings the sample firm back as it was.</p>
+        </div>
+        <button className="btn small right" type="button" onClick={() => setAsk(true)}>
+          <RotateCcw size={15} /> Start over
+        </button>
+      </div>
+    </section>
+      {ask && (
+        <div className="dialog-dim" onMouseDown={(e) => e.target === e.currentTarget && setAsk(false)}>
+          <div className="dialog" role="dialog" aria-modal="true" aria-labelledby="start-over-title">
+            <h2 id="start-over-title">Start over?</h2>
+            <p>Start over with the sample firm? Your changes in this browser are discarded.</p>
+            {error && <p className="err">{error}</p>}
+            <div className="dialog-row">
+              <button className="btn primary small" type="button" disabled={busy} onClick={reset}>
+                {busy ? "Starting over…" : "Start over"}
+              </button>
+              <button className="btn small" type="button" disabled={busy} onClick={() => setAsk(false)}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
 
 /** The bar number and agency addresses a petition fills its blanks from. */
 export function FirmSettings() {
@@ -137,6 +194,7 @@ export function FirmSettings() {
           {note === "Saved" && !error && <Pill tone="green">Saved</Pill>}
           {error && <p className="err">{error}</p>}
         </div>
+        <SampleFirm />
       </Content>
     </>
   );
