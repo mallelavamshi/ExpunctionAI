@@ -3,6 +3,13 @@ import type { CheckResponse } from "../server/api.ts";
 export type { CaseView, CheckResponse, Firm, KeyedFact, Lead, PacketField, PacketFields, Stage } from "../server/api.ts";
 export type { AppAiEvent, CourtStatus, ImportJob, Message, Outreach, Payment, Petition, PetitionIssue } from "../server/store.ts";
 export type { Check } from "../server/checks.ts";
+import type { Check } from "../server/checks.ts";
+import type { Draft } from "../server/store.ts";
+
+/** The firm's two outreach emails as GET /api/outreach/template gives them, each with its checks. */
+export type OutreachTemplateView = { first: Draft; reminder: Draft; updatedAt?: string; checks: { first: Check[]; reminder: Check[] } };
+/** What POST /api/outreach/send says about each client. */
+export type BulkResult = { results: { caseId: string; ok: boolean; error?: string }[] };
 export type { AgencyAddress, Directory } from "../server/directory.ts";
 
 /** The lawyer's answers, by case id and then fact key. Saved on the server (data/store.json). */

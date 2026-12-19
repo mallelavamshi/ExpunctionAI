@@ -1,7 +1,8 @@
-import { createContext, Fragment, useContext, useState, type ReactNode } from "react";
+import { createContext, Fragment, useContext, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   ArrowLeft,
   BriefcaseBusiness,
+  ChevronDown,
   CalendarClock,
   ClipboardCheck,
   Compass,
@@ -70,6 +71,90 @@ export function useApp(): AppState {
 }
 
 export const Pill = ({ tone, children }: { tone: Tone; children: ReactNode }) => <span className={`pill tone-${tone}`}>{children}</span>;
+
+// ---------- collapsed lists ----------
+
+export type SelectionAction<T extends string> = { type: "toggle"; id: T } | { type: "all" } | { type: "none" };
+
+/** The selection after one action, kept to the ids on screen and in their order. */
+export function nextSelection<T extends string>(selected: Set<T>, action: SelectionAction<T>, ids: T[]): Set<T> {
+  if (action.type === "all") return new Set(ids);
+  if (action.type === "none") return new Set();
+  const next = new Set(selected);
+  if (next.has(action.id)) next.delete(action.id);
+  else next.add(action.id);
+  return new Set(ids.filter((id) => next.has(id)));
+}
+
+/** Checkbox selection over the rows on screen; ids that leave the screen drop out of it. */
+export function useSelection<T extends string>(ids: T[]) {
+  const [raw, setRaw] = useState<Set<T>>(() => new Set());
+  const selected = new Set(ids.filter((id) => raw.has(id)));
+  const act = (a: SelectionAction<T>) => setRaw((cur) => nextSelection(new Set(ids.filter((id) => cur.has(id))), a, ids));
+  return { selected, toggle: (id: T) => act({ type: "toggle", id }), all: () => act({ type: "all" }), none: () => act({ type: "none" }) };
+}
+
+/**
+ * One row of a collapsed list, like a mail inbox: the head opens it, its panel shows only while open.
+ * With onSelect it carries a checkbox for bulk actions; clicking the checkbox doesn't open the row.
+ */
+export function ListRow({
+  id,
+  label,
+  title,
+  sub,
+  right,
+  lead,
+  open = false,
+  onOpen,
+  selected,
+  onSelect,
+  children,
+}: {
+  id: string;
+  label: string;
+  title: ReactNode;
+  sub?: ReactNode;
+  right?: ReactNode;
+  lead?: ReactNode;
+  open?: boolean;
+  onOpen: () => void;
+  selected?: boolean;
+  onSelect?: () => void;
+  children?: ReactNode;
+}) {
+  const onKey = (e: KeyboardEvent) => {
+    if (e.target !== e.currentTarget) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onOpen();
+    }
+  };
+  return (
+    <div className={`lrow${open ? " open" : ""}${selected ? " selected" : ""}`} data-client={id}>
+      <div className="lrow-head" role="button" tabIndex={0} aria-expanded={open} aria-label={`${open ? "Close" : "Open"} ${label}`} onClick={onOpen} onKeyDown={onKey}>
+        {onSelect && (
+          <input
+            type="checkbox"
+            className="lrow-check"
+            checked={!!selected}
+            aria-label={`Select ${label}`}
+            onClick={(e) => e.stopPropagation()}
+            onChange={onSelect}
+          />
+        )}
+        {lead}
+        <div className="lrow-main">
+          <div className="lrow-title">{title}</div>
+          {sub && <div className="lrow-sub">{sub}</div>}
+        </div>
+        {right && <div className="lrow-right">{right}</div>}
+        <ChevronDown size={16} className="lrow-chev" aria-hidden="true" />
+      </div>
+      {open && <div className="lrow-panel">{children}</div>}
+    </div>
+  );
+}
 
 
 type Icon = typeof House;

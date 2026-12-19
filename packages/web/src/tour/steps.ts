@@ -38,7 +38,7 @@ export const STEPS: TourStep[] = [
   },
   {
     id: "outreach-draft",
-    route: "#/outreach?tab=drafts",
+    route: "#/outreach?template=open",
     target: "outreach-draft",
     title: "A first email that gives nothing away",
     body: "The firm approves one email once; each client's copy carries only their first name. It's checked for case details, dates and legal words, and nothing goes out until you send it.",

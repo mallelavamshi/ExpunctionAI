@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { CaseView, Outreach as OutreachRec } from "../src/api.ts";
 import { maskId } from "../server/identity.ts";
-import { DraftEditor } from "../src/pages/Outreach.tsx";
+import { ClientPanel } from "../src/pages/Outreach.tsx";
 import { FactRow } from "../src/pages/CasePage.tsx";
 import { Import } from "../src/pages/Import.tsx";
 import { Petitions } from "../src/pages/Petitions.tsx";
@@ -32,7 +32,6 @@ const state = (f = firm()): AppState =>
     recheck: () => {},
   }) as unknown as AppState;
 
-const c = { caseId: "adewale-tobi", lead: { stage: "drafted" } } as unknown as CaseView;
 const o = (over: Partial<OutreachRec> = {}) =>
   ({
     caseId: "adewale-tobi",
@@ -50,7 +49,20 @@ const outreach = (oRec: OutreachRec, f = firm()) =>
   text(
     renderToStaticMarkup(
       <AppContext.Provider value={state(f)}>
-        <DraftEditor c={c} o={oRec} event={undefined} busy={null} run={async () => {}} redraft={async () => {}} />
+        <ClientPanel
+          c={
+            {
+              caseId: "adewale-tobi",
+              judgment: { best: { status: "eligible", eligibleOn: "2024-01-01", remedy: "expunction", chargeId: "c1" }, person: { name: "Tobi Adewale" }, arrests: [] },
+              lead: { stage: "drafted", firstName: "Tobi", outreach: oRec },
+            } as unknown as CaseView
+          }
+          template={{
+            first: { subject: "A note", body: "Hi {{first_name}}, please confirm it's you: {{portal_link}}" },
+            reminder: { subject: "Following up", body: "Hi {{first_name}}: {{portal_link}}" },
+            checks: { first: [{ id: "signed", ok: true, detail: "signed" }], reminder: [{ id: "signed", ok: true, detail: "signed" }] },
+          }}
+        />
       </AppContext.Provider>,
     ),
   );
