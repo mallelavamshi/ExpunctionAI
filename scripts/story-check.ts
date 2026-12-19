@@ -54,6 +54,8 @@ export function validateStory(story: Story, judgments: Record<string, CaseJudgme
       done.add(s.do);
 
       if ((s.do === "draft" || s.do === "send") && !canContact) problems.push(`${c}: ${s.do} on ${day}, but the client is not eligible or waiting`);
+      // A client who qualifies later is scheduled: the firm emails them on the day they qualify, not before.
+      else if ((s.do === "draft" || s.do === "send") && best?.eligibleOn && day < best.eligibleOn) problems.push(`${c}: ${s.do} on ${day}, before they qualify on ${best.eligibleOn}`);
       if (s.do === "petition") {
         if (best?.status !== "eligible") problems.push(`${c}: petition on ${day}, but the client is not eligible`);
         else if (best.eligibleOn && day < best.eligibleOn) problems.push(`${c}: petition on ${day}, before eligible on ${best.eligibleOn}`);

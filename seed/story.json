@@ -206,13 +206,5 @@
  ]},
  {"clientId": "tanaka-kevin", "steps": [
   {"at": "2026-12-16T09:20:00-06:00", "do": "draft"}
- ]},
- {"clientId": "raman-priya", "steps": [
-  {"at": "2026-12-10T09:20:00-06:00", "do": "draft"},
-  {"at": "2026-12-10T09:41:00-06:00", "do": "send"}
- ]},
- {"clientId": "cantu-alexis", "steps": [
-  {"at": "2026-12-12T09:20:00-06:00", "do": "draft"},
-  {"at": "2026-12-13T09:41:00-06:00", "do": "send"}
  ]}
 ]

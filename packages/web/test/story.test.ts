@@ -20,6 +20,11 @@ describe("validateStory", () => {
     expect(problems.join("\n")).toMatch(/a: petition on 2026-03-02, before eligible on 2026-06-30/);
   });
 
+  it("flags a first email sent before the client qualifies: they are scheduled, not emailed", () => {
+    const problems = validateStory([{ clientId: "a", steps: steps(["2026-12-13T09:00:00-06:00", "draft"], ["2026-12-13T09:05:00-06:00", "send"]) }], { a: judgment("waiting", "2026-12-22") });
+    expect(problems).toEqual(["a: draft on 2026-12-13, before they qualify on 2026-12-22", "a: send on 2026-12-13, before they qualify on 2026-12-22"]);
+  });
+
   it("flags contact with a client who has nothing to offer, and an unknown client", () => {
     const problems = validateStory(
       [{ clientId: "a", steps: steps(["2026-03-02T09:00:00-06:00", "draft"]) }, { clientId: "zz", steps: [] }],

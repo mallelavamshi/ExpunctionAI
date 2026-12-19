@@ -1,12 +1,13 @@
 /**
- * pnpm story [--no-ai]
+ * pnpm story [--no-ai] [--out <file>]
  *
  * Writes seed/firm.json, the sample firm's history, by playing seed/story.json through the app's
  * own API: drafts, sends, portal visits, payments, petitions and court dates, each at the time the
  * story gives (x-seed-clock, honoured only in SEED_MODE). Every draft, explanation and proofread is
  * a real Nexus Auto call checked by code, exactly as in the app. Nothing here is typed by hand.
  *
- * --no-ai runs the same flow without a key (templates and code checks only), to test the story.
+ * --no-ai runs the same flow without a key (templates and code checks only), to test the story. It
+ * needs --out: placeholder text must never replace the real seed/firm.json.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -24,6 +25,12 @@ const ROOT = resolve(import.meta.dirname, "..");
 const SEED = join(ROOT, "seed");
 const FIXTURES = join(ROOT, "fixtures");
 const noAi = process.argv.includes("--no-ai");
+const outAt = process.argv.indexOf("--out");
+const out = outAt > 0 ? resolve(process.argv[outAt + 1] ?? "") : join(SEED, "firm.json");
+if (noAi && outAt < 0) {
+  console.error("--no-ai writes placeholder text: give --out <file> so seed/firm.json is left alone.");
+  process.exit(1);
+}
 
 const key = noAi ? undefined : process.env.NEXUS_API_KEY;
 if (!noAi && !key) {
@@ -199,10 +206,10 @@ const seen = store.messages.filter((m) => !m.read && Date.parse(m.at) < Date.par
 if (seen.length) await call("2026-12-16T17:30:00-06:00", "POST", "/api/messages/read", { ids: seen });
 
 const firm = await loadStore(db, BASE);
-writeFileSync(join(SEED, "firm.json"), JSON.stringify(firm, null, 1) + "\n");
+writeFileSync(out, JSON.stringify(firm, null, 1) + "\n");
 const models: Record<string, number> = {};
 for (const e of firm.aiEvents) if (e.model) models[e.model] = (models[e.model] ?? 0) + 1;
 console.log(
-  `\nWrote seed/firm.json: ${story.length} clients, ${steps.length} steps, ${firm.aiEvents.length} AI events (${aiSteps} AI steps) in ${((performance.now() - t0) / 1000).toFixed(1)} s.`,
+  `\nWrote ${out}: ${story.length} clients, ${steps.length} steps, ${firm.aiEvents.length} AI events (${aiSteps} AI steps) in ${((performance.now() - t0) / 1000).toFixed(1)} s.`,
   `\nModels: ${JSON.stringify(models)}`,
 );
