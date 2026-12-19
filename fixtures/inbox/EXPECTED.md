@@ -19,6 +19,19 @@ on the first run. Two results didn't, and both were bugs in our code, not misrea
 
 After both fixes (with tests), all six match this sheet. Ortega's possession date is Feb 7, 2027.
 
+**Run on Dec 18, 2026 (all eight, on the official blanks):** documents 48/48, facts 469/481 (98%), and no
+wrong fact was verified. Mensah, Holland and Ortega's DWI first came back *missing discharge and
+dismissal order*, though each folder has one. Again both causes were in our code:
+
+- **The reader:** a court order breaks a long word at a line end with a soft hyphen ("De-/fendant's"),
+  and the quote "…FURTHER ORDERS that the De-" didn't match the page text, so the discharge was left
+  for the lawyer to confirm.
+- **The judge:** once a charge had any confirmed outcome, it ignored the unconfirmed ones, so an
+  unconfirmed discharge read as no discharge at all. It now counts the wait from it and asks the lawyer
+  to confirm it. Expunction, which deferred adjudication rules out either way, doesn't wait on that.
+
+After both fixes (with tests), all eight match this sheet.
+
 How to check them:
 
 ```powershell

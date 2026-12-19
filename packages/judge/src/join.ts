@@ -115,6 +115,12 @@ export type TrackInfo = {
   placedOn: Day | null;
   /** The disposition facts behind this. */
   facts: CaseFact[];
+  /**
+   * Deferred adjudication only: a discharge (or dismissal) read only from a page image. It still
+   * ends the supervision, but only the rules that count from that day cite it, so an answer that
+   * doesn't rest on it (deferred adjudication rules out expunction) doesn't wait on confirming it.
+   */
+  unconfirmedEnd: CaseFact[];
 };
 
 export type ChargeRec = { id: string; arrestId: string; facts: CaseFact[]; files: string[]; track: TrackInfo };
@@ -231,8 +237,9 @@ function trackOf(recs: Rec[]): TrackInfo {
   );
   const trusted = all.filter((e) => e.fact.trusted);
   const events = trusted.length ? trusted : all;
-  const find = (d: string) =>
-    events.filter((e) => e.disposition === d).sort((a, b) => (COURT_RANK[b.fact.docType] ?? 0) - (COURT_RANK[a.fact.docType] ?? 0))[0];
+  const findIn = (list: Event[], d: string) =>
+    list.filter((e) => e.disposition === d).sort((a, b) => (COURT_RANK[b.fact.docType] ?? 0) - (COURT_RANK[a.fact.docType] ?? 0))[0];
+  const find = (d: string) => findIn(events, d);
   const used: Event[] = [];
   const take = (e: Event | undefined) => {
     if (e) used.push(e);
@@ -242,6 +249,7 @@ function trackOf(recs: Rec[]): TrackInfo {
   let kind: Track = "unknown";
   let on: Day | null = null;
   let placedOn: Day | null = null;
+  let unconfirmedEnd: CaseFact[] = [];
   const convicted = find("convicted");
   const deferred = find("deferred_adjudication");
   const discharged = find("discharged");
@@ -251,7 +259,15 @@ function trackOf(recs: Rec[]): TrackInfo {
   } else if (deferred || discharged) {
     kind = "deferred";
     placedOn = take(deferred);
-    on = take(discharged ?? (deferred ? find("dismissed") : undefined));
+    const trustedEnd = discharged ?? (deferred ? find("dismissed") : undefined);
+    if (trustedEnd) on = take(trustedEnd);
+    else {
+      // A discharge read only from a page image still ends the supervision; leaving it out would
+      // report the order as missing. See TrackInfo.unconfirmedEnd.
+      const end = findIn(all, "discharged") ?? (deferred ? findIn(all, "dismissed") : undefined);
+      on = end?.date?.value ?? null;
+      if (end) unconfirmedEnd = end.date ? [end.fact, end.date] : [end.fact];
+    }
   } else {
     for (const k of ["acquitted", "dismissed", "no_billed", "not_filed", "pending"] as const) {
       const e = find(k);
@@ -262,7 +278,7 @@ function trackOf(recs: Rec[]): TrackInfo {
       }
     }
   }
-  return { kind, on, placedOn, facts: used.flatMap((e) => (e.date ? [e.fact, e.date] : [e.fact])) };
+  return { kind, on, placedOn, facts: used.flatMap((e) => (e.date ? [e.fact, e.date] : [e.fact])), unconfirmedEnd };
 }
 
 function groupArrests(clusters: Cluster[]): ArrestRec[] {

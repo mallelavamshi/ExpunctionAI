@@ -167,6 +167,20 @@ describe("the sample cases", () => {
     expect(j.best?.remedy).toBe("nondisclosure");
   });
 
+  it("Ferreira: a discharge read only from the page image still ends the supervision, for the lawyer to confirm", () => {
+    const facts = ferreira.facts.map((f) =>
+      f.file === "order-of-discharge.pdf" && f.field === "disposition" ? { ...f, verification: "needs_confirmation" as const } : f,
+    );
+    const j = judgeCase({ ...ferreira, facts }, { asOf: TODAY });
+    // Deferred adjudication alone rules out expunction: that answer doesn't wait on the discharge.
+    expect(finding(j, /Marijuana/, "expunction").status).toBe("not_eligible");
+    const nd = finding(j, /Marijuana/, "nondisclosure");
+    expect(nd.missing).toEqual([]);
+    expect(nd.status).toBe("confirm_facts");
+    expect(nd.eligibleOn).toBe("2019-11-04");
+    expect(nd.unconfirmed.map((f) => f.field)).toContain("disposition");
+  });
+
   it("Sato: DWI conviction gets nondisclosure; the dismissed charge from the same arrest needs the lawyer", () => {
     const j = judgeCase(sato, { asOf: TODAY });
     expect(finding(j, /Driving/, "expunction").status).toBe("not_eligible");

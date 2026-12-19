@@ -1086,8 +1086,7 @@
       "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "model": "deepseek-v4p1-flash-1214-ultrafast",
-      "verification": "needs_confirmation",
-      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+      "verification": "verified"
     },
     {
       "field": "disposition_date",
@@ -1242,8 +1241,8 @@
       "deepseek-v4p1-flash-1214-ultrafast": 13
     },
     "verification": {
-      "verified": 61,
-      "needs_confirmation": 21,
+      "verified": 62,
+      "needs_confirmation": 20,
       "illegible": 0,
       "quote_not_found": 0,
       "value_mismatch": 0

@@ -251,3 +251,15 @@ describe("a typed page that also carries handwriting, signatures or stamps", () 
     expect(verifyFact({ field: "judge", value: "K. Crowder", quote: "K. Crowder, Judge" }, { ...mixed, imageContent: undefined }).verification).toBe("quote_not_found");
   });
 });
+
+describe("a word broken across lines with a soft hyphen", () => {
+  const page = "The Court FURTHER ORDERS that the De\u00ad\nfendant\u2019s plea be withdrawn and the verdict be set aside.";
+
+  it("finds the quote that stops at the break, with a plain hyphen", () => {
+    expect(findQuote("Defendant discharged from probation. The Court FURTHER ORDERS that the De-", `Defendant discharged from probation. ${page}`)).toBe("exact");
+  });
+
+  it("finds the quote that joins the word back together", () => {
+    expect(findQuote("ORDERS that the Defendant's plea be withdrawn", page)).toBe("exact");
+  });
+});

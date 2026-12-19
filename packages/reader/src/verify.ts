@@ -19,7 +19,7 @@ export function normalizeText(s: string): string {
     .normalize("NFKC")
     .replace(/[‘’‛′]/g, "'")
     .replace(/[“”‟″]/g, '"')
-    .replace(/[‐-―−]/g, "-")
+    .replace(/[\u00ad‐-―−]/g, "-")
     .replace(/≥/g, ">=")
     .replace(/≤/g, "<=")
     .replace(/\s+/g, " ")
@@ -30,10 +30,13 @@ export function normalizeText(s: string): string {
 /** Where a quote sits on a page: whole, in pieces (table rows, captions), or not at all. */
 export function findQuote(quote: string, pageText: string): "exact" | "parts" | "none" {
   // A caption's columns are divided by section marks; a quote may run down one column across them.
+  // A typeset page breaks a long word at a line end with a soft hyphen ("De\u00ad\nfendant's"): the
+  // quote may stop at the break ("the De-") or join the word back ("the Defendant's").
   const page = normalizeText(pageText.replace(/§/g, " "));
+  const joined = pageText.includes("\u00ad") ? normalizeText(pageText.replace(/§/g, " ").replace(/\u00ad\s*/g, "")) : page;
   const q = normalizeText(quote.replace(/§/g, " "));
   if (!q) return "none";
-  if (page.includes(q)) return "exact";
+  if (page.includes(q) || joined.includes(q)) return "exact";
   const parts = decodeEntities(quote)
     .split(/\s{2,}|\n|\t|:|§/)
     .map(normalizeText)

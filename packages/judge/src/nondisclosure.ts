@@ -58,6 +58,7 @@ function afterDeferred(x: Ctx, st: Statute | null, statuteP: Picked | undefined,
     } else d.why.push("Nondisclosure starts after the discharge and dismissal, and no discharge order is in the file.");
     return d.finish(asOf);
   }
+  d.cite(t.unconfirmedEnd);
   const discharged = t.on;
 
   if (dwi || bwi) {
