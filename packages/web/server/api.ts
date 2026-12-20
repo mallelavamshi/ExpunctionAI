@@ -449,17 +449,38 @@ function emailChecks(draft: Draft, firstName: string, forbidden: string[]) {
   return checkOutreach(draft, { firstName, firmName: FIRM.name, lawyerName: FIRM.lawyer, forbidden });
 }
 
-const templateView = (t: OutreachTemplate) => ({
-  first: t.first,
-  reminder: t.reminder,
-  ...(t.updatedAt ? { updatedAt: t.updatedAt } : {}),
-  checks: {
-    first: emailChecks(fillTemplate(t.first, TEMPLATE_CHECK_NAME), TEMPLATE_CHECK_NAME, []),
-    reminder: emailChecks(fillTemplate(t.reminder, TEMPLATE_CHECK_NAME), TEMPLATE_CHECK_NAME, []),
-  },
-});
+/**
+ * Every client's case details (cause numbers, courts, dates, offenses). The firm's template goes to
+ * all of them, and an email is read before the client proves who they are, so no client's details
+ * may appear in any email, whoever it is sent to.
+ */
+async function firmForbidden(): Promise<string[]> {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const { result } of await readResults()) {
+    for (const v of forbiddenFromFacts(result.facts)) {
+      if (seen.has(v.toLowerCase())) continue;
+      seen.add(v.toLowerCase());
+      out.push(v);
+    }
+  }
+  return out;
+}
 
-app.get("/api/outreach/template", (c) => c.json(templateView(templates())));
+const templateView = async (t: OutreachTemplate) => {
+  const forbidden = await firmForbidden();
+  return {
+    first: t.first,
+    reminder: t.reminder,
+    ...(t.updatedAt ? { updatedAt: t.updatedAt } : {}),
+    checks: {
+      first: emailChecks(fillTemplate(t.first, TEMPLATE_CHECK_NAME), TEMPLATE_CHECK_NAME, forbidden),
+      reminder: emailChecks(fillTemplate(t.reminder, TEMPLATE_CHECK_NAME), TEMPLATE_CHECK_NAME, forbidden),
+    },
+  };
+};
+
+app.get("/api/outreach/template", async (c) => c.json(await templateView(templates())));
 
 const isDraft = (x: unknown): x is Draft =>
   !!x && typeof x === "object" && typeof (x as Draft).subject === "string" && typeof (x as Draft).body === "string" && (x as Draft).subject.length <= 200 && (x as Draft).body.length <= 4000;
@@ -474,21 +495,27 @@ app.put("/api/outreach/template", async (c) => {
   update((s) => {
     s.settings.template = next;
   });
-  return c.json(templateView(next));
+  return c.json(await templateView(next));
 });
 
 type Found = NonNullable<Awaited<ReturnType<typeof caseFor>>>;
 
+/** The firm has a payment for this client: in the portal, or a check, cash or waiver it recorded. */
+const paymentOf = (caseId: string) => load().payments.find((p) => p.caseId === caseId);
+
 /** Why this client can't get a first email now; null when they can. */
 function cantEmail(found: Found): string | null {
   if (!offer(found.judgment)) return "This client has no eligible or waiting result yet, so there is nothing to offer.";
+  // A walk-in the firm took a payment from, or whose petition is under way, needs no outreach.
+  if (paymentOf(found.result.caseId)) return "Already paid.";
+  if (Object.values(load().petitions).some((p) => p.caseId === found.result.caseId)) return "Their petition is already under way.";
   return scheduledReason(found.judgment, found.first) ?? (load().outreach[found.result.caseId]?.sentAt ? "Already emailed." : null);
 }
 
-/** The client's email from the firm's template, checked against their case details. */
-function fromTemplate(found: Found): Outreach {
+/** The client's email from the firm's template, checked against every client's case details. */
+function fromTemplate(found: Found, forbidden: string[]): Outreach {
   const draft = fillTemplate(templates().first, found.first);
-  return { caseId: found.result.caseId, draft, checks: emailChecks(draft, found.first, forbiddenFromFacts(found.result.facts)), source: "template", draftedAt: now() };
+  return { caseId: found.result.caseId, draft, checks: emailChecks(draft, found.first, forbidden), source: "template", draftedAt: now() };
 }
 
 const failedCheck = (checks: Check[]) => {
@@ -518,8 +545,10 @@ async function sendFirst(c: Context<AppEnv>, found: Found): Promise<{ token: str
   if (why) throw new Error(why);
   const caseId = found.result.caseId;
   const saved = load().outreach[caseId];
-  const o = saved?.source === "edited" ? saved : fromTemplate(found);
-  const failed = failedCheck(o.checks);
+  const forbidden = await firmForbidden();
+  const o = saved?.source === "edited" ? saved : fromTemplate(found, forbidden);
+  // Checked again at sending: an edited draft was checked when it was saved, the template may have changed since.
+  const failed = failedCheck(emailChecks(o.draft, found.first, forbidden));
   if (failed) throw new Error(failed);
   const token = newId("p").toLowerCase();
   const link = `${new URL(c.req.url).origin}/app/#/portal/${token}`;
@@ -537,10 +566,11 @@ async function sendReminder(c: Context<AppEnv>, found: Found): Promise<void> {
   const caseId = found.result.caseId;
   const o = load().outreach[caseId];
   if (!o?.sentAt || !o.token) throw new Error("Send the first email before a reminder.");
+  if (paymentOf(caseId)) throw new Error("Already paid.");
   if (load().portals[o.token]?.saidYesAt) throw new Error("They already said yes.");
   if ((o.reminders?.length ?? 0) >= MAX_REMINDERS) throw new Error("Already reminded twice.");
   const draft = fillTemplate(templates().reminder, found.first);
-  const failed = failedCheck(emailChecks(draft, found.first, forbiddenFromFacts(found.result.facts)));
+  const failed = failedCheck(emailChecks(draft, found.first, await firmForbidden()));
   if (failed) throw new Error(failed);
   const link = `${new URL(c.req.url).origin}/app/#/portal/${o.token}`;
   const sent = await deliver(c, caseId, leadOf(caseId, found.judgment).email, draft.subject, draft.body.replace("{{portal_link}}", link));
@@ -556,7 +586,7 @@ app.post("/api/outreach/:caseId/draft", async (c) => {
   if (!found) return c.json({ error: "not found" }, 404);
   const why = cantEmail(found);
   if (why) return c.json({ error: why === "Already emailed." ? "Already sent." : why }, 409);
-  const o = fromTemplate(found);
+  const o = fromTemplate(found, await firmForbidden());
   update((s) => {
     s.outreach[o.caseId] = o;
   });
@@ -572,7 +602,8 @@ app.put("/api/outreach/:caseId", async (c) => {
   const { subject, body } = (await c.req.json().catch(() => ({}))) as { subject?: unknown; body?: unknown };
   if (typeof subject !== "string" || typeof body !== "string" || subject.length > 200 || body.length > 4000) return c.json({ error: "bad request" }, 400);
   const draft = { subject, body };
-  const o: Outreach = { ...(prev ?? fromTemplate(found)), draft, checks: emailChecks(draft, found.first, forbiddenFromFacts(found.result.facts)), source: "edited", draftedAt: now() };
+  const forbidden = await firmForbidden();
+  const o: Outreach = { ...(prev ?? fromTemplate(found, forbidden)), draft, checks: emailChecks(draft, found.first, forbidden), source: "edited", draftedAt: now() };
   update((s) => {
     s.outreach[o.caseId] = o;
   });
@@ -676,7 +707,8 @@ async function details(found: NonNullable<Awaited<ReturnType<typeof portalFor>>>
     offer: { remedy: o.finding.remedy, status, eligibleOn: o.finding.eligibleOn, fee: FLAT_FEE, checkout: stripeOn(ctx().env) ? ("stripe" as const) : ("in_app" as const) },
     explanation: { text: ex.text, source: ex.source, model: ex.model ?? null },
     saidYesAt: p.saidYesAt ?? null,
-    paidAt: p.paidAt ?? null,
+    // A check, cash or waiver the firm recorded counts: the page then offers no checkout.
+    paidAt: p.paidAt ?? paymentOf(p.caseId)?.at ?? null,
     // The address at arrest from the papers, for the client to confirm or change when they say yes.
     addressOnFile: identityFrom(keyFacts(found.result.facts), s.confirmations[found.result.caseId] ?? {}).address,
     address: p.address ?? null,
@@ -786,8 +818,10 @@ app.post("/api/portal/:token/pay", async (c) => {
   const found = await authed(c);
   if (!found) return c.json({ error: "Please confirm your identity again." }, 401);
   if (!found.p.saidYesAt) return c.json({ error: "Say yes first." }, 409);
+  // Paid already, here or by a check, cash or waiver the firm recorded: no second charge.
+  const paid = !!found.p.paidAt || !!paymentOf(found.p.caseId);
   const secret = stripeOn(c.env) ? c.env.STRIPE_SECRET_KEY : undefined;
-  if (secret && !found.p.paidAt) {
+  if (secret && !paid) {
     const token = found.p.token;
     const portalUrl = `${new URL(c.req.url).origin}/app/#/portal/${token}`;
     try {
@@ -797,7 +831,7 @@ app.post("/api/portal/:token/pay", async (c) => {
       return c.json({ error: `The checkout couldn't start: ${(e as Error).message.slice(0, 300)}` }, 502);
     }
   }
-  if (!found.p.paidAt) {
+  if (!paid) {
     const at = now();
     update((s) => {
       s.portals[found.p.token]!.paidAt = at;
@@ -938,7 +972,8 @@ app.post("/api/petitions", async (c) => {
   if (!load().payments.some((p) => p.caseId === found.caseId)) return c.json({ error: "Draft a petition only after the client has paid or you've recorded a waiver." }, 409);
   const id = `${found.caseId}__${chargeId}__${remedy}`.toLowerCase();
   const prev = load().petitions[id];
-  if (prev && prev.status !== "draft" && prev.status !== "ready") return c.json({ error: "Already filed." }, 409);
+  // Never over one under way: that would drop the lawyer's fields, the approval and the history.
+  if (prev) return c.json({ error: "This charge already has a petition. Open it on the Petitions page." }, 409);
   const state: PetitionState = { fields: {}, attested: false };
   const packet = petitionPacket(found.input, state);
   const at = now();
@@ -1272,12 +1307,12 @@ async function runImport(env: Env, ws: string, job: ImportJob, apiKey: string, r
       if (!obj) throw new Error(`Page image ${name} is missing.`);
       return new Uint8Array(await obj.arrayBuffer());
     });
-    const result = await readPages(job.caseId, pages, { apiKey, onProgress: (msg) => void set((j) => void j.progress.push(msg)) });
+    const result = await readPages(job.caseId, pages, { apiKey, onProgress: (msg) => void set((j) => void j.progress.push(importLine(msg))) });
     await putCase(env.DB, ws, result, "inbox");
     await set((j) => {
       j.status = "done";
       j.finishedAt = now();
-      j.progress.push(`done: ${result.facts.length} facts from ${result.totals.calls} Nexus calls in ${(result.totals.ms / 1000).toFixed(1)} s`);
+      j.progress.push(`Done: ${result.facts.length} facts read in ${(result.totals.ms / 1000).toFixed(1)} s`);
     });
   } catch (e) {
     await set((j) => {
@@ -1343,6 +1378,17 @@ app.post("/api/uploads", async (c) => {
   if (started.ok) await storeUpload(env.FILES, dir, caseId, parsed.upload);
   return started;
 });
+
+/**
+ * A reader progress line as Import shows it to the lawyer: plain words, without the model that read
+ * the page ("classified a.pdf p1: booking_sheet (some-model)" → "Sorted a.pdf page 1: booking_sheet").
+ */
+export function importLine(msg: string): string {
+  const m = /^(classified|turned|read) (.*?)(?: \([^()]*\))?$/.exec(msg);
+  if (!m) return msg.charAt(0).toUpperCase() + msg.slice(1);
+  const verb = { classified: "Sorted", turned: "Turned", read: "Read" }[m[1] as "classified" | "turned" | "read"];
+  return `${verb} ${m[2]!.replace(/ p(\d+)\b/, " page $1")}`;
+}
 
 // ---------- source documents ----------
 

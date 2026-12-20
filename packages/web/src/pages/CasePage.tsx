@@ -15,7 +15,7 @@ const HERO: Record<Tone, { bg: string; fg: string }> = {
 };
 
 /** The one thing to do next for this client, from where they stand. Null when there is nothing to offer them. */
-export type CaseAction = { kind: "contact" | "scheduled" | "waiting" | "payment" | "draft" | "open"; label: string; href?: string };
+export type CaseAction = { kind: "contact" | "scheduled" | "paid_later" | "waiting" | "payment" | "draft" | "open"; label: string; href?: string };
 
 export function topAction(c: CaseView): CaseAction | null {
   const petition = c.lead.petitions.find((p) => p.status === "draft" || p.status === "ready") ?? c.lead.petitions[0];
@@ -24,7 +24,9 @@ export function topAction(c: CaseView): CaseAction | null {
     return petition.status === "draft" || petition.status === "ready" ? { kind: "open", label: "Open draft", href } : { kind: "open", label: "Open petition", href };
   }
   const best = c.judgment.best;
-  if (best?.status === "waiting" && best.eligibleOn) return { kind: "scheduled", label: `Scheduled for ${fmtFull(best.eligibleOn)}` };
+  if (best?.status === "waiting" && best.eligibleOn) {
+    return c.lead.payment ? { kind: "paid_later", label: `Drafting opens ${fmtFull(best.eligibleOn)}` } : { kind: "scheduled", label: `Scheduled for ${fmtFull(best.eligibleOn)}` };
+  }
   if (best?.status !== "eligible") return null;
   if (c.lead.payment) return { kind: "draft", label: "Start drafting" };
   if (c.lead.stage === "said_yes") return { kind: "payment", label: "Record payment" };
@@ -34,6 +36,7 @@ export function topAction(c: CaseView): CaseAction | null {
 
 const WHY: Partial<Record<CaseAction["kind"], string>> = {
   scheduled: "The client is emailed once they qualify. Find them under Outreach, Scheduled.",
+  paid_later: "Paid. The petition can be drafted on the day the client qualifies.",
   waiting: "The client has the email and their private link; the case moves on its own when they act.",
 };
 

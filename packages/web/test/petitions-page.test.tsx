@@ -90,6 +90,14 @@ describe("Before approval", () => {
     expect(html).toContain("Consistency check");
   });
 
+  it("says when the consistency check couldn't run, instead of claiming the forms agree", () => {
+    const codeOnly = { ...p, review: { at: "2026-12-17T15:00:00.000Z", model: "code check", issues: [], dropped: 0 } } as unknown as Petition;
+    const html = render(<Checklist p={codeOnly} forLawyer={0} attest={false} busy={null} onAttest={() => {}} />);
+    expect(html).not.toContain("Names, dates and cause numbers agree");
+    expect(html).toContain("The consistency check couldn't run");
+    expect(html).not.toMatch(/Nexus|model|AI\b/);
+  });
+
   it("ticks the fields line once none are left", () => {
     const html = render(<Checklist p={p} forLawyer={0} attest={false} busy={null} onAttest={() => {}} />);
     expect(html).toContain("No fields left for you");

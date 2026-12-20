@@ -24,7 +24,7 @@ export function Payments() {
   const { data } = useApp();
   const { payments, fee, channels } = data.firm;
   const viaStripe = channels.payments === "stripe";
-  const methodLabel = (m: string) => (m === "stripe" ? "Stripe" : "In-app checkout");
+  const methodLabel = (m: string) => ({ stripe: "Stripe", check: "Check", cash: "Cash", waived: "Fee waived" })[m] ?? "In-app checkout";
   const byCase = new Map(data.cases.map((c) => [c.caseId, c]));
   const shown = [...payments].sort((a, b) => b.at.localeCompare(a.at));
   const collected = payments.reduce((n, p) => n + p.amount, 0);
@@ -32,7 +32,7 @@ export function Payments() {
 
   return (
     <>
-      <Top title="Payments" sub="Flat-fee payments made in the client portal" />
+      <Top title="Payments" sub="Flat-fee payments: in the client portal, or a check, cash or waiver you recorded" />
       <Content>
         <div className="box amber" style={{ marginTop: 0 }}>
           <div className="box-title">
@@ -46,7 +46,7 @@ export function Payments() {
         </div>
         <div className="grid-kpi">
           <Kpi label="Collected" icon={<CircleDollarSign size={17} color="#047857" />} tint="#E3F8EF" value={dollars(collected)} sub="All payments so far" />
-          <Kpi label="Payments" icon={<Receipt size={17} color="#0B9F8A" />} tint="#E3F6F2" value={payments.length} sub={`From ${plural(new Set(payments.map((p) => p.caseId)).size, "client")} in the portal`} />
+          <Kpi label="Payments" icon={<Receipt size={17} color="#0B9F8A" />} tint="#E3F6F2" value={payments.length} sub={`From ${plural(new Set(payments.map((p) => p.caseId)).size, "client")}`} />
           <Kpi label="Waiting to pay" icon={<Hourglass size={17} color="#B45309" />} tint="#FFF3DC" value={waiting} sub={`${dollars(waiting * fee)} still to come`} />
           <Kpi label="Flat fee" icon={<BadgeDollarSign size={17} color="#0369A1" />} tint="#E2F3FE" value={dollars(fee)} sub="per petition, set by the firm" />
         </div>

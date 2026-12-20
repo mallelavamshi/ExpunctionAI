@@ -41,12 +41,29 @@ describe("bulk first email", () => {
     expect(byId(await send(["bhatt-anish"], "first"))["bhatt-anish"]!.error).toMatch(/^The email fails a check: Says nothing about the case/);
   });
 
+  it("refuses a template holding another client's cause number, before sending it to anyone", async () => {
+    const other = (await a.check()).cases.find((c) => c.caseId === "grissom-tara")!.judgment.arrests[0]!.charges[0]!.causeNumber!;
+    expect(other).toBeTruthy();
+    const t = (await (await a.req("/api/outreach/template")).json()) as Template;
+    const saved = (await (await a.req("/api/outreach/template", { method: "PUT", json: { first: { subject: t.first.subject, body: `${t.first.body}\n\nRe: ${other}.` } } })).json()) as Template;
+    expect(saved.checks.first.find((c) => c.id === "no_case_details")!.ok).toBe(false);
+    expect(byId(await send(["bhatt-anish"], "first"))["bhatt-anish"]!.error).toMatch(/^The email fails a check: Says nothing about the case/);
+    expect((await a.check()).firm.messages.filter((m) => m.direction === "out")).toHaveLength(0);
+  });
+
   it("checks the template itself: a legal word fails it", async () => {
     const t = (await (await a.req("/api/outreach/template")).json()) as Template;
     expect(t.checks.first.every((c) => c.ok)).toBe(true);
     expect(t.checks.reminder.every((c) => c.ok)).toBe(true);
     const bad = (await (await a.req("/api/outreach/template", { method: "PUT", json: { first: { subject: t.first.subject, body: `${t.first.body} About your expunction.` } } })).json()) as Template;
     expect(bad.checks.first.find((c) => c.id === "no_case_details")!.ok).toBe(false);
+  });
+
+  it("won't email a client the firm already took a payment from", async () => {
+    expect((await a.req("/api/payments", { json: { caseId: "bhatt-anish", method: "check" } })).status).toBe(200);
+    expect(byId(await send(["bhatt-anish"], "first"))["bhatt-anish"]!.error).toBe("Already paid.");
+    expect((await a.req("/api/outreach/bhatt-anish/draft", { method: "POST" })).status).toBe(409);
+    expect((await a.check()).firm.messages.filter((m) => m.caseId === "bhatt-anish" && m.direction === "out")).toHaveLength(0);
   });
 
   it("drafts a client's email from the template without calling the model", async () => {
@@ -76,6 +93,12 @@ describe("reminders", () => {
     for (const m of out) expect(m.body).toContain(`/portal/${token}`);
   });
 
+  it("won't remind a client who paid by check after the email", async () => {
+    await send(["bhatt-anish"], "first");
+    expect((await a.req("/api/payments", { json: { caseId: "bhatt-anish", method: "check" } })).status).toBe(200);
+    expect(byId(await send(["bhatt-anish"], "reminder"))["bhatt-anish"]!.error).toBe("Already paid.");
+  });
+
   it("won't remind a client who was never emailed", async () => {
     expect(byId(await send(["bhatt-anish"], "reminder"))["bhatt-anish"]!.error).toBe("Send the first email before a reminder.");
   });
@@ -98,5 +121,8 @@ describe("followUpDue", () => {
     expect(followUpDue({ outreach: { sentAt: sent, reminders: [{ at: sent }, { at: sent }] } }, "2027-01-30")).toBe(false);
     expect(followUpDue({ outreach: { sentAt: sent }, portal: { saidYesAt: sent } }, "2027-01-30")).toBe(false);
     expect(followUpDue({}, "2027-01-30")).toBe(false);
+  });
+  it("is never due for a client who has paid", () => {
+    expect(followUpDue({ outreach: { sentAt: sent }, paid: true }, "2027-01-30")).toBe(false);
   });
 });

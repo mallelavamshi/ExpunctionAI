@@ -187,6 +187,8 @@ export function Checklist({ p, forLawyer, attest, busy, onAttest }: { p: Petitio
     </li>
   );
   const review = p.review;
+  // Without a reading key, or once today's limit is used, only the code check for blanks runs: say so.
+  const ranOnlyCode = review?.model === "code check";
   return (
     <ul className="checklist">
       {item(forLawyer === 0, forLawyer === 0 ? "No fields left for you" : `${plural(forLawyer, "field")} for you`, forLawyer ? "Fill them in the Fields list below. Each shows where its value came from." : undefined)}
@@ -206,13 +208,15 @@ export function Checklist({ p, forLawyer, attest, busy, onAttest }: { p: Petitio
           ) : undefined,
         )}
       {item(
-        !!review && review.issues.length === 0,
+        !!review && !ranOnlyCode && review.issues.length === 0,
         "Consistency check",
         busy === "review"
           ? "Checking that names, dates and cause numbers agree across the forms…"
           : !review
             ? "Runs by itself after each save: names, dates and cause numbers must agree across the forms."
-            : review.issues.length
+            : ranOnlyCode && review.issues.length === 0
+              ? "The consistency check couldn't run this time. Read the names, dates and cause numbers across the forms yourself before approving."
+              : review.issues.length
               ? `${plural(review.issues.length, "thing")} to look at, from the check after your last save.`
               : "Names, dates and cause numbers agree across the forms.",
         review && review.issues.length > 0 ? (

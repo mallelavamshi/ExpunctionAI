@@ -237,6 +237,12 @@ describe("the case page's next step follows the client's stage", () => {
     expect(topAction(multi("new", { status: "not_eligible" }))).toBeNull();
   });
 
+  it("tells a client who paid but qualifies later when drafting opens, without promising an email", () => {
+    const html = text(page(multi("paid", { paid: true, status: "waiting", eligibleOn: "2027-02-14" })));
+    expect(topAction(multi("paid", { paid: true, status: "waiting", eligibleOn: "2027-02-14" }))?.label).toBe("Drafting opens February 14, 2027");
+    expect(html).not.toContain("emailed once they qualify");
+  });
+
   it("sends Contact to that client's email on the Outreach page", () => {
     expect(topAction(multi("new"))).toMatchObject({ href: "#/outreach?tab=ready&open=vasquez-mariela" });
   });

@@ -18,6 +18,12 @@ type Details = {
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 /** The client's private page. It shows nothing about the case until they confirm two details from the file. */
+/** Where the summary above came from: written automatically from the case review, or by the firm. */
+export function summaryNote(source: "ai" | "template", lawyer: string): string {
+  const from = source === "ai" ? "Written automatically from your attorney's case review." : "From your attorney's case review.";
+  return `${from} ${lawyer} reviews everything before anything is filed, and the court makes the final decision.`;
+}
+
 export function Portal({ token }: { token: string }) {
   const key = `portal:${token}`;
   const [hello, setHello] = useState<Hello | null>(null);
@@ -156,8 +162,7 @@ export function Portal({ token }: { token: string }) {
                   </a>
                 </div>
                 <p className="muted" style={{ fontSize: 12, marginTop: 14 }}>
-                  From your attorney's review. {hello.firm.lawyer} reviews
-                  everything before anything is filed, and the court makes the final decision.
+                  {summaryNote(details.explanation?.source ?? "template", hello.firm.lawyer)}
                 </p>
               </>
             )}

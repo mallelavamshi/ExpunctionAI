@@ -426,3 +426,33 @@ describe("Stripe, when its keys are set", () => {
     expect(store.payments[0]).toMatchObject({ method: "stripe", amount: 1500 });
   });
 });
+
+describe("a payment the firm records", () => {
+  it("shows as paid on the client's page, which then takes no second payment", async () => {
+    const t = await setup();
+    noNetwork();
+    const a = browser(t);
+    const token = await sendEmail(a);
+    const session = await sayYes(t, a, token);
+    expect((await a.req("/api/payments", { json: { caseId: "bhatt-anish", method: "waived" } })).status).toBe(200);
+    const d = (await (await t.raw(`/api/portal/${token}/details`, { headers: { "x-portal-session": session } })).json()) as { paidAt: string | null };
+    expect(d.paidAt).toBeTruthy();
+    const pay = await t.raw(`/api/portal/${token}/pay`, { method: "POST", headers: { "x-portal-session": session } });
+    expect(pay.status).toBe(200);
+    expect((await a.check()).firm.payments.map((p) => p.method)).toEqual(["waived"]);
+  });
+
+  it("opens no card checkout once a check is recorded, even with Stripe keyed", async () => {
+    const t = await setup({ STRIPE_SECRET_KEY: STRIPE_KEY, STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET });
+    const f = noNetwork();
+    const a = browser(t);
+    const token = await sendEmail(a);
+    const session = await sayYes(t, a, token);
+    expect((await a.req("/api/payments", { json: { caseId: "bhatt-anish", method: "check", note: "Check 1042" } })).status).toBe(200);
+    const pay = await t.raw(`/api/portal/${token}/pay`, { method: "POST", headers: { "x-portal-session": session } });
+    expect(pay.status).toBe(200);
+    expect((await pay.json()) as { checkoutUrl?: string }).not.toHaveProperty("checkoutUrl");
+    expect(f).not.toHaveBeenCalled();
+    expect((await a.check()).firm.payments).toHaveLength(1);
+  });
+});

@@ -88,6 +88,15 @@ describe("the Outreach tabs", () => {
     expect(tabs.scheduled.map((c) => c.caseId)).toEqual(["mehta-dev", "pacheco-veronica"]);
   });
 
+  it("keeps a client who already paid out of Ready to contact and Follow-up due", () => {
+    const paid = (c: CaseView) => ({ ...c, lead: { ...c.lead, stage: "paid", payment: { id: "pay_1", caseId: c.caseId, amount: 1500, at: "2026-12-12T15:00:00.000Z", method: "check" } } }) as unknown as CaseView;
+    const walkIn = paid(client("ibarra-noemi", "Noemi Ibarra"));
+    const emailedThenPaid = paid(client("doyle-megan", "Megan Doyle", { sentAt: "2026-12-01T15:00:00.000Z" }));
+    const t = outreachTabs([walkIn, emailedThenPaid], TODAY);
+    expect(Object.values(t).flat().map((c) => c.caseId)).toEqual(["doyle-megan"]);
+    expect(t.sent.map((c) => c.caseId)).toEqual(["doyle-megan"]);
+  });
+
   it("moves a client emailed 7 days ago who never opened the link to Follow-up due", () => {
     expect(tabs.followup.map((c) => c.caseId)).toEqual(["fletcher-naomi"]);
     expect(tabs.sent.map((c) => c.caseId)).toEqual(["mendoza-gabriel"]);

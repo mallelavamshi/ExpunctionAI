@@ -14,6 +14,8 @@ export const NO_YES_DAYS = 7;
 export type FollowUpLead = {
   outreach?: { sentAt?: string; reminders?: { at: string }[] };
   portal?: { openedAt?: string; saidYesAt?: string };
+  /** The firm has a payment for the client (a check, cash or waiver counts): no reminders then. */
+  paid?: boolean;
 };
 
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
@@ -22,7 +24,7 @@ const latest = (xs: (string | undefined)[]) => xs.filter((x): x is string => !!x
 export function followUpDue(lead: FollowUpLead, today: string): boolean {
   const sentAt = lead.outreach?.sentAt;
   const reminders = lead.outreach?.reminders ?? [];
-  if (!sentAt || lead.portal?.saidYesAt || reminders.length >= MAX_REMINDERS) return false;
+  if (!sentAt || lead.paid || lead.portal?.saidYesAt || reminders.length >= MAX_REMINDERS) return false;
   const lastEmail = latest([sentAt, ...reminders.map((r) => r.at)])!;
   const opened = lead.portal?.openedAt;
   if (!opened) return daysBetween(chicagoDay(lastEmail), today) >= UNOPENED_DAYS;

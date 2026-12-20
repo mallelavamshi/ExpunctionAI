@@ -12,6 +12,20 @@ import { formTitle } from "../server/forms/catalog.ts";
 import { agencyKey } from "../server/directory.ts";
 import { afterOrderLetters, clerkCoverLetter, grantedOn } from "../server/forms/letters.ts";
 import { confirmationsFor } from "../../../scripts/story-check.ts";
+import { decodePDFRawStream, PDFArray, PDFDocument, PDFRawStream } from "pdf-lib";
+import { letterPdf } from "../server/forms/letter-pdf.ts";
+
+/** The text drawn on a PDF's pages (standard fonts write it as hex strings in the content streams). */
+async function pdfText(bytes: Uint8Array): Promise<string> {
+  const doc = await PDFDocument.load(bytes);
+  let out = "";
+  for (const page of doc.getPages()) {
+    const contents = page.node.Contents();
+    const streams = contents instanceof PDFArray ? contents.asArray().map((r) => doc.context.lookup(r)) : [contents];
+    for (const st of streams) if (st instanceof PDFRawStream) out += Buffer.from(decodePDFRawStream(st).decode()).toString("latin1");
+  }
+  return out.replace(/<([0-9A-Fa-f]+)>/g, (_, h: string) => Buffer.from(h, "hex").toString("latin1"));
+}
 
 const REPO = resolve(import.meta.dirname, "../../..");
 const AS_OF = "2026-12-17";
@@ -51,6 +65,12 @@ describe("the cover letter to the district clerk", () => {
   it("is signed by the firm's lawyer with the bar number", () => {
     expect(text(letter)).toContain(d.firm.lawyer);
     expect(text(letter)).toContain(d.firm.barNumber);
+  });
+
+  it("prints as a finished letter for the clerk, with no draft marking", async () => {
+    const text = await pdfText(await letterPdf(letter));
+    expect(text).toContain("Dear Clerk:");
+    expect(text).not.toMatch(/draft/i);
   });
 
   it("doesn't cite the expunction article for a nondisclosure", () => {

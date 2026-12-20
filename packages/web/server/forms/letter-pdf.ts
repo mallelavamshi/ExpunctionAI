@@ -42,13 +42,8 @@ export async function drawLetter(doc: PDFDocument, letter: Letter): Promise<void
   let page: PDFPage = doc.addPage([W, H]);
   let y = H - M;
 
-  const footer = (p: PDFPage) => {
-    const text = "Draft for attorney review";
-    p.drawText(text, { x: W - M - body.widthOfTextAtSize(text, 8), y: 36, size: 8, font: body, color: MUTED });
-  };
   const line = (text: string, opts: { font?: PDFFont; size?: number; color?: ReturnType<typeof rgb>; x?: number } = {}) => {
     if (y < M + lead) {
-      footer(page);
       page = doc.addPage([W, H]);
       y = H - M;
     }
@@ -94,7 +89,6 @@ export async function drawLetter(doc: PDFDocument, letter: Letter): Promise<void
     line("Enclosures:");
     for (const e of letter.enclosures) for (const [i, l] of wrap(body, size, encodable(body, e), W - 2 * M - 14).entries()) line(i === 0 ? `-  ${l}` : `   ${l}`, { x: M + 6 });
   }
-  footer(page);
 }
 
 /** One letter as its own PDF. */

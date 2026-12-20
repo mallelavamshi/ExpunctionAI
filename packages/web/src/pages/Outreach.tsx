@@ -45,12 +45,16 @@ const TABS: { id: OutTab; label: string; empty: string }[] = [
   { id: "notready", label: "Not ready", empty: "Every client has a result to offer." },
 ];
 
-/** The five Outreach lists. A client is in exactly one; Scheduled is soonest first. */
+/** The client as followUpDue reads them: a payment the firm recorded ends the reminders. */
+const followUpLead = (c: CaseView) => ({ ...c.lead, paid: !!c.lead.payment });
+
+/** The five Outreach lists. A client is in at most one (a paid walk-in needs no outreach); Scheduled is soonest first. */
 export function outreachTabs(cases: CaseView[], asOf: Day): Record<OutTab, CaseView[]> {
   const tabs: Record<OutTab, CaseView[]> = { ready: [], scheduled: [], followup: [], sent: [], notready: [] };
   for (const c of cases) {
     const status = c.judgment.best?.status;
-    if (c.lead.outreach?.sentAt) tabs[followUpDue(c.lead, asOf) ? "followup" : "sent"].push(c);
+    if (c.lead.outreach?.sentAt) tabs[followUpDue(followUpLead(c), asOf) ? "followup" : "sent"].push(c);
+    else if (c.lead.payment || c.lead.petitions.length) continue;
     else if (status === "eligible") tabs.ready.push(c);
     else if (status === "waiting") tabs.scheduled.push(c);
     else tabs.notready.push(c);
@@ -297,7 +301,7 @@ export function ClientPanel({ c, template }: { c: CaseView; template: OutreachTe
   const { asOf } = useApp();
   const o = c.lead.outreach;
   const best = c.judgment.best;
-  if (o?.sentAt) return <SentPanel c={c} template={template} due={followUpDue(c.lead, asOf)} />;
+  if (o?.sentAt) return <SentPanel c={c} template={template} due={followUpDue(followUpLead(c), asOf)} />;
   if (best?.status === "waiting") {
     return (
       <div className="panel-note">

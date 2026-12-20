@@ -30,6 +30,17 @@ describe("a petition waits for payment", () => {
     expect(lead.payment!.method).toBe("waived");
   });
 
+  it("won't start a petition over one already under way, keeping the lawyer's work", async () => {
+    expect((await a.req("/api/payments", { json: { caseId: "bhatt-anish", method: "waived" } })).status).toBe(200);
+    const first = (await (await a.req("/api/petitions", { json: draft })).json()) as { id: string; draftedAt: string };
+    const again = await a.req("/api/petitions", { json: draft });
+    expect(again.status).toBe(409);
+    expect(((await again.json()) as { error: string }).error).toBe("This charge already has a petition. Open it on the Petitions page.");
+    const petitions = (await leadOf("bhatt-anish")).petitions;
+    expect(petitions).toHaveLength(1);
+    expect(petitions[0]).toMatchObject({ id: first.id, draftedAt: first.draftedAt });
+  });
+
   it("counts a client paid once a check, cash or waiver is recorded, with no portal payment", async () => {
     expect((await leadOf("bhatt-anish")).stage).toBe("new");
     expect((await a.req("/api/payments", { json: { caseId: "bhatt-anish", method: "check" } })).status).toBe(200);

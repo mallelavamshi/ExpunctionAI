@@ -320,6 +320,19 @@ describe("imports", () => {
     expect(seen.badAuth).toBe(0);
   });
 
+  it("tells the lawyer how the read is going without naming a vendor or a model", async () => {
+    const t = await setup({ NEXUS_API_KEY: "test-key" });
+    stubNexus();
+    const a = browser(t);
+    expect((await a.req("/api/imports", { json: { caseId: "bell-marcus" } })).status).toBe(200);
+    await t.settle();
+    const lines = (await a.check()).firm.imports[0]!.progress;
+    expect(lines.length).toBeGreaterThan(2);
+    expect(lines.join("\n")).not.toMatch(/Nexus|stub-model|model|AI\b/);
+    expect(lines.some((l) => /^Sorted .+ page \d+: /.test(l))).toBe(true);
+    expect(lines.at(-1)).toMatch(/^Done: \d+ facts read in [\d.]+ s$/);
+  });
+
   it("a read cut off before it finished shows as failed after 2 minutes, and the folder can be read again", async () => {
     const t = await setup({ NEXUS_API_KEY: "test-key" });
     stubNexus();
