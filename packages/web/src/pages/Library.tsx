@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CircleCheck, Play, RefreshCw, Upload } from "lucide-react";
-import { bestOf, caseLine, countyOf, fmtDay, fmtShort, initials, inLibraryTab, nameOf, openItems, plural, REMEDY, statusPill, type Bucket } from "../lib.ts";
+import { dayOf, bestOf, caseLine, countyOf, fmtDay, fmtShort, initials, inLibraryTab, nameOf, openItems, plural, REMEDY, statusPill, type Bucket } from "../lib.ts";
 import { LIBRARY_TABS, libraryTab } from "../nav.ts";
 import { Content, Pill, Top, useApp } from "../ui.tsx";
 
@@ -41,7 +41,7 @@ export function Library() {
               <b>
                 Check finished: {plural(cases.length, "case")} in {data.judgedInMs} ms
               </b>
-              <p>Judged against Chapter 55A and the nondisclosure rules in code. No AI calls; every finding is backed by a court document.</p>
+              <p>Judged against Chapter 55A and the nondisclosure rules. Every finding is backed by a court document.</p>
             </div>
             <div className="summary">
               <Pill tone="green">{count("now")} eligible now</Pill>
@@ -52,7 +52,7 @@ export function Library() {
             </div>
           </div>
         )}
-        <section className="card">
+        <section className="card" data-tour="library">
           <div className="card-head">
             <div>
               <h2>{tabLabel}</h2>
@@ -91,7 +91,7 @@ export function Library() {
                       </td>
                       <td>{countyOf(c)}</td>
                       <td>{c.source === "inbox" ? "Import" : "Upload"}</td>
-                      <td className="num">{fmtShort(c.readAt.slice(0, 10), asOf)}</td>
+                      <td className="num">{fmtShort(dayOf(c.readAt), asOf)}</td>
                       <td>
                         <Pill tone={pill.tone}>{pill.text}</Pill>
                         {best && (

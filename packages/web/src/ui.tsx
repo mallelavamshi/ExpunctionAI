@@ -1,9 +1,11 @@
-import { createContext, Fragment, useContext, type ReactNode } from "react";
+import { createContext, Fragment, useContext, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   ArrowLeft,
   BriefcaseBusiness,
+  ChevronDown,
   CalendarClock,
   ClipboardCheck,
+  Compass,
   CreditCard,
   FileText,
   FileUp,
@@ -11,17 +13,19 @@ import {
   House,
   Inbox,
   Landmark,
+  Mail,
   Plug,
   Plus,
   Scale,
   Search,
   Send,
+  Settings,
   Sparkles,
   Users,
 } from "lucide-react";
 import type { Confirmation } from "@expunction/judge";
-import type { CheckResponse, Confirmations } from "./api.ts";
-import { addDays, daysBetween, inLibraryTab, isClosedModel, modelName, type Day, type Tone } from "./lib.ts";
+import { call, type CheckResponse, type Confirmations } from "./api.ts";
+import { addDays, daysBetween, fmtShort, inLibraryTab, initials, lookingAhead, type Day, type Tone } from "./lib.ts";
 import { LIBRARY_TABS, libraryHref, libraryTab, sectionOf, SECTIONS, type Section, type SectionId } from "./nav.ts";
 
 export type Route =
@@ -35,9 +39,10 @@ export type Route =
   | { page: "petitions"; id?: string }
   | { page: "court" }
   | { page: "inbox" }
+  | { page: "mailbox"; caseId?: string }
   | { page: "payments" }
-  | { page: "ai" }
   | { page: "integrations" }
+  | { page: "firm-settings" }
   | { page: "portal"; token: string };
 
 export type AppState = {
@@ -45,6 +50,8 @@ export type AppState = {
   route: Route;
   asOf: Day;
   setAsOf: (d: Day | null) => void;
+  /** True while the clock is on another day: reading stays free, changing records is paused. */
+  paused: boolean;
   confirmations: Confirmations;
   answer: (caseId: string, key: string, a: Confirmation | null) => void;
   recheck: () => void;
@@ -52,6 +59,7 @@ export type AppState = {
   checkedAt: number;
   query: string;
   setQuery: (q: string) => void;
+  startTour: () => void;
 };
 
 export const AppContext = createContext<AppState | null>(null);
@@ -63,11 +71,90 @@ export function useApp(): AppState {
 
 export const Pill = ({ tone, children }: { tone: Tone; children: ReactNode }) => <span className={`pill tone-${tone}`}>{children}</span>;
 
-export const ModelChip = ({ model }: { model: string }) => (
-  <span className={`chip${isClosedModel(model) ? " closed" : ""}`} title={model}>
-    {modelName(model)}
-  </span>
-);
+// ---------- collapsed lists ----------
+
+export type SelectionAction<T extends string> = { type: "toggle"; id: T } | { type: "all" } | { type: "none" };
+
+/** The selection after one action, kept to the ids on screen and in their order. */
+export function nextSelection<T extends string>(selected: Set<T>, action: SelectionAction<T>, ids: T[]): Set<T> {
+  if (action.type === "all") return new Set(ids);
+  if (action.type === "none") return new Set();
+  const next = new Set(selected);
+  if (next.has(action.id)) next.delete(action.id);
+  else next.add(action.id);
+  return new Set(ids.filter((id) => next.has(id)));
+}
+
+/** Checkbox selection over the rows on screen; ids that leave the screen drop out of it. */
+export function useSelection<T extends string>(ids: T[]) {
+  const [raw, setRaw] = useState<Set<T>>(() => new Set());
+  const selected = new Set(ids.filter((id) => raw.has(id)));
+  const act = (a: SelectionAction<T>) => setRaw((cur) => nextSelection(new Set(ids.filter((id) => cur.has(id))), a, ids));
+  return { selected, toggle: (id: T) => act({ type: "toggle", id }), all: () => act({ type: "all" }), none: () => act({ type: "none" }) };
+}
+
+/**
+ * One row of a collapsed list, like a mail inbox: the head opens it, its panel shows only while open.
+ * With onSelect it carries a checkbox for bulk actions; clicking the checkbox doesn't open the row.
+ */
+export function ListRow({
+  id,
+  label,
+  title,
+  sub,
+  right,
+  lead,
+  open = false,
+  onOpen,
+  selected,
+  onSelect,
+  children,
+}: {
+  id: string;
+  label: string;
+  title: ReactNode;
+  sub?: ReactNode;
+  right?: ReactNode;
+  lead?: ReactNode;
+  open?: boolean;
+  onOpen: () => void;
+  selected?: boolean;
+  onSelect?: () => void;
+  children?: ReactNode;
+}) {
+  const onKey = (e: KeyboardEvent) => {
+    if (e.target !== e.currentTarget) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onOpen();
+    }
+  };
+  return (
+    <div className={`lrow${open ? " open" : ""}${selected ? " selected" : ""}`} data-client={id}>
+      <div className="lrow-head" role="button" tabIndex={0} aria-expanded={open} aria-label={`${open ? "Close" : "Open"} ${label}`} onClick={onOpen} onKeyDown={onKey}>
+        {onSelect && (
+          <input
+            type="checkbox"
+            className="lrow-check"
+            checked={!!selected}
+            aria-label={`Select ${label}`}
+            onClick={(e) => e.stopPropagation()}
+            onChange={onSelect}
+          />
+        )}
+        {lead}
+        <div className="lrow-main">
+          <div className="lrow-title">{title}</div>
+          {sub && <div className="lrow-sub">{sub}</div>}
+        </div>
+        {right && <div className="lrow-right">{right}</div>}
+        <ChevronDown size={16} className="lrow-chev" aria-hidden="true" />
+      </div>
+      {open && <div className="lrow-panel">{children}</div>}
+    </div>
+  );
+}
+
 
 type Icon = typeof House;
 
@@ -77,7 +164,6 @@ const SECTION_ICON: Record<SectionId, Icon> = {
   clients: Users,
   filing: Landmark,
   firm: BriefcaseBusiness,
-  ai: Sparkles,
 };
 
 const PAGE_ICON: Record<Route["page"], Icon> = {
@@ -89,13 +175,21 @@ const PAGE_ICON: Record<Route["page"], Icon> = {
   outreach: Send,
   leads: Users,
   inbox: Inbox,
+  mailbox: Mail,
   petitions: FileText,
   court: Landmark,
   payments: CreditCard,
   integrations: Plug,
-  ai: Sparkles,
+  "firm-settings": Settings,
   portal: Scale,
 };
+
+/** Why a button is disabled while the clock is moved; also shown as text where there is room. */
+export const PAUSED_REASON = "Paused while looking ahead. Back to today to act.";
+
+export function PausedReason() {
+  return <span className="paused-reason">{PAUSED_REASON}</span>;
+}
 
 /** Counts on the section menus; zero counts are left out. */
 export function navCounts(data: CheckResponse): Partial<Record<Route["page"], number>> {
@@ -165,13 +259,14 @@ export function Rail({ route, data }: { route: Route; data: CheckResponse | null
       <a className="add" href="#/import" aria-label="Import cases" title="Import cases">
         <Plus size={20} strokeWidth={2.2} />
       </a>
-      {SECTIONS.filter((s) => s.id !== "ai").map(link)}
+      {SECTIONS.map(link)}
       <div className="gap" />
       <div className="sep" aria-hidden="true" />
-      {SECTIONS.filter((s) => s.id === "ai").map(link)}
-      <div className="me" title="Ana Reyes · Reyes Defense Law">
-        AR
-      </div>
+      {data && (
+        <div className="me" title={`${data.firm.firm.lawyer} · ${data.firm.firm.name}`}>
+          {initials(data.firm.firm.lawyer)}
+        </div>
+      )}
     </nav>
   );
 }
@@ -223,16 +318,32 @@ export function Content({ children, className }: { children: ReactNode; classNam
   const section = SECTIONS.find((s) => s.id === sectionOf(route));
   const withMenu = (section?.pages.length ?? 0) > 1;
   const cls = ["content", withMenu ? "with-menu" : "", className ?? ""].filter(Boolean).join(" ");
-  if (!withMenu) return <div className={cls}>{children}</div>;
+  if (!withMenu)
+    return (
+      <div className={cls}>
+        {children}
+        <HostedNote />
+      </div>
+    );
   return (
     <div className={cls}>
       <SectionMenu />
-      <div className="content-body">{children}</div>
+      <div className="content-body">
+        {children}
+        <HostedNote />
+      </div>
     </div>
   );
 }
 
-/** The demo clock: judge every case as of another day, to watch waiting periods end. */
+/** On the public site, one quiet line at the foot of each page says whose copy this is. */
+function HostedNote() {
+  const { data } = useApp();
+  if (!data?.firm.hosted) return null;
+  return <p className="hosted-note">Sample firm · your changes are private to this browser and reset after 24 hours.</p>;
+}
+
+/** The look-ahead clock: judge every case as of another day, to watch waiting periods end. Actions pause until you come back to today. */
 function Clock() {
   const { asOf, data, setAsOf } = useApp();
   const shift = daysBetween(data.today, asOf);
@@ -256,37 +367,59 @@ function Clock() {
   );
 }
 
-export function Top({ title, sub, back, tabs, children }: { title: ReactNode; sub?: ReactNode; back?: { href: string; label: string }; tabs?: ReactNode; children?: ReactNode }) {
-  const { query, setQuery } = useApp();
+/** The banner under the top bar while the clock is off today: reading stays free, actions pause. */
+function LookAheadBanner() {
+  const { data, asOf, setAsOf } = useApp();
+  if (asOf === data.today) return null;
   return (
-    <header className={tabs ? "top with-tabs" : "top"}>
-      <div style={{ minWidth: 0 }}>
-        {back && (
-          <a className="back" href={back.href}>
-            <ArrowLeft size={14} /> {back.label}
-          </a>
-        )}
-        <h1>{title}</h1>
-        {sub && <p>{sub}</p>}
-      </div>
-      <div className="top-actions">
-        <label className="search">
-          <Search size={16} />
-          <input
-            type="search"
-            aria-label="Search clients"
-            placeholder="Search clients or cases"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              if (e.target.value && !location.hash.startsWith("#/library")) location.hash = "#/library";
-            }}
-          />
-        </label>
-        <Clock />
-        {children}
-      </div>
-      {tabs && <div className="top-tabs">{tabs}</div>}
-    </header>
+    <div className="banner lookahead" role="status">
+      <span>
+        {lookingAhead(asOf, data.today) ? "Looking ahead" : "Looking back"} to {fmtShort(asOf, data.today)}. Actions are paused.
+      </span>
+      <button className="btn small" type="button" onClick={() => setAsOf(null)}>
+        Back to today
+      </button>
+    </div>
+  );
+}
+
+export function Top({ title, sub, back, tabs, children }: { title: ReactNode; sub?: ReactNode; back?: { href: string; label: string }; tabs?: ReactNode; children?: ReactNode }) {
+  const { query, setQuery, startTour } = useApp();
+  return (
+    <>
+      <header className={tabs ? "top with-tabs" : "top"}>
+        <div style={{ minWidth: 0 }}>
+          {back && (
+            <a className="back" href={back.href}>
+              <ArrowLeft size={14} /> {back.label}
+            </a>
+          )}
+          <h1>{title}</h1>
+          {sub && <p>{sub}</p>}
+        </div>
+        <div className="top-actions">
+          <label className="search">
+            <Search size={16} />
+            <input
+              type="search"
+              aria-label="Search clients"
+              placeholder="Search clients or cases"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                if (e.target.value && !location.hash.startsWith("#/library")) location.hash = "#/library";
+              }}
+            />
+          </label>
+          <Clock />
+          <button className="btn" type="button" onClick={startTour} title="Take the tour of the dashboard">
+            <Compass size={16} /> Tour
+          </button>
+          {children}
+        </div>
+        {tabs && <div className="top-tabs">{tabs}</div>}
+      </header>
+      <LookAheadBanner />
+    </>
   );
 }

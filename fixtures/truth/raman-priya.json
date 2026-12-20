@@ -1,0 +1,283 @@
+{
+  "caseId": "raman-priya",
+  "note": "Papers: cr-43-arrest-report.pdf, jail-screening.pdf, magistrates-warning.pdf, da-decline-letter.pdf, intake-sheet.pdf. The decline was printed and scanned.",
+  "expected": "Expunction waiting until 2026-12-18: no charge filed for a Class B misdemeanor, one year after the arrest on 2025-12-18 (art. 55A.052(a)(2)).",
+  "documents": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charge_declined",
+      "title": "Notice Of Charge Refusal"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet",
+      "title": "Client Intake"
+    }
+  ],
+  "facts": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Priya Raman"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1997-04-22"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "A"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-72-5968"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99263054"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "3407 Riverstone Loop, Sugar Land, TX 77479"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX65972783"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9878807560"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2025-12-18"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Sugar Land Police Department"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-25-1218-061"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "CRIMINAL TRESPASS"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 30.05"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2025-12-18"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Priya Raman"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1997-04-22"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Priya Raman"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2025-12-18"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Sugar Land Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "CRIMINAL TRESPASS"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "person_name",
+      "value": "Priya Raman"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "arrest_date",
+      "value": "2025-12-18"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "arresting_agency",
+      "value": "Sugar Land Police Department"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "offense",
+      "value": "Criminal Trespass"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "disposition",
+      "value": "not_filed"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "disposition_date",
+      "value": "2026-01-09"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Asian"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99263054"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-72-5968"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "3407 Riverstone Loop, Sugar Land, TX 77479"
+    }
+  ],
+  "expectedResult": {
+    "status": "waiting",
+    "remedy": "expunction",
+    "eligibleOn": "2026-12-18",
+    "rule": "55A.052"
+  }
+}

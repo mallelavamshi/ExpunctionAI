@@ -1,188 +1,325 @@
 {
   "caseId": "nguyen-tasha",
-  "note": "Faxed 4-page court packet (cover, information, dismissal, scratch notes) + a skewed booking scan with a coffee ring, handwriting and a RECEIVED stamp whose date is not the arrest date.",
+  "note": "Papers: cr-43-arrest-report.pdf, magistrates-warning.pdf, information.pdf, motion-and-order-to-dismiss.pdf, intake-sheet.pdf. The information was printed and faxed. The motion was printed and faxed.",
   "expected": "Expunction eligible since 2022-03-11: dismissed because the arrest rested on false information (art. 55A.053).",
   "documents": [
     {
-      "file": "booking.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "booking_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "magistrates-warning.pdf",
       "pages": [
         1
       ],
-      "docType": "other"
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "information.pdf",
       "pages": [
-        2
+        1
       ],
-      "docType": "charging_instrument"
+      "docType": "charging_instrument",
+      "title": "Information"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "pages": [
-        3
+        1
       ],
-      "docType": "dismissal_order"
+      "docType": "dismissal_order",
+      "title": "Motion to Dismiss"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "intake-sheet.pdf",
       "pages": [
-        4
+        1
       ],
-      "docType": "other"
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "booking.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Tasha Nguyen"
     },
     {
-      "file": "booking.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "1995-05-02"
     },
     {
-      "file": "booking.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "A"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-36-8152"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99240751"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "2615 Saltgrass Way, Houston, TX 77025"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX92358499"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9584825196"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2021-09-17"
     },
     {
-      "file": "booking.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
-      "value": "Houston Police Dept"
+      "value": "Houston Police Department"
     },
     {
-      "file": "booking.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-21-0917-332"
     },
     {
-      "file": "booking.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense",
-      "value": "Criminal Mischief >=$100<$750"
+      "value": "CRIM MISCHIEF >=$100<$750"
     },
     {
-      "file": "booking.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 28.03(b)(2)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense_level",
       "value": "class_b"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2021-09-17"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Tasha Nguyen"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2021-09-17"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Houston Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "CRIM MISCHIEF >=$100<$750"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "information.pdf",
       "docType": "charging_instrument",
       "field": "person_name",
       "value": "Tasha Nguyen"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "information.pdf",
       "docType": "charging_instrument",
       "field": "cause_number",
       "value": "2398804"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "information.pdf",
       "docType": "charging_instrument",
       "field": "court",
       "value": "County Criminal Court at Law No. 7"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "information.pdf",
       "docType": "charging_instrument",
       "field": "county",
       "value": "Harris"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "information.pdf",
       "docType": "charging_instrument",
       "field": "offense",
-      "value": "Criminal Mischief >=$100<$750"
+      "value": "Criminal Mischief >= $100 < $750"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "information.pdf",
       "docType": "charging_instrument",
       "field": "statute",
       "value": "Penal Code § 28.03(b)(2)"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "information.pdf",
       "docType": "charging_instrument",
       "field": "offense_level",
       "value": "class_b"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "information.pdf",
       "docType": "charging_instrument",
       "field": "offense_date",
       "value": "2021-09-17"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "information.pdf",
       "docType": "charging_instrument",
       "field": "filing_date",
       "value": "2021-09-29"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX92358499"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9584825196"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "person_name",
       "value": "Tasha Nguyen"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "cause_number",
       "value": "2398804"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "court",
       "value": "County Criminal Court at Law No. 7"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "county",
       "value": "Harris"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "offense",
-      "value": "Criminal Mischief >=$100<$750"
+      "value": "Criminal Mischief >= $100 < $750"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "disposition",
       "value": "dismissed"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "disposition_date",
       "value": "2022-03-11"
     },
     {
-      "file": "court-packet.pdf",
+      "file": "motion-and-order-to-dismiss.pdf",
       "docType": "dismissal_order",
       "field": "dismissal_reason",
       "value": "the arrest was based on false information provided by the complaining witness"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Asian"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99240751"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-36-8152"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "2615 Saltgrass Way, Houston, TX 77025"
     }
-  ]
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "expunction",
+    "eligibleOn": "2022-03-11",
+    "rule": "55A.053"
+  }
 }

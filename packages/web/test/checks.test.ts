@@ -169,14 +169,14 @@ describe("checkOutreach", () => {
 
   const ctx = {
     firstName: "Rosa",
-    firmName: "Reyes Defense Law",
-    lawyerName: "Ana Reyes",
+    firmName: "Quintavalle Defense Law",
+    lawyerName: "Ana Quintavalle",
     forbidden,
   };
 
   const good = {
-    subject: "A note from Reyes Defense Law",
-    body: "Hi Rosa,\n\nIt's Ana Reyes from Reyes Defense Law. We have an update that may help you, and checking it is free. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Reyes\nReyes Defense Law",
+    subject: "A note from Quintavalle Defense Law",
+    body: "Hi Rosa,\n\nIt's Ana Quintavalle from Quintavalle Defense Law. We have an update that may help you, and checking it is free. For your privacy, please confirm it's you before we share anything: {{portal_link}}\n\nIf you'd rather not hear from us, reply STOP.\n\nAna Quintavalle\nQuintavalle Defense Law",
   };
 
   it("passes every check for a good draft", () => {
@@ -274,10 +274,10 @@ describe("checkOutreach", () => {
   });
 
   it("fails signed when the lawyer's name is missing", () => {
-    const draft = { ...good, body: good.body.replaceAll("Ana Reyes", "A. R.") };
+    const draft = { ...good, body: good.body.replaceAll("Ana Quintavalle", "A. R.") };
     const result = byId(checkOutreach(draft, ctx), "signed");
     expect(result.ok).toBe(false);
-    expect(result.detail).toContain("Ana Reyes");
+    expect(result.detail).toContain("Ana Quintavalle");
   });
 
   it("fails no_promises when the body promises an outcome", () => {
@@ -361,13 +361,13 @@ describe("checkExplanation", () => {
   };
 
   const eligibleExpunctionText =
-    "Good news, Rosa. Based on the records we reviewed, you appear eligible for an expunction of your case in Texas. An expunction can clear the arrest record from public view once a judge grants it. A lawyer from Reyes Defense Law will review this determination before anything is filed, and an attorney will go over the details with you.";
+    "Good news, Rosa. Based on the records we reviewed, you appear eligible for an expunction of your case in Texas. An expunction can clear the arrest record from public view once a judge grants it. A lawyer from Quintavalle Defense Law will review this determination before anything is filed, and an attorney will go over the details with you.";
 
   const waitingExpunctionText =
-    "Rosa, based on the records we reviewed, your case looks like a good fit for an expunction, but the waiting period is still running. You should be eligible on January 21, 2027. A lawyer from Reyes Defense Law will review your file, and an attorney can answer questions before then.";
+    "Rosa, based on the records we reviewed, your case looks like a good fit for an expunction, but the waiting period is still running. You should be eligible on January 21, 2027. A lawyer from Quintavalle Defense Law will review your file, and an attorney can answer questions before then.";
 
   const eligibleNondisclosureText =
-    "Rosa, good news: after reviewing your records, you appear eligible to ask a court for an order of nondisclosure. That order seals the case from most public searches, so employers and landlords will not see it. A lawyer at Reyes Defense Law will review the filing, and an attorney will walk you through each step.";
+    "Rosa, good news: after reviewing your records, you appear eligible to ask a court for an order of nondisclosure. That order seals the case from most public searches, so employers and landlords will not see it. A lawyer at Quintavalle Defense Law will review the filing, and an attorney will walk you through each step.";
 
   it("passes a good eligible expunction explanation", () => {
     const checks = checkExplanation(eligibleExpunctionText, eligibleExpunction);
@@ -442,7 +442,7 @@ describe("checkExplanation", () => {
 
   it("fails lawyer_reviews when no lawyer or attorney is mentioned", () => {
     const text = eligibleExpunctionText.replace(
-      "A lawyer from Reyes Defense Law will review this determination before anything is filed, and an attorney will go over the details with you.",
+      "A lawyer from Quintavalle Defense Law will review this determination before anything is filed, and an attorney will go over the details with you.",
       "Our team will review this determination before anything is filed.",
     );
     const result = byId(checkExplanation(text, eligibleExpunction), "lawyer_reviews");
@@ -540,6 +540,121 @@ describe("screenReviewIssues", () => {
     );
     expect(r.outdatedLaw).toHaveLength(3);
     expect(r.kept).toHaveLength(0);
+  });
+
+  it("sets aside an issue the proofreader itself says needs no change", () => {
+    const r = screenReviewIssues(
+      [
+        issue("The evidence is insufficent.", "The limitations period has indeed passed, so both are consistent. No issue.", "No change needed."),
+        issue("The evidence is insufficent.", "The two dates agree.", "No correction is required."),
+      ],
+      draft,
+    );
+    expect(r.cleared).toHaveLength(2);
+    expect(r.kept).toHaveLength(0);
+  });
+
+  describe("flags whose own fix changes nothing", () => {
+    const packet = [
+      "In the County Criminal Court at Law No. 1",
+      "1st offense: County Court number: 7",
+      "1st offense: court: County Criminal Court at Law No. 7",
+      "2nd offense: date dismissed, month: 6",
+      "2nd offense: date dismissed, day: 2",
+      "2nd offense: date dismissed, year: 2021",
+      "The wait before filing: 5 years (felony)",
+      "The evidence is insufficent.",
+    ].join("\n");
+
+    it("sets aside a fix that asks for the wording the line already has", () => {
+      const r = screenReviewIssues(
+        [
+          issue(
+            "In the County Criminal Court at Law No. 1",
+            "The caption names the court as \"County Criminal Court at Law No. 1,\" which is not a real court name.",
+            "Use the same court name throughout, e.g., \"County Criminal Court at Law No. 1\" as given in the letter.",
+          ),
+          issue(
+            "2nd offense: date dismissed, month: 6\n2nd offense: date dismissed, day: 2\n2nd offense: date dismissed, year: 2021",
+            "The second offense's dismissal date is cut off mid-field: the month line ends at \"6\" with no value.",
+            "Complete the month field (e.g., \"2nd offense: date dismissed, month: 6\") so it matches the first offense.",
+          ),
+        ],
+        packet,
+      );
+      expect(r.cleared).toHaveLength(2);
+      expect(r.kept).toHaveLength(0);
+    });
+
+    it("keeps a fix that asks for new wording, or to delete what the line says", () => {
+      const r = screenReviewIssues(
+        [
+          issue("The evidence is insufficent.", "Misspelled.", "Spell it \"insufficient\"."),
+          issue("The evidence is insufficent.", "A stray word.", "Delete \"insufficent\"."),
+        ],
+        packet,
+      );
+      expect(r.kept).toHaveLength(2);
+    });
+
+    it("sets aside a court named once by the form's label and once in full, when kind and number agree", () => {
+      const r = screenReviewIssues(
+        [
+          issue(
+            "1st offense: County Court number: 7",
+            "The petition gives the charge's court only as \"County Court number: 7\", which does not identify the court the way the order does (\"County Criminal Court at Law No. 7\").",
+            "State the court consistently on both forms.",
+          ),
+          issue(
+            "1st offense: court: County Criminal Court at Law No. 7",
+            "The order names the court as \"County Criminal Court at Law No. 7\" while the petition's court field reads only \"County Court number: 7\", so the two forms disagree on the court's identity.",
+            "Use the same court name in both the petition and the order.",
+          ),
+        ],
+        packet,
+      );
+      expect(r.cleared).toHaveLength(2);
+    });
+
+    it("keeps two courts with different numbers, kinds or counties", () => {
+      const r = screenReviewIssues(
+        [
+          issue("1st offense: County Court number: 7", "The petition says County Court number: 7 but the order says County Criminal Court at Law No. 9.", "Use No. 9."),
+          issue("1st offense: County Court number: 7", "The petition says County Court number: 7 but the order is from the 7th District Court.", "Name the district court."),
+          issue("1st offense: court: County Criminal Court at Law No. 7", "County Criminal Court at Law No. 7 is in Harris County, but the caption says Brazoria County for County Court number: 7.", "Fix the county."),
+        ],
+        packet,
+      );
+      expect(r.kept).toHaveLength(3);
+    });
+
+    it("sets aside a claim that the wait hasn't run: drafting needs the rules to find it has", () => {
+      const r = screenReviewIssues(
+        [
+          issue(
+            "The wait before filing: 5 years (felony)",
+            "The deferred adjudication ended 9/19/2020 and the petition is filed 6/26/2026, which is less than 5 years and 9 months after discharge, so the stated wait period has not elapsed.",
+            "Confirm the applicable wait period and correct it.",
+          ),
+        ],
+        packet,
+      );
+      expect(r.cleared).toHaveLength(1);
+    });
+
+    it("keeps a wait the draft states two ways", () => {
+      const r = screenReviewIssues(
+        [issue("The wait before filing: 5 years (felony)", "This line says 5 years, but section II says 2 years.", "Use one wait.")],
+        packet,
+      );
+      expect(r.kept).toHaveLength(1);
+    });
+  });
+
+  it("keeps an issue that only mentions \"no issue\" on the way to a real fix", () => {
+    const r = screenReviewIssues([issue("The evidence is insufficent.", "The date is no issue, but insufficent is misspelled.", "Spell it insufficient.")], draft);
+    expect(r.kept).toHaveLength(1);
+    expect(r.cleared).toHaveLength(0);
   });
 
   it("keeps real issues that mention Chapter 55A", () => {

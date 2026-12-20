@@ -1,0 +1,621 @@
+{
+  "caseId": "mehta-dev",
+  "readAt": "2026-12-18T18:02:04.732Z",
+  "files": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.9,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "NOTICE OF CHARGE REFUSAL",
+      "rotation": 0
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "rotation": 0
+    }
+  ],
+  "facts": [
+    {
+      "field": "trn",
+      "value": "9116144082",
+      "quote": "TRN 9116144082",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2025-12-29",
+      "quote": "DATE OF ARREST (DOA) 12-29-2025",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sid",
+      "value": "TX31447440",
+      "quote": "DPS NO. (SID) TX31447440",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Dev Mehta",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) MEHTA, DEV",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1995-08-22",
+      "quote": "DATE OF BIRTH (DOB) 8-22-1995",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "A",
+      "quote": "RACE A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-37-8845",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-37-8845",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99701264",
+      "quote": "DRIVER LICENSE NO. (DLN) 99701264",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "4408 RIVERSTONE LOOP, SUGAR LAND, TX 77479",
+      "quote": "ADDRESS 4408 RIVERSTONE LOOP, SUGAR LAND, TX 77479",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "SUGAR LAND POLICE DEPARTMENT",
+      "quote": "CHARGING AGENCY NAME SUGAR LAND POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-25-1229-202",
+      "quote": "BOOKING # TEST-25-1229-202",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "cause_number",
+      "value": "2025-0144279",
+      "quote": "AGENCY CASE NO. (OCA) 2025-0144279",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "CRIM MISCHIEF >=$100<$750",
+      "quote": "OFFENSE LITERAL (AOL) CRIM MISCHIEF >=$100<$750",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 28.03(B)(2)",
+      "quote": "STATUTE CITATION (CIT) PC 28.03(B)(2)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "MISDEMEANOR (A, B or C) B",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2025-12-29",
+      "quote": "DATE OF OFFENSE (DOO) 12-29-2025",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Dev Mehta",
+      "quote": "Re: State of Texas v. Dev Mehta",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2025-12-29",
+      "quote": "Arrest date: December 29, 2025",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Sugar Land Police Department",
+      "quote": "Arresting agency: Sugar Land Police Department",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Fort Bend",
+      "quote": "Fort Bend County, Texas - Intake Division",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "Criminal Mischief >= $100 < $750",
+      "quote": "Offense referred: Criminal Mischief >= $100 < $750 (Class B Misdemeanor)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Criminal Mischief >= $100 < $750 (Class B Misdemeanor)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "not_filed",
+      "quote": "this office has declined to file charges against Dev Mehta for the offense referred above",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2026-01-20",
+      "quote": "January 20, 2026",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Dev Mehta",
+      "quote": "Name: Dev Mehta",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1995-08-22",
+      "quote": "Date of birth: 08/22/1995",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex: Male",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "Asian",
+      "quote": "Race: Asian",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99701264",
+      "quote": "Driver's license (Texas): 99701264",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-37-8845",
+      "quote": "Social Security No.: 000-37-8845",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "4408 Riverstone Loop, Sugar Land, TX 77479",
+      "quote": "Address at the time of the arrest: 4408 Riverstone Loop, Sugar Land, TX 77479",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "FORT BEND",
+      "quote": "County: FORT BEND",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "MEHTA DEV",
+      "quote": "Inmate's Name: MEHTA DEV",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Gender: M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1985-08-22",
+      "quote": "DOB: 08/22/1985",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 718,
+      "tokensIn": 997,
+      "tokensOut": 116,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "da-decline-letter.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 903,
+      "tokensIn": 2110,
+      "tokensOut": 119,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1312,
+      "tokensIn": 1876,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1356,
+      "tokensIn": 1879,
+      "tokensOut": 119,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 949,
+      "tokensIn": 1590,
+      "tokensOut": 392,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "da-decline-letter.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1400,
+      "tokensIn": 2719,
+      "tokensOut": 468,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1728,
+      "tokensIn": 2496,
+      "tokensOut": 992,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1886,
+      "tokensIn": 2499,
+      "tokensOut": 227,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 3321,
+    "calls": 8,
+    "tokensIn": 16166,
+    "tokensOut": 2558,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 8
+    },
+    "verification": {
+      "verified": 15,
+      "needs_confirmation": 21,
+      "illegible": 0,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

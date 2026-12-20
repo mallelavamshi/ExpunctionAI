@@ -1,0 +1,325 @@
+{
+  "caseId": "tanaka-kevin",
+  "note": "Papers: cr-43-arrest-report.pdf, magistrates-warning.pdf, information.pdf, motion-and-order-to-dismiss.pdf, intake-sheet.pdf.",
+  "expected": "Expunction eligible since 2024-08-30: dismissed because the Defendant successfully completed a pretrial intervention program authorized under Section 76.011, Government Code (art. 55A.053).",
+  "documents": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
+    },
+    {
+      "file": "information.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument",
+      "title": "Information"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dismissal_order",
+      "title": "Motion to Dismiss"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet",
+      "title": "Client Intake"
+    }
+  ],
+  "facts": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Kevin Tanaka"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1993-03-22"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "A"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-71-2490"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99156287"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "2301 Live Oak Trace, Missouri City, TX 77489"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX60489916"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9367046308"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2024-01-16"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Missouri City Police Department"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-24-0116-304"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "THEFT PROP >=$750<$2,500"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 31.03(e)(3)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2024-01-16"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Kevin Tanaka"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2024-01-16"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Missouri City Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "THEFT PROP >=$750<$2,500"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Kevin Tanaka"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "24-CCL-0148"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Court at Law No. 1"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Theft of Property >= $750 < $2,500"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(3)"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2024-01-16"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2024-02-01"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX60489916"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9367046308"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "person_name",
+      "value": "Kevin Tanaka"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "cause_number",
+      "value": "24-CCL-0148"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "court",
+      "value": "County Court at Law No. 1"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "offense",
+      "value": "Theft of Property >= $750 < $2,500"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition",
+      "value": "dismissed"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition_date",
+      "value": "2024-08-30"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "dismissal_reason",
+      "value": "the Defendant successfully completed a pretrial intervention program authorized under Section 76.011, Government Code"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Asian"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99156287"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-71-2490"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "2301 Live Oak Trace, Missouri City, TX 77489"
+    }
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "expunction",
+    "eligibleOn": "2024-08-30",
+    "rule": "55A.053"
+  }
+}

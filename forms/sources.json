@@ -1,0 +1,284 @@
+{
+  "note": "Official blank forms the app fills. `pnpm forms` downloads each into forms/blank/<file> and checks its sha256; the files are not committed. TexasLawHelp.org's disclaimer asks users not to sell or profit from its forms: ask Texas Legal Services Center (SRLP@tlsc.org) before any commercial use.",
+  "downloaded": "2026-12-17",
+  "forms": [
+    {
+      "id": "crt-acr-101",
+      "number": "CRT-ACR-101",
+      "title": "Petition for Expunction of Criminal Records (Charges dismissed or quashed)",
+      "kind": "petition",
+      "use": [
+        "expunction:dismissed"
+      ],
+      "publisher": "TexasLawHelp.org (Texas Legal Services Center)",
+      "url": "https://texaslawhelp.org/form/petition-for-expunction-of-criminal-records-charges-dismissed-or-quashed",
+      "file": "texaslawhelp/petition-for-expunction-of-criminal-records-charges-dismissed-or-quashed.pdf",
+      "bytes": 1550582,
+      "sha256": "0e6ef6cc135ded2cb4a991487a40183c2fe2fc35c270d9d1ceea5524dad586bc"
+    },
+    {
+      "id": "cv-expu-100",
+      "number": "CV-EXPU-100",
+      "title": "Petition for Expunction of Criminal Records (No charges filed)",
+      "kind": "petition",
+      "use": [
+        "expunction:not_filed"
+      ],
+      "publisher": "TexasLawHelp.org (Texas Legal Services Center)",
+      "url": "https://texaslawhelp.org/form/petition-for-expunction-of-criminal-records-charges-not-filed",
+      "file": "texaslawhelp/petition-for-expunction-of-criminal-records-charges-not-filed.pdf",
+      "bytes": 1526626,
+      "sha256": "da368f3a65878cecfacc949534fe6366d3c219e2e3edbc58746b39cdeef426c6"
+    },
+    {
+      "id": "crt-acr-104",
+      "number": "CRT-ACR-104",
+      "title": "Additional Arrest Exhibit (Charges dismissed or quashed)",
+      "kind": "exhibit",
+      "use": [
+        "expunction:dismissed"
+      ],
+      "publisher": "TexasLawHelp.org (Texas Legal Services Center)",
+      "url": "https://texaslawhelp.org/form/additional-arrest-exhibit-charges-dismissed-or-quashed",
+      "file": "texaslawhelp/additional-arrest-exhibit-charges-dismissed-or-quashed.pdf",
+      "bytes": 710904,
+      "sha256": "a88e8df47080e62c5a0f9e80a5fe5c59c0cc523efedae4358859b0be58dd7552"
+    },
+    {
+      "id": "crt-acr-103",
+      "number": "CRT-ACR-103",
+      "title": "Additional Arrest Exhibit (No charges filed)",
+      "kind": "exhibit",
+      "use": [
+        "expunction:not_filed"
+      ],
+      "publisher": "TexasLawHelp.org (Texas Legal Services Center)",
+      "url": "https://texaslawhelp.org/form/additional-arrest-exhibit-charges-not-filed",
+      "file": "texaslawhelp/additional-arrest-exhibit-charges-not-filed.pdf",
+      "bytes": 775651,
+      "sha256": "fe09656b435406f617716d829e033dcb4ef52295ec408e6a614918b9621dd8cf"
+    },
+    {
+      "id": "crt-acr-202",
+      "number": "CRT-ACR-202",
+      "title": "Order Granting Expunction of Criminal Records (Dismissed or quashed)",
+      "kind": "order",
+      "use": [
+        "expunction:dismissed"
+      ],
+      "publisher": "TexasLawHelp.org (Texas Legal Services Center)",
+      "url": "https://texaslawhelp.org/form/order-granting-expunction-of-criminal-records-charges-dismissed-or-quashed",
+      "file": "texaslawhelp/order-granting-expunction-of-criminal-records-charges-dismissed-or-quashed.pdf",
+      "bytes": 1233843,
+      "sha256": "bdd2865adc5421eacb0bb6d96d217a415113d4c1efe65f137b9f3748125d72ac"
+    },
+    {
+      "id": "crt-acr-203",
+      "number": "CRT-ACR-203",
+      "title": "Order Granting Expunction (Dismissed or quashed, with additional arrests where no charges were filed)",
+      "kind": "order",
+      "use": [
+        "expunction:dismissed+not_filed"
+      ],
+      "publisher": "TexasLawHelp.org (Texas Legal Services Center)",
+      "url": "https://texaslawhelp.org/form/order-granting-expunction-of-criminal-records-charges-dismissed-or-quashed-with-additional-arrests",
+      "file": "texaslawhelp/order-granting-expunction-of-criminal-records-charges-dismissed-or-quashed-with-additional-arrests.pdf",
+      "bytes": 852259,
+      "sha256": "875c582b9f20edc316908bcd047f82a74271451ecce370fe541062729e300e3b"
+    },
+    {
+      "id": "crt-acr-201",
+      "number": "CRT-ACR-201",
+      "title": "Order Granting Expunction of Criminal Records (Charges not filed)",
+      "kind": "order",
+      "use": [
+        "expunction:not_filed"
+      ],
+      "publisher": "TexasLawHelp.org (Texas Legal Services Center)",
+      "url": "https://texaslawhelp.org/form/order-granting-expunction-of-criminal-records-charges-not-filed",
+      "file": "texaslawhelp/order-granting-expunction-of-criminal-records-charges-not-filed.pdf",
+      "bytes": 1220930,
+      "sha256": "31db7e4e742a0a3758ef512f279a72d6aabb463bcc59962999f7337bf1c33d50"
+    },
+    {
+      "id": "crt-expu-110",
+      "number": "CRT-Expu-110",
+      "title": "Notice of Expunction Hearing",
+      "kind": "notice",
+      "use": [
+        "expunction:*"
+      ],
+      "publisher": "TexasLawHelp.org (Texas Legal Services Center)",
+      "url": "https://texaslawhelp.org/form/notice-of-expunction-hearing",
+      "file": "texaslawhelp/notice-of-expunction-hearing.pdf",
+      "bytes": 689861,
+      "sha256": "3d5b9150149669282b9d7fb029185b1d20142a27b84e66997242232eca061cf2"
+    },
+    {
+      "id": "criminal-record-contact-list",
+      "number": null,
+      "title": "Criminal Record Contact List (agencies that may hold records)",
+      "kind": "reference",
+      "use": [],
+      "publisher": "TexasLawHelp.org (Texas Legal Services Center)",
+      "url": "https://texaslawhelp.org/form/criminal-record-contact-list",
+      "file": "texaslawhelp/criminal-record-contact-list.pdf",
+      "bytes": 630469,
+      "sha256": "e5b373b783e4ef692b8296cf3ae9769c83ce5f25eb1191e1540231454887de97"
+    },
+    {
+      "id": "04-20-2022-order-of-nondisclosure-sec-411-072",
+      "number": null,
+      "title": "Order of Nondisclosure, Gov't Code 411.072",
+      "kind": "order",
+      "use": [
+        "nondisclosure:411.072"
+      ],
+      "publisher": "Texas Office of Court Administration (txcourts.gov)",
+      "url": "https://txcourts.gov/media/1454663/04-20-2022-order-of-nondisclosure-sec-411-072.pdf",
+      "file": "txcourts/04-20-2022-order-of-nondisclosure-sec-411-072.pdf",
+      "bytes": 88342,
+      "sha256": "7e35a724b6de6aac1f0cc11296596377df19786e597090c73384c87fd067fa39"
+    },
+    {
+      "id": "instructions-letter-for-order-of-nondisclosure-under-section-411072",
+      "number": null,
+      "title": "Instructions and model letter asking for an order of nondisclosure under 411.072",
+      "kind": "petition",
+      "use": [
+        "nondisclosure:411.072"
+      ],
+      "publisher": "Texas Office of Court Administration (txcourts.gov)",
+      "url": "https://txcourts.gov/media/1463062/instructions-letter-for-order-of-nondisclosure-under-section-411072.pdf",
+      "file": "txcourts/instructions-letter-for-order-of-nondisclosure-under-section-411072.pdf",
+      "bytes": 259157,
+      "sha256": "c479516495c675b02804b1c109c68bbf9bd748d336d16304bb40f85959d8fe2f"
+    },
+    {
+      "id": "petition-for-nondisclosure-under-section-411-0725-2022",
+      "number": null,
+      "title": "Petition for Order of Nondisclosure under 411.0725",
+      "kind": "petition",
+      "use": [
+        "nondisclosure:411.0725"
+      ],
+      "publisher": "Texas Office of Court Administration (txcourts.gov)",
+      "url": "https://txcourts.gov/media/1454243/petition-for-nondisclosure-under-section-411-0725-2022.pdf",
+      "file": "txcourts/petition-for-nondisclosure-under-section-411-0725-2022.pdf",
+      "bytes": 213699,
+      "sha256": "2eb2e9699e0803d0fa0766cbb1fad38f088a8d8b15a18b21add93da5e879ae67"
+    },
+    {
+      "id": "order-of-nondisclosure-under-section-4110725-411073-or-4110735-2022",
+      "number": null,
+      "title": "Order of Nondisclosure under 411.0725, 411.073 or 411.0735",
+      "kind": "order",
+      "use": [
+        "nondisclosure:411.0725",
+        "nondisclosure:411.073",
+        "nondisclosure:411.0735"
+      ],
+      "publisher": "Texas Office of Court Administration (txcourts.gov)",
+      "url": "https://txcourts.gov/media/1454241/order-of-nondisclosure-under-section-4110725-411073-or-4110735-2022.pdf",
+      "file": "txcourts/order-of-nondisclosure-under-section-4110725-411073-or-4110735-2022.pdf",
+      "bytes": 110504,
+      "sha256": "6a60f72ac40a776ca721f99fede4eb1397da83c68b07d11d3c931d4e5d4f6680"
+    },
+    {
+      "id": "04-20-2022-petition-for-nondisclosure-under-section-411-0726-2022",
+      "number": null,
+      "title": "Petition for Order of Nondisclosure under 411.0726",
+      "kind": "petition",
+      "use": [
+        "nondisclosure:411.0726"
+      ],
+      "publisher": "Texas Office of Court Administration (txcourts.gov)",
+      "url": "https://txcourts.gov/media/1454245/04-20-2022-petition-for-nondisclosure-under-section-411-0726-2022.pdf",
+      "file": "txcourts/04-20-2022-petition-for-nondisclosure-under-section-411-0726-2022.pdf",
+      "bytes": 193841,
+      "sha256": "0ef70a8afe2521b0173a210b8ac22eee503c6231c0cf71fcd3c6a91af82db27d"
+    },
+    {
+      "id": "order-of-nondisclosure-sec-411-0726-dwi-2022",
+      "number": null,
+      "title": "Order of Nondisclosure under 411.0726 (DWI)",
+      "kind": "order",
+      "use": [
+        "nondisclosure:411.0726"
+      ],
+      "publisher": "Texas Office of Court Administration (txcourts.gov)",
+      "url": "https://txcourts.gov/media/1454246/order-of-nondisclosure-sec-411-0726-dwi-2022.pdf",
+      "file": "txcourts/order-of-nondisclosure-sec-411-0726-dwi-2022.pdf",
+      "bytes": 110549,
+      "sha256": "c2b4c3ecf0033ef5af21ae05eaf79f7be197228150c5d6e752d1d423736d2b06"
+    },
+    {
+      "id": "04-26-2022-petition-for-nondisclosure-under-section-411-073-2022",
+      "number": null,
+      "title": "Petition for Order of Nondisclosure under 411.073",
+      "kind": "petition",
+      "use": [
+        "nondisclosure:411.073"
+      ],
+      "publisher": "Texas Office of Court Administration (txcourts.gov)",
+      "url": "https://txcourts.gov/media/1454285/04-26-2022-petition-for-nondisclosure-under-section-411-073-2022.pdf",
+      "file": "txcourts/04-26-2022-petition-for-nondisclosure-under-section-411-073-2022.pdf",
+      "bytes": 199537,
+      "sha256": "0f60ff4c10f3f670356907a4d571285e247b796980c674c9bd64737cdd6a068a"
+    },
+    {
+      "id": "04-26-2022-petition-for-nondisclosure-under-section-411-0735-2022",
+      "number": null,
+      "title": "Petition for Order of Nondisclosure under 411.0735",
+      "kind": "petition",
+      "use": [
+        "nondisclosure:411.0735"
+      ],
+      "publisher": "Texas Office of Court Administration (txcourts.gov)",
+      "url": "https://txcourts.gov/media/1454264/04-26-2022-petition-for-nondisclosure-under-section-411-0735-2022.pdf",
+      "file": "txcourts/04-26-2022-petition-for-nondisclosure-under-section-411-0735-2022.pdf",
+      "bytes": 215067,
+      "sha256": "da0bd63c66a6ee35a7a0659556a02268f1fd6053ebf7419e912b78fd3fb3dd13"
+    },
+    {
+      "id": "2nd-final-petition-for-nondisclosure-under-section-411-0736",
+      "number": null,
+      "title": "Petition for Order of Nondisclosure under 411.0736",
+      "kind": "petition",
+      "use": [
+        "nondisclosure:411.0736"
+      ],
+      "publisher": "Texas Office of Court Administration (txcourts.gov)",
+      "url": "https://txcourts.gov/media/1454269/2nd-final-petition-for-nondisclosure-under-section-411-0736.pdf",
+      "file": "txcourts/2nd-final-petition-for-nondisclosure-under-section-411-0736.pdf",
+      "bytes": 199202,
+      "sha256": "e8e7dee3c0843a65921ace2545c79034841961d9a131ac31e3d8cf18fd6701db"
+    },
+    {
+      "id": "04-26-2022-order-of-nondisclosure-sec-411-0736",
+      "number": null,
+      "title": "Order of Nondisclosure under 411.0736",
+      "kind": "order",
+      "use": [
+        "nondisclosure:411.0736"
+      ],
+      "publisher": "Texas Office of Court Administration (txcourts.gov)",
+      "url": "https://txcourts.gov/media/1454270/04-26-2022-order-of-nondisclosure-sec-411-0736.pdf",
+      "file": "txcourts/04-26-2022-order-of-nondisclosure-sec-411-0736.pdf",
+      "bytes": 108945,
+      "sha256": "50e648a3dcaf7db606d23839e2b9ac70b919fe51bab0708a1803e5c37dcd0a5e"
+    },
+    {
+      "id": "dallas-district-clerk-expunction-petition-2025-08",
+      "number": null,
+      "title": "Dallas County District Clerk: Petition for Expunction (Chapter 55A, all grounds; Dallas County caption)",
+      "kind": "reference",
+      "use": [],
+      "publisher": "Dallas County District Clerk",
+      "url": "https://www.dallascounty.org/Assets/uploads/docs/district-clerk/downloadable_forms/Petition-DC-Website-Rev.-Aug-2025.pdf",
+      "file": "county/dallas-district-clerk-expunction-petition-2025-08.pdf",
+      "bytes": 249664,
+      "sha256": "7900341ecbda8bb687d49b404b087fa28bfbf6e602b2c57e8da8edb9cdbc0c92"
+    }
+  ]
+}

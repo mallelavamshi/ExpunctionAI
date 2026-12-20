@@ -20,6 +20,26 @@ const COURT = new Set<DocType>([
 const ARREST = new Set<DocType>(["booking_sheet", "dps_criminal_history", "charge_declined"]);
 const PERSON = new Set(["person_name", "date_of_birth"]);
 const ARREST_FIELDS = new Set(["arrest_date", "arresting_agency", "booking_number"]);
+/**
+ * Fields that tie a paper to an arrest or a charge. A paper with none of them (a jail screening form
+ * gives a name, sex, birth date and county) says who the person is, and belongs to no arrest.
+ */
+const ANCHORS = new Set([
+  ...ARREST_FIELDS,
+  "cause_number",
+  "offense",
+  "statute",
+  "offense_level",
+  "offense_date",
+  "filing_date",
+  "plea",
+  "plea_date",
+  "supervision_period",
+  "disposition",
+  "disposition_date",
+  "dismissal_reason",
+  "sentence",
+]);
 /** Printed once at the top of a list; later entries in the list inherit them. */
 const SHARED = [...ARREST_FIELDS, "county", "court"];
 /** Fields where two trusted documents disagreeing matters. */
@@ -52,10 +72,29 @@ export type Picked = { value: string; trusted: boolean; facts: CaseFact[]; other
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 
 /** Trusted facts beat scans; then the more authoritative document wins. */
+/**
+ * Where a charge's filing date comes from: the charging paper itself, or a record listing it.
+ * A FILED stamp on a motion, order or judgment dates that paper, not the charge; taking it would
+ * shorten the time the charge was pending and bring a limitations date too early.
+ */
+const CHARGE_FILED_RANK: Partial<Record<DocType, number>> = {
+  charging_instrument: 9,
+  docket_sheet: 8,
+  dps_criminal_history: 7,
+};
+
+/** Where a field may come from, when only some papers can give it. */
+const SOURCES: Partial<Record<string, (docType: DocType) => boolean>> = {
+  filing_date: (t) => t in CHARGE_FILED_RANK,
+  // A booking sheet's case number is the police agency's (OCA), not the court's.
+  cause_number: (t) => t !== "booking_sheet",
+};
+
 export function pick(facts: readonly CaseFact[], field: string): Picked | undefined {
-  const candidates = facts.filter((f) => f.field === field && f.value.trim());
+  const from = SOURCES[field];
+  const candidates = facts.filter((f) => f.field === field && f.value.trim() && (!from || from(f.docType)));
   if (!candidates.length) return undefined;
-  const rank = ARREST_FIELDS.has(field) ? ARREST_RANK : COURT_RANK;
+  const rank = field === "filing_date" ? CHARGE_FILED_RANK : ARREST_FIELDS.has(field) ? ARREST_RANK : COURT_RANK;
   const sorted = [...candidates].sort(
     (a, b) => Number(b.trusted) - Number(a.trusted) || (rank[b.docType] ?? 0) - (rank[a.docType] ?? 0),
   );
@@ -76,6 +115,12 @@ export type TrackInfo = {
   placedOn: Day | null;
   /** The disposition facts behind this. */
   facts: CaseFact[];
+  /**
+   * Deferred adjudication only: a discharge (or dismissal) read only from a page image. It still
+   * ends the supervision, but only the rules that count from that day cite it, so an answer that
+   * doesn't rest on it (deferred adjudication rules out expunction) doesn't wait on confirming it.
+   */
+  unconfirmedEnd: CaseFact[];
 };
 
 export type ChargeRec = { id: string; arrestId: string; facts: CaseFact[]; files: string[]; track: TrackInfo };
@@ -110,7 +155,9 @@ function records(facts: readonly CaseFact[], segments: readonly Segment[]): Rec[
     if (!rec) byKey.set(key, (rec = { file: f.file, docType: f.docType, doc, group: f.group, facts: [] }));
     rec.facts.push(f);
   }
-  const list = [...byKey.values()].sort((a, b) => a.file.localeCompare(b.file) || a.doc - b.doc || a.group - b.group);
+  const list = [...byKey.values()]
+    .filter((rec) => rec.facts.some((f) => ANCHORS.has(f.field)))
+    .sort((a, b) => a.file.localeCompare(b.file) || a.doc - b.doc || a.group - b.group);
   for (const rec of list) {
     if (rec.group === 1) continue;
     const earlier = list.filter((e) => e.file === rec.file && e.docType === rec.docType && e.doc === rec.doc && e.group < rec.group).reverse();
@@ -190,8 +237,9 @@ function trackOf(recs: Rec[]): TrackInfo {
   );
   const trusted = all.filter((e) => e.fact.trusted);
   const events = trusted.length ? trusted : all;
-  const find = (d: string) =>
-    events.filter((e) => e.disposition === d).sort((a, b) => (COURT_RANK[b.fact.docType] ?? 0) - (COURT_RANK[a.fact.docType] ?? 0))[0];
+  const findIn = (list: Event[], d: string) =>
+    list.filter((e) => e.disposition === d).sort((a, b) => (COURT_RANK[b.fact.docType] ?? 0) - (COURT_RANK[a.fact.docType] ?? 0))[0];
+  const find = (d: string) => findIn(events, d);
   const used: Event[] = [];
   const take = (e: Event | undefined) => {
     if (e) used.push(e);
@@ -201,6 +249,7 @@ function trackOf(recs: Rec[]): TrackInfo {
   let kind: Track = "unknown";
   let on: Day | null = null;
   let placedOn: Day | null = null;
+  let unconfirmedEnd: CaseFact[] = [];
   const convicted = find("convicted");
   const deferred = find("deferred_adjudication");
   const discharged = find("discharged");
@@ -210,7 +259,15 @@ function trackOf(recs: Rec[]): TrackInfo {
   } else if (deferred || discharged) {
     kind = "deferred";
     placedOn = take(deferred);
-    on = take(discharged ?? (deferred ? find("dismissed") : undefined));
+    const trustedEnd = discharged ?? (deferred ? find("dismissed") : undefined);
+    if (trustedEnd) on = take(trustedEnd);
+    else {
+      // A discharge read only from a page image still ends the supervision; leaving it out would
+      // report the order as missing. See TrackInfo.unconfirmedEnd.
+      const end = findIn(all, "discharged") ?? (deferred ? findIn(all, "dismissed") : undefined);
+      on = end?.date?.value ?? null;
+      if (end) unconfirmedEnd = end.date ? [end.fact, end.date] : [end.fact];
+    }
   } else {
     for (const k of ["acquitted", "dismissed", "no_billed", "not_filed", "pending"] as const) {
       const e = find(k);
@@ -221,7 +278,7 @@ function trackOf(recs: Rec[]): TrackInfo {
       }
     }
   }
-  return { kind, on, placedOn, facts: used.flatMap((e) => (e.date ? [e.fact, e.date] : [e.fact])) };
+  return { kind, on, placedOn, facts: used.flatMap((e) => (e.date ? [e.fact, e.date] : [e.fact])), unconfirmedEnd };
 }
 
 function groupArrests(clusters: Cluster[]): ArrestRec[] {

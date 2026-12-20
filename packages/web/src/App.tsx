@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useState } from "react";
 import { LoaderCircle } from "lucide-react";
 import type { Confirmation } from "@expunction/judge";
 import { call, runCheck, type CheckResponse, type Confirmations } from "./api.ts";
-import { AiActivity } from "./pages/AiActivity.tsx";
 import { CasePage } from "./pages/CasePage.tsx";
 import { Court } from "./pages/Court.tsx";
 import { Home } from "./pages/Home.tsx";
@@ -11,12 +10,16 @@ import { InboxPage } from "./pages/Inbox.tsx";
 import { Integrations } from "./pages/Integrations.tsx";
 import { Leads } from "./pages/Leads.tsx";
 import { Library } from "./pages/Library.tsx";
+import { Mailbox } from "./pages/Mailbox.tsx";
 import { Outreach } from "./pages/Outreach.tsx";
 import { Payments } from "./pages/Payments.tsx";
 import { Petitions } from "./pages/Petitions.tsx";
 import { Portal } from "./pages/Portal.tsx";
 import { Reports } from "./pages/Reports.tsx";
+import { FirmSettings } from "./pages/FirmSettings.tsx";
 import { AppContext, Rail, type AppState, type Route } from "./ui.tsx";
+import { Tour } from "./tour/Tour.tsx";
+import { tourReducer } from "./tour/steps.ts";
 
 const SIMPLE: Record<string, Route["page"]> = {
   "#/library": "library",
@@ -26,8 +29,8 @@ const SIMPLE: Record<string, Route["page"]> = {
   "#/court": "court",
   "#/inbox": "inbox",
   "#/payments": "payments",
-  "#/ai": "ai",
   "#/integrations": "integrations",
+  "#/firm-settings": "firm-settings",
 };
 
 export function parseRoute(hash: string): Route {
@@ -39,6 +42,8 @@ export function parseRoute(hash: string): Route {
   if (m) return m[1] ? { page: "reports", caseId: m[1] } : { page: "reports" };
   m = /^#\/petitions(?:\/([a-z0-9_-]+))?/.exec(hash);
   if (m) return m[1] ? { page: "petitions", id: m[1] } : { page: "petitions" };
+  m = /^#\/mailbox(?:\/([a-z0-9-]+))?/.exec(hash);
+  if (m) return m[1] ? { page: "mailbox", caseId: m[1] } : { page: "mailbox" };
   const base = hash.split("?")[0]!;
   const simple = SIMPLE[base];
   return simple ? ({ page: simple } as Route) : { page: "home" };
@@ -71,6 +76,7 @@ function Firm({ route }: { route: Exclude<Route, { page: "portal" }> }) {
   const [checkedAt, setCheckedAt] = useState(0);
   const [nonce, setNonce] = useState(0);
   const [query, setQuery] = useState("");
+  const [tour, dispatchTour] = useReducer(tourReducer, { open: false, i: 0 });
 
   useEffect(() => {
     let live = true;
@@ -90,6 +96,7 @@ function Firm({ route }: { route: Exclude<Route, { page: "portal" }> }) {
   }, [asOf, nonce]);
 
   const recheck = useCallback(() => setNonce((n) => n + 1), []);
+  const startTour = useCallback(() => dispatchTour("start"), []);
   const answer = useCallback(
     (caseId: string, key: string, a: Confirmation | null) => {
       call("POST", "/api/confirm", { caseId, key, answer: a })
@@ -102,8 +109,8 @@ function Firm({ route }: { route: Exclude<Route, { page: "portal" }> }) {
   const state = useMemo<AppState | null>(() => {
     if (!data) return null;
     const confirmations: Confirmations = Object.fromEntries(data.cases.map((c) => [c.caseId, c.confirmations]));
-    return { data, route, asOf: data.asOf, setAsOf, confirmations, answer, recheck, checking, checkedAt, query, setQuery };
-  }, [data, route, answer, recheck, checking, checkedAt, query]);
+    return { data, route, asOf: data.asOf, setAsOf, paused: data.asOf !== data.today, confirmations, answer, recheck, checking, checkedAt, query, setQuery, startTour };
+  }, [data, route, answer, recheck, checking, checkedAt, query, startTour]);
 
   let page;
   if (!state) {
@@ -150,11 +157,14 @@ function Firm({ route }: { route: Exclude<Route, { page: "portal" }> }) {
       case "inbox":
         page = <InboxPage />;
         break;
+      case "mailbox":
+        page = <Mailbox caseId={route.caseId} />;
+        break;
+      case "firm-settings":
+        page = <FirmSettings />;
+        break;
       case "payments":
         page = <Payments />;
-        break;
-      case "ai":
-        page = <AiActivity />;
         break;
       case "integrations":
         page = <Integrations />;
@@ -168,6 +178,7 @@ function Firm({ route }: { route: Exclude<Route, { page: "portal" }> }) {
     <div className="app">
       <Rail route={route} data={data} />
       <main className="main">{state ? <AppContext.Provider value={state}>{page}</AppContext.Provider> : page}</main>
+      <Tour state={tour} dispatch={dispatchTour} />
     </div>
   );
 }

@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { CircleDollarSign, Handshake, Lock, Mail, MousePointerClick, ShieldCheck } from "lucide-react";
 import { call, type Message } from "../api.ts";
-import { fmtShort, nameOf } from "../lib.ts";
+import { dayOf, fmtShort, nameOf } from "../lib.ts";
 import { Content, Pill, Top, useApp } from "../ui.tsx";
+import { EmailBody } from "./Mailbox.tsx";
 
 function iconFor(m: Message) {
   if (m.direction === "out") return { icon: Mail, bg: "#E3F6F2", fg: "#0B9F8A" };
@@ -41,10 +42,10 @@ export function InboxPage() {
               Client activity <span className="count num">{unread.length || data.firm.messages.filter((m) => m.direction === "in").length}</span>
             </button>
             <button type="button" role="tab" className="tab" aria-selected={tab === "out"} onClick={() => setTab("out")}>
-              Sent (demo outbox) <span className="count num">{data.firm.messages.filter((m) => m.direction === "out").length}</span>
+              Sent <span className="count num">{data.firm.messages.filter((m) => m.direction === "out").length}</span>
             </button>
           </div>
-          <div className="rows">
+          <div className="rows" data-tour="inbox">
             {shown.map((m) => {
               const c = byCase.get(m.caseId);
               const ic = iconFor(m);
@@ -69,15 +70,20 @@ export function InboxPage() {
                       </span>
                       <span className="row-sub" style={{ display: "block" }}>
                         {c ? nameOf(c) : m.caseId}
-                        {m.to && ` · to ${m.to}`} · {fmtShort(m.at.slice(0, 10), asOf)} {new Date(m.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
+                        {m.to && ` · to ${m.to}`} · {fmtShort(dayOf(m.at), asOf)} {new Date(m.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
                       </span>
                     </span>
                     {!m.read && <Pill tone="violet">New</Pill>}
                   </button>
                   {isOpen && (
                     <div style={{ padding: "0 18px 16px 64px" }}>
-                      <div className="email">{m.body}</div>
-                      {m.direction === "out" && <p className="row-sub">Demo outbox: this email was not really sent.</p>}
+                      <EmailBody text={m.body} />
+                      {m.direction === "out" && (
+                        <p className="row-sub" style={{ marginTop: 8 }}>
+                          Delivered to the client mailbox ·{" "}
+                          <a href={`#/mailbox/${m.caseId}`}>open {c ? c.lead.firstName : "the client"}'s mailbox</a>
+                        </p>
+                      )}
                       {c && (
                         <a className="btn small" style={{ marginTop: 8 }} href={`#/cases/${c.caseId}`}>
                           Open case

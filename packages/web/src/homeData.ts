@@ -1,4 +1,4 @@
-import type { CaseView } from "./api.ts";
+import type { CaseView, Stage } from "./api.ts";
 import { addDays, daysBetween, type Bucket, type Day } from "./lib.ts";
 
 export type Upcoming = { name: string; eligibleOn: Day; review: boolean };
@@ -42,6 +42,49 @@ export function countSeries(dates: Day[], asOf: Day, months = 12): number[] {
   return points.map((p) => dates.filter((d) => d <= p).length);
 }
 
+/** Lead stages in pipeline order; "denied" sits after "granted" so it still counts as filed. */
+export const STAGE_ORDER: Stage[] = ["new", "drafted", "contacted", "opened", "verified", "said_yes", "paid", "drafting", "filed", "hearing_set", "granted", "denied"];
+const rank = (s: Stage) => STAGE_ORDER.indexOf(s);
+
+export type FunnelStep = { label: string; n: number; href: string };
+
+/**
+ * How many clients reached each step, counting everyone at or past it, so each number is at most the
+ * one above. Home's "From file to order" and the top of Leads both show exactly these.
+ */
+export function funnelCounts(cases: CaseView[]): FunnelStep[] {
+  const reached = (from: Stage) => cases.filter((c) => rank(c.lead.stage) >= rank(from)).length;
+  return [
+    { label: "Screened", n: cases.length, href: "#/library" },
+    { label: "Have a result to offer", n: cases.filter((c) => c.lead.canContact || rank(c.lead.stage) >= rank("contacted")).length, href: "#/outreach" },
+    { label: "Emailed", n: reached("contacted"), href: "#/outreach?tab=sent" },
+    { label: "Opened their link", n: reached("opened"), href: "#/leads?stage=opened" },
+    { label: "Confirmed identity", n: reached("verified"), href: "#/leads?stage=verified" },
+    { label: "Said yes", n: reached("said_yes"), href: "#/leads?stage=said_yes" },
+    { label: "Paid", n: reached("paid"), href: "#/payments" },
+    { label: "Filed in court", n: reached("filed"), href: "#/court" },
+    { label: "Granted", n: cases.filter((c) => c.lead.stage === "granted").length, href: "#/court" },
+  ];
+}
+
+export type StageGroup = { id: Stage; label: string; next: string; cases: CaseView[] };
+
+const GROUPS: { id: Stage; label: string; stages: Stage[]; next: string }[] = [
+  { id: "contacted", label: "Emailed", stages: ["contacted"], next: "Waiting for them to open the link" },
+  { id: "opened", label: "Opened", stages: ["opened"], next: "Waiting for them to confirm who they are" },
+  { id: "verified", label: "Saw result", stages: ["verified"], next: "Waiting for a yes" },
+  { id: "said_yes", label: "Said yes", stages: ["said_yes"], next: "Waiting for payment" },
+  { id: "paid", label: "Paid", stages: ["paid"], next: "Start the petition" },
+  { id: "drafting", label: "Drafting", stages: ["drafting"], next: "Petition in progress or approved" },
+  { id: "filed", label: "Filed", stages: ["filed", "hearing_set"], next: "With the court" },
+  { id: "granted", label: "Decided", stages: ["granted", "denied"], next: "The judge ruled" },
+];
+
+/** Where clients stand now, one group per stage tile on Leads; each client is in exactly one group (or none, before the first email). */
+export function stageGroups(cases: CaseView[]): StageGroup[] {
+  return GROUPS.map(({ stages, ...g }) => ({ ...g, cases: cases.filter((c) => stages.includes(c.lead.stage)) }));
+}
+
 export const STAGE_LABEL: Record<CaseView["lead"]["stage"], string> = {
   new: "Ready to contact",
   drafted: "Email drafted",
@@ -50,7 +93,7 @@ export const STAGE_LABEL: Record<CaseView["lead"]["stage"], string> = {
   verified: "Identity confirmed",
   said_yes: "Said yes",
   paid: "Paid",
-  petition: "Petition drafted",
+  drafting: "Drafting the petition",
   filed: "Filed",
   hearing_set: "Hearing set",
   granted: "Granted",

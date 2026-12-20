@@ -1,19 +1,19 @@
 /**
  * The app's own records: what the lawyer confirmed, what was drafted, sent, paid and filed.
- * One JSON file (data/store.json, gitignored), written whole after every change. That is enough
- * for a one-firm demo; a real deployment would use a database with the same shapes.
+ * Each request works on its workspace's Store, loaded from D1 before the handler runs and saved
+ * once after it (server/api.ts, server/repo.ts). The request's Store, clock and bindings are held
+ * in an AsyncLocalStorage, so handlers call load(), update() and now() without passing them around.
  *
- * Nothing here leaves the machine. "Sent" messages go to a demo outbox and payments are demo
- * records: no email is sent and no card is charged.
+ * "Sent" messages go to an in-app outbox and payments are in-app records: no email is sent and no
+ * card is charged.
  */
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import type { Confirmation } from "@expunction/judge";
-import type { AiEvent } from "@expunction/reader";
+import { AsyncLocalStorage } from "node:async_hooks";
+import type { Confirmation, Day } from "@expunction/judge";
+import type { AiEvent, CaseResult } from "@expunction/reader/core";
 import type { Check } from "./checks.ts";
-
-const REPO = resolve(import.meta.dirname, "../../..");
-export const DATA_FILE = resolve(process.env.EXPUNCTION_DATA ?? join(REPO, "data", "store.json"));
+import { realClock, type Clock } from "./clock.ts";
+import type { Directory } from "./directory.ts";
+import type { Env } from "./env.ts";
 
 /** A Nexus Auto call made by the web app, with what the code checks said about its answer. */
 export type AppAiEvent = AiEvent & {
@@ -36,12 +36,25 @@ export type Outreach = {
   draft: Draft;
   checks: Check[];
   source: "ai" | "edited" | "template";
+  /** Why this is the template: today's AI budget was used up. */
+  limited?: string;
   model?: string;
   draftedAt: string;
   approvedAt?: string;
   sentAt?: string;
   token?: string;
+  /** How the email reached the client, and that channel's id for it. */
+  deliveredVia?: "in_app" | "resend";
+  deliveryId?: string;
+  /** Reminders sent after the first email, with the same portal link. */
+  reminders?: { at: string }[];
 };
+
+/** The firm's outreach emails, approved once: {{first_name}} and {{portal_link}} are filled per client. */
+export type OutreachTemplate = { first: Draft; reminder: Draft; updatedAt?: string };
+
+/** Firm-wide settings, one record each. */
+export type Settings = { template?: OutreachTemplate };
 
 export type Message = {
   id: string;
@@ -65,13 +78,15 @@ export type Portal = {
   verifiedAt?: string;
   saidYesAt?: string;
   paidAt?: string;
+  /** The mailing address the client gave when they said yes; the court mails its order there. */
+  address?: string;
   /** Set when the client confirms who they are; the portal page sends it back with each request. */
   session?: string;
 };
 
 export type Explanation = { caseId: string; text: string; checks: Check[]; source: "ai" | "template"; model?: string; at: string; remedy: string; status: string };
 
-export type Payment = { id: string; caseId: string; amount: number; at: string; method: "demo"; note: string };
+export type Payment = { id: string; caseId: string; amount: number; at: string; method: "in_app_checkout" | "stripe" | "check" | "cash" | "waived"; note: string };
 
 export type CourtStatus = "draft" | "ready" | "filed" | "hearing_set" | "granted" | "denied";
 
@@ -83,13 +98,27 @@ export type Petition = {
   chargeId: string;
   remedy: "expunction" | "nondisclosure";
   cite: string;
+  /**
+   * The official forms in the packet, in filing order ("crt-acr-101", "crt-acr-104#2" for a second
+   * exhibit copy). Missing on petitions drafted before the forms: those get theirs from the case
+   * data when opened (server/api.ts).
+   */
+  forms?: string[];
+  /** The lawyer's changes to the forms, keyed "<form>/<field name>". */
+  fields?: Record<string, string>;
+  /** When the lawyer attested to checking the client's full criminal history (nondisclosure). */
+  attestedAt?: string;
+  /** A plain-text rendering of every filled value (server/forms/render.ts), regenerated on each change; what "ready" and the proofread read. */
   text: string;
   draftedAt: string;
-  review?: { at: string; model: string; issues: PetitionIssue[]; dropped: number; droppedWhy?: { notInDraft: number; outdatedLaw: number; blanks: number } };
+  /** The proofread. `limited`: today's AI budget was used up, so only the code checks ran. */
+  review?: { at: string; model: string; issues: PetitionIssue[]; dropped: number; droppedWhy?: { notInDraft: number; outdatedLaw: number; blanks: number; cleared?: number }; limited?: string };
   status: CourtStatus;
   history: { at: string; status: CourtStatus; note?: string; date?: string }[];
   hearingOn?: string;
   causeNumber?: string;
+  /** After a grant: the firm's letter to each office (and background-check companies), keyed as letters.ts keys them. */
+  notices?: Record<string, { sentOn?: string; confirmedOn?: string }>;
 };
 
 export type ImportJob = {
@@ -114,48 +143,51 @@ export type Store = {
   petitions: Record<string, Petition>;
   aiEvents: AppAiEvent[];
   imports: ImportJob[];
+  directory: Directory;
+  settings: Settings;
 };
 
-const empty = (): Store => ({
-  version: 1,
-  confirmations: {},
-  outreach: {},
-  messages: [],
-  portals: {},
-  explanations: {},
-  payments: [],
-  petitions: {},
-  aiEvents: [],
-  imports: [],
-});
+/** A workspace's cases, as listCases returns them. */
+export type CaseRow = { result: CaseResult; source: string };
 
-let cache: Store | null = null;
+/** What one request works on. */
+export type RequestContext = {
+  ws: string;
+  /** The visitor's network, hashed (see limits.ts networkKey); null when unknown. */
+  net: string | null;
+  store: Store;
+  clock: Clock;
+  env: Env;
+  /** This workspace's cases, loaded on first use and kept for the request. */
+  cases: () => Promise<CaseRow[]>;
+  /** Settles once the middleware has saved the store, so background work starts from saved records. */
+  saved: Promise<void>;
+};
+
+const current = new AsyncLocalStorage<RequestContext>();
+
+export function runWithContext<T>(c: RequestContext, fn: () => T): T {
+  return current.run(c, fn);
+}
+
+/** The request being handled. Throws outside one. */
+export function ctx(): RequestContext {
+  const c = current.getStore();
+  if (!c) throw new Error("no request context: this runs only inside an API request");
+  return c;
+}
 
 export function load(): Store {
-  if (cache) return cache;
-  cache = existsSync(DATA_FILE) ? { ...empty(), ...(JSON.parse(readFileSync(DATA_FILE, "utf8")) as Partial<Store>) } : empty();
-  return cache;
+  return ctx().store;
 }
 
-function save(s: Store) {
-  mkdirSync(dirname(DATA_FILE), { recursive: true });
-  const tmp = `${DATA_FILE}.tmp`;
-  writeFileSync(tmp, JSON.stringify(s, null, 2));
-  renameSync(tmp, DATA_FILE);
-}
-
-/** Change the store and write it. The one way to change anything. */
+/** Change the request's store. The middleware saves it once the handler is done. */
 export function update<T>(fn: (s: Store) => T): T {
-  const s = load();
-  const out = fn(s);
-  save(s);
-  return out;
+  return fn(ctx().store);
 }
 
-/** For tests: start from an empty store (or a given one) without touching the disk file. */
-export function resetForTest(s: Store = empty()) {
-  cache = s;
-}
-
-export const now = () => new Date().toISOString();
-export const newId = (prefix: string) => `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+/** The request's time; outside a request, the real time. */
+export const now = (): string => (current.getStore()?.clock ?? realClock).now();
+/** The request's day in America/Chicago; outside a request, today's. */
+export const today = (): Day => (current.getStore()?.clock ?? realClock).today();
+export { newId } from "./ids.ts";

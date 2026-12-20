@@ -21,8 +21,8 @@ type ChatResponse = {
   usage?: { prompt_tokens?: number; completion_tokens?: number };
 };
 
-function apiKey(): string {
-  const key = process.env.NEXUS_API_KEY;
+function apiKey(given?: string): string {
+  const key = given ?? process.env.NEXUS_API_KEY;
   if (!key) throw new Error("NEXUS_API_KEY is not set. Create a key in Nexus Settings -> API Keys and set it in your environment or .env.");
   return key;
 }
@@ -36,15 +36,34 @@ function deepDecode(v: unknown): unknown {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function post(body: object, headers: Record<string, string>): Promise<ChatResponse> {
-  for (let attempt = 0; ; attempt++) {
+/** One call's limit. Reads take a few seconds a call; one that hasn't answered by now won't, and a caller waiting on it would never finish. */
+const CALL_TIMEOUT_MS = 30_000;
+
+/** POST to Nexus, giving up after CALL_TIMEOUT_MS. */
+async function send(body: object, headers: Record<string, string>, key?: string): Promise<{ ok: boolean; status: number; json: unknown; text: string }> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CALL_TIMEOUT_MS);
+  try {
     const res = await fetch(`${baseUrl()}/chat/completions`, {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey()}`, "Content-Type": "application/json", "X-Title": "Expunction AI", ...headers },
+      headers: { Authorization: `Bearer ${apiKey(key)}`, "Content-Type": "application/json", "X-Title": "Expunction AI", ...headers },
       body: JSON.stringify(body),
+      signal: controller.signal,
     });
-    if (res.ok) return (await res.json()) as ChatResponse;
-    const text = (await res.text()).slice(0, 300);
+    return res.ok ? { ok: true, status: res.status, json: await res.json(), text: "" } : { ok: false, status: res.status, json: null, text: (await res.text()).slice(0, 300) };
+  } catch (e) {
+    if (controller.signal.aborted) throw new Error(`Nexus took longer than ${CALL_TIMEOUT_MS / 1000} s to answer.`);
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function post(body: object, headers: Record<string, string>, key?: string): Promise<ChatResponse> {
+  for (let attempt = 0; ; attempt++) {
+    const res = await send(body, headers, key);
+    if (res.ok) return res.json as ChatResponse;
+    const text = res.text;
     if ((res.status === 429 || res.status >= 500) && attempt < 3) {
       await sleep(800 * 2 ** attempt);
       continue;
@@ -68,6 +87,8 @@ export async function record<S extends z.ZodType>(opts: {
   mayUseClaude?: boolean;
   /** Sent as reasoning_effort. "none" stops a routed reasoning model from thinking past the token limit. */
   reasoningEffort?: "none" | "low" | "medium" | "high";
+  /** The Nexus key. Without it, NEXUS_API_KEY from the environment (the CLI). */
+  apiKey?: string;
 }): Promise<{ data: z.infer<S>; event: AiEvent }> {
   const { $schema: _drop, ...parameters } = z.toJSONSchema(opts.schema) as Record<string, unknown>;
   const headers: Record<string, string> = {};
@@ -89,6 +110,7 @@ export async function record<S extends z.ZodType>(opts: {
         ...(opts.reasoningEffort ? { reasoning_effort: opts.reasoningEffort } : {}),
       },
       headers,
+      opts.apiKey,
     );
     event.ms += performance.now() - t0;
     event.attempts = attempt;

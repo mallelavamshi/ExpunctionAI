@@ -1,0 +1,852 @@
+{
+  "caseId": "tanaka-kevin",
+  "readAt": "2026-12-18T18:03:19.516Z",
+  "files": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "information.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.9,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "INFORMATION",
+      "rotation": 0
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING (Art. 15.17)",
+      "rotation": 0
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Motion to Dismiss",
+      "rotation": 0
+    }
+  ],
+  "facts": [
+    {
+      "field": "trn",
+      "value": "9367046308",
+      "quote": "TRN 9367046308",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2024-01-16",
+      "quote": "DATE OF ARREST (DOA) 01/16/2024",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sid",
+      "value": "TX60489916",
+      "quote": "DPS NO. (SID) TX60489916",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Kevin Tanaka",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) TANAKA, KEVIN",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1993-03-22",
+      "quote": "DATE OF BIRTH (DOB) 03/22/1993",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "A",
+      "quote": "RACE A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-71-2490",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-71-2490",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99156287",
+      "quote": "DRIVER LICENSE NO. (DLN) 99156287",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "2301 LIVE OAK TRACE MISSOURI CITY TX 77489",
+      "quote": "ADDRESS 2301 LIVE OAK TRACE MISSOURI CITY TX 77489",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Missouri City Police Department",
+      "quote": "CHARGING AGENCY NAME MISSOURI CITY POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT PROP >=$750<$2,500",
+      "quote": "OFFENSE LITERAL (AOL) THEFT PROP >=$750<$2,500",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 31.03(E)(3)",
+      "quote": "STATUTE CITATION (CIT) PC 31.03(E)(3)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "LEVEL & DEGREE MISDEMEANOR (A, B or C) A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2024-01-16",
+      "quote": "DATE OF OFFENSE (DOO) 01/16/2024",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-24-0116-304",
+      "quote": "BOOKING# TEST-24-0116-304",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Kevin Tanaka",
+      "quote": "KEVIN TANAKA",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "24-CCL-0148",
+      "quote": "CAUSE NO. 24-CCL-0148",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 1",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 1 OF FORT BEND COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Fort Bend",
+      "quote": "FORT BEND COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT OF PROPERTY >= $750 < $2,500",
+      "quote": "Charge: THEFT OF PROPERTY >= $750 < $2,500",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(3)",
+      "quote": "Statute: Penal Code § 31.03(e)(3)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "Level: Class A Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2024-01-16",
+      "quote": "Date of offense: 01/16/2024",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2024-02-01",
+      "quote": "Filed 2/1/2024 1:07 PM",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Missouri City Police Department",
+      "quote": "Arresting agency: Missouri City Police Department",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX60489916",
+      "quote": "SID: TX60489916",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9367046308",
+      "quote": "TRN: 9367046308",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Kevin Tanaka",
+      "quote": "Name: Kevin Tanaka",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1993-03-22",
+      "quote": "Date of birth: 03/22/1993",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex: Male",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "Asian",
+      "quote": "Race: Asian",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99156287",
+      "quote": "Driver's license (Texas): 99156287",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-71-2490",
+      "quote": "Social Security No.: 000-71-2490",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "2301 Live Oak Trace, Missouri City, TX 77489",
+      "quote": "Address at the time of the arrest: 2301 Live Oak Trace, Missouri City, TX 77489",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Kevin Tanaka",
+      "quote": "appeared TANAKA, KEVIN",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2024-01-16",
+      "quote": "Date of Arrest 01/16/2024",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Missouri City Police Department",
+      "quote": "Law Enforcement Agency MISSOURI CITY POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Fort Bend",
+      "quote": "COUNTY OF FORT BEND",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT PROP >=$750<$2,500",
+      "quote": "You are charged with the offense of THEFT PROP >=$750<$2,500",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "E. Quarles",
+      "quote": "E. Quarles Magistrate",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Kevin Tanaka",
+      "quote": "KEVIN TANAKA",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "24-CCL-0148",
+      "quote": "Cause No. 24-CCL-0148",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 1",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 1 OF FORT BEND COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Fort Bend",
+      "quote": "FORT BEND COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT OF PROPERTY >= $750 < $2,500",
+      "quote": "charged with the offense of: THEFT OF PROPERTY >= $750 < $2,500",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Section 76.011, Government Code",
+      "quote": "pretrial intervention program authorized under Section 76.011, Government Code",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "dismissed",
+      "quote": "ORDERED, ADJUDGED and DECREED that said above entitled and numbered cause be and the same is hereby dismissed",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2024-08-30",
+      "quote": "presented to me on this the 30th day of August , A.D. 20 24",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dismissal_reason",
+      "value": "The Defendant successfully completed a pretrial intervention program authorized under Section 76.011, Government Code.",
+      "quote": "The Defendant successfully completed a pretrial intervention program authorized under Section 76.011, Government Code.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "judge",
+      "value": "Dolores Kessler",
+      "quote": "Dolores Kessler",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from handwriting, a signature or a stamp on the page image; the quote does not show this value"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 824,
+      "tokensIn": 996,
+      "tokensOut": 116,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "motion-and-order-to-dismiss.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 956,
+      "tokensIn": 2314,
+      "tokensOut": 115,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1116,
+      "tokensIn": 1879,
+      "tokensOut": 119,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1217,
+      "tokensIn": 2301,
+      "tokensOut": 112,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1325,
+      "tokensIn": 1877,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1365,
+      "tokensIn": 2904,
+      "tokensOut": 677,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "motion-and-order-to-dismiss.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1483,
+      "tokensIn": 2929,
+      "tokensOut": 626,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1603,
+      "tokensIn": 1589,
+      "tokensOut": 390,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1890,
+      "tokensIn": 2501,
+      "tokensOut": 391,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2170,
+      "tokensIn": 2496,
+      "tokensOut": 925,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 3594,
+    "calls": 10,
+    "tokensIn": 21786,
+    "tokensOut": 3596,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 10
+    },
+    "verification": {
+      "verified": 26,
+      "needs_confirmation": 24,
+      "illegible": 0,
+      "quote_not_found": 0,
+      "value_mismatch": 2
+    }
+  }
+}

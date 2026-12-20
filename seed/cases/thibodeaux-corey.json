@@ -1,0 +1,1214 @@
+{
+  "caseId": "thibodeaux-corey",
+  "readAt": "2026-12-18T18:03:26.091Z",
+  "files": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "dps-history.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "information.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.78,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "TEXAS DEPARTMENT OF PUBLIC SAFETY - CRIME RECORDS SERVICE COMPUTERIZED CRIMINAL HISTORY (CCH)",
+      "rotation": 0
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "INFORMATION",
+      "rotation": 0
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "rotation": 0
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "JUDGMENT OF ACQUITTAL BY JURY",
+      "rotation": 0
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.95,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "MAGISTRATE'S WARNING (Art. 15.17)",
+      "rotation": 0
+    }
+  ],
+  "facts": [
+    {
+      "field": "trn",
+      "value": "9475667925",
+      "quote": "TRN 9475667925",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2009-10-17",
+      "quote": "DATE OF ARREST (DOA) 10-17-2009",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sid",
+      "value": "TX72081970",
+      "quote": "DPS NO. (SID) TX72081970",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Corey Thibodeaux",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) THIBODEAUX, COREY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1989-05-08",
+      "quote": "DATE OF BIRTH (DOB) 5-8-1989",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "W",
+      "quote": "RACE W",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-73-1928",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-73-1928",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99218466",
+      "quote": "DRIVER LICENSE NO. (DLN) 99218466",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "1187 PINEY POINT LANE, BEAUMONT, TX 77706",
+      "quote": "ADDRESS 1187 PINEY POINT LANE, BEAUMONT, TX 77706",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Beaumont Police Department",
+      "quote": "CHARGING AGENCY NAME BEAUMONT POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "DWI",
+      "quote": "OFFENSE LITERAL (AOL) DWI",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 49.04",
+      "quote": "STATUTE CITATION (CIT) PC 49.04",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "MISDEMEANOR (A, B or C) B",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2009-10-17",
+      "quote": "DATE OF OFFENSE (DOO) 10-17-2009",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-09-1017-104",
+      "quote": "BOOKING # TEST-09-1017-104",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Corey Thibodeaux",
+      "quote": "NAME: THIBODEAUX,COREY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1989-05-08",
+      "quote": "DOB: 05/08/1989",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "SEX: M",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "W",
+      "quote": "RACE: W",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99218466 TX",
+      "quote": "DL: 99218466 TX",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX72081970",
+      "quote": "SID: TX72081970",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "aliases",
+      "value": "NONE ON FILE",
+      "quote": "ALIAS NAMES: NONE ON FILE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9475667925",
+      "quote": "ARREST/CHARGE/DISPOSITION CYCLE 001 TRN: 9475667925",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2009-10-17",
+      "quote": "ARREST DATE: 10/17/2009",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "BEAUMONT POLICE DEPARTMENT",
+      "quote": "AGENCY: TX12301400 BEAUMONT POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "DWI",
+      "quote": "OFFENSE: DWI",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "PC 49.04",
+      "quote": "CITATION: PC 49.04",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "LEVEL/DEGREE: MB",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2009-10-17",
+      "quote": "DOO: 10/17/2009",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2009-11-02",
+      "quote": "ACTION: FILED DATE: 11/02/2009",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "COUNTY COURT AT LAW NO. 2",
+      "quote": "COURT: ORI TX123033J COUNTY COURT AT LAW NO. 2",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "09-CC-11842",
+      "quote": "CAUSE: 09-CC-11842",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "acquitted",
+      "quote": "DISPOSITION: ACQUITTED/NOT GUILTY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2010-06-03",
+      "quote": "DISPOSITION: ACQUITTED/NOT GUILTY DATE: 06/03/2010",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Corey Thibodeaux",
+      "quote": "COREY THIBODEAUX §",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "09-CC-11842",
+      "quote": "CAUSE NO. 09-CC-11842",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 2",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 2 OF",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Jefferson",
+      "quote": "JEFFERSON COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "DRIVING WHILE INTOXICATED",
+      "quote": "Charge: DRIVING WHILE INTOXICATED",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 49.04",
+      "quote": "Statute: Penal Code § 49.04",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "Level: Class B Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2009-10-17",
+      "quote": "Date of offense: 10/17/2009",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2009-11-02",
+      "quote": "FILED NOV 02 2009 AT 10:24 O'CLOCK A.M.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX72081970",
+      "quote": "SID: TX72081970",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9475667925",
+      "quote": "TRN: 9475667925",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Beaumont Police Department",
+      "quote": "Arresting agency: Beaumont Police Department",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Corey Thibodeaux",
+      "quote": "Name: Corey Thibodeaux",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1989-05-08",
+      "quote": "Date of birth: 05/08/1989",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Sex: Male",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "White",
+      "quote": "Race: White",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99218466",
+      "quote": "Driver's license (Texas): 99218466",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-73-1928",
+      "quote": "Social Security No.: 000-73-1928",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "1187 Piney Point Lane, Beaumont, TX 77706",
+      "quote": "Address at the time of the arrest: 1187 Piney Point Lane, Beaumont, TX 77706",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Jefferson",
+      "quote": "County: JEFFERSON",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Corey Thibodeaux",
+      "quote": "Inmate's Name: THIBODEAUX, COREY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "male",
+      "quote": "Gender: MALE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1984-05-08",
+      "quote": "DOB: 05/08/1984",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Corey Thibodeaux",
+      "quote": "COREY THIBODEAUX",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "09-CC-11842",
+      "quote": "CASE NO. 09-CC-11842",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 2",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 2",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Jefferson",
+      "quote": "JEFFERSON COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "DRIVING WHILE INTOXICATED",
+      "quote": "Charged Offense: DRIVING WHILE INTOXICATED",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 49.04",
+      "quote": "Statute for Offense: Penal Code § 49.04",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
+    },
+    {
+      "field": "plea",
+      "value": "NOT GUILTY",
+      "quote": "Plea to Offense: NOT GUILTY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "acquitted",
+      "quote": "We the Jury find the defendant NOT GUILTY.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2010-06-03",
+      "quote": "Date Judgment Entered: 06/03/2010",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "judge",
+      "value": "Zane Prewitt",
+      "quote": "Judge Presiding: HON. ZANE PREWITT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX72081970",
+      "quote": "STATE ID NO. TX72081970",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Corey Thibodeaux",
+      "quote": "appeared THIBODEAUX, COREY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2009-10-17",
+      "quote": "Date of Arrest 10/17/2009",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Beaumont Police Department",
+      "quote": "Law Enforcement Agency BEAUMONT POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Jefferson",
+      "quote": "Jefferson County, Texas",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "DWI",
+      "quote": "You are charged with the offense of DWI",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_b",
+      "quote": "a misdemeanor.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    },
+    {
+      "field": "judge",
+      "value": "Zane Zelinski",
+      "quote": "Zane Zelinski",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "value_mismatch",
+      "note": "read from a scan; the quote does not show this value"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 938,
+      "tokensIn": 1000,
+      "tokensOut": 116,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "dps-history.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 992,
+      "tokensIn": 1280,
+      "tokensOut": 138,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1029,
+      "tokensIn": 2268,
+      "tokensOut": 112,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "judgment-of-acquittal.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1251,
+      "tokensIn": 2512,
+      "tokensOut": 124,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1646,
+      "tokensIn": 1876,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1936,
+      "tokensIn": 1879,
+      "tokensOut": 119,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1653,
+      "tokensIn": 1877,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1378,
+      "tokensIn": 1593,
+      "tokensOut": 399,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "dps-history.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1583,
+      "tokensIn": 1910,
+      "tokensOut": 1019,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "judgment-of-acquittal.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1675,
+      "tokensIn": 3123,
+      "tokensOut": 611,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1816,
+      "tokensIn": 2496,
+      "tokensOut": 913,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "jail-screening.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1872,
+      "tokensIn": 2499,
+      "tokensOut": 232,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 2209,
+      "tokensIn": 2871,
+      "tokensOut": 664,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "magistrates-warning.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1987,
+      "tokensIn": 2501,
+      "tokensOut": 375,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 6133,
+    "calls": 14,
+    "tokensIn": 29685,
+    "tokensOut": 5072,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 14
+    },
+    "verification": {
+      "verified": 47,
+      "needs_confirmation": 27,
+      "illegible": 0,
+      "quote_not_found": 0,
+      "value_mismatch": 2
+    }
+  }
+}

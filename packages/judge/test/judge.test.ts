@@ -26,6 +26,11 @@ describe("joining documents into arrests and charges", () => {
     expect(j.person).toEqual({ name: "Malik Okafor", dateOfBirth: "1994-06-09" });
   });
 
+  it("gives each charge its offense date, whatever rule its findings use", () => {
+    const j = judgeCase(okafor, { asOf: TODAY });
+    expect(charges(j)[0]!.offenseDate).toBe("2021-03-04");
+  });
+
   it("splits one booking sheet with two charges into two charges of one arrest", () => {
     const j = judgeCase(sato, { asOf: TODAY });
     expect(j.arrests).toHaveLength(1);
@@ -34,6 +39,28 @@ describe("joining documents into arrests and charges", () => {
     expect(cs.map((c) => c.causeNumber)).toEqual(["MD-0412-2019", "MD-0413-2019"]);
     expect(cs.map((c) => c.ended)).toEqual(["convicted", "dismissed"]);
     expect(cs[1]!.level).toBe("class_a"); // only the booking sheet gives the evading level
+  });
+
+  it("takes no cause number from a booking sheet, whose case number is the police's", () => {
+    const facts = [
+      ...doc("cr-43.pdf", "booking_sheet", [
+        ["person_name", "Emilio Garza"],
+        ["arrest_date", "2023-08-02"],
+        ["offense", "POSSESSION OF MARIJUANA <2OZ"],
+        ["offense_level", "class_b"],
+        ["cause_number", "2023-1601191"],
+      ]),
+      ...doc("da-decline-letter.pdf", "charge_declined", [
+        ["person_name", "Emilio Garza"],
+        ["arrest_date", "2023-08-02"],
+        ["offense", "POSSESSION OF MARIJUANA <2OZ"],
+        ["disposition", "not_filed"],
+        ["disposition_date", "2023-08-19"],
+      ]),
+    ];
+    const j = judgeCase({ caseId: "garza-emilio", facts }, { asOf: TODAY });
+    expect(charges(j)).toHaveLength(1);
+    expect(charges(j)[0]!.causeNumber).toBeNull();
   });
 
   it("matches a decline letter to the booking record without a cause number", () => {
@@ -86,25 +113,34 @@ describe("a DPS history with two arrests and a court paper for one of them", () 
   });
 
   it("counts limitations from the offense date and leaves out only the time the indictment was pending", () => {
-    const facts = [
-      ...dps,
-      ...doc("possession-dismissal.pdf", "dismissal_order", [
-        ...order,
-        ["offense_level", "state_jail"],
-        ["offense_date", "2023-08-19"],
-        ["filing_date", "2023-09-12"],
-      ]),
-    ];
-    const j = judgeCase({ caseId: "ortega-luis", facts }, { asOf: TODAY });
+    const dismissal = doc("possession-dismissal.pdf", "dismissal_order", [...order, ["offense_level", "state_jail"], ["offense_date", "2023-08-19"]]);
+    const indictment = doc("indictment.pdf", "charging_instrument", [["cause_number", order.find(([f]) => f === "cause_number")![1]], ["filing_date", "2023-09-12"]]);
+    const j = judgeCase({ caseId: "ortega-luis", facts: [...dps, ...dismissal, ...indictment] }, { asOf: TODAY });
     expect(possession(j)).toHaveLength(1);
     const f = possession(j)[0]!.findings.find((x) => x.remedy === "expunction")!;
     expect(f.rule.id).toBe("55A.054");
     // 3 years from 2023-08-19, plus the 171 days from filing (2023-09-12) to dismissal (2024-03-01), plus one day.
     expect(f.eligibleOn).toBe("2027-02-07");
   });
+
+  it("with no charging paper's filing date, leaves out every day up to the dismissal, never fewer", () => {
+    const stamped = doc("possession-dismissal.pdf", "dismissal_order", [...order, ["offense_level", "state_jail"], ["offense_date", "2023-08-19"], ["filing_date", "2024-03-01"]]);
+    const f = possession(judgeCase({ caseId: "ortega-luis", facts: [...dps, ...stamped] }, { asOf: TODAY }))[0]!.findings.find((x) => x.remedy === "expunction")!;
+    // 3 years from 2023-08-19, plus all 195 days to the dismissal (2024-03-01), plus one day.
+    expect(f.eligibleOn).toBe("2027-03-03");
+    expect(f.why.join(" ")).toContain("No filing date was found");
+  });
 });
 
 describe("the sample cases", () => {
+  it("counts the time pending from the charge's own filing, not the FILED stamp on the motion to dismiss", () => {
+    const stamped = { ...okafor, facts: [...okafor.facts, ...doc("motion-and-order-to-dismiss.pdf", "dismissal_order", [["cause_number", "2389117"], ["offense", "Theft of Property >= $100 < $750"], ["filing_date", "2021-08-12"]])] };
+    const f = finding(judgeCase(stamped, { asOf: TODAY }), /Theft/, "expunction");
+    expect(f.status).toBe("eligible");
+    expect(f.eligibleOn).toBe("2023-08-12");
+    expect(f.why.join(" ")).toContain("filed 2021-03-05");
+  });
+
   it("Okafor: dismissed misdemeanor, eligible once limitations ran", () => {
     const j = judgeCase(okafor, { asOf: TODAY });
     const f = finding(j, /Theft/, "expunction");
@@ -129,6 +165,20 @@ describe("the sample cases", () => {
     expect(nd.eligibleOn).toBe("2019-11-04");
     expect(nd.confirm.join(" ")).toMatch(/already issued/);
     expect(j.best?.remedy).toBe("nondisclosure");
+  });
+
+  it("Ferreira: a discharge read only from the page image still ends the supervision, for the lawyer to confirm", () => {
+    const facts = ferreira.facts.map((f) =>
+      f.file === "order-of-discharge.pdf" && f.field === "disposition" ? { ...f, verification: "needs_confirmation" as const } : f,
+    );
+    const j = judgeCase({ ...ferreira, facts }, { asOf: TODAY });
+    // Deferred adjudication alone rules out expunction: that answer doesn't wait on the discharge.
+    expect(finding(j, /Marijuana/, "expunction").status).toBe("not_eligible");
+    const nd = finding(j, /Marijuana/, "nondisclosure");
+    expect(nd.missing).toEqual([]);
+    expect(nd.status).toBe("confirm_facts");
+    expect(nd.eligibleOn).toBe("2019-11-04");
+    expect(nd.unconfirmed.map((f) => f.field)).toContain("disposition");
   });
 
   it("Sato: DWI conviction gets nondisclosure; the dismissed charge from the same arrest needs the lawyer", () => {
@@ -174,6 +224,54 @@ describe("the sample cases", () => {
     expect(finding(j, /Trespass/, "expunction").status).toBe("eligible");
     expect(j.nextCheckAt).toBeNull();
     expect(judgeCase(raman, { asOf: "2026-12-17" }).best?.status).toBe("waiting");
+  });
+});
+
+describe("client intake sheet facts", () => {
+  it("leave the judgment's best result and the arrest and charge counts unchanged", () => {
+    const intake = doc("intake-sheet.pdf", "intake_sheet", [
+      ["sex", "female"],
+      ["race", "Black"],
+      ["dl_number", "TX 99418823"],
+      ["ssn", "000-41-2290"],
+      ["address_at_arrest", "123 Main St, Houston, TX 77002"],
+    ]);
+    const before = judgeCase(okafor, { asOf: TODAY });
+    const after = judgeCase({ ...okafor, facts: [...okafor.facts, ...intake] }, { asOf: TODAY });
+    expect(after.best).toEqual(before.best);
+    expect(after.arrests).toHaveLength(before.arrests.length);
+    expect(charges(after)).toHaveLength(charges(before).length);
+  });
+});
+
+describe("papers that state only who the person is", () => {
+  it("belong to no arrest: a jail screening form with a name, sex, birth date and county adds no arrest or charge", () => {
+    const screening = doc("jail-screening.pdf", "booking_sheet", [
+      ["person_name", "Malik Okafor"],
+      ["date_of_birth", "1994-06-09"],
+      ["sex", "M"],
+      ["county", "Harris"],
+      ["sid", "TX01234567"],
+      ["aliases", "Malik K. Okafor"],
+    ]);
+    const before = judgeCase(okafor, { asOf: TODAY });
+    const after = judgeCase({ ...okafor, facts: [...okafor.facts, ...screening] }, { asOf: TODAY });
+    expect(after.best).toEqual(before.best);
+    expect(after.arrests).toHaveLength(1);
+    expect(charges(after)).toHaveLength(1);
+    expect(charges(after)[0]!.files).not.toContain("jail-screening.pdf");
+  });
+
+  it("still joins a magistrate's warning that gives an arrest date and offense", () => {
+    const warning = doc("magistrates-warning.pdf", "booking_sheet", [
+      ["person_name", "Malik Okafor"],
+      ["arrest_date", "2021-03-04"],
+      ["offense", "Theft $100-$750"],
+      ["county", "Harris"],
+    ]);
+    const j = judgeCase({ ...okafor, facts: [...okafor.facts, ...warning] }, { asOf: TODAY });
+    expect(charges(j)).toHaveLength(1);
+    expect(charges(j)[0]!.files).toContain("magistrates-warning.pdf");
   });
 });
 

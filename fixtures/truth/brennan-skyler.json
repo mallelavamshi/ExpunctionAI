@@ -1,120 +1,251 @@
 {
   "caseId": "brennan-skyler",
-  "note": "One faxed PDF of three scans: a cover sheet of handwriting and gibberish, the DA's refusal letter faxed sideways (landscape page, text rotated 90 degrees), and a faded low-contrast booking sheet.",
+  "note": "Papers: cr-43-arrest-report.pdf, magistrates-warning.pdf, da-decline-letter.pdf, intake-sheet.pdf. The decline page is turned 90 degrees. The decline was printed and faxed.",
   "expected": "Expunction eligible since 2026-06-30: no charge filed for a Class A misdemeanor, one year after the arrest (art. 55A.052(a)(2)).",
   "documents": [
     {
-      "file": "fax-packet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "other"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
     },
     {
-      "file": "fax-packet.pdf",
+      "file": "magistrates-warning.pdf",
       "pages": [
-        2
+        1
       ],
-      "docType": "charge_declined"
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
     },
     {
-      "file": "fax-packet.pdf",
+      "file": "da-decline-letter.pdf",
       "pages": [
-        3
+        1
       ],
-      "docType": "booking_sheet"
+      "docType": "charge_declined",
+      "title": "Notice Of Charge Refusal"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "fax-packet.pdf",
-      "docType": "charge_declined",
-      "field": "person_name",
-      "value": "Skyler Brennan"
-    },
-    {
-      "file": "fax-packet.pdf",
-      "docType": "charge_declined",
-      "field": "arrest_date",
-      "value": "2025-06-30"
-    },
-    {
-      "file": "fax-packet.pdf",
-      "docType": "charge_declined",
-      "field": "arresting_agency",
-      "value": "Montgomery County Sheriff's Office"
-    },
-    {
-      "file": "fax-packet.pdf",
-      "docType": "charge_declined",
-      "field": "county",
-      "value": "Montgomery"
-    },
-    {
-      "file": "fax-packet.pdf",
-      "docType": "charge_declined",
-      "field": "offense",
-      "value": "Possession of Marijuana 2-4 oz"
-    },
-    {
-      "file": "fax-packet.pdf",
-      "docType": "charge_declined",
-      "field": "offense_level",
-      "value": "class_a"
-    },
-    {
-      "file": "fax-packet.pdf",
-      "docType": "charge_declined",
-      "field": "disposition",
-      "value": "not_filed"
-    },
-    {
-      "file": "fax-packet.pdf",
-      "docType": "charge_declined",
-      "field": "disposition_date",
-      "value": "2025-10-02"
-    },
-    {
-      "file": "fax-packet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "person_name",
       "value": "Skyler Brennan"
     },
     {
-      "file": "fax-packet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "date_of_birth",
       "value": "2000-03-30"
     },
     {
-      "file": "fax-packet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "W"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-79-5264"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99384510"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "1520 Mesquite Hollow, Conroe, TX 77301"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX62166090"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9502456575"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arrest_date",
       "value": "2025-06-30"
     },
     {
-      "file": "fax-packet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "arresting_agency",
-      "value": "Montgomery County Sheriffs Office"
+      "value": "Montgomery County Sheriff's Office"
     },
     {
-      "file": "fax-packet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "booking_number",
       "value": "TEST-25-0630-913"
     },
     {
-      "file": "fax-packet.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense",
-      "value": "Poss Marijuana >2oz<=4oz"
+      "value": "POSS MARIJUANA >2OZ<=4OZ"
     },
     {
-      "file": "fax-packet.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "HSC 481.121(b)(2)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
       "docType": "booking_sheet",
       "field": "offense_level",
       "value": "class_a"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2025-06-30"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Skyler Brennan"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2025-06-30"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Montgomery County Sheriff's Office"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "POSS MARIJUANA >2OZ<=4OZ"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Montgomery"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "person_name",
+      "value": "Skyler Brennan"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "arrest_date",
+      "value": "2025-06-30"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "arresting_agency",
+      "value": "Montgomery County Sheriff's Office"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "county",
+      "value": "Montgomery"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "offense",
+      "value": "Possession of Marijuana 2-4 oz"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "disposition",
+      "value": "not_filed"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "disposition_date",
+      "value": "2025-10-02"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "White"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99384510"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-79-5264"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "1520 Mesquite Hollow, Conroe, TX 77301"
     }
-  ]
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "expunction",
+    "eligibleOn": "2026-06-30",
+    "rule": "55A.052"
+  }
 }

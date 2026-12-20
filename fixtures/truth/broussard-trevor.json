@@ -1,0 +1,522 @@
+{
+  "caseId": "broussard-trevor",
+  "note": "Papers: cr-43-arrest-report.pdf, magistrates-warning.pdf, indictment.pdf, order-of-deferred-adjudication.pdf, order-of-discharge.pdf, dps-history.pdf, intake-sheet.pdf.",
+  "expected": "Nondisclosure eligible on 2027-01-09: felony deferred adjudication discharged 2022-01-09, five years after discharge (Gov't Code § 411.0725).",
+  "documents": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
+    },
+    {
+      "file": "indictment.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument",
+      "title": "Indictment"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "pages": [
+        1,
+        2
+      ],
+      "docType": "deferred_adjudication_order",
+      "title": "Order of Deferred Adjudication"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "discharge_order",
+      "title": "Order of Discharge from Community Supervision (Probation)"
+    },
+    {
+      "file": "dps-history.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dps_criminal_history",
+      "title": "Computerized Criminal History"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet",
+      "title": "Client Intake"
+    }
+  ],
+  "facts": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Trevor Broussard"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1991-04-28"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "W"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-69-2814"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99102938"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "3055 Bayou Vista Drive, Port Arthur, TX 77640"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX76925318"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9302124980"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2018-11-02"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Port Arthur Police Department"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-18-1102-602"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "POSS CS PG 1 <1G"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "HSC 481.115(b)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "state_jail"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2018-11-02"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Trevor Broussard"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2018-11-02"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Port Arthur Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "POSS CS PG 1 <1G"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Jefferson"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Trevor Broussard"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "18-DCR-0933"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "252nd District Court"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Jefferson"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Possession of a Controlled Substance, Penalty Group 1, less than 1 gram"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Health and Safety Code § 481.115(b)"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "state_jail"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2018-11-02"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2018-11-19"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX76925318"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9302124980"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "person_name",
+      "value": "Trevor Broussard"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "cause_number",
+      "value": "18-DCR-0933"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "court",
+      "value": "252nd District Court"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "county",
+      "value": "Jefferson"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "trn",
+      "value": "9302124980"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "sid",
+      "value": "TX76925318"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense",
+      "value": "Possession of a Controlled Substance, Penalty Group 1, less than 1 gram"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "statute",
+      "value": "Health and Safety Code § 481.115(b)"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense_level",
+      "value": "state_jail"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense_date",
+      "value": "2018-11-02"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "plea",
+      "value": "Guilty"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "plea_date",
+      "value": "2019-01-10"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "supervision_period",
+      "value": "3 years"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "disposition",
+      "value": "deferred_adjudication"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "judge",
+      "value": "Mirela Thackeray"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "disposition_date",
+      "value": "2019-01-10"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "person_name",
+      "value": "Trevor Broussard"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "cause_number",
+      "value": "18-DCR-0933"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "court",
+      "value": "252nd District Court"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "county",
+      "value": "Jefferson"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "offense",
+      "value": "Possession of a Controlled Substance, Penalty Group 1, less than 1 gram"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "disposition",
+      "value": "discharged"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "disposition_date",
+      "value": "2022-01-09"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "judge",
+      "value": "Mirela Thackeray"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "person_name",
+      "value": "Trevor Broussard"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "date_of_birth",
+      "value": "1991-04-28"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "sid",
+      "value": "TX76925318"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "trn",
+      "value": "9302124980"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arrest_date",
+      "value": "2018-11-02"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arresting_agency",
+      "value": "Port Arthur Police Department"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense",
+      "value": "POSS CS PG 1 <1G"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "statute",
+      "value": "HSC 481.115(b)"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_level",
+      "value": "state_jail"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_date",
+      "value": "2018-11-02"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "cause_number",
+      "value": "18-DCR-0933"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "court",
+      "value": "252nd District Court"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "disposition",
+      "value": "deferred_adjudication"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "disposition_date",
+      "value": "2019-01-10"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "White"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99102938"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-69-2814"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "3055 Bayou Vista Drive, Port Arthur, TX 77640"
+    }
+  ],
+  "expectedResult": {
+    "status": "waiting",
+    "remedy": "nondisclosure",
+    "eligibleOn": "2027-01-09",
+    "rule": "411.0725"
+  }
+}

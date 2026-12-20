@@ -1,0 +1,214 @@
+{
+  "caseId": "whitaker-bianca",
+  "note": "Papers: cr-43-arrest-report.pdf, da-decline-letter.pdf, intake-sheet.pdf. Unreadable by hand: person name on the cr43.",
+  "expected": "Expunction eligible since 2022-02-11: no charge was filed after the arrest on 2019-02-11 (art. 55A.052).",
+  "documents": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charge_declined",
+      "title": "Notice Of Charge Refusal"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet",
+      "title": "Client Intake"
+    }
+  ],
+  "facts": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "",
+      "illegible": true
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1987-07-07"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "B"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-67-9120"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99027458"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "604 Sycamore Flats, Angleton, TX 77515"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX20705441"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9491844990"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2019-02-11"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Angleton Police Department"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-19-0211-206"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "BURGLARY OF BUILDING"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 30.02(a)(1)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "state_jail"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2019-02-11"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "person_name",
+      "value": "Bianca Whitaker"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "arrest_date",
+      "value": "2019-02-11"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "arresting_agency",
+      "value": "Angleton Police Department"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "county",
+      "value": "Brazoria"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "offense",
+      "value": "Burglary of a Building"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "offense_level",
+      "value": "state_jail"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "disposition",
+      "value": "not_filed"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "docType": "charge_declined",
+      "field": "disposition_date",
+      "value": "2019-03-04"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Black"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99027458"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-67-9120"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "604 Sycamore Flats, Angleton, TX 77515"
+    }
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "expunction",
+    "eligibleOn": "2022-02-11",
+    "rule": "55A.052"
+  }
+}

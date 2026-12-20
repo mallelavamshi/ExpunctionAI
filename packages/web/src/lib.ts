@@ -1,5 +1,6 @@
 import type { ChargeSummary, Finding, Remedy, Status, Track } from "@expunction/judge";
 import type { CaseView } from "../server/api.ts";
+import { maskId } from "../server/identity.ts";
 
 export type Day = string;
 
@@ -18,6 +19,14 @@ const isIso = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 export const daysBetween = (a: Day, b: Day) => Math.round((utc(b) - utc(a)) / DAY_MS);
 export const addDays = (d: Day, n: number): Day => new Date(utc(d) + n * DAY_MS).toISOString().slice(0, 10);
+
+/** True when asOf is a day after today. Any day other than today (before or after) pauses actions. */
+export const lookingAhead = (asOf: Day, today: Day): boolean => daysBetween(today, asOf) > 0;
+
+const HOUSTON = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" });
+
+/** A timestamp's day where the firm is (America/Chicago), as YYYY-MM-DD. */
+export const dayOf = (at: string): Day => HOUSTON.format(new Date(at));
 
 export function fmtDay(d: Day | null | undefined): string {
   if (!d) return "—";
@@ -80,17 +89,18 @@ export const LEVEL: Record<string, string> = {
 };
 
 export const DOC: Record<string, string> = {
-  booking_sheet: "Booking sheet",
-  charging_instrument: "Charging instrument",
-  dismissal_order: "Order of dismissal",
-  acquittal_judgment: "Judgment of acquittal",
-  judgment_of_conviction: "Judgment of conviction",
-  deferred_adjudication_order: "Deferred adjudication order",
-  discharge_order: "Order of discharge",
-  charge_declined: "Charge refusal",
-  dps_criminal_history: "DPS criminal history",
-  docket_sheet: "Docket sheet",
-  other: "Other document",
+  booking_sheet: "an arrest record",
+  charging_instrument: "charging instrument",
+  dismissal_order: "dismissal order",
+  acquittal_judgment: "judgment of acquittal",
+  judgment_of_conviction: "judgment of conviction",
+  deferred_adjudication_order: "deferred adjudication order",
+  discharge_order: "order of discharge",
+  charge_declined: "charge refusal",
+  dps_criminal_history: "criminal history",
+  docket_sheet: "docket sheet",
+  intake_sheet: "intake sheet",
+  other: "other document",
 };
 
 export const FIELD: Record<string, string> = {
@@ -114,6 +124,15 @@ export const FIELD: Record<string, string> = {
   disposition_date: "Outcome date",
   dismissal_reason: "Dismissal reason",
   sentence: "Sentence",
+  sex: "Sex",
+  race: "Race",
+  dl_number: "Driver's license",
+  ssn: "Social Security number",
+  address_at_arrest: "Address at arrest",
+  sid: "State ID (SID)",
+  trn: "DPS tracking number (TRN)",
+  aliases: "Other names",
+  judge: "Judge",
 };
 
 const DISPOSITION: Record<string, string> = {
@@ -139,7 +158,11 @@ export function sentence(s: string | null | undefined): string {
   return out.charAt(0).toUpperCase() + out.slice(1);
 }
 
+/** Facts whose value is an ID number: screens show only the last four digits. */
+export const isIdField = (field: string) => field === "ssn" || field === "dl_number";
+
 export function fieldValue(field: string, value: string): string {
+  if (isIdField(field)) return maskId(value);
   if ((field.endsWith("_date") || field === "date_of_birth") && isIso(value)) return fmtDay(value);
   if (field === "offense_level") return LEVEL[value] ?? value;
   if (field === "disposition") return DISPOSITION[value] ?? value;
@@ -147,14 +170,18 @@ export function fieldValue(field: string, value: string): string {
   return value;
 }
 
+/** A fact's quote with an ID number's digits masked the same way as its value. */
+export function maskQuote(field: string, value: string, quote: string): string {
+  if (!isIdField(field)) return quote;
+  if (value && quote.includes(value)) return quote.replaceAll(value, maskId(value));
+  return quote.replace(/\d[\d\s-]{3,}\d/g, (run) => maskId(run));
+}
+
 export function initials(name: string | null | undefined): string {
   const w = (name ?? "?").split(/\s+/).filter(Boolean);
   return ((w[0]?.[0] ?? "?") + (w.length > 1 ? (w.at(-1)?.[0] ?? "") : "")).toUpperCase();
 }
 
-/** Models that are not open-weight models served on Fireworks. */
-export const isClosedModel = (m: string) => /^(claude|gpt-|o[1-9]-|anthropic|openai)/i.test(m);
-export const modelName = (m: string) => m.replace(/-\d{4}(?=-|$)/, "");
 
 export type Tone = "green" | "violet" | "blue" | "amber" | "pink" | "grey";
 
@@ -263,4 +290,23 @@ export function openItems(c: CaseView): { charge: ChargeSummary; finding: Findin
     const finding = topFinding(charge);
     return finding && (finding.status === "confirm_facts" || finding.status === "needs_review" || finding.status === "missing_facts") ? [{ charge, finding }] : [];
   });
+}
+
+/** A private portal link inside a sent email, whatever site address it was stored with. */
+const PORTAL_LINK = /https?:\/\/\S*?\/app\/#\/portal\/([a-z0-9_]+)/g;
+
+/**
+ * An email body split into text and its private portal links, each pointing at this site
+ * (`origin`), so a link stored by another host (the seed's) still reads and opens correctly.
+ */
+export function withPortalLinks(body: string, origin: string): (string | { token: string; url: string })[] {
+  const out: (string | { token: string; url: string })[] = [];
+  let at = 0;
+  for (const m of body.matchAll(PORTAL_LINK)) {
+    if (m.index > at) out.push(body.slice(at, m.index));
+    out.push({ token: m[1]!, url: `${origin}/app/#/portal/${m[1]}` });
+    at = m.index + m[0].length;
+  }
+  if (at < body.length) out.push(body.slice(at));
+  return out;
 }

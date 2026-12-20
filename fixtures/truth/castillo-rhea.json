@@ -1,187 +1,602 @@
 {
   "caseId": "castillo-rhea",
-  "note": "A docket with ten entries of resets and distractor dates and a level written as a code (MB); a 2-page deferred order whose page 2 repeats the cause number but says Page 2 of 2; a low-contrast discharge scan with a VOID IF ALTERED watermark, a smudge and handwriting.",
+  "note": "Papers: cr-43-arrest-report.pdf, magistrates-warning.pdf, complaint.pdf, information.pdf, order-of-deferred-adjudication.pdf, order-of-discharge.pdf, case-summary.pdf, intake-sheet.pdf. The discharge was printed and scanned.",
   "expected": "Nondisclosure eligible since 2021-04-14 (Gov't Code § 411.072): nonviolent misdemeanor on deferred adjudication, discharged after more than 180 days, and no order was issued at discharge. Expunction not eligible.",
   "documents": [
     {
-      "file": "docket.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "docket_sheet"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
+    },
+    {
+      "file": "complaint.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument",
+      "title": "Complaint"
+    },
+    {
+      "file": "information.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument",
+      "title": "Information"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
       "pages": [
         1,
         2
       ],
-      "docType": "deferred_adjudication_order"
+      "docType": "deferred_adjudication_order",
+      "title": "Order of Deferred Adjudication"
     },
     {
-      "file": "discharge-scan.pdf",
+      "file": "order-of-discharge.pdf",
       "pages": [
         1
       ],
-      "docType": "discharge_order"
+      "docType": "discharge_order",
+      "title": "Order of Discharge from Community Supervision (Probation)"
+    },
+    {
+      "file": "case-summary.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "docket_sheet",
+      "title": "Register of Actions"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "docket.pdf",
-      "docType": "docket_sheet",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
       "field": "person_name",
       "value": "Rhea Castillo"
     },
     {
-      "file": "docket.pdf",
-      "docType": "docket_sheet",
-      "field": "cause_number",
-      "value": "20-04417"
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1991-07-19"
     },
     {
-      "file": "docket.pdf",
-      "docType": "docket_sheet",
-      "field": "court",
-      "value": "County Court at Law No. 2"
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
     },
     {
-      "file": "docket.pdf",
-      "docType": "docket_sheet",
-      "field": "county",
-      "value": "Brazoria"
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "H"
     },
     {
-      "file": "docket.pdf",
-      "docType": "docket_sheet",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-62-4093"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99157264"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "1124 Gulf Breeze Court, Angleton, TX 77515"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX07128654"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9450264486"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2020-01-30"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Angleton Police Department"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
       "field": "offense",
-      "value": "Theft Prop >=$100<$750"
+      "value": "THEFT PROP >=$100<$750"
     },
     {
-      "file": "docket.pdf",
-      "docType": "docket_sheet",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 31.03(e)(2)(A)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
       "field": "offense_level",
       "value": "class_b"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2020-01-30"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Rhea Castillo"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2020-01-30"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Angleton Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "THEFT PROP >=$100<$750"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Brazoria"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Rhea Castillo"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "20-04417"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Court at Law No. 2"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Brazoria"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(2)(A)"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2020-01-30"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2020-02-11"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX07128654"
+    },
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9450264486"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Rhea Castillo"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "20-04417"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Court at Law No. 2"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Brazoria"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(2)(A)"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2020-01-30"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2020-02-11"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX07128654"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9450264486"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "person_name",
       "value": "Rhea Castillo"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "cause_number",
       "value": "20-04417"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "court",
       "value": "County Court at Law No. 2"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "county",
       "value": "Brazoria"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
-      "field": "offense",
-      "value": "Theft of Property >=$100<$750"
+      "field": "trn",
+      "value": "9450264486"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "sid",
+      "value": "TX07128654"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "statute",
       "value": "Penal Code § 31.03(e)(2)(A)"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "offense_level",
       "value": "class_b"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "offense_date",
       "value": "2020-01-30"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "plea",
       "value": "Guilty"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "plea_date",
       "value": "2020-07-14"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "supervision_period",
       "value": "9 months"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "disposition",
       "value": "deferred_adjudication"
     },
     {
-      "file": "deferred-order.pdf",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "judge",
+      "value": "Vera Hensley"
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
       "docType": "deferred_adjudication_order",
       "field": "disposition_date",
       "value": "2020-07-14"
     },
     {
-      "file": "discharge-scan.pdf",
+      "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "field": "person_name",
       "value": "Rhea Castillo"
     },
     {
-      "file": "discharge-scan.pdf",
+      "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "field": "cause_number",
       "value": "20-04417"
     },
     {
-      "file": "discharge-scan.pdf",
+      "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "field": "court",
       "value": "County Court at Law No. 2"
     },
     {
-      "file": "discharge-scan.pdf",
+      "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "field": "county",
       "value": "Brazoria"
     },
     {
-      "file": "discharge-scan.pdf",
+      "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "field": "offense",
-      "value": "Theft of Property >=$100<$750"
+      "value": "Theft of Property >= $100 < $750"
     },
     {
-      "file": "discharge-scan.pdf",
+      "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "field": "disposition",
       "value": "discharged"
     },
     {
-      "file": "discharge-scan.pdf",
+      "file": "order-of-discharge.pdf",
       "docType": "discharge_order",
       "field": "disposition_date",
       "value": "2021-04-14"
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "field": "judge",
+      "value": "Vera Hensley"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "person_name",
+      "value": "Rhea Castillo"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "cause_number",
+      "value": "20-04417"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "court",
+      "value": "County Court at Law No. 2"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "county",
+      "value": "Brazoria"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "date_of_birth",
+      "value": "1991-07-19"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "sid",
+      "value": "TX07128654"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense",
+      "value": "Theft of Property >= $100 < $750"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "statute",
+      "value": "PC 31.03(e)(2)(A)"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "offense_date",
+      "value": "2020-01-30"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "filing_date",
+      "value": "2020-02-11"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "plea",
+      "value": "Guilty"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "plea_date",
+      "value": "2020-07-14"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "supervision_period",
+      "value": "9 months"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "disposition",
+      "value": "discharged"
+    },
+    {
+      "file": "case-summary.pdf",
+      "docType": "docket_sheet",
+      "field": "disposition_date",
+      "value": "2021-04-14"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Hispanic"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99157264"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-62-4093"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "1124 Gulf Breeze Court, Angleton, TX 77515"
     }
-  ]
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "nondisclosure",
+    "eligibleOn": "2021-04-14",
+    "rule": "411.072"
+  }
 }

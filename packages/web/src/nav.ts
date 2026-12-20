@@ -2,7 +2,7 @@
 import type { Bucket } from "./lib.ts";
 import type { Route } from "./ui.tsx";
 
-export type SectionId = "home" | "cases" | "clients" | "filing" | "firm" | "ai";
+export type SectionId = "home" | "cases" | "clients" | "filing" | "firm";
 export type NavPage = { label: string; href: string; page: Route["page"] };
 export type Section = { id: SectionId; label: string; pages: NavPage[] };
 
@@ -24,6 +24,7 @@ export const SECTIONS: Section[] = [
       { label: "Outreach", href: "#/outreach", page: "outreach" },
       { label: "Leads", href: "#/leads", page: "leads" },
       { label: "Inbox", href: "#/inbox", page: "inbox" },
+      { label: "Client mailbox", href: "#/mailbox", page: "mailbox" },
     ],
   },
   {
@@ -40,9 +41,9 @@ export const SECTIONS: Section[] = [
     pages: [
       { label: "Payments", href: "#/payments", page: "payments" },
       { label: "Integrations", href: "#/integrations", page: "integrations" },
+      { label: "Firm settings", href: "#/firm-settings", page: "firm-settings" },
     ],
   },
-  { id: "ai", label: "AI activity", pages: [{ label: "AI activity", href: "#/ai", page: "ai" }] },
 ];
 
 /** The section a route belongs to. A case page sits under Cases, next to the library it was opened from. */

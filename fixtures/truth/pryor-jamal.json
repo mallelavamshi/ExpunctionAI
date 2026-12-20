@@ -1,14 +1,47 @@
 {
   "caseId": "pryor-jamal",
-  "note": "Phone photo of a judgment of acquittal: tilted, sheared, shadowed, JPEG, a FILED stamp dated the day after the judgment, handwriting and a signature scrawl. Plus a 2-page DPS printout full of codes whose disposition is on page 2.",
+  "note": "Papers: cr-43-arrest-report.pdf, jail-screening.pdf, magistrates-warning.pdf, indictment.pdf, judgment-of-acquittal.pdf, dps-history.pdf, intake-sheet.pdf. The acquittal was printed and scanned.",
   "expected": "Expunction eligible since 2019-04-22: acquitted (art. 55A.002).",
   "documents": [
     {
-      "file": "acquittal-photo.pdf",
+      "file": "cr-43-arrest-report.pdf",
       "pages": [
         1
       ],
-      "docType": "acquittal_judgment"
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
+    },
+    {
+      "file": "indictment.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument",
+      "title": "Indictment"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "acquittal_judgment",
+      "title": "Judgment of Acquittal by Jury"
     },
     {
       "file": "dps-history.pdf",
@@ -16,51 +49,294 @@
         1,
         2
       ],
-      "docType": "dps_criminal_history"
+      "docType": "dps_criminal_history",
+      "title": "Computerized Criminal History"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet",
+      "title": "Client Intake"
     }
   ],
   "facts": [
     {
-      "file": "acquittal-photo.pdf",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Jamal Pryor"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1996-11-30"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "B"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-48-7315"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99618340"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "1733 Riverstone Loop, Sugar Land, TX 77478"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX94247377"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9587135508"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2018-06-09"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Sugar Land Police Department"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "BURGLARY OF HABITATION"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 30.02(c)(2)"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "felony_2"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2018-06-09"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Jamal Pryor"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1996-11-30"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Jamal Pryor"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2018-06-09"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Sugar Land Police Department"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "BURGLARY OF HABITATION"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Jamal Pryor"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "18-DCR-0457"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "400th District Court"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Burglary of a Habitation"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 30.02(c)(2)"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "felony_2"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2018-06-09"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2018-06-20"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX94247377"
+    },
+    {
+      "file": "indictment.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9587135508"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "field": "person_name",
       "value": "Jamal Pryor"
     },
     {
-      "file": "acquittal-photo.pdf",
+      "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "field": "cause_number",
       "value": "18-DCR-0457"
     },
     {
-      "file": "acquittal-photo.pdf",
+      "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "field": "court",
       "value": "400th District Court"
     },
     {
-      "file": "acquittal-photo.pdf",
+      "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "field": "county",
       "value": "Fort Bend"
     },
     {
-      "file": "acquittal-photo.pdf",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "trn",
+      "value": "9587135508"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "sid",
+      "value": "TX94247377"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "field": "offense",
       "value": "Burglary of a Habitation"
     },
     {
-      "file": "acquittal-photo.pdf",
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "statute",
+      "value": "Penal Code § 30.02(c)(2)"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "field": "disposition",
       "value": "acquitted"
     },
     {
-      "file": "acquittal-photo.pdf",
+      "file": "judgment-of-acquittal.pdf",
       "docType": "acquittal_judgment",
       "field": "disposition_date",
       "value": "2019-04-22"
+    },
+    {
+      "file": "judgment-of-acquittal.pdf",
+      "docType": "acquittal_judgment",
+      "field": "judge",
+      "value": "Carl Calloway"
     },
     {
       "file": "dps-history.pdf",
@@ -77,6 +353,18 @@
     {
       "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
+      "field": "sid",
+      "value": "TX94247377"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "trn",
+      "value": "9587135508"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
       "field": "arrest_date",
       "value": "2018-06-09"
     },
@@ -84,19 +372,43 @@
       "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "arresting_agency",
-      "value": "Sugar Land Police Dept"
+      "value": "Sugar Land Police Department"
     },
     {
       "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "offense",
-      "value": "Burglary of Habitation"
+      "value": "BURGLARY OF HABITATION"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "statute",
+      "value": "PC 30.02(c)(2)"
     },
     {
       "file": "dps-history.pdf",
       "docType": "dps_criminal_history",
       "field": "offense_level",
       "value": "felony_2"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_date",
+      "value": "2018-06-09"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "cause_number",
+      "value": "18-DCR-0457"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "court",
+      "value": "400th District Court"
     },
     {
       "file": "dps-history.pdf",
@@ -109,6 +421,42 @@
       "docType": "dps_criminal_history",
       "field": "disposition_date",
       "value": "2019-04-22"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "male"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Black"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99618340"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-48-7315"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "1733 Riverstone Loop, Sugar Land, TX 77478"
     }
-  ]
+  ],
+  "expectedResult": {
+    "status": "eligible",
+    "remedy": "expunction",
+    "eligibleOn": "2019-04-22",
+    "rule": "55A.002"
+  }
 }

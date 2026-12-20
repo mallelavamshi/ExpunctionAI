@@ -4,6 +4,19 @@
 
 export type Check = { id: string; ok: boolean; detail: string };
 
+/** What each outreach check means, in the words the Outreach page shows. */
+export const CHECK_NAMES: Record<string, string> = {
+  greets_by_name: "Greets them by first name",
+  no_case_details: "Says nothing about the case",
+  portal_link: "One private portal link",
+  opt_out: "Easy way to opt out",
+  signed: "Signed by the lawyer and firm",
+  no_promises: "Promises no result",
+  length: "Short",
+  no_links: "No other links",
+  plain_text: "Plain text",
+};
+
 export const allOk = (checks: Check[]): boolean => checks.every((c) => c.ok);
 
 // ---------------------------------------------------------------------------
@@ -368,18 +381,61 @@ const BLANK = /\[[^\]\n]{2,120}\]/;
  * Sort a proofreader's issues: keep the real ones; drop those that don't quote the draft and
  * those that push the repealed Chapter 55; set aside those about [blanks] the page already lists.
  */
+/** The proofreader sometimes reports a line, checks it and finds it right: its own fix says so. */
+const NO_CHANGE = /\bno (?:change|changes|correction|action|fix)(?: is)? (?:needed|required|necessary)\b|\bnothing (?:to (?:change|fix|correct)|needs changing)\b/i;
+const ENDS_NO_ISSUE = /\bno (?:issue|problem)\.?\s*$/i;
+
+/** A fix that removes text: its quoted words are the ones to take out, so they are in the line. */
+const REMOVES = /\b(?:delete|remove|drop|strike|omit|cut)\b/i;
+const QUOTED = /"([^"\n]{3,})"|“([^”\n]{3,})”/g;
+
+/** The fix asks for wording the flagged line already has, so it would change nothing. */
+function fixIsTheLine(quote: string, suggestion: string): boolean {
+  if (REMOVES.test(suggestion)) return false;
+  const wanted = [...suggestion.matchAll(QUOTED)].map((m) => normalizeForQuote(m[1] ?? m[2] ?? "").replace(/[.,;:]+$/, ""));
+  const line = normalizeForQuote(quote);
+  return wanted.length > 0 && wanted.every((w) => w.length >= 3 && line.includes(w));
+}
+
+/** A court as kind and number: "County Court number: 7" (a form's label) and "County Criminal Court at Law No. 7" are one court. */
+const COUNTY_COURT = /\bcounty\s+(?:criminal\s+)?court(?:\s+at\s+law)?\s*(?:no\.?|number:?|#)\s*(\d+)/gi;
+const DISTRICT_COURT = /\b(\d+)(?:st|nd|rd|th)\s+(?:judicial\s+)?district\s+court\b|\bdistrict\s+court\s*(?:no\.?|number:?|#)\s*(\d+)/gi;
+const COUNTY_NAME = /\b([A-Z][a-z]+)\s+County\b/g;
+
+/** Every court the flag names is the same court, and it names no two counties: the forms only label it differently. */
+function oneCourt(text: string): boolean {
+  const courts = [
+    ...[...text.matchAll(COUNTY_COURT)].map((m) => `county ${m[1]}`),
+    ...[...text.matchAll(DISTRICT_COURT)].map((m) => `district ${m[1] ?? m[2]}`),
+  ];
+  const counties = new Set([...text.matchAll(COUNTY_NAME)].map((m) => m[1]));
+  return courts.length >= 2 && new Set(courts).size === 1 && counties.size <= 1;
+}
+
+/**
+ * A claim that the wait or limitations period hasn't run yet. A petition is drafted only once the
+ * rules engine finds the client eligible that day, counting the wait from the verified dates, so the
+ * proofreader's own arithmetic doesn't overrule it.
+ */
+const WAIT_NOT_RUN = /\b(?:wait(?:ing)?(?: period)?|limitations(?: period)?|period)\b[^.]*\b(?:has not|hasn't|have not|haven't|not yet|did not|didn't)\s+(?:yet\s+)?(?:elapsed|run|passed|expired|ended)\b/i;
+
 export function screenReviewIssues<T extends { quote: string; problem: string; suggestion?: string }>(
   issues: T[],
   draft: string,
-): { kept: T[]; notInDraft: T[]; outdatedLaw: T[]; blanks: T[] } {
+): { kept: T[]; notInDraft: T[]; outdatedLaw: T[]; blanks: T[]; cleared: T[] } {
   const { kept: quoted, dropped: notInDraft } = checkReviewIssues(issues, draft);
   const kept: T[] = [];
   const outdatedLaw: T[] = [];
   const blanks: T[] = [];
+  const cleared: T[] = [];
   for (const i of quoted) {
     if (OLD_CHAPTER_55.test(`${i.problem} ${i.suggestion ?? ""}`)) outdatedLaw.push(i);
     else if (BLANK.test(i.quote)) blanks.push(i);
+    else if (NO_CHANGE.test(i.suggestion ?? "") || ENDS_NO_ISSUE.test(i.problem)) cleared.push(i);
+    else if (fixIsTheLine(i.quote, i.suggestion ?? "")) cleared.push(i);
+    else if (/\bcourt\b/i.test(i.problem) && oneCourt(`${i.quote}\n${i.problem}\n${i.suggestion ?? ""}`)) cleared.push(i);
+    else if (WAIT_NOT_RUN.test(i.problem)) cleared.push(i);
     else kept.push(i);
   }
-  return { kept, notInDraft, outdatedLaw, blanks };
+  return { kept, notInDraft, outdatedLaw, blanks, cleared };
 }

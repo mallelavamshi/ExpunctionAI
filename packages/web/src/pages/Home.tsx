@@ -1,17 +1,17 @@
 import { useState } from "react";
-import { FileSearch, Play, RefreshCw, ScanText, Scale, Upload } from "lucide-react";
+import { CircleDollarSign, Handshake, Inbox, Play, RefreshCw, Upload } from "lucide-react";
 import type { Finding } from "@expunction/judge";
 import type { CaseView } from "../api.ts";
 import { Donut, Sparkline, StepChart } from "../charts.tsx";
-import { countSeries, STAGE_LABEL, standing, stepSeries, type Upcoming } from "../homeData.ts";
+import { countSeries, funnelCounts, STAGE_LABEL, standing, stepSeries, type Upcoming } from "../homeData.ts";
 import {
   addDays,
   bucketOf,
   chargesOf,
+  dayOf,
   fmtDay,
   fmtShort,
   inLibraryTab,
-  isClosedModel,
   nameOf,
   offenseLabel,
   plural,
@@ -22,7 +22,7 @@ import {
   type Day,
 } from "../lib.ts";
 import { libraryHref } from "../nav.ts";
-import { Content, ModelChip, Top, useApp } from "../ui.tsx";
+import { Content, Top, useApp } from "../ui.tsx";
 
 type Item = { c: CaseView; offense: string; f: Finding };
 
@@ -66,7 +66,7 @@ const STAGE_TONE: Record<CaseView["lead"]["stage"], "ok" | "acc" | "later" | "gr
   verified: "acc",
   said_yes: "acc",
   paid: "acc",
-  petition: "later",
+  drafting: "later",
   filed: "later",
   hearing_set: "later",
   granted: "ok",
@@ -129,18 +129,12 @@ export function Home() {
   const st = standing(cases.map((c) => bucketOf(c.judgment.best?.status)));
   const slices = LEGEND.map((l) => ({ label: l.label, value: st[l.id], color: l.color }));
 
-  // AI activity: every case event plus the firm's own AI calls that name a model.
-  const caseEvents = cases.flatMap((c) => c.events);
-  const firmEvents = data.firm.aiEvents.filter((e) => e.model);
-  const totalSteps = caseEvents.length + firmEvents.length;
-  const withModel = [...caseEvents, ...firmEvents].filter((e) => e.model);
-  const closedSteps = withModel.filter((e) => isClosedModel(e.model)).length;
-  const openPct = withModel.length ? Math.round(((withModel.length - closedSteps) / withModel.length) * 100) : 100;
-  const latest = cases
-    .slice()
-    .sort((a, b) => b.readAt.localeCompare(a.readAt))
-    .flatMap((c) => c.events.map((e) => ({ c, e })).reverse())
-    .slice(0, 3);
+  // What clients did last: yeses, payments and other replies from the portal, newest first.
+  const recent = data.firm.messages.filter((m) => m.direction === "in").slice(0, 5);
+  const clientName = (caseId: string) => {
+    const c = cases.find((x) => x.caseId === caseId);
+    return c ? nameOf(c) : caseId;
+  };
 
   const scrollTo = (id: string) => {
     setTab(id);
@@ -151,14 +145,14 @@ export function Home() {
     { id: "open", label: "Open items", count: todo.length },
     { id: "becoming", label: "Becoming eligible" },
     { id: "eligible", label: "Eligible now" },
-    { id: "ai", label: "AI activity" },
+    { id: "activity", label: "Client activity" },
   ];
 
   return (
     <>
       <Top
-        title={`${greeting()}, Ana`}
-        sub="Reyes Defense Law · Houston"
+        title={`${greeting()}, ${data?.firm.firm.lawyer.split(" ")[0] ?? ""}`}
+        sub={data ? `${data.firm.firm.name} · ${data.firm.firm.city}` : ""}
         tabs={tabs.map((t) => (
           <button key={t.id} type="button" className={`top-tab${tab === t.id ? " on" : ""}`} onClick={() => scrollTo(t.id)}>
             {t.label}
@@ -174,7 +168,7 @@ export function Home() {
         </button>
       </Top>
       <Content>
-        <div className="home-grid home-tiles" id="overview">
+        <div className="home-grid home-tiles" id="overview" data-tour="home-tiles">
           <section className="panel tile">
             <h3>
               <i style={{ background: "var(--ok)" }} />
@@ -223,7 +217,7 @@ export function Home() {
         </div>
 
         <div className="home-grid">
-          <section className="panel" id="becoming">
+          <section className="panel" id="becoming" data-tour="home-chart">
             <div className="p-head">
               <h2>Eligible clients, next 90 days</h2>
               <span className="note">From {fmtDay(asOf)}</span>
@@ -296,40 +290,31 @@ export function Home() {
             )}
           </section>
 
-          <section className="panel" id="ai">
+          <section className="panel" id="activity">
             <div className="p-head">
-              <h2>AI activity</h2>
-              <span className="tag ok" style={{ marginLeft: "auto" }}>
-                {openPct}% open models
-              </span>
+              <h2>Client activity</h2>
+              <span className="note">What clients did in their portal</span>
+              <a className="p-link" href="#/inbox">
+                Inbox
+              </a>
             </div>
-            <div className="ai">
-              <div className="ai-meter">
-                <b className="num">{totalSteps}</b>
-                <span>AI steps so far</span>
-              </div>
-              <div className="ai-bar" role="img" aria-label={`${openPct}% open models, ${100 - openPct}% Claude`}>
-                <span style={{ width: `${openPct}%`, background: "var(--accent-2)" }} />
-                <span style={{ width: `${100 - openPct}%`, background: "#c3c8d2" }} />
-              </div>
-              <ul>
-                {latest.map(({ c, e }, i) => (
-                  <li key={`${c.caseId}-${i}`}>
-                    <span className="ic">{e.step === "classify" ? <ScanText size={16} /> : <FileSearch size={16} />}</span>
-                    <div>
-                      {e.step === "classify" ? "Sorted" : "Read facts from"} {e.target}
+            {recent.length === 0 ? (
+              <div className="empty">No replies from clients yet.</div>
+            ) : (
+              <ul className="activity">
+                {recent.map((m) => (
+                  <li key={m.id}>
+                    <span className="ic">{/^Payment|fee waived/i.test(m.subject) ? <CircleDollarSign size={16} /> : /said yes/i.test(m.subject) ? <Handshake size={16} /> : <Inbox size={16} />}</span>
+                    <a href={`#/cases/${m.caseId}`} style={{ color: "inherit" }}>
+                      {m.subject}
                       <small>
-                        {nameOf(c)} · {(e.ms / 1000).toFixed(1)} s
+                        {clientName(m.caseId)} · {fmtShort(dayOf(m.at), asOf)}
                       </small>
-                    </div>
-                    <ModelChip model={e.model} />
+                    </a>
                   </li>
                 ))}
               </ul>
-              <div className="ai-code">
-                <Scale size={15} /> The eligibility rules run in code: {data.judgedInMs} ms, no AI.
-              </div>
-            </div>
+            )}
           </section>
         </div>
 
@@ -381,28 +366,16 @@ export function Home() {
   );
 }
 
-/** Screened to granted: where every client stands, from the firm's records. */
-function Funnel() {
+/** Screened to granted: how many clients reached each step, from the firm's records. Leads shows the same numbers. */
+export function Funnel() {
   const { data } = useApp();
-  const cs = data.cases;
-  const reached = (stages: string[]) => cs.filter((c) => stages.includes(c.lead.stage)).length;
-  const after = (i: number) => STAGES.slice(i);
-  const rows = [
-    { label: "Screened", n: cs.length, href: "#/library" },
-    { label: "Have a result to offer", n: cs.filter((c) => c.lead.canContact).length, href: "#/outreach" },
-    { label: "Emailed", n: reached(after(2)), href: "#/inbox" },
-    { label: "Confirmed identity", n: reached(after(4)), href: "#/leads" },
-    { label: "Said yes", n: reached(after(5)), href: "#/leads" },
-    { label: "Paid", n: reached(after(6)), href: "#/payments" },
-    { label: "Filed in court", n: reached(after(8)), href: "#/court" },
-    { label: "Granted", n: reached(["granted"]), href: "#/court" },
-  ];
+  const rows = funnelCounts(data.cases);
   const max = Math.max(1, rows[0]!.n);
   return (
     <section className="panel">
       <div className="p-head">
         <h2>From file to order</h2>
-        <span className="note">Where every client stands. Each step moves by itself as clients act in the portal and you update the court tracker.</span>
+        <span className="note">How many clients reached each step. Each moves by itself as clients act in the portal and you update the court tracker.</span>
       </div>
       <div className="funnel">
         {rows.map((r) => (
@@ -420,9 +393,6 @@ function Funnel() {
     </section>
   );
 }
-
-/** Lead stages in order; "denied" counts as filed. */
-const STAGES = ["new", "drafted", "contacted", "opened", "verified", "said_yes", "paid", "petition", "filed", "hearing_set", "granted", "denied"];
 
 function TodoRow({ c, offense, f }: Item) {
   const { asOf } = useApp();

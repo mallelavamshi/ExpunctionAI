@@ -71,7 +71,6 @@ function Report({ c }: { c: CaseView }) {
   const best = bestOf(c);
   const pages = c.files.reduce((n, f) => n + f.pages, 0);
   const scanned = c.files.reduce((n, f) => n + f.scannedPages.length, 0);
-  const models = Object.entries(c.totals.models);
   const v = c.totals.verification;
 
   return (
@@ -207,11 +206,10 @@ function Report({ c }: { c: CaseView }) {
             </tbody>
           </table>
           <p className="muted" style={{ fontSize: 12.5, lineHeight: 1.55, marginTop: 14 }}>
-            {plural(pages, "page")} ({scanned} scanned) read by Fireworks Nexus Auto in {(c.totals.ms / 1000).toFixed(1)} s with {plural(c.totals.calls, "call")} (
-            {models.map(([m, n]) => `${m} ×${n}`).join(", ")}). {v.verified} facts checked against the page text, {v.needs_confirmation} read from scans for you to confirm,{" "}
-            {v.quote_not_found + v.value_mismatch} left out because their quote didn't check out. Eligibility was decided by code, not AI. {data.notice}
+            {plural(pages, "page")} ({scanned} scanned). {v.verified} facts checked against the page text, {v.needs_confirmation} read from scans for you to confirm,{" "}
+            {v.illegible} illegible for you to type in from the page, {v.quote_not_found + v.value_mismatch} left out because their words weren't on the page. Eligibility follows the written rules of Code of Criminal Procedure ch. 55A and Government Code ch. 411. {data.notice}
           </p>
-          <p className="muted" style={{ fontSize: 11.5 }}>Fictional demo data.</p>
+          <p className="muted" style={{ fontSize: 11.5 }}>Fictional sample data.</p>
         </article>
       </Content>
     </>

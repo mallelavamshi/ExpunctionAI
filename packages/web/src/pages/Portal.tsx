@@ -5,21 +5,36 @@ import { fmtFull } from "../lib.ts";
 
 type Hello = { firstName: string; firm: { name: string; lawyer: string; phone: string }; locked: boolean; canVerify: boolean };
 type Details = {
-  offer: { remedy: "expunction" | "nondisclosure"; status: "eligible" | "waiting"; eligibleOn: string | null; fee: number } | null;
+  offer: { remedy: "expunction" | "nondisclosure"; status: "eligible" | "waiting"; eligibleOn: string | null; fee: number; checkout: "in_app" | "stripe" } | null;
   explanation?: { text: string; source: "ai" | "template"; model: string | null };
   saidYesAt?: string | null;
   paidAt?: string | null;
+  /** The address at arrest from the papers, offered for the client to confirm or change. */
+  addressOnFile?: string | null;
+  /** The mailing address the client gave when they said yes. */
+  address?: string | null;
 };
 
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 /** The client's private page. It shows nothing about the case until they confirm two details from the file. */
+/** Where the summary above came from: written automatically from the case review, or by the firm. */
+export function summaryNote(source: "ai" | "template", lawyer: string): string {
+  const from = source === "ai" ? "Written automatically from your attorney's case review." : "From your attorney's case review.";
+  return `${from} ${lawyer} reviews everything before anything is filed, and the court makes the final decision.`;
+}
+
 export function Portal({ token }: { token: string }) {
   const key = `portal:${token}`;
   const [hello, setHello] = useState<Hello | null>(null);
   const [details, setDetails] = useState<Details | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /** The mailing address the client confirms on the yes step; starts from the one on file. */
+  const [address, setAddress] = useState<string | null>(null);
+  /** Back from Stripe checkout, before the webhook has recorded the payment. */
+  const [confirming, setConfirming] = useState(false);
+  const returnedFromCheckout = new URLSearchParams(location.hash.split("?")[1] ?? "").get("paid") === "1";
   const session = () => sessionStorage.getItem(key) ?? "";
 
   useEffect(() => {
@@ -34,7 +49,12 @@ export function Portal({ token }: { token: string }) {
     call<Hello>("GET", `/api/portal/${token}`)
       .then((h) => {
         setHello(h);
-        if (session()) return call<Details>("GET", `/api/portal/${token}/details`, undefined, { "x-portal-session": session() }).then(setDetails);
+        if (session()) {
+          return call<Details>("GET", `/api/portal/${token}/details`, undefined, { "x-portal-session": session() }).then((d) => {
+            setDetails(d);
+            if (returnedFromCheckout && !d.paidAt) setConfirming(true);
+          });
+        }
       })
       .catch((e: unknown) => {
         if (!hello) setError(e instanceof Error ? e.message : String(e));
@@ -43,11 +63,33 @@ export function Portal({ token }: { token: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
+  // While a payment is being confirmed, check again until it shows as paid.
+  useEffect(() => {
+    if (!confirming) return;
+    const t = setInterval(() => {
+      if (!session()) return;
+      call<Details>("GET", `/api/portal/${token}/details`, undefined, { "x-portal-session": session() })
+        .then((d) => {
+          setDetails(d);
+          if (d.paidAt) setConfirming(false);
+        })
+        .catch(() => {});
+    }, 3000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [confirming, token]);
+
   const act = async (path: "yes" | "pay") => {
     setBusy(true);
     setError(null);
     try {
-      setDetails(await call<Details>("POST", `/api/portal/${token}/${path}`, {}, { "x-portal-session": session() }));
+      const body = path === "yes" ? { address: (address ?? details?.addressOnFile ?? "").trim() } : {};
+      const r = await call<Details & { checkoutUrl?: string }>("POST", `/api/portal/${token}/${path}`, body, { "x-portal-session": session() });
+      if (r.checkoutUrl) {
+        location.assign(r.checkoutUrl);
+        return;
+      }
+      setDetails(r);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -99,8 +141,20 @@ export function Portal({ token }: { token: string }) {
                   <span>Flat fee, everything included</span>
                   <b>{money(details.offer.fee)}</b>
                 </div>
+                <label className="portal-address">
+                  <span>Your mailing address</span>
+                  <input
+                    className="input"
+                    autoComplete="street-address"
+                    maxLength={200}
+                    value={address ?? details.addressOnFile ?? ""}
+                    onChange={(e) => setAddress(e.target.value)}
+                    placeholder="Street, city, state and ZIP"
+                  />
+                  <small>The court mails its order here. Change it if you've moved.</small>
+                </label>
                 <div className="actions">
-                  <button className="btn primary" type="button" disabled={busy} onClick={() => act("yes")}>
+                  <button className="btn primary" type="button" disabled={busy || !(address ?? details.addressOnFile ?? "").trim()} onClick={() => act("yes")}>
                     {busy ? <LoaderCircle size={16} className="spin" /> : <CircleCheck size={16} />} Yes, go ahead
                   </button>
                   <a className="btn ghost" href={`tel:${hello.firm.phone.replace(/[^0-9]/g, "")}`}>
@@ -108,12 +162,17 @@ export function Portal({ token }: { token: string }) {
                   </a>
                 </div>
                 <p className="muted" style={{ fontSize: 12, marginTop: 14 }}>
-                  {details.explanation?.source === "ai" ? "Written with AI from your attorney's review and checked by our software." : "From your attorney's review."} {hello.firm.lawyer} reviews
-                  everything before anything is filed, and the court makes the final decision.
+                  {summaryNote(details.explanation?.source ?? "template", hello.firm.lawyer)}
                 </p>
               </>
             )}
-            {details?.offer && step === 3 && (
+            {details?.offer && step === 3 && confirming && (
+              <>
+                <h1>Thanks. Your payment is being confirmed.</h1>
+                <p>This page updates on its own once the payment clears.</p>
+              </>
+            )}
+            {details?.offer && step === 3 && !confirming && (
               <>
                 <h1>Last step: the fee</h1>
                 <p>
@@ -125,12 +184,16 @@ export function Portal({ token }: { token: string }) {
                 </div>
                 <div className="box amber" style={{ marginTop: 0, marginBottom: 14 }}>
                   <div className="box-title">
-                    <Lock size={15} /> Demo payment
+                    <Lock size={15} /> Checkout
                   </div>
-                  <p style={{ margin: "4px 0 0", fontSize: 13 }}>This demo never asks for card details and nothing is charged. The button records a demo payment.</p>
+                  <p style={{ margin: "4px 0 0", fontSize: 13 }}>
+                    {details.offer.checkout === "stripe"
+                      ? "You'll pay on Stripe's secure checkout page, then come back here."
+                      : "Checkout in this app records your payment. You won't be asked for card details."}
+                  </p>
                 </div>
                 <button className="btn primary" type="button" disabled={busy} onClick={() => act("pay")}>
-                  {busy ? <LoaderCircle size={16} className="spin" /> : <CircleCheck size={16} />} Pay {money(details.offer.fee)} (demo)
+                  {busy ? <LoaderCircle size={16} className="spin" /> : <CircleCheck size={16} />} Pay {money(details.offer.fee)}
                 </button>
               </>
             )}
@@ -149,7 +212,7 @@ export function Portal({ token }: { token: string }) {
         )}
       </div>
       <p className="portal-foot">
-        Fictional demo of Expunction AI. No real people, cases or payments.
+        Expunction AI sample firm. Every person and case here is fictional.
         <br />
         Not interested? Reply STOP to our email and we won't contact you again.
       </p>

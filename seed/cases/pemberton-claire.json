@@ -1,0 +1,1132 @@
+{
+  "caseId": "pemberton-claire",
+  "readAt": "2026-12-18T18:02:38.092Z",
+  "files": [
+    {
+      "file": "complaint.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "pages": 1,
+      "scannedPages": [
+        1
+      ]
+    },
+    {
+      "file": "information.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": 1,
+      "scannedPages": []
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "pages": 2,
+      "scannedPages": []
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "pages": 1,
+      "scannedPages": []
+    }
+  ],
+  "segments": [
+    {
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "COMPLAINT",
+      "rotation": 0
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.9,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Texas Department of Public Safety Criminal History Reporting Form",
+      "rotation": 0
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "INFORMATION",
+      "rotation": 0
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "pages": [
+        1
+      ],
+      "confidence": 0.98,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "CLIENT INTAKE",
+      "rotation": 0
+    },
+    {
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "pages": [
+        1,
+        2
+      ],
+      "confidence": 0.97,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "Order of Deferred Adjudication",
+      "rotation": 0
+    },
+    {
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "pages": [
+        1
+      ],
+      "confidence": 0.99,
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "title": "ORDER OF DISCHARGE FROM COMMUNITY SUPERVISION (PROBATION)",
+      "rotation": 0
+    }
+  ],
+  "facts": [
+    {
+      "field": "person_name",
+      "value": "Claire Pemberton",
+      "quote": "CLAIRE PEMBERTON",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "22-CC-0917",
+      "quote": "CAUSE NO. 22-CC-0917",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 2",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 2 OF",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Brazoria",
+      "quote": "BRAZORIA COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT OF PROPERTY >= $750 < $2,500",
+      "quote": "Charge: THEFT OF PROPERTY >= $750 < $2,500",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(3)",
+      "quote": "Statute: Penal Code § 31.03(e)(3)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "Level: Class A Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2022-05-03",
+      "quote": "Date of offense: 05/03/2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2022-05-18",
+      "quote": "FILED MAY 18 2022 AT 3:08 O'CLOCK P.M.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX42683583",
+      "quote": "SID: TX42683583",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9735023849",
+      "quote": "TRN: 9735023849",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Pearland Police Department",
+      "quote": "Arresting agency: Pearland Police Department",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "complaint.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9735023849",
+      "quote": "TRN 9735023849",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arrest_date",
+      "value": "2022-05-03",
+      "quote": "DATE OF ARREST (DOA) 05/03/2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sid",
+      "value": "TX42683583",
+      "quote": "DPS NO. (SID) TX42683583",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Claire Pemberton",
+      "quote": "NAME (LAST, FIRST, MIDDLE) (NAM) PEMBERTON, CLAIRE",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1997-09-03",
+      "quote": "DATE OF BIRTH (DOB) 09/03/1997",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "SEX F",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "race",
+      "value": "W",
+      "quote": "RACE W",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "ssn",
+      "value": "000-61-3284",
+      "quote": "SOCIAL SECURITY NO. (SOC) 000-61-3284",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "dl_number",
+      "value": "99485621",
+      "quote": "DRIVER LICENSE NO. (DLN) 99485621",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "1904 GULF BREEZE COURT, PEARLAND, TX 77584",
+      "quote": "ADDRESS 1904 GULF BREEZE COURT, PEARLAND, TX 77584",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Pearland Police Department",
+      "quote": "CHARGING AGENCY NAME PEARLAND POLICE DEPARTMENT",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT PROP >=$750<$2,500",
+      "quote": "OFFENSE LITERAL (AOL) THEFT PROP >=$750<$2,500",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "statute",
+      "value": "PC 31.03(E)(3)",
+      "quote": "STATUTE CITATION (CIT) PC 31.03(E)(3)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "LEVEL & DEGREE MISDEMEANOR (A, B or C) A",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2022-05-03",
+      "quote": "DATE OF OFFENSE (DOO) 05/03/2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "booking_number",
+      "value": "TEST-22-0503-505",
+      "quote": "BOOKING # TEST-22-0503-505",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from a scan; confirm against the page"
+    },
+    {
+      "field": "person_name",
+      "value": "Claire Pemberton",
+      "quote": "CLAIRE PEMBERTON §",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "22-CC-0917",
+      "quote": "CAUSE NO. 22-CC-0917",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 2",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 2 OF BRAZORIA COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Brazoria",
+      "quote": "BRAZORIA COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT OF PROPERTY >= $750 < $2,500",
+      "quote": "Charge: THEFT OF PROPERTY >= $750 < $2,500",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(3)",
+      "quote": "Statute: Penal Code § 31.03(e)(3)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "Level: Class A Misdemeanor",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_date",
+      "value": "2022-05-03",
+      "quote": "Date of offense: 05/03/2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "filing_date",
+      "value": "2022-05-18",
+      "quote": "FILED MAY 18 2022 AT 9:42 O'CLOCK A.M.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX42683583",
+      "quote": "SID: TX42683583",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9735023849",
+      "quote": "TRN: 9735023849",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "arresting_agency",
+      "value": "Pearland Police Department",
+      "quote": "Arresting agency: Pearland Police Department",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Claire Pemberton",
+      "quote": "Name: Claire Pemberton",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "date_of_birth",
+      "value": "1997-09-03",
+      "quote": "Date of birth: 09/03/1997",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sex",
+      "value": "female",
+      "quote": "Sex: Female",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "race",
+      "value": "White",
+      "quote": "Race: White",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "dl_number",
+      "value": "99485621",
+      "quote": "Driver's license (Texas): 99485621",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "ssn",
+      "value": "000-61-3284",
+      "quote": "Social Security No.: 000-61-3284",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "address_at_arrest",
+      "value": "1904 Gulf Breeze Court, Pearland, TX 77584",
+      "quote": "Address at the time of the arrest: 1904 Gulf Breeze Court, Pearland, TX 77584",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Claire Pemberton",
+      "quote": "CLAIRE PEMBERTON",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "22-CC-0917",
+      "quote": "CASE NO. 22-CC-0917",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "trn",
+      "value": "9735023849",
+      "quote": "INCIDENT NO./TRN: 9735023849",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sid",
+      "value": "TX42683583",
+      "quote": "STATE ID NO.: TX42683583",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 2",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 2",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "county",
+      "value": "Brazoria",
+      "quote": "BRAZORIA COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "judge",
+      "value": "Vera Hensley",
+      "quote": "Judge Presiding: HON. VERA HENSLEY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT OF PROPERTY >= $750 < $2,500",
+      "quote": "Offense: THEFT OF PROPERTY >= $750 < $2,500",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(3)",
+      "quote": "Statute for Offense: Penal Code § 31.03(e)(3)",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense_level",
+      "value": "class_a",
+      "quote": "Degree of Offense: CLASS A MISDEMEANOR",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
+    },
+    {
+      "field": "offense_date",
+      "value": "2022-05-03",
+      "quote": "Date of Offense: 05/03/2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
+    },
+    {
+      "field": "plea",
+      "value": "GUILTY",
+      "quote": "entered the plea below: GUILTY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified",
+      "note": "quote found in pieces on the page"
+    },
+    {
+      "field": "plea_date",
+      "value": "2022-09-12",
+      "quote": "Date Proceedings Deferred: 09/12/2022",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "supervision_period",
+      "value": "15 MONTHS",
+      "quote": "PERIOD OF DEFERRED ADJUDICATION COMMUNITY SUPERVISION: 15 MONTHS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "deferred_adjudication",
+      "quote": "ADJUDICATION OF GUILT DEFERRED; DEFENDANT PLACED ON DEFERRED ADJUDICATION COMMUNITY SUPERVISION.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "sentence",
+      "value": "Fines: $ 300.00 Court Costs: $ 290.00",
+      "quote": "Fines: $ 300.00 Court Costs: $ 290.00",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2022-09-12",
+      "quote": "Signed on September 12, 2022",
+      "page": 2,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-deferred-adjudication.pdf",
+      "docType": "deferred_adjudication_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "person_name",
+      "value": "Claire Pemberton",
+      "quote": "CLAIRE PEMBERTON, Defendant",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "cause_number",
+      "value": "22-CC-0917",
+      "quote": "CASE NO. 22-CC-0917",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "court",
+      "value": "County Court at Law No. 2",
+      "quote": "IN THE COUNTY COURT AT LAW NO. 2",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "county",
+      "value": "Brazoria",
+      "quote": "OF BRAZORIA COUNTY, TEXAS",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "offense",
+      "value": "THEFT OF PROPERTY >= $750 < $2,500",
+      "quote": "Offense: THEFT OF PROPERTY >= $750 < $2,500",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "disposition",
+      "value": "discharged",
+      "quote": "Defendant discharged from probation. The Court FURTHER ORDERS that the De-fendant's plea be withdrawn and the verdict be set aside.",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "needs_confirmation",
+      "note": "read from handwriting, a signature or a stamp on the page image; confirm against the page"
+    },
+    {
+      "field": "disposition_date",
+      "value": "2023-12-11",
+      "quote": "SIGNED and ENTERED on December 11, 2023",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    },
+    {
+      "field": "judge",
+      "value": "Vera Hensley",
+      "quote": "HON. VERA HENSLEY",
+      "page": 1,
+      "group": 1,
+      "legibility": "clear",
+      "file": "order-of-discharge.pdf",
+      "docType": "discharge_order",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "verification": "verified"
+    }
+  ],
+  "events": [
+    {
+      "step": "classify",
+      "target": "complaint.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 910,
+      "tokensIn": 2309,
+      "tokensOut": 113,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 908,
+      "tokensIn": 2288,
+      "tokensOut": 112,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 941,
+      "tokensIn": 999,
+      "tokensOut": 116,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "order-of-deferred-adjudication.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1184,
+      "tokensIn": 2548,
+      "tokensOut": 120,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "order-of-deferred-adjudication.pdf p2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1226,
+      "tokensIn": 2620,
+      "tokensOut": 124,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1248,
+      "tokensIn": 1879,
+      "tokensOut": 119,
+      "attempts": 1
+    },
+    {
+      "step": "classify",
+      "target": "order-of-discharge.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 859,
+      "tokensIn": 2420,
+      "tokensOut": 125,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "intake-sheet.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1035,
+      "tokensIn": 1592,
+      "tokensOut": 397,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "complaint.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1402,
+      "tokensIn": 2913,
+      "tokensOut": 674,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "information.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1645,
+      "tokensIn": 2891,
+      "tokensOut": 684,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "order-of-discharge.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1677,
+      "tokensIn": 3032,
+      "tokensOut": 481,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "order-of-deferred-adjudication.pdf p1,2",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1853,
+      "tokensIn": 4907,
+      "tokensOut": 984,
+      "attempts": 1
+    },
+    {
+      "step": "extract",
+      "target": "cr-43-arrest-report.pdf p1",
+      "model": "deepseek-v4p1-flash-1214-ultrafast",
+      "ms": 1911,
+      "tokensIn": 2496,
+      "tokensOut": 930,
+      "attempts": 1
+    }
+  ],
+  "totals": {
+    "ms": 3737,
+    "calls": 13,
+    "tokensIn": 32894,
+    "tokensOut": 4979,
+    "models": {
+      "deepseek-v4p1-flash-1214-ultrafast": 13
+    },
+    "verification": {
+      "verified": 51,
+      "needs_confirmation": 21,
+      "illegible": 0,
+      "quote_not_found": 0,
+      "value_mismatch": 0
+    }
+  }
+}

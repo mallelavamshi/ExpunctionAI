@@ -1,20 +1,27 @@
-import { useState } from "react";
-import { CalendarClock, ChevronRight, FileText, Gavel, Send } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CalendarClock, ExternalLink, FileText, Gavel, Send } from "lucide-react";
 import { call } from "../api.ts";
-import type { CourtStatus, Petition } from "../api.ts";
-import { daysBetween, fmtDay, initials, nameOf, plural, REMEDY, type Tone } from "../lib.ts";
-import { Content, Pill, Top, useApp } from "../ui.tsx";
+import type { CaseView, CourtStatus, LetterView, Petition } from "../api.ts";
+import { dayOf, daysBetween, fmtDay, initials, plural, nameOf, type Tone, REMEDY } from "../lib.ts";
+import { Content, ListRow, PAUSED_REASON, PausedReason, Pill, Top, useApp } from "../ui.tsx";
 
 const COURT: Record<CourtStatus, { tone: Tone; text: string }> = {
-  draft: { tone: "grey", text: "Draft" },
-  ready: { tone: "violet", text: "Ready to file" },
+  draft: { tone: "grey", text: "In progress" },
+  ready: { tone: "violet", text: "Approved, to file" },
   filed: { tone: "blue", text: "Filed" },
   hearing_set: { tone: "amber", text: "Hearing set" },
   granted: { tone: "green", text: "Granted" },
   denied: { tone: "pink", text: "Denied" },
 };
 
-const ORDER: Record<CourtStatus, number> = { draft: 0, ready: 1, filed: 2, hearing_set: 3, granted: 4, denied: 5 };
+const ORDER: Record<CourtStatus, number> = {
+  draft: 0,
+  ready: 1,
+  filed: 2,
+  hearing_set: 3,
+  granted: 4,
+  denied: 5,
+};
 
 /** "in 3 days" / "9 days ago" from the day the app is judging as of. */
 function whenHearing(asOf: string, d: string): string {
@@ -23,45 +30,28 @@ function whenHearing(asOf: string, d: string): string {
   return n > 0 ? `in ${plural(n, "day")}` : `${plural(-n, "day")} ago`;
 }
 
+/** "#/court?open=<petition id>" */
+const openFromHash = (hash: string): string | null => new URLSearchParams(hash.split("?")[1] ?? "").get("open");
+
 export function Court() {
-  const { data, asOf, recheck } = useApp();
-  const [busy, setBusy] = useState<string | null>(null);
-  const [form, setForm] = useState<{ id: string; kind: "filed" | "hearing"; date: string; cause: string } | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  const rows = data.cases
-    .flatMap((c) => c.lead.petitions.map((p) => ({ c, p })))
-    .sort((a, b) => ORDER[a.p.status] - ORDER[b.p.status] || nameOf(a.c).localeCompare(nameOf(b.c)));
-
-  const readyToFile = rows.filter(({ p }) => p.status === "draft" || p.status === "ready").length;
-  const filed = rows.filter(({ p }) => p.status === "filed").length;
-  const hearings = rows.filter(({ p }) => p.status === "hearing_set");
-  const nextHearing = hearings.map(({ p }) => p.hearingOn).filter((d): d is string => !!d).sort()[0];
-  const granted = rows.filter(({ p }) => p.status === "granted").length;
-  const denied = rows.filter(({ p }) => p.status === "denied").length;
-
-  const send = async (p: Petition, status: CourtStatus, extra: { date?: string; causeNumber?: string } = {}) => {
-    setError(null);
-    setBusy(p.id);
-    try {
-      await call("POST", `/api/petitions/${encodeURIComponent(p.id)}/status`, { status, ...extra });
-      setForm(null);
-      recheck();
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setBusy(null);
-    }
-  };
-
-  const openForm = (p: Petition, kind: "filed" | "hearing") => setForm({ id: p.id, kind, date: asOf, cause: "" });
+  const { data } = useApp();
+  const rows = data.cases.flatMap((c) => c.lead.petitions);
+  const approved = rows.filter((p) => p.status === "ready").length;
+  const filed = rows.filter((p) => p.status === "filed").length;
+  const hearings = rows.filter((p) => p.status === "hearing_set");
+  const nextHearing = hearings
+    .map((p) => p.hearingOn)
+    .filter((d): d is string => !!d)
+    .sort()[0];
+  const granted = rows.filter((p) => p.status === "granted").length;
+  const denied = rows.filter((p) => p.status === "denied").length;
 
   return (
     <>
-      <Top title="Court tracker" sub="Every petition from draft to the judge's order" />
+      <Top title="Court tracker" sub="Every approved petition, from filing to the judge's order" />
       <Content>
         <div className="grid-kpi">
-          <Kpi label="Ready to file" icon={<FileText size={17} color="#0B9F8A" />} tint="#E3F6F2" value={readyToFile} sub="Drafts and approved petitions" delay={0} />
+          <Kpi label="Approved, to file" icon={<FileText size={17} color="#0B9F8A" />} tint="#E3F6F2" value={approved} sub="Approved on the Petitions page" delay={0} />
           <Kpi label="Filed and waiting" icon={<Send size={17} color="#0369A1" />} tint="#E2F3FE" value={filed} sub="With the court, no hearing yet" delay={80} />
           <Kpi
             label="Hearings set"
@@ -73,179 +63,236 @@ export function Court() {
           />
           <Kpi label="Decided" icon={<Gavel size={17} color="#047857" />} tint="#E3F8EF" value={granted + denied} sub={`${granted} granted, ${denied} denied`} delay={240} />
         </div>
-
-        <section className="card">
-          <div className="card-head">
-            <div>
-              <h2>All petitions</h2>
-              <p>{rows.length ? `${plural(rows.length, "petition")} across ${plural(new Set(rows.map(({ c }) => c.caseId)).size, "client")}` : "Nothing has been drafted yet"}</p>
-            </div>
-          </div>
-          <div className="table-wrap">
-            <table className="t">
-              <thead>
-                <tr>
-                  <th style={{ width: "17%" }}>Client</th>
-                  <th style={{ width: "22%" }}>Petition</th>
-                  <th style={{ width: "20%" }}>Status</th>
-                  <th style={{ width: "12%" }}>Filed on</th>
-                  <th style={{ width: "15%" }}>Hearing</th>
-                  <th style={{ width: "14%" }}>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map(({ c, p }) => {
-                  const rowBusy = busy === p.id;
-                  const filedOn = p.history.find((h) => h.status === "filed")?.date;
-                  const decidedOn = [...p.history].reverse().find((h) => h.status === p.status);
-                  const open = form?.id === p.id ? form : null;
-                  const saveDisabled = rowBusy || !open?.date;
-                  return (
-                    <tr key={p.id} style={{ cursor: "default" }}>
-                      <td>
-                        <a className="who" href={`#/cases/${c.caseId}`} style={{ color: "inherit" }}>
-                          <span className="avatar">{initials(nameOf(c))}</span>
-                          {nameOf(c)}
-                        </a>
-                      </td>
-                      <td>
-                        {REMEDY[p.remedy]}
-                        <span className="cell-sub">{p.cite}</span>
-                        {p.causeNumber && <span className="cell-sub">Cause {p.causeNumber}</span>}
-                      </td>
-                      <td>
-                        <Pill tone={COURT[p.status].tone}>{COURT[p.status].text}</Pill>
-                        {(p.status === "granted" || p.status === "denied") && decidedOn && (
-                          <span className="cell-sub">Decided {fmtDay(decidedOn.date ?? decidedOn.at.slice(0, 10))}</span>
-                        )}
-                        <details className="details">
-                          <summary>
-                            <ChevronRight size={14} /> History
-                          </summary>
-                          <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: 12.5, color: "var(--muted)", lineHeight: 1.6, fontWeight: 400 }}>
-                            {p.history.map((h, i) => (
-                              <li key={i}>
-                                {fmtDay(h.at.slice(0, 10))} · {COURT[h.status].text}
-                                {h.date && ` · ${fmtDay(h.date)}`}
-                                {h.note && ` · ${h.note}`}
-                              </li>
-                            ))}
-                          </ul>
-                        </details>
-                      </td>
-                      <td>{filedOn ? fmtDay(filedOn) : "-"}</td>
-                      <td>
-                        {p.hearingOn ? (
-                          <>
-                            {fmtDay(p.hearingOn)}
-                            <span className="cell-sub">{whenHearing(asOf, p.hearingOn)}</span>
-                          </>
-                        ) : (
-                          "-"
-                        )}
-                      </td>
-                      <td>
-                        {open ? (
-                          <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 190 }}>
-                            <input
-                              type="date"
-                              aria-label={open.kind === "hearing" ? "Hearing date" : "Filed date"}
-                              value={open.date}
-                              onChange={(e) => setForm({ ...open, date: e.target.value })}
-                              style={{ height: 32, padding: "0 8px", fontSize: 13, border: "1px solid var(--line-2)", borderRadius: 8, background: "#fff" }}
-                            />
-                            {open.kind === "filed" && (
-                              <input
-                                type="text"
-                                aria-label="Court cause no."
-                                placeholder="Court cause no."
-                                value={open.cause}
-                                onChange={(e) => setForm({ ...open, cause: e.target.value })}
-                                style={{ height: 32, padding: "0 8px", fontSize: 13, border: "1px solid var(--line-2)", borderRadius: 8, background: "#fff" }}
-                              />
-                            )}
-                            <div style={{ display: "flex", gap: 6 }}>
-                              <button
-                                className="btn primary small"
-                                type="button"
-                                disabled={saveDisabled}
-                                onClick={() =>
-                                  open.kind === "hearing"
-                                    ? send(p, "hearing_set", { date: open.date })
-                                    : send(p, "filed", { date: open.date, ...(open.cause.trim() ? { causeNumber: open.cause.trim() } : {}) })
-                                }
-                              >
-                                Save
-                              </button>
-                              <button className="btn small" type="button" disabled={rowBusy} onClick={() => setForm(null)}>
-                                Cancel
-                              </button>
-                            </div>
-                          </div>
-                        ) : (
-                          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                            {p.status === "draft" && (
-                              <>
-                                <a className="btn small" href={`#/petitions/${encodeURIComponent(p.id)}`}>
-                                  Open draft
-                                </a>
-                                <button className="btn small" type="button" disabled={rowBusy} onClick={() => send(p, "ready")}>
-                                  Mark ready
-                                </button>
-                              </>
-                            )}
-                            {p.status === "ready" && (
-                              <button className="btn small" type="button" disabled={rowBusy} onClick={() => openForm(p, "filed")}>
-                                Mark filed
-                              </button>
-                            )}
-                            {p.status === "filed" && (
-                              <>
-                                <button className="btn small" type="button" disabled={rowBusy} onClick={() => openForm(p, "hearing")}>
-                                  Set hearing
-                                </button>
-                                <button className="btn small" type="button" disabled={rowBusy} onClick={() => send(p, "granted", { date: asOf })}>
-                                  Granted
-                                </button>
-                                <button className="btn small" type="button" disabled={rowBusy} onClick={() => send(p, "denied", { date: asOf })}>
-                                  Denied
-                                </button>
-                              </>
-                            )}
-                            {p.status === "hearing_set" && (
-                              <>
-                                <button className="btn small" type="button" disabled={rowBusy} onClick={() => send(p, "granted", { date: asOf })}>
-                                  Granted
-                                </button>
-                                <button className="btn small" type="button" disabled={rowBusy} onClick={() => send(p, "denied", { date: asOf })}>
-                                  Denied
-                                </button>
-                              </>
-                            )}
-                          </div>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-                {rows.length === 0 && (
-                  <tr>
-                    <td colSpan={6} className="empty">
-                      No petitions yet. Draft one on the Petitions page once a client is eligible.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-          {error && <div style={{ padding: "10px 18px", borderTop: "1px solid var(--line)", fontSize: 13, color: "#D4351C" }}>{error}</div>}
-          <div className="table-foot">
-            <span>{rows.length ? `Showing ${plural(rows.length, "petition")}` : "None yet"}</span>
-            <span>Click a client to open the case</span>
-          </div>
-        </section>
+        <CourtList initialOpen={openFromHash(location.hash)} />
       </Content>
     </>
+  );
+}
+
+/** One line per approved or filed petition; a line opens to record what the court did. Drafts stay on Petitions. */
+export function CourtList({ initialOpen = null }: { initialOpen?: string | null }) {
+  const { data, paused } = useApp();
+  const [openId, setOpenId] = useState<string | null>(initialOpen);
+  const all = data.cases.flatMap((c) => c.lead.petitions.map((p) => ({ c, p })));
+  const inProgress = all.filter(({ p }) => p.status === "draft").length;
+  const rows = all.filter(({ p }) => p.status !== "draft").sort((a, b) => ORDER[a.p.status] - ORDER[b.p.status] || nameOf(a.c).localeCompare(nameOf(b.c)));
+
+  return (
+    <section className="card" data-tour="court">
+      <div className="card-head">
+        <div>
+          <h2>Petitions with the court</h2>
+          <p>
+            {rows.length
+              ? `${plural(rows.length, "petition")} across ${plural(new Set(rows.map(({ c }) => c.caseId)).size, "client")}. Open one to record the filing, a hearing or the order.`
+              : "Nothing approved yet."}
+            {inProgress > 0 && (
+              <>
+                {" "}
+                <a href="#/petitions?tab=progress">{plural(inProgress, "petition")} in progress</a> on the Petitions page.
+              </>
+            )}
+          </p>
+        </div>
+        {paused && <PausedReason />}
+      </div>
+      <div className="lrows">
+        {rows.map(({ c, p }) => (
+          <ListRow
+            key={p.id}
+            id={p.id}
+            label={`${nameOf(c)}'s ${REMEDY[p.remedy].toLowerCase()} petition`}
+            lead={<span className="avatar">{initials(nameOf(c))}</span>}
+            title={nameOf(c)}
+            sub={
+              <>
+                {REMEDY[p.remedy]} · {p.cite}
+                {p.causeNumber && ` · Cause ${p.causeNumber}`}
+                {p.status === "hearing_set" && p.hearingOn && ` · Hearing ${fmtDay(p.hearingOn)}`}
+              </>
+            }
+            right={<Pill tone={COURT[p.status].tone}>{COURT[p.status].text}</Pill>}
+            open={openId === p.id}
+            onOpen={() => setOpenId(openId === p.id ? null : p.id)}
+          >
+            <CourtPanel c={c} p={p} />
+          </ListRow>
+        ))}
+        {rows.length === 0 && <p className="empty">Approve a petition on the Petitions page and it shows here, ready to file.</p>}
+      </div>
+    </section>
+  );
+}
+
+const DATE_STYLE = {
+  height: 32,
+  padding: "0 8px",
+  fontSize: 13,
+  border: "1px solid var(--line-2)",
+  borderRadius: 8,
+  background: "#fff",
+} as const;
+
+function CourtPanel({ c, p }: { c: CaseView; p: Petition }) {
+  const { asOf, recheck, paused } = useApp();
+  const [date, setDate] = useState(p.status === "hearing_set" && p.hearingOn && p.hearingOn <= asOf ? p.hearingOn : asOf);
+  const [cause, setCause] = useState("");
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const send = async (status: CourtStatus, extra: { date?: string; causeNumber?: string } = {}) => {
+    setError(null);
+    setBusy(status);
+    try {
+      await call("POST", `/api/petitions/${encodeURIComponent(p.id)}/status`, {
+        status,
+        ...extra,
+      });
+      recheck();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
+  const off = !!busy || paused || !date;
+  const tip = paused ? PAUSED_REASON : undefined;
+  const filedOn = p.history.find((h) => h.status === "filed")?.date;
+  // The first entry with the decided status: letters sent after a grant are recorded under "granted" too.
+  const decided = p.history.find((h) => h.status === p.status);
+
+  return (
+    <div className="panel-body">
+      {p.status === "ready" && (
+        <div className="court-form">
+          <label>
+            Filed on <input type="date" aria-label="Filed date" value={date} onChange={(e) => setDate(e.target.value)} style={DATE_STYLE} />
+          </label>
+          <label>
+            Court cause no. <input type="text" aria-label="Court cause no." placeholder="e.g. 2026-CV-0417" value={cause} onChange={(e) => setCause(e.target.value)} style={DATE_STYLE} />
+          </label>
+          <button
+            className="btn primary small"
+            type="button"
+            disabled={off}
+            title={tip}
+            onClick={() =>
+              send("filed", {
+                date,
+                ...(cause.trim() ? { causeNumber: cause.trim() } : {}),
+              })
+            }
+          >
+            <Send size={15} /> Record the filing
+          </button>
+        </div>
+      )}
+      {(p.status === "filed" || p.status === "hearing_set") && (
+        <div className="court-form">
+          <label>
+            Date <input type="date" aria-label={p.status === "filed" ? "Hearing or order date" : "Order date"} value={date} onChange={(e) => setDate(e.target.value)} style={DATE_STYLE} />
+          </label>
+          {p.status === "filed" && (
+            <button className="btn small" type="button" disabled={off} title={tip} onClick={() => send("hearing_set", { date })}>
+              <CalendarClock size={15} /> Set the hearing for this date
+            </button>
+          )}
+          <button className="btn small" type="button" disabled={off} title={tip} onClick={() => send("granted", { date })}>
+            Granted on this date
+          </button>
+          <button className="btn small" type="button" disabled={off} title={tip} onClick={() => send("denied", { date })}>
+            Denied on this date
+          </button>
+        </div>
+      )}
+      <div className="panel-note">
+        <p>
+          {filedOn && `Filed ${fmtDay(filedOn)}. `}
+          {p.hearingOn && `Hearing ${fmtDay(p.hearingOn)} (${whenHearing(asOf, p.hearingOn)}). `}
+          {(p.status === "granted" || p.status === "denied") && decided && `${COURT[p.status].text} ${fmtDay(decided.date ?? dayOf(decided.at))}. `}
+          <a href={`#/petitions/${encodeURIComponent(p.id)}`}>Open the petition</a> · <a href={`#/cases/${c.caseId}`}>Open the case</a>
+        </p>
+      </div>
+      {p.status === "granted" && <Letters p={p} />}
+      <ul className="timeline">
+        {p.history.map((h, i) => {
+          // A letter after the grant keeps the "granted" status; its note says what happened.
+          const same = i > 0 && p.history[i - 1]!.status === h.status && !!h.note;
+          const parts = [fmtDay(dayOf(h.at)), ...(same ? [] : [COURT[h.status].text]), ...(h.date && h.date !== dayOf(h.at) ? [fmtDay(h.date)] : []), ...(h.note ? [h.note] : [])];
+          return <li key={i}>{parts.join(" · ")}</li>;
+        })}
+      </ul>
+      {error && <p className="err">{error}</p>}
+    </div>
+  );
+}
+
+/**
+ * After a grant: the firm's letter to each office the order names, and one for background-check
+ * companies (Gov't Code § 411.0851). The clerk sends the order itself; these ask each office to
+ * confirm it complied, and the lawyer marks each one sent, then confirmed.
+ */
+export function Letters({ p, initial }: { p: Petition; initial?: LetterView[] }) {
+  const { asOf, recheck, paused } = useApp();
+  const [letters, setLetters] = useState<LetterView[] | null>(initial ?? null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const id = encodeURIComponent(p.id);
+
+  useEffect(() => {
+    if (initial) return;
+    call<LetterView[]>("GET", `/api/petitions/${id}/letters`).then(setLetters, (e: Error) => setError(e.message));
+  }, [id, p.history.length, initial]);
+
+  const mark = async (key: string, event: "sent" | "confirmed") => {
+    setBusy(key);
+    setError(null);
+    try {
+      await call("POST", `/api/petitions/${id}/notices`, { key, event, date: asOf });
+      recheck();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  if (!letters) return error ? <p className="err">{error}</p> : <p className="muted">Loading the letters…</p>;
+  const sent = letters.filter((l) => l.sentOn).length;
+  const confirmed = letters.filter((l) => l.confirmedOn).length;
+  return (
+    <div className="letters">
+      <div className="letters-head">
+        <h3>Letters after the order</h3>
+        <span className="muted">
+          {sent} of {letters.length} sent, {confirmed} confirmed
+        </span>
+      </div>
+      <p className="muted">The clerk sends the order to every office it names. The firm's letter asks each one to confirm it complied; mark each as it goes out and as the office answers.</p>
+      <ul className="doclist">
+        {letters.map((l) => (
+          <li key={l.key}>
+            <FileText size={16} />
+            <span className="doclist-name">{l.to}</span>
+            {l.confirmedOn ? <Pill tone="green">Confirmed {fmtDay(l.confirmedOn)}</Pill> : l.sentOn ? <Pill tone="blue">Sent {fmtDay(l.sentOn)}</Pill> : <Pill tone="grey">Not sent</Pill>}
+            <a className="btn ghost small" href={`/api/petitions/${id}/letters/${l.key}.pdf`} target="_blank" rel="noreferrer">
+              <ExternalLink size={14} /> Open
+            </a>
+            {!l.sentOn && (
+              <button className="btn small" type="button" disabled={!!busy || paused} title={paused ? PAUSED_REASON : undefined} onClick={() => mark(l.key, "sent")}>
+                Mark sent
+              </button>
+            )}
+            {l.sentOn && !l.confirmedOn && (
+              <button className="btn small" type="button" disabled={!!busy || paused} title={paused ? PAUSED_REASON : undefined} onClick={() => mark(l.key, "confirmed")}>
+                Mark confirmed
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+      {error && <p className="err">{error}</p>}
+    </div>
   );
 }
 

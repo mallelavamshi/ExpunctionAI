@@ -6,3 +6,12 @@ data/
 !.env.example
 *.log
 dist/
+__pycache__/
+.dev.vars
+.wrangler/
+
+# Official blank forms, downloaded by pnpm forms (TexasLawHelp's terms forbid profiting from them)
+forms/blank/
+forms/ready/
+forms/case-blank/
+forms/case-pdf/

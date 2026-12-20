@@ -1,0 +1,67 @@
+{
+  "caseId": "holloway-grace",
+  "files": [
+    "cr-43-arrest-report.pdf",
+    "dps-history.pdf",
+    "intake-sheet.pdf",
+    "jail-screening.pdf",
+    "judgment-of-conviction.pdf",
+    "magistrates-warning.pdf"
+  ],
+  "pages": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "cr-43-arrest-report-p1.png"
+    },
+    {
+      "file": "dps-history.pdf",
+      "page": 1,
+      "text": "TEXAS DEPARTMENT OF PUBLIC SAFETY - CRIME RECORDS SERVICE\nCOMPUTERIZED CRIMINAL HISTORY (CCH) - FOR CRIMINAL JUSTICE PURPOSES ONLY PAGE 1\nREQ: CCH/QH ORI: TX2270000 PUR: C ATN: ROSALIND VALDI DATE: 01/23/2017\nIDENTIFICATION\nSID: TX87706261 FBI: 5077097AB6\nNAME: HOLLOWAY,GRACE\nALIAS NAMES: GRACE HOLLOWAY-DEAN\nDOB: 01/19/1987 SEX: F RACE: W POB: TX DL: 99684510 TX\nARREST/CHARGE/DISPOSITION CYCLE 001 TRN: 9528901329\nARREST DATE: 08/08/2014 AGENCY: TX02001600 ANGLETON POLICE DEPARTMENT\nTRS: A001 OFFENSE: FORGERY GOVT RECORD\nCITATION: PC 32.21(E) LEVEL/DEGREE: FS DOO: 08/08/2014\nCOURT: ORI TX020080J 239TH DISTRICT COURT CAUSE: 14-CR-1187\nDISPOSITION: CONVICTED DATE: 03/02/2015\nSENTENCE: 1 YEAR, STATE JAIL DIVISION, TEXAS DEPARTMENT OF CRIMINAL JUSTICE\n*** END OF RECORD ***\nTHIS RECORD IS BASED ON FINGERPRINT SUBMISSIONS AND COURT REPORTS RECEIVED BY THE DEPARTMENT.\nA DISPOSITION NOT SHOWN MAY NOT HAVE BEEN REPORTED. VERIFY WITH THE COURT OF RECORD.\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "page": 1,
+      "text": "CLIENT INTAKE\nQuintavalle Defense Law (fictional)\nName: Grace Holloway\nDate of birth: 01/19/1987\nSex: Female\nRace: White\nDriver's license (Texas): 99684510\nSocial Security No.: 000-29-4673\nAddress at the time of the arrest: 1207 Cedar Post Drive, Angleton, TX 77515\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true
+    },
+    {
+      "file": "jail-screening.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "jail-screening-p1.png"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "judgment-of-conviction-p1.png"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "page": 2,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "judgment-of-conviction-p2.png"
+    },
+    {
+      "file": "judgment-of-conviction.pdf",
+      "page": 3,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "judgment-of-conviction-p3.png"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "magistrates-warning-p1.png"
+    }
+  ]
+}

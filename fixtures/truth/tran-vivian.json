@@ -1,0 +1,357 @@
+{
+  "caseId": "tran-vivian",
+  "note": "Papers: cr-43-arrest-report.pdf, jail-screening.pdf, magistrates-warning.jpg, information.pdf, motion-and-order-to-dismiss.pdf, intake-sheet.pdf. The magistrate's warning is a phone photo.",
+  "expected": "Expunction eligible on 2027-02-10: dismissed for a reason art. 55A.053 does not list, and limitations ran (art. 55A.054).",
+  "documents": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Criminal History Reporting Form"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments"
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet",
+      "title": "Magistrate's Warning"
+    },
+    {
+      "file": "information.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "charging_instrument",
+      "title": "Information"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dismissal_order",
+      "title": "Motion to Dismiss"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "intake_sheet",
+      "title": "Client Intake"
+    }
+  ],
+  "facts": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Vivian Tran"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1996-08-19"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "race",
+      "value": "A"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "ssn",
+      "value": "000-27-6631"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "dl_number",
+      "value": "99890246"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "address_at_arrest",
+      "value": "6127 Larkspur Lane, Garland, TX 75044"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "sid",
+      "value": "TX68637666"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "trn",
+      "value": "9667191596"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2024-02-20"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Garland Police Department"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-24-0220-404"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "UNL CARRY WEAPON"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "statute",
+      "value": "PC 46.02"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_date",
+      "value": "2024-02-20"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Dallas"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Vivian Tran"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "jail-screening.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1996-08-19"
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Vivian Tran"
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2024-02-20"
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Garland Police Department"
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "UNL CARRY WEAPON"
+    },
+    {
+      "file": "magistrates-warning.jpg",
+      "docType": "booking_sheet",
+      "field": "county",
+      "value": "Dallas"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "person_name",
+      "value": "Vivian Tran"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "cause_number",
+      "value": "MA24-04128"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "court",
+      "value": "County Criminal Court No. 4"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "county",
+      "value": "Dallas"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense",
+      "value": "Unlawful Carry of a Weapon"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "statute",
+      "value": "Penal Code § 46.02"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_level",
+      "value": "class_a"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "offense_date",
+      "value": "2024-02-20"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "filing_date",
+      "value": "2024-03-04"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "sid",
+      "value": "TX68637666"
+    },
+    {
+      "file": "information.pdf",
+      "docType": "charging_instrument",
+      "field": "trn",
+      "value": "9667191596"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "person_name",
+      "value": "Vivian Tran"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "cause_number",
+      "value": "MA24-04128"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "court",
+      "value": "County Criminal Court No. 4"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "county",
+      "value": "Dallas"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "offense",
+      "value": "Unlawful Carry of a Weapon"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition",
+      "value": "dismissed"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition_date",
+      "value": "2025-02-21"
+    },
+    {
+      "file": "motion-and-order-to-dismiss.pdf",
+      "docType": "dismissal_order",
+      "field": "dismissal_reason",
+      "value": "the State's witness is unavailable"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "sex",
+      "value": "female"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "race",
+      "value": "Asian"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "dl_number",
+      "value": "99890246"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "ssn",
+      "value": "000-27-6631"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "docType": "intake_sheet",
+      "field": "address_at_arrest",
+      "value": "6127 Larkspur Lane, Garland, TX 75044"
+    }
+  ],
+  "expectedResult": {
+    "status": "waiting",
+    "remedy": "expunction",
+    "eligibleOn": "2027-02-10",
+    "rule": "55A.054"
+  }
+}

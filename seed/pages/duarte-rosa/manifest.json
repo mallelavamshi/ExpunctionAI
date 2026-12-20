@@ -1,0 +1,47 @@
+{
+  "caseId": "duarte-rosa",
+  "files": [
+    "cr-43-arrest-report.pdf",
+    "da-decline-letter.pdf",
+    "intake-sheet.pdf",
+    "jail-screening.pdf",
+    "magistrates-warning.pdf"
+  ],
+  "pages": [
+    {
+      "file": "cr-43-arrest-report.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "cr-43-arrest-report-p1.png"
+    },
+    {
+      "file": "da-decline-letter.pdf",
+      "page": 1,
+      "text": "OFFICE OF THE CITY ATTORNEY\nCity of Pasadena - Municipal Prosecution Division\nJoan Valdivia, City Attorney - Pasadena, Texas\nAugust 14, 2026\nRe: State of Texas v. Rosa Duarte\nArrest date: July 25, 2026\nArresting agency: Pasadena Police Department\nOffense referred: Theft of Property under $100 (Class C Misdemeanor)\nAgency report no.: 2026-933599\nNOTICE OF DECLINATION\nAfter review of the arrest report submitted by the Pasadena Police Department, this office declines to\nprosecute Rosa Duarte for the offense referred above. No complaint will be filed in municipal court\nbased on this arrest.\nThis decision is based on the information available to this office at the time of review. Please direct\nany questions to the Intake Division.\nDolores Delacroix\nAssistant City Attorney\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true,
+      "imageContent": true,
+      "png": "da-decline-letter-p1.png"
+    },
+    {
+      "file": "intake-sheet.pdf",
+      "page": 1,
+      "text": "CLIENT INTAKE\nQuintavalle Defense Law (fictional)\nName: Rosa Duarte\nDate of birth: 12/03/2001\nSex: Female\nRace: Hispanic\nDriver's license (Texas): 99127604\nSocial Security No.: 000-55-8031\nAddress at the time of the arrest: 2819 Saltgrass Way, Pasadena, TX 77502\nFICTIONAL TEST DOCUMENT - Expunction AI sample data - not a real record",
+      "hasTextLayer": true
+    },
+    {
+      "file": "jail-screening.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "jail-screening-p1.png"
+    },
+    {
+      "file": "magistrates-warning.pdf",
+      "page": 1,
+      "text": "",
+      "hasTextLayer": false,
+      "png": "magistrates-warning-p1.png"
+    }
+  ]
+}

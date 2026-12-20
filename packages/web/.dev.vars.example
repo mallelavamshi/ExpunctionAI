@@ -1,0 +1,14 @@
+# Copy to .dev.vars (git-ignored) for `pnpm dev`. Without a key the app still runs: drafts use
+# their templates and Import says a key is needed.
+# Key for a Nexus service account: nexus.fireworks.ai -> Settings -> API Keys.
+NEXUS_API_KEY=
+
+# Real email and payments. Leave these commented out to keep the built-in channels.
+# Resend key: with EMAIL_FROM, approved emails go out through Resend; without it, the in-app mailbox is used.
+# RESEND_API_KEY=
+# Sender for Resend (a verified domain), e.g. Firm <office@yourdomain>; without it, the in-app mailbox is used.
+# EMAIL_FROM=
+# Stripe secret key: with STRIPE_WEBHOOK_SECRET, the portal pays through Stripe Checkout; without both, the in-app checkout records the fee.
+# STRIPE_SECRET_KEY=
+# Stripe webhook signing secret: /api/stripe/webhook checks it before recording a Checkout payment. Stripe is used only when both keys are set.
+# STRIPE_WEBHOOK_SECRET=

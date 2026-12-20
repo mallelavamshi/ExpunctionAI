@@ -28,7 +28,7 @@ function result(facts: Fact[], segments: Segment[] = []): CaseResult {
     segments,
     facts,
     events: [],
-    totals: { ms: 0, calls: 0, tokensIn: 0, tokensOut: 0, models: {}, verification: { verified: 0, needs_confirmation: 0, quote_not_found: 0, value_mismatch: 0 } },
+    totals: { ms: 0, calls: 0, tokensIn: 0, tokensOut: 0, models: {}, verification: { verified: 0, needs_confirmation: 0, illegible: 0, quote_not_found: 0, value_mismatch: 0 } },
   };
 }
 
@@ -103,6 +103,16 @@ describe("sameValue", () => {
     expect(sameValue("offense", "theft of property", "assault causing injury")).toBe(false);
   });
 
+  it("treats F and female as the same sex, and compares IDs by digits", () => {
+    expect(sameValue("sex", "F", "female")).toBe(true);
+    expect(sameValue("sex", "M", "male")).toBe(true);
+    expect(sameValue("sex", "F", "male")).toBe(false);
+    expect(sameValue("ssn", "000-41-2290", "000412290")).toBe(true);
+    expect(sameValue("ssn", "000-41-2290", "000-41-2291")).toBe(false);
+    expect(sameValue("dl_number", "99418823", "TX 99418823")).toBe(true);
+    expect(sameValue("dl_number", "99418823", "99418824")).toBe(false);
+  });
+
   it("does not let an empty value match everything", () => {
     expect(sameValue("court", "County Criminal Court", "")).toBe(false);
     expect(sameValue("court", "", "")).toBe(true);
@@ -146,6 +156,13 @@ describe("scoreCase documents", () => {
 });
 
 describe("scoreCase facts", () => {
+  it("counts a discharge order read as dismissed as discharged: the order does both", () => {
+    const got = fact({ field: "disposition", value: "dismissed", docType: "discharge_order" });
+    const want = tfact({ field: "disposition", value: "discharged", docType: "discharge_order" });
+    expect(scoreCase(result([got]), truth([], [want])).facts.correct).toBe(1);
+    const plain = scoreCase(result([{ ...got, docType: "dismissal_order" }]), truth([], [{ ...want, docType: "dismissal_order" }]));
+    expect(plain.facts.correct).toBe(0);
+  });
   it("marks a fact correct when the value matches", () => {
     const score = scoreCase(result([fact({ field: "disposition", value: "DISMISSED" })]), truth([], [tfact({ field: "disposition", value: "dismissed" })]));
     expect(score.facts.outcomes[0]).toEqual({
@@ -217,6 +234,16 @@ describe("scoreCase facts", () => {
     const facts = [fact({ field: "disposition", value: "dismissed" }), fact({ field: "plea", value: "guilty" })];
     const score = scoreCase(result(facts), truth([], [tfact({ field: "disposition", value: "dismissed" })]));
     expect(score.facts.extra).toEqual([{ file: "a.pdf", docType: "dismissal_order", field: "plea", value: "guilty", verification: "verified" }]);
+  });
+
+  it("counts an unreadable value as read right only when the reader marks it illegible", () => {
+    const key = truth([], [tfact({ docType: "booking_sheet", field: "person_name", value: "", illegible: true })]);
+    const at = (over: Partial<Fact>) => scoreCase(result([fact({ docType: "booking_sheet", field: "person_name", value: "", ...over })]), key).facts;
+    expect(at({ verification: "illegible" })).toMatchObject({ correct: 1, wrong: 0, missing: 0 });
+    expect(at({ value: "Ann Lee", verification: "needs_confirmation" })).toMatchObject({ correct: 0, wrong: 1, wrongButTrusted: 1 });
+    expect(at({ verification: "quote_not_found" })).toMatchObject({ correct: 0, wrong: 1 });
+    expect(at({ file: "b.pdf", verification: "illegible" })).toMatchObject({ correct: 0, missing: 1 });
+    expect(at({ docType: "dps_criminal_history", verification: "illegible" })).toMatchObject({ correct: 0, missing: 1 });
   });
 });
 

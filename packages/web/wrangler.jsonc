@@ -1,0 +1,28 @@
+// One Worker serves everything: the landing page and dashboard (static assets) and the API (/api/*).
+// `pnpm dev` runs it locally through Vite with local D1 and R2; `pnpm deploy` publishes it.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "expunction-ai",
+  "main": "./server/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "expunction",
+      // The hosted database. Local dev uses its own local copy and never touches it.
+      "database_id": "66467aac-7da7-48e7-a248-502194cf8102",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "expunction-files" }],
+  // Daily, 04:17 UTC: delete workspaces nobody has opened for a day.
+  "triggers": { "crons": ["17 4 * * *"] },
+  "vars": { "HOSTED": "1" },
+  "observability": { "enabled": true }
+}

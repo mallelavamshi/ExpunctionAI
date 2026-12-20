@@ -1,0 +1,127 @@
+{
+  "downloaded": "2026-12-17",
+  "note": "Official blanks and published county layouts that the sample case files are filled on. Word forms are converted to PDF with LibreOffice into forms/case-pdf/. County layouts are used for every county with the county name swapped. Every filled page carries a FICTIONAL TEST DOCUMENT mark; people, numbers and officials on them are invented.",
+  "forms": [
+    {
+      "id": "cr-43",
+      "number": "DPS CR-43",
+      "title": "Criminal History Reporting Form (arrest, prosecutor and court segments)",
+      "use": "arrest record filled by the arresting officer",
+      "publisher": "Texas Department of Public Safety",
+      "url": "https://www.dps.texas.gov/sites/default/files/documents/administration/crime_records/docs/cjis/cr-4345.pdf",
+      "file": "dps/cr-4345.pdf",
+      "bytes": 360265,
+      "sha256": "d880df8fb0a84a7b148a40ed678bc222d097d8e7b1409779ff298b95016247c2"
+    },
+    {
+      "id": "tcjs-screening",
+      "number": "TCJS SMMDI Oct 2015",
+      "title": "Screening Form for Suicide and Medical/Mental/Developmental Impairments",
+      "use": "jail intake screening filled by the jailer",
+      "publisher": "Texas Commission on Jail Standards",
+      "url": "https://www.tcjs.state.tx.us/wp-content/uploads/2019/08/ScreeningForm-SMMDI_Oct2015.pdf",
+      "file": "tcjs/ScreeningForm-SMMDI_Oct2015.pdf",
+      "bytes": 105322,
+      "sha256": "8835156019670fda39a822c819c3cc5a5b38ac812b09177ad2819f1ae0d53843"
+    },
+    {
+      "id": "tcjs-classification",
+      "number": "TCJS point additive initial",
+      "title": "Initial Custody Assessment (point additive classification)",
+      "use": "jail classification filled at booking",
+      "publisher": "Texas Commission on Jail Standards",
+      "url": "https://www.tcjs.state.tx.us/wp-content/uploads/2019/08/PointAdditiveInitial.pdf",
+      "file": "tcjs/PointAdditiveInitial.pdf",
+      "bytes": 110089,
+      "sha256": "6a3d3d192fd931fc3d1130c44986ea189615f353946b23bc805a01d0d5f5f7f6"
+    },
+    {
+      "id": "magistrates-warning",
+      "number": "Art. 15.17",
+      "title": "Magistrate's Warning (county layout; county name is swapped for the client's county)",
+      "use": "warnings given at magistration, filled by hand",
+      "publisher": "Matagorda County (published on CIRA)",
+      "url": "https://newtools.cira.state.tx.us/upload/page/5651/Magistrates%20Warning.pdf",
+      "file": "county/magistrates-warning-5651.pdf",
+      "bytes": 101274,
+      "sha256": "ce587872b52be50566a2234077b977f3744d94e56906165b299b45c279048254"
+    },
+    {
+      "id": "motion-to-dismiss",
+      "number": "Travis CCL",
+      "title": "Motion to Dismiss and Order (county layout; county name is swapped)",
+      "use": "State's motion to dismiss with the judge's order",
+      "publisher": "Travis County Courts at Law",
+      "url": "https://www.traviscountytx.gov/images/courts/Docs/MotionDismiss.pdf",
+      "file": "county/travis-ccl-motion-to-dismiss.pdf",
+      "bytes": 140943,
+      "sha256": "71e2338a8b736fac355c53dbc913b987fff7029be3c2a2f3004eb50443f9217d"
+    },
+    {
+      "id": "affidavit-warrant",
+      "number": "Travis CA",
+      "title": "Affidavit for Warrant of Arrest and Detention (layout reference)",
+      "use": "probable-cause affidavit, layout reference",
+      "publisher": "Travis County Attorney",
+      "url": "https://www.traviscountytx.gov/images/county_attorney/Docs/affidavit_warrant.pdf",
+      "file": "county/travis-ca-affidavit-warrant.pdf",
+      "bytes": 25001,
+      "sha256": "6d407b3848fe8d24e9e458dd2b76c90ff2a5c7d9a33f4e710a155104e646a4f9"
+    },
+    {
+      "id": "judgment-acquittal-court",
+      "number": "OCA felony judgment form",
+      "title": "Judgment of Acquittal by Court",
+      "use": "acquittal judgment",
+      "publisher": "Texas Office of Court Administration",
+      "url": "https://www.txcourts.gov/media/1455959/judgment-of-acquittal-by-court.docx",
+      "file": "txcourts/judgment-of-acquittal-by-court.docx",
+      "bytes": 56402,
+      "sha256": "8d3a184885cdf314e7700b713665972d34cb61063e9ebeadd241022c1fb003a0"
+    },
+    {
+      "id": "judgment-acquittal-jury",
+      "number": "OCA felony judgment form",
+      "title": "Judgment of Acquittal by Jury",
+      "use": "acquittal judgment",
+      "publisher": "Texas Office of Court Administration",
+      "url": "https://www.txcourts.gov/media/1455960/judgment-of-acquittal-by-jury.docx",
+      "file": "txcourts/judgment-of-acquittal-by-jury.docx",
+      "bytes": 58531,
+      "sha256": "7873ccd2d4bdaaeffb9fcd9a6fa30af9edab41d5983a9d7da8348452f63797ef"
+    },
+    {
+      "id": "order-deferred",
+      "number": "OCA felony judgment form 02.23.2023",
+      "title": "Order of Deferred Adjudication",
+      "use": "deferred adjudication order",
+      "publisher": "Texas Office of Court Administration",
+      "url": "https://www.txcourts.gov/media/1455955/order-of-deferred-adjudication-022323.docx",
+      "file": "txcourts/order-of-deferred-adjudication-022323.docx",
+      "bytes": 135678,
+      "sha256": "fca9fd535471dda7cc8504e98d633baaa61d82355ec602b05cd5048a46302eae"
+    },
+    {
+      "id": "judgment-conviction-court",
+      "number": "OCA felony judgment form 02.23.2023",
+      "title": "Judgment of Conviction by Court (Waiver of Jury Trial)",
+      "use": "conviction judgment",
+      "publisher": "Texas Office of Court Administration",
+      "url": "https://www.txcourts.gov/media/1455963/judgment-of-conviction-by-court-waiver-of-jury-trial-022323.docm",
+      "file": "txcourts/judgment-of-conviction-by-court-waiver-of-jury-trial-022323.docm",
+      "bytes": 149278,
+      "sha256": "a235f28e43f88b556b81b5f3e8983152882aa88dc193447c4049000f5d209fb6"
+    },
+    {
+      "id": "discharge-order",
+      "number": "OCA, art. 42A.701",
+      "title": "Order of Discharge from Community Supervision",
+      "use": "discharge and dismissal order",
+      "publisher": "Texas Office of Court Administration",
+      "url": "https://www.txcourts.gov/media/1439809/discharge-order.docx",
+      "file": "txcourts/discharge-order.docx",
+      "bytes": 119499,
+      "sha256": "4655d5d4658a423ea25a559f3f7dff6ed5b26bd2bd2fcf4f3fa7f8f4d2be79ac"
+    }
+  ]
+}
