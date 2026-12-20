@@ -56,7 +56,28 @@ async function copyBase(db: Db, ws: string): Promise<Stmt[]> {
   return [copy, ...rewrites];
 }
 
-/** The visitor's workspace, touched; or a new copy of BASE when there is none (or it is BASE). */
+/**
+ * The sample firm's stamp: a fingerprint of what was last seeded, kept as a record the Store never
+ * loads. A visitor's copy carries the stamp of the sample firm it was copied from.
+ */
+const STAMP = { kind: "meta", id: "seed" } as const;
+
+/** SQL that sets the sample firm's stamp (the seed script writes it last). */
+export function seedStampSql(digest: string): string {
+  const json = JSON.stringify({ digest }).replaceAll("'", "''");
+  return `INSERT INTO records (workspace_id, kind, id, seq, json) VALUES ('${BASE}', '${STAMP.kind}', '${STAMP.id}', 0, '${json}') ON CONFLICT (workspace_id, kind, id) DO UPDATE SET json = excluded.json`;
+}
+
+/** False when the sample firm was seeded with new contents after `ws` was copied from it. */
+export async function copyIsCurrent(db: Db, ws: string): Promise<boolean> {
+  const { results } = await db
+    .prepare("SELECT workspace_id AS ws, json FROM records WHERE kind = ? AND id = ? AND workspace_id IN (?, ?)")
+    .bind(STAMP.kind, STAMP.id, ws, BASE)
+    .all<{ ws: string; json: string }>();
+  const base = results.find((r) => r.ws === BASE);
+  return !base || results.some((r) => r.ws === ws && r.json === base.json);
+}
+
 /** True, and marked as seen now, when `id` is a live visitor workspace. */
 export async function touchWorkspace(db: Db, id: string | undefined, now: string): Promise<boolean> {
   if (!id || id === BASE) return false;

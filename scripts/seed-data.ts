@@ -3,12 +3,13 @@
  * The SQL comes from the app's own writers (saveStore, putCase) run against a database that only
  * records the statements, so seeded rows are exactly the rows the app itself would write.
  */
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { CaseResult } from "../packages/reader/src/core.ts";
 import type { Db, Stmt } from "../packages/web/server/db.ts";
 import { emptyDirectory, type Directory } from "../packages/web/server/directory.ts";
-import { BASE, putCase, saveStore } from "../packages/web/server/repo.ts";
+import { BASE, putCase, saveStore, seedStampSql } from "../packages/web/server/repo.ts";
 import type { Store } from "../packages/web/server/store.ts";
 
 const emptyStore = (): Store => ({
@@ -84,6 +85,8 @@ export async function buildSeedSql(seedDir: string, opts: { firm?: boolean } = {
   pending.push(saveStore(db, BASE, emptyStore(), store));
 
   await Promise.all(pending);
+  // Last, the stamp: visitors' copies made from different contents are refreshed on their next visit.
+  statements.push(seedStampSql(createHash("sha256").update(statements.join("\n")).digest("hex")));
   return statements;
 }
 

@@ -32,7 +32,7 @@ import type { ResolvedField } from "./forms/fields.ts";
 import { packetDocuments } from "./forms/forms.ts";
 import { afterOrderLetters, coverLetterTitle, grantedOn, type Letter } from "./forms/letters.ts";
 import { ATTEST_BLANK, ATTESTATION, blanksBlockingReady, findCharge, petitionPacket, withAttestation, withCauseNumber, type PetitionPacket, type PetitionState } from "./petition.ts";
-import { BASE, countPortalTry, createWorkspace, findPortalWorkspace, listCases, loadStore, lockPortal, putCase, resetWorkspace, saveStore, touchWorkspace } from "./repo.ts";
+import { BASE, copyIsCurrent, countPortalTry, createWorkspace, findPortalWorkspace, listCases, loadStore, lockPortal, putCase, resetWorkspace, saveStore, touchWorkspace } from "./repo.ts";
 import { CONTENT_TYPE, kindOfName } from "./upload-rules.ts";
 import { caseFileDir, caseIdFor, MAX_UPLOAD_BYTES, parseUpload, storeUpload, uploadDir } from "./uploads.ts";
 import {
@@ -303,6 +303,8 @@ async function withWorkspace(c: Context<AppEnv>, next: () => Promise<void>) {
       ws = found;
     } else if (cookieWs && (await touchWorkspace(env.DB, cookieWs, clock.now()))) {
       ws = cookieWs;
+      // The sample firm was seeded with new contents since this copy was made: start the copy over from it.
+      if (!(await copyIsCurrent(env.DB, ws))) await resetWorkspace(env.DB, ws, clock.now());
     } else if (path === "/api/check" && c.req.method === "POST") {
       if (!(await takeCopy(env.DB, net, clock.today()))) return c.json({ error: TOO_MANY_COPIES }, 429);
       ws = await createWorkspace(env.DB, clock.now());
