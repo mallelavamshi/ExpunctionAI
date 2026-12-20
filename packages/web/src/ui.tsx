@@ -1,16 +1,18 @@
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, Fragment, useContext, type ReactNode } from "react";
 import {
   ArrowLeft,
+  BriefcaseBusiness,
   CalendarClock,
-  ChevronsUpDown,
   ClipboardCheck,
   CreditCard,
   FileText,
+  FileUp,
   FolderOpen,
   House,
   Inbox,
   Landmark,
   Plug,
+  Plus,
   Scale,
   Search,
   Send,
@@ -19,12 +21,28 @@ import {
 } from "lucide-react";
 import type { Confirmation } from "@expunction/judge";
 import type { CheckResponse, Confirmations } from "./api.ts";
-import { addDays, daysBetween, isClosedModel, modelName, type Day, type Tone } from "./lib.ts";
+import { addDays, daysBetween, inLibraryTab, isClosedModel, modelName, type Day, type Tone } from "./lib.ts";
+import { LIBRARY_TABS, libraryHref, libraryTab, sectionOf, SECTIONS, type Section, type SectionId } from "./nav.ts";
 
-export type Route = { page: "home" } | { page: "library" } | { page: "case"; caseId: string };
+export type Route =
+  | { page: "home" }
+  | { page: "library" }
+  | { page: "case"; caseId: string }
+  | { page: "import" }
+  | { page: "reports"; caseId?: string }
+  | { page: "outreach" }
+  | { page: "leads" }
+  | { page: "petitions"; id?: string }
+  | { page: "court" }
+  | { page: "inbox" }
+  | { page: "payments" }
+  | { page: "ai" }
+  | { page: "integrations" }
+  | { page: "portal"; token: string };
 
 export type AppState = {
   data: CheckResponse;
+  route: Route;
   asOf: Day;
   setAsOf: (d: Day | null) => void;
   confirmations: Confirmations;
@@ -51,98 +69,166 @@ export const ModelChip = ({ model }: { model: string }) => (
   </span>
 );
 
-type NavItem = { label: string; icon: typeof House; href?: string; page?: Route["page"]; count?: number };
+type Icon = typeof House;
 
-export function Sidebar({ route, data }: { route: Route; data: CheckResponse | null }) {
-  const cases = data?.cases ?? [];
-  const calls = cases.reduce((n, c) => n + c.events.length, 0);
-  const closed = cases.reduce((n, c) => n + c.events.filter((e) => isClosedModel(e.model)).length, 0);
-  const openPct = calls ? Math.round(((calls - closed) / calls) * 100) : 100;
-  const current = route.page === "case" ? "library" : route.page;
+const SECTION_ICON: Record<SectionId, Icon> = {
+  home: House,
+  cases: FolderOpen,
+  clients: Users,
+  filing: Landmark,
+  firm: BriefcaseBusiness,
+  ai: Sparkles,
+};
 
-  const work: NavItem[] = [
-    { label: "Home", icon: House, href: "#/", page: "home" },
-    { label: "Case library", icon: FolderOpen, href: "#/library", page: "library", count: cases.length },
-    { label: "Screening reports", icon: ClipboardCheck },
-    { label: "Outreach", icon: Send },
-    { label: "Leads", icon: Users },
-    { label: "Petitions", icon: FileText },
-    { label: "Court tracker", icon: Landmark },
-  ];
-  const firm: NavItem[] = [
-    { label: "Inbox", icon: Inbox },
-    { label: "Payments", icon: CreditCard },
-    { label: "AI activity", icon: Sparkles },
-    { label: "Integrations", icon: Plug },
-  ];
-  const item = (n: NavItem) =>
-    n.href ? (
-      <a key={n.label} className="nav-item" href={n.href} aria-current={current === n.page ? "page" : undefined}>
-        <n.icon size={18} strokeWidth={1.9} />
-        <span>{n.label}</span>
-        {n.count !== undefined && <span className="nav-count num">{n.count}</span>}
+const PAGE_ICON: Record<Route["page"], Icon> = {
+  home: House,
+  library: FolderOpen,
+  case: FolderOpen,
+  import: FileUp,
+  reports: ClipboardCheck,
+  outreach: Send,
+  leads: Users,
+  inbox: Inbox,
+  petitions: FileText,
+  court: Landmark,
+  payments: CreditCard,
+  integrations: Plug,
+  ai: Sparkles,
+  portal: Scale,
+};
+
+/** Counts on the section menus; zero counts are left out. */
+export function navCounts(data: CheckResponse): Partial<Record<Route["page"], number>> {
+  const cases = data.cases;
+  const toContact = cases.filter((c) => c.lead.canContact && !c.lead.outreach?.sentAt).length;
+  const leads = cases.filter((c) => ["contacted", "opened", "verified", "said_yes", "paid"].includes(c.lead.stage)).length;
+  const petitions = cases.flatMap((c) => c.lead.petitions);
+  const unread = (data.firm.messages ?? []).filter((m) => m.direction === "in" && !m.read).length;
+  const raw: Partial<Record<Route["page"], number>> = {
+    library: cases.length,
+    outreach: toContact,
+    leads,
+    inbox: unread,
+    petitions: petitions.filter((p) => p.status === "draft" || p.status === "ready").length,
+    court: petitions.filter((p) => p.status === "filed" || p.status === "hearing_set").length,
+  };
+  return Object.fromEntries(Object.entries(raw).filter(([, n]) => (n ?? 0) > 0)) as Partial<Record<Route["page"], number>>;
+}
+
+export function Rail({ route, data }: { route: Route; data: CheckResponse | null }) {
+  const current = sectionOf(route);
+  const page = route.page === "case" ? "library" : route.page;
+  const counts = data ? navCounts(data) : {};
+  const toContact = (data?.cases ?? []).filter((c) => c.lead.canContact && !c.lead.outreach?.sentAt).length;
+  const closeOnEscape = (e: { key: string }) => {
+    if (e.key === "Escape") (document.activeElement as HTMLElement | null)?.blur();
+  };
+
+  const link = (s: Section) => {
+    const first = s.pages[0]!;
+    const Icon = SECTION_ICON[s.id];
+    const badge = s.id === "clients" && toContact > 0 ? toContact : undefined;
+    const a = (
+      <a key={s.id} className="rail-link" href={first.href} aria-current={current === s.id ? "page" : undefined}>
+        <Icon size={20} strokeWidth={1.8} />
+        <span>{s.label}</span>
+        {badge !== undefined && <b className="rail-badge num">{badge}</b>}
       </a>
-    ) : (
-      <span key={n.label} className="nav-item" aria-disabled="true" title="Not built yet">
-        <n.icon size={18} strokeWidth={1.9} />
-        <span>{n.label}</span>
-        <span className="nav-soon">Soon</span>
-      </span>
     );
+    if (s.pages.length <= 1) return a;
+    return (
+      <div key={s.id} className="rail-item" onKeyDown={closeOnEscape}>
+        {a}
+        <div className="flyout" role="menu" aria-label={s.label}>
+          <h4>{s.label}</h4>
+          {s.pages.map((p) => {
+            const PI = PAGE_ICON[p.page];
+            const on = p.page === page;
+            return (
+              <a key={p.page} role="menuitem" href={p.href} className={on ? "hi" : undefined} aria-current={on ? "page" : undefined}>
+                <PI size={17} strokeWidth={1.8} />
+                {p.label}
+                {counts[p.page] !== undefined && <small className="num">{counts[p.page]}</small>}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    );
+  };
 
   return (
-    <aside className="side">
-      <div className="brand">
-        <span className="brand-mark">
-          <Scale size={18} strokeWidth={2.2} />
-        </span>
-        Expunction AI
+    <nav className="rail" aria-label="Main">
+      <div className="logo" aria-hidden="true">
+        <Scale size={26} strokeWidth={2} />
       </div>
-      <div className="firm">
-        <span className="firm-mark">RD</span>
-        <span className="stack">
-          <b>Reyes Defense Law</b>
-          <small>Houston · demo</small>
-        </span>
-        <ChevronsUpDown size={16} color="#625B8C" style={{ marginLeft: "auto" }} />
+      <a className="add" href="#/import" aria-label="Import cases" title="Import cases">
+        <Plus size={20} strokeWidth={2.2} />
+      </a>
+      {SECTIONS.filter((s) => s.id !== "ai").map(link)}
+      <div className="gap" />
+      <div className="sep" aria-hidden="true" />
+      {SECTIONS.filter((s) => s.id === "ai").map(link)}
+      <div className="me" title="Ana Reyes · Reyes Defense Law">
+        AR
       </div>
-      <nav className="nav" aria-label="Main">
-        <p className="nav-head">Work</p>
-        {work.map(item)}
-        <p className="nav-head">Firm</p>
-        {firm.map(item)}
-      </nav>
-      <div className="side-foot">
-        <div className="usage">
-          <div className="usage-top">
-            <span>AI steps so far</span>
-            <b className="num">{calls.toLocaleString()}</b>
-          </div>
-          <div className="usage-bar" aria-hidden="true">
-            <span style={{ width: `${openPct}%` }} />
-            <span style={{ width: `${100 - openPct}%` }} />
-          </div>
-          <div className="usage-legend">
-            <span>
-              <i className="dot" style={{ background: "#10B981" }} />
-              {openPct}% open models
-            </span>
-            <span>
-              <i className="dot" style={{ background: "#7C5CFF" }} />
-              {100 - openPct}% Claude
-            </span>
-          </div>
-          <p>Routed by Fireworks Nexus Auto · the rules use no AI</p>
-        </div>
-        <div className="me">
-          <span className="me-mark">AR</span>
-          <span className="stack">
-            <b>Ana Reyes</b>
-            <small>Attorney · admin</small>
-          </span>
-        </div>
-      </div>
-    </aside>
+    </nav>
+  );
+}
+
+/** The section menu column beside each section's pages. */
+export function SectionMenu() {
+  const { route, data } = useApp();
+  const section = SECTIONS.find((s) => s.id === sectionOf(route));
+  if (!section) return null;
+  const current = route.page === "case" ? "library" : route.page;
+  const counts = data ? navCounts(data) : {};
+  const cases = data?.cases ?? [];
+  const tab = libraryTab(location.hash);
+  return (
+    <nav className="menu" aria-label={`${section.label} pages`}>
+      {section.pages.map((p) => {
+        const Icon = PAGE_ICON[p.page];
+        const on = p.page === current;
+        return (
+          <Fragment key={p.page}>
+            <a href={p.href} className={on ? "on" : undefined} aria-current={on ? "page" : undefined}>
+              <Icon size={18} strokeWidth={1.8} />
+              {p.label}
+              {counts[p.page] !== undefined && <span className="menu-count num">{counts[p.page]}</span>}
+            </a>
+            {p.page === "library" && (
+              <div className="sub">
+                {LIBRARY_TABS.map((t) => {
+                  const n = cases.filter((c) => inLibraryTab(c, t.id)).length;
+                  const tabOn = route.page === "library" && tab === t.id;
+                  return (
+                    <a key={t.id} href={libraryHref(t.id)} className={tabOn ? "on" : undefined} aria-current={tabOn ? "page" : undefined}>
+                      {t.label}
+                      <span className="num">{n}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+          </Fragment>
+        );
+      })}
+    </nav>
+  );
+}
+
+export function Content({ children, className }: { children: ReactNode; className?: string }) {
+  const { route } = useApp();
+  const section = SECTIONS.find((s) => s.id === sectionOf(route));
+  const withMenu = (section?.pages.length ?? 0) > 1;
+  const cls = ["content", withMenu ? "with-menu" : "", className ?? ""].filter(Boolean).join(" ");
+  if (!withMenu) return <div className={cls}>{children}</div>;
+  return (
+    <div className={cls}>
+      <SectionMenu />
+      <div className="content-body">{children}</div>
+    </div>
   );
 }
 
@@ -170,10 +256,10 @@ function Clock() {
   );
 }
 
-export function Top({ title, sub, back, children }: { title: ReactNode; sub?: ReactNode; back?: { href: string; label: string }; children?: ReactNode }) {
+export function Top({ title, sub, back, tabs, children }: { title: ReactNode; sub?: ReactNode; back?: { href: string; label: string }; tabs?: ReactNode; children?: ReactNode }) {
   const { query, setQuery } = useApp();
   return (
-    <header className="top">
+    <header className={tabs ? "top with-tabs" : "top"}>
       <div style={{ minWidth: 0 }}>
         {back && (
           <a className="back" href={back.href}>
@@ -200,6 +286,7 @@ export function Top({ title, sub, back, children }: { title: ReactNode; sub?: Re
         <Clock />
         {children}
       </div>
+      {tabs && <div className="top-tabs">{tabs}</div>}
     </header>
   );
 }

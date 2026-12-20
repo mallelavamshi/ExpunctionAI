@@ -1,20 +1,25 @@
-import type { Confirmation } from "@expunction/judge";
 import type { CheckResponse } from "../server/api.ts";
 
-export type { CaseView, CheckResponse, KeyedFact } from "../server/api.ts";
+export type { CaseView, CheckResponse, Firm, KeyedFact, Lead, Stage } from "../server/api.ts";
+export type { AppAiEvent, CourtStatus, ImportJob, Message, Outreach, Payment, Petition, PetitionIssue } from "../server/store.ts";
+export type { Check } from "../server/checks.ts";
 
-/** The lawyer's answers, by case id and then fact key. Held in the page only: nothing is saved. */
-export type Confirmations = Record<string, Record<string, Confirmation>>;
+/** The lawyer's answers, by case id and then fact key. Saved on the server (data/store.json). */
+export type Confirmations = CheckResponse["cases"][number]["confirmations"] extends infer C ? Record<string, C> : never;
 
-export async function runCheck(asOf: string | null, confirmations: Confirmations): Promise<CheckResponse> {
-  const res = await fetch("/api/check", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...(asOf ? { asOf } : {}), confirmations }),
+/** Call the API; a failed call throws with the server's own message. */
+export async function call<T>(method: "GET" | "POST" | "PUT", url: string, body?: unknown, headers: Record<string, string> = {}): Promise<T> {
+  const res = await fetch(url, {
+    method,
+    headers: { ...(body !== undefined ? { "Content-Type": "application/json" } : {}), ...headers },
+    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
   });
-  if (!res.ok) throw new Error(`The check failed (HTTP ${res.status})`);
-  return (await res.json()) as CheckResponse;
+  const json = (await res.json().catch(() => ({}))) as { error?: string };
+  if (!res.ok) throw new Error(json.error ?? `HTTP ${res.status}`);
+  return json as T;
 }
+
+export const runCheck = (asOf: string | null) => call<CheckResponse>("POST", "/api/check", asOf ? { asOf } : {});
 
 export const fileUrl = (caseId: string, file: string, page?: number) =>
   `/api/files/${encodeURIComponent(caseId)}/${encodeURIComponent(file)}${page ? `#page=${page}` : ""}`;

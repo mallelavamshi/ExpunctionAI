@@ -1,0 +1,216 @@
+import { useEffect, useState } from "react";
+import { CircleCheck, LoaderCircle, Lock, Scale } from "lucide-react";
+import { call } from "../api.ts";
+import { fmtFull } from "../lib.ts";
+
+type Hello = { firstName: string; firm: { name: string; lawyer: string; phone: string }; locked: boolean; canVerify: boolean };
+type Details = {
+  offer: { remedy: "expunction" | "nondisclosure"; status: "eligible" | "waiting"; eligibleOn: string | null; fee: number } | null;
+  explanation?: { text: string; source: "ai" | "template"; model: string | null };
+  saidYesAt?: string | null;
+  paidAt?: string | null;
+};
+
+const money = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+/** The client's private page. It shows nothing about the case until they confirm two details from the file. */
+export function Portal({ token }: { token: string }) {
+  const key = `portal:${token}`;
+  const [hello, setHello] = useState<Hello | null>(null);
+  const [details, setDetails] = useState<Details | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const session = () => sessionStorage.getItem(key) ?? "";
+
+  useEffect(() => {
+    const before = document.title;
+    document.title = "Secure client page";
+    return () => {
+      document.title = before;
+    };
+  }, []);
+
+  useEffect(() => {
+    call<Hello>("GET", `/api/portal/${token}`)
+      .then((h) => {
+        setHello(h);
+        if (session()) return call<Details>("GET", `/api/portal/${token}/details`, undefined, { "x-portal-session": session() }).then(setDetails);
+      })
+      .catch((e: unknown) => {
+        if (!hello) setError(e instanceof Error ? e.message : String(e));
+        sessionStorage.removeItem(key);
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [token]);
+
+  const act = async (path: "yes" | "pay") => {
+    setBusy(true);
+    setError(null);
+    try {
+      setDetails(await call<Details>("POST", `/api/portal/${token}/${path}`, {}, { "x-portal-session": session() }));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const step = !details ? 1 : !details.saidYesAt ? 2 : !details.paidAt ? 3 : 4;
+
+  return (
+    <div className="portal">
+      <div className="portal-brand">
+        <span className="brand-mark">
+          <Scale size={18} strokeWidth={2.2} />
+        </span>
+        {hello?.firm.name ?? "Secure client page"}
+      </div>
+      <div className="portal-card">
+        {!hello && !error && (
+          <p className="muted" style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <LoaderCircle size={16} className="spin" /> Loading…
+          </p>
+        )}
+        {!hello && error && (
+          <>
+            <h1>This link isn't working</h1>
+            <p>{error}</p>
+          </>
+        )}
+        {hello && (
+          <>
+            <div className="steps" aria-hidden="true">
+              {[1, 2, 3, 4].map((n) => (
+                <span key={n} className={n <= step ? "on" : ""} />
+              ))}
+            </div>
+            {step === 1 && <Verify token={token} hello={hello} onDone={(s, d) => (sessionStorage.setItem(key, s), setDetails(d))} />}
+            {details && step > 1 && !details.offer && (
+              <>
+                <h1>Thanks, {hello.firstName}</h1>
+                <p>We're still reviewing your file. {hello.firm.lawyer} will contact you directly.</p>
+              </>
+            )}
+            {details?.offer && step === 2 && (
+              <>
+                <h1>{details.offer.status === "eligible" ? "Good news: you may qualify now" : `You may qualify starting ${fmtFull(details.offer.eligibleOn)}`}</h1>
+                <p style={{ whiteSpace: "pre-wrap" }}>{details.explanation?.text}</p>
+                <div className="fee">
+                  <span>Flat fee, everything included</span>
+                  <b>{money(details.offer.fee)}</b>
+                </div>
+                <div className="actions">
+                  <button className="btn primary" type="button" disabled={busy} onClick={() => act("yes")}>
+                    {busy ? <LoaderCircle size={16} className="spin" /> : <CircleCheck size={16} />} Yes, go ahead
+                  </button>
+                  <a className="btn ghost" href={`tel:${hello.firm.phone.replace(/[^0-9]/g, "")}`}>
+                    Call {hello.firm.phone} first
+                  </a>
+                </div>
+                <p className="muted" style={{ fontSize: 12, marginTop: 14 }}>
+                  {details.explanation?.source === "ai" ? "Written with AI from your attorney's review and checked by our software." : "From your attorney's review."} {hello.firm.lawyer} reviews
+                  everything before anything is filed, and the court makes the final decision.
+                </p>
+              </>
+            )}
+            {details?.offer && step === 3 && (
+              <>
+                <h1>Last step: the fee</h1>
+                <p>
+                  Thanks, {hello.firstName}. Once the fee is paid, {hello.firm.lawyer} prepares your petition and tells you when it's filed.
+                </p>
+                <div className="fee">
+                  <span>Flat fee</span>
+                  <b>{money(details.offer.fee)}</b>
+                </div>
+                <div className="box amber" style={{ marginTop: 0, marginBottom: 14 }}>
+                  <div className="box-title">
+                    <Lock size={15} /> Demo payment
+                  </div>
+                  <p style={{ margin: "4px 0 0", fontSize: 13 }}>This demo never asks for card details and nothing is charged. The button records a demo payment.</p>
+                </div>
+                <button className="btn primary" type="button" disabled={busy} onClick={() => act("pay")}>
+                  {busy ? <LoaderCircle size={16} className="spin" /> : <CircleCheck size={16} />} Pay {money(details.offer.fee)} (demo)
+                </button>
+              </>
+            )}
+            {details?.offer && step === 4 && (
+              <>
+                <h1>You're all set, {hello.firstName}</h1>
+                <p>
+                  {hello.firm.lawyer} will prepare your petition
+                  {details.offer.status === "waiting" && details.offer.eligibleOn ? ` and file it once you qualify on ${fmtFull(details.offer.eligibleOn)}` : ""}. We'll keep you
+                  posted by email. Questions? Call {hello.firm.phone}.
+                </p>
+              </>
+            )}
+            {error && step > 1 && <p className="err">{error}</p>}
+          </>
+        )}
+      </div>
+      <p className="portal-foot">
+        Fictional demo of Expunction AI. No real people, cases or payments.
+        <br />
+        Not interested? Reply STOP to our email and we won't contact you again.
+      </p>
+    </div>
+  );
+}
+
+function Verify({ token, hello, onDone }: { token: string; hello: Hello; onDone: (session: string, d: Details) => void }) {
+  const [lastName, setLastName] = useState("");
+  const [dob, setDob] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [locked, setLocked] = useState(hello.locked);
+
+  if (!hello.canVerify || locked) {
+    return (
+      <>
+        <h1>Hi {hello.firstName}</h1>
+        <p>
+          {locked ? "This page is locked after too many tries." : "We can't confirm who you are online."} Please call {hello.firm.name} at {hello.firm.phone}, and we'll
+          help you directly.
+        </p>
+      </>
+    );
+  }
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await call<Details & { session: string }>("POST", `/api/portal/${token}/verify`, { lastName, dob });
+      const { session, ...d } = r;
+      onDone(session, d);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (/too many/i.test(msg)) setLocked(true);
+      setError(msg);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form onSubmit={submit}>
+      <h1>Hi {hello.firstName}</h1>
+      <p>For your privacy, please confirm two details from our file before we share anything.</p>
+      <div style={{ display: "grid", gap: 12, margin: "16px 0" }}>
+        <label className="field">
+          Last name
+          <input className="input" autoComplete="family-name" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
+        </label>
+        <label className="field">
+          Date of birth
+          <input className="input" type="date" value={dob} onChange={(e) => setDob(e.target.value)} required />
+        </label>
+      </div>
+      {error && <p className="err">{error}</p>}
+      <button className="btn primary" type="submit" disabled={busy || !lastName || !dob}>
+        {busy ? <LoaderCircle size={16} className="spin" /> : <Lock size={16} />} {busy ? "Checking, and preparing your summary…" : "Confirm it's me"}
+      </button>
+    </form>
+  );
+}

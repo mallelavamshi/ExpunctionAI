@@ -74,6 +74,11 @@ describe("valueSupported", () => {
     expect(valueSupported("disposition", "not_filed", "this office has declined to file charges")).toBe(true);
     expect(valueSupported("disposition", "not_filed", "DISPOSITION REFUSED BY PROSECUTOR")).toBe(true);
   });
+  it("reads 'no complaint will be filed' in a decline letter as not filed", () => {
+    expect(valueSupported("disposition", "not_filed", "No complaint will be filed in municipal court based on this arrest.")).toBe(true);
+    expect(valueSupported("disposition", "not_filed", "No charges will be filed.")).toBe(true);
+    expect(valueSupported("disposition", "not_filed", "A complaint was filed on March 3, 2026.")).toBe(false);
+  });
   it("matches names in either order", () => {
     expect(valueSupported("person_name", "Malik Okafor", "NAME OKAFOR, MALIK")).toBe(true);
     expect(valueSupported("person_name", "Malik Okafor", "NAME OKAFOR, MARCUS")).toBe(false);
@@ -101,5 +106,12 @@ describe("verifyFact", () => {
   it("sends facts from scans to the lawyer", () => {
     const r = verifyFact({ field: "date_of_birth", value: "1994-06-09", quote: "DOB 06/09/1994" }, scanPage);
     expect(r.verification).toBe("needs_confirmation");
+  });
+  it("flags a fact from a scan whose own quote does not back the value", () => {
+    // Brennan's refusal notice: the model's quote says the charges were refused, but it answered no_billed.
+    const quote = "this office has REFUSED charges against Skyler Brennan for the offense referred above";
+    const r = verifyFact({ field: "disposition", value: "no_billed", quote }, scanPage);
+    expect(r.verification).toBe("value_mismatch");
+    expect(verifyFact({ field: "disposition", value: "not_filed", quote }, scanPage).verification).toBe("needs_confirmation");
   });
 });

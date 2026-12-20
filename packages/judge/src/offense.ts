@@ -60,14 +60,19 @@ const EXPAND: Record<string, string> = {
   dwi: "driving while intoxicated",
   bwi: "boating while intoxicated",
   pcs: "possession controlled substance",
+  cs: "controlled substance",
+  pg: "penalty group",
   ucw: "unlawful carrying weapon",
   uuv: "unauthorized use vehicle",
   mj: "marijuana",
+  g: "gram",
+  gm: "gram",
 };
 
 function words(s: string): string[] {
   return s
     .toLowerCase()
+    .replace(/(\d)([a-z])/g, "$1 $2") // "1G" -> "1 g"
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .split(" ")

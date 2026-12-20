@@ -5,7 +5,8 @@
       "name": "web",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "@expunction/web", "dev"],
-      "port": 5180
+      "port": 5180,
+      "autoPort": true
     }
   ]
 }

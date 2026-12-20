@@ -1,4 +1,4 @@
-import { Check, ChevronRight, CircleCheck, Clock, ExternalLink, FileText, Info, ListChecks, Scale, ScanText, TriangleAlert, Undo2, X } from "lucide-react";
+import { Check, ChevronRight, CircleCheck, ClipboardList, Clock, ExternalLink, FileText, Info, ListChecks, Scale, ScanText, TriangleAlert, Undo2, X } from "lucide-react";
 import type { FactRef, Finding } from "@expunction/judge";
 import { fileUrl, type CaseView, type KeyedFact } from "../api.ts";
 import {
@@ -21,14 +21,14 @@ import {
   whenText,
   type Tone,
 } from "../lib.ts";
-import { ModelChip, Pill, Top, useApp } from "../ui.tsx";
+import { Content, ModelChip, Pill, Top, useApp } from "../ui.tsx";
 
 const HERO: Record<Tone, { bg: string; fg: string }> = {
   green: { bg: "#E3F8EF", fg: "#047857" },
-  violet: { bg: "#F0EDFF", fg: "#4A31C8" },
+  violet: { bg: "#E3F6F2", fg: "#0B9F8A" },
   blue: { bg: "#E2F3FE", fg: "#0369A1" },
   amber: { bg: "#FFF3DC", fg: "#B45309" },
-  pink: { bg: "#FDE8F3", fg: "#BE185D" },
+  pink: { bg: "#FDE9E5", fg: "#D4351C" },
   grey: { bg: "#F0F1F6", fg: "#4A5068" },
 };
 
@@ -39,9 +39,9 @@ export function CasePage({ caseId }: { caseId: string }) {
     return (
       <>
         <Top title="Case not found" back={{ href: "#/library", label: "Case library" }} />
-        <div className="content">
+        <Content>
           <div className="card empty">There is no reader output for “{caseId}”.</div>
-        </div>
+        </Content>
       </>
     );
   }
@@ -58,11 +58,20 @@ export function CasePage({ caseId }: { caseId: string }) {
         title={nameOf(c)}
         sub={`Born ${fmtDay(j.person.dateOfBirth)} · ${plural(j.arrests.length, "arrest")} · ${plural(charges.length, "charge")} · ${plural(c.files.length, "document")}`}
       >
-        <button className="btn" type="button" disabled title="Not built yet">
-          <FileText size={16} /> Draft petition
-        </button>
+        <a className="btn" href={`#/reports/${c.caseId}`}>
+          <ClipboardList size={16} /> Screening report
+        </a>
+        {c.lead.petitions[0] ? (
+          <a className="btn primary" href={`#/petitions/${c.lead.petitions[0].id}`}>
+            <FileText size={16} /> Open petition
+          </a>
+        ) : best?.finding.status === "eligible" ? (
+          <a className="btn primary" href="#/petitions">
+            <FileText size={16} /> Draft petition
+          </a>
+        ) : null}
       </Top>
-      <div className="content">
+      <Content>
         <section className="card hero">
           <span className="hero-icon" style={{ background: tone.bg }}>
             {best?.finding.status === "eligible" ? (
@@ -140,7 +149,7 @@ export function CasePage({ caseId }: { caseId: string }) {
             <p className="notice">
               <Info size={16} style={{ flex: "0 0 16px", marginTop: 1 }} />
               <span>
-                {data.notice} Your confirmations stay in this browser tab until you reload; saving them needs storage, which isn't built yet.
+                {data.notice} Your confirmations are saved with the firm's records and apply every time the case is checked.
               </span>
             </p>
           </div>
@@ -150,7 +159,7 @@ export function CasePage({ caseId }: { caseId: string }) {
             <HowRead c={c} />
           </div>
         </div>
-      </div>
+      </Content>
     </>
   );
 }

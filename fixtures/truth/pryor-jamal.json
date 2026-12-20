@@ -1,0 +1,114 @@
+{
+  "caseId": "pryor-jamal",
+  "note": "Phone photo of a judgment of acquittal: tilted, sheared, shadowed, JPEG, a FILED stamp dated the day after the judgment, handwriting and a signature scrawl. Plus a 2-page DPS printout full of codes whose disposition is on page 2.",
+  "expected": "Expunction eligible since 2019-04-22: acquitted (art. 55A.002).",
+  "documents": [
+    {
+      "file": "acquittal-photo.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "acquittal_judgment"
+    },
+    {
+      "file": "dps-history.pdf",
+      "pages": [
+        1,
+        2
+      ],
+      "docType": "dps_criminal_history"
+    }
+  ],
+  "facts": [
+    {
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "field": "person_name",
+      "value": "Jamal Pryor"
+    },
+    {
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "field": "cause_number",
+      "value": "18-DCR-0457"
+    },
+    {
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "field": "court",
+      "value": "400th District Court"
+    },
+    {
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "field": "county",
+      "value": "Fort Bend"
+    },
+    {
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "field": "offense",
+      "value": "Burglary of a Habitation"
+    },
+    {
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "field": "disposition",
+      "value": "acquitted"
+    },
+    {
+      "file": "acquittal-photo.pdf",
+      "docType": "acquittal_judgment",
+      "field": "disposition_date",
+      "value": "2019-04-22"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "person_name",
+      "value": "Jamal Pryor"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "date_of_birth",
+      "value": "1996-11-30"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arrest_date",
+      "value": "2018-06-09"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "arresting_agency",
+      "value": "Sugar Land Police Dept"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense",
+      "value": "Burglary of Habitation"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "offense_level",
+      "value": "felony_2"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "disposition",
+      "value": "acquitted"
+    },
+    {
+      "file": "dps-history.pdf",
+      "docType": "dps_criminal_history",
+      "field": "disposition_date",
+      "value": "2019-04-22"
+    }
+  ]
+}

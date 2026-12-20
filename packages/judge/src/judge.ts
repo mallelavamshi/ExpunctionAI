@@ -47,11 +47,11 @@ export function prepare(facts: readonly Fact[], confirmations: Record<string, Co
 const RANK: Record<Status, number> = { eligible: 0, waiting: 1, confirm_facts: 2, needs_review: 3, missing_facts: 4, not_eligible: 5 };
 
 /** Judge every arrest and charge in a case as of one day. Pure: same input, same answer, no AI. */
-export function judgeCase(result: Pick<CaseResult, "caseId" | "facts">, opts: JudgeOptions = {}): CaseJudgment {
+export function judgeCase(result: Pick<CaseResult, "caseId" | "facts"> & Partial<Pick<CaseResult, "segments">>, opts: JudgeOptions = {}): CaseJudgment {
   const asOf = opts.asOf ?? today();
   if (!isDay(asOf)) throw new Error(`asOf must be a date like 2026-12-18, got "${asOf}"`);
   const { facts, ignored } = prepare(result.facts, opts.confirmations);
-  const joined = join(facts);
+  const joined = join(facts, result.segments);
 
   const value = (c: ChargeRec, field: string) => pick(c.facts, field)?.value ?? null;
   const arrests: ArrestSummary[] = joined.arrests.map((a) => ({

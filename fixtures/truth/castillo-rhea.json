@@ -1,0 +1,187 @@
+{
+  "caseId": "castillo-rhea",
+  "note": "A docket with ten entries of resets and distractor dates and a level written as a code (MB); a 2-page deferred order whose page 2 repeats the cause number but says Page 2 of 2; a low-contrast discharge scan with a VOID IF ALTERED watermark, a smudge and handwriting.",
+  "expected": "Nondisclosure eligible since 2021-04-14 (Gov't Code § 411.072): nonviolent misdemeanor on deferred adjudication, discharged after more than 180 days, and no order was issued at discharge. Expunction not eligible.",
+  "documents": [
+    {
+      "file": "docket.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "docket_sheet"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "pages": [
+        1,
+        2
+      ],
+      "docType": "deferred_adjudication_order"
+    },
+    {
+      "file": "discharge-scan.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "discharge_order"
+    }
+  ],
+  "facts": [
+    {
+      "file": "docket.pdf",
+      "docType": "docket_sheet",
+      "field": "person_name",
+      "value": "Rhea Castillo"
+    },
+    {
+      "file": "docket.pdf",
+      "docType": "docket_sheet",
+      "field": "cause_number",
+      "value": "20-04417"
+    },
+    {
+      "file": "docket.pdf",
+      "docType": "docket_sheet",
+      "field": "court",
+      "value": "County Court at Law No. 2"
+    },
+    {
+      "file": "docket.pdf",
+      "docType": "docket_sheet",
+      "field": "county",
+      "value": "Brazoria"
+    },
+    {
+      "file": "docket.pdf",
+      "docType": "docket_sheet",
+      "field": "offense",
+      "value": "Theft Prop >=$100<$750"
+    },
+    {
+      "file": "docket.pdf",
+      "docType": "docket_sheet",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "person_name",
+      "value": "Rhea Castillo"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "cause_number",
+      "value": "20-04417"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "court",
+      "value": "County Court at Law No. 2"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "county",
+      "value": "Brazoria"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense",
+      "value": "Theft of Property >=$100<$750"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "statute",
+      "value": "Penal Code § 31.03(e)(2)(A)"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "offense_date",
+      "value": "2020-01-30"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "plea",
+      "value": "Guilty"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "plea_date",
+      "value": "2020-07-14"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "supervision_period",
+      "value": "9 months"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "disposition",
+      "value": "deferred_adjudication"
+    },
+    {
+      "file": "deferred-order.pdf",
+      "docType": "deferred_adjudication_order",
+      "field": "disposition_date",
+      "value": "2020-07-14"
+    },
+    {
+      "file": "discharge-scan.pdf",
+      "docType": "discharge_order",
+      "field": "person_name",
+      "value": "Rhea Castillo"
+    },
+    {
+      "file": "discharge-scan.pdf",
+      "docType": "discharge_order",
+      "field": "cause_number",
+      "value": "20-04417"
+    },
+    {
+      "file": "discharge-scan.pdf",
+      "docType": "discharge_order",
+      "field": "court",
+      "value": "County Court at Law No. 2"
+    },
+    {
+      "file": "discharge-scan.pdf",
+      "docType": "discharge_order",
+      "field": "county",
+      "value": "Brazoria"
+    },
+    {
+      "file": "discharge-scan.pdf",
+      "docType": "discharge_order",
+      "field": "offense",
+      "value": "Theft of Property >=$100<$750"
+    },
+    {
+      "file": "discharge-scan.pdf",
+      "docType": "discharge_order",
+      "field": "disposition",
+      "value": "discharged"
+    },
+    {
+      "file": "discharge-scan.pdf",
+      "docType": "discharge_order",
+      "field": "disposition_date",
+      "value": "2021-04-14"
+    }
+  ]
+}

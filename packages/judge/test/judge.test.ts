@@ -43,6 +43,67 @@ describe("joining documents into arrests and charges", () => {
   });
 });
 
+describe("a DPS history with two arrests and a court paper for one of them", () => {
+  // The facts Nexus Auto returned for fixtures/inbox/ortega-luis.
+  const dps = doc(
+    "dps-criminal-history.pdf",
+    "dps_criminal_history",
+    [
+      ["person_name", "Luis Ortega"],
+      ["date_of_birth", "1992-10-11"],
+      ["arrest_date", "2019-10-05"],
+      ["arresting_agency", "GALVESTON POLICE DEPT"],
+      ["offense", "DRIVING WHILE INTOXICATED"],
+      ["offense_level", "class_b"],
+      ["disposition", "deferred_adjudication"],
+      ["disposition_date", "2020-01-10"],
+      ["arrest_date", "2023-08-19", 2],
+      ["arresting_agency", "TEXAS CITY POLICE DEPT", 2],
+      ["offense", "POSS CS PG 1 < 1G", 2],
+      ["offense_level", "state_jail", 2],
+      ["disposition", "dismissed", 2],
+      ["disposition_date", "2024-03-01", 2],
+    ],
+    "needs_confirmation",
+  );
+  const order: [string, string][] = [
+    ["person_name", "Luis Ortega"],
+    ["cause_number", "23-CR-2210"],
+    ["court", "56TH DISTRICT COURT"],
+    ["county", "Galveston"],
+    ["offense", "Possession of a Controlled Substance, Penalty Group 1, less than 1 gram"],
+    ["disposition", "dismissed"],
+    ["disposition_date", "2024-03-01"],
+    ["dismissal_reason", "insufficient evidence; the laboratory was unable to confirm the substance"],
+  ];
+  const possession = (j: CaseJudgment) => j.arrests.find((a) => a.arrestDate === "2023-08-19")?.charges ?? [];
+
+  it("joins the dismissal order to the DPS line even when the DPS abbreviates the offense", () => {
+    const j = judgeCase({ caseId: "ortega-luis", facts: [...dps, ...doc("possession-dismissal.pdf", "dismissal_order", order)] }, { asOf: TODAY });
+    expect(j.arrests).toHaveLength(2);
+    expect(possession(j)).toHaveLength(1);
+    expect(possession(j)[0]!.files.sort()).toEqual(["dps-criminal-history.pdf", "possession-dismissal.pdf"]);
+  });
+
+  it("counts limitations from the offense date and leaves out only the time the indictment was pending", () => {
+    const facts = [
+      ...dps,
+      ...doc("possession-dismissal.pdf", "dismissal_order", [
+        ...order,
+        ["offense_level", "state_jail"],
+        ["offense_date", "2023-08-19"],
+        ["filing_date", "2023-09-12"],
+      ]),
+    ];
+    const j = judgeCase({ caseId: "ortega-luis", facts }, { asOf: TODAY });
+    expect(possession(j)).toHaveLength(1);
+    const f = possession(j)[0]!.findings.find((x) => x.remedy === "expunction")!;
+    expect(f.rule.id).toBe("55A.054");
+    // 3 years from 2023-08-19, plus the 171 days from filing (2023-09-12) to dismissal (2024-03-01), plus one day.
+    expect(f.eligibleOn).toBe("2027-02-07");
+  });
+});
+
 describe("the sample cases", () => {
   it("Okafor: dismissed misdemeanor, eligible once limitations ran", () => {
     const j = judgeCase(okafor, { asOf: TODAY });
@@ -230,5 +291,48 @@ describe("other rules", () => {
     const f = finding(judgeCase(caseOf(raman.facts.filter((x) => x.docType === "booking_sheet")), { asOf: TODAY }), /TRESPASS/, "expunction");
     expect(f.status).toBe("missing_facts");
     expect(f.missing[0]).toMatch(/how the charge ended/);
+  });
+});
+
+describe("two orders of one type in one PDF", () => {
+  const order = (page: number, cause: string, offense: string) =>
+    doc("dismissals.pdf", "dismissal_order", [
+      ["person_name", "Dana Whitfield"],
+      ["cause_number", cause],
+      ["court", "County Criminal Court at Law No. 2"],
+      ["county", "Harris"],
+      ["offense", offense],
+      ["disposition", "dismissed"],
+      ["disposition_date", "2021-06-02"],
+      ["dismissal_reason", "in the interest of justice"],
+    ]).map((f) => ({ ...f, page }));
+  const booking = doc("booking.pdf", "booking_sheet", [
+    ["person_name", "Dana Whitfield"],
+    ["arrest_date", "2020-11-14"],
+    ["arresting_agency", "BAYTOWN POLICE DEPT"],
+    ["offense", "THEFT PROP >=$100<$750"],
+    ["offense_level", "class_b"],
+    ["offense", "CRIMINAL TRESPASS", 2],
+    ["offense_level", "class_b", 2],
+  ]);
+  const whitfield = {
+    caseId: "whitfield-dana",
+    facts: [...order(1, "2377120", "Theft of Property >=$100<$750"), ...order(2, "2377121", "Criminal Trespass"), ...booking],
+    segments: [
+      { file: "dismissals.pdf", docType: "dismissal_order" as const, pages: [1], confidence: 1, model: "test" },
+      { file: "dismissals.pdf", docType: "dismissal_order" as const, pages: [2], confidence: 1, model: "test" },
+      { file: "booking.pdf", docType: "booking_sheet" as const, pages: [1], confidence: 1, model: "test" },
+    ],
+  };
+
+  it("keeps each order with its own charge when the reader says where each document starts", () => {
+    const j = judgeCase(whitfield, { asOf: TODAY });
+    expect(j.arrests).toHaveLength(1);
+    expect(charges(j).map((c) => [c.causeNumber, c.ended]).sort()).toEqual([
+      ["2377120", "dismissed"],
+      ["2377121", "dismissed"],
+    ]);
+    expect(finding(j, /Trespass/i, "expunction").status).toBe("eligible");
+    expect(finding(j, /Theft/i, "expunction").status).toBe("eligible");
   });
 });

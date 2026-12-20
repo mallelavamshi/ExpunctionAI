@@ -1,0 +1,180 @@
+{
+  "caseId": "whitfield-dana",
+  "note": "Two orders of dismissal of the same type back to back in one PDF (two causes, one arrest), and a booking scan whose invisible OCR text layer is garbled (0 for O, 1 for I, l for 1).",
+  "expected": "Expunction eligible for both charges: dismissed in the interest of justice (not a 55A.053 reason), and misdemeanor limitations ran in 2023 (art. 55A.054).",
+  "documents": [
+    {
+      "file": "dismissals.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "dismissal_order"
+    },
+    {
+      "file": "dismissals.pdf",
+      "pages": [
+        2
+      ],
+      "docType": "dismissal_order"
+    },
+    {
+      "file": "booking-ocr.pdf",
+      "pages": [
+        1
+      ],
+      "docType": "booking_sheet"
+    }
+  ],
+  "facts": [
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "person_name",
+      "value": "Dana Whitfield"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "cause_number",
+      "value": "2377120"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 2"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "offense",
+      "value": "Theft of Property >=$100<$750"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition",
+      "value": "dismissed"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition_date",
+      "value": "2021-06-02"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "dismissal_reason",
+      "value": "in the interest of justice"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "person_name",
+      "value": "Dana Whitfield"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "cause_number",
+      "value": "2377121"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "court",
+      "value": "County Criminal Court at Law No. 2"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "county",
+      "value": "Harris"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "offense",
+      "value": "Criminal Trespass"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition",
+      "value": "dismissed"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "disposition_date",
+      "value": "2021-06-02"
+    },
+    {
+      "file": "dismissals.pdf",
+      "docType": "dismissal_order",
+      "field": "dismissal_reason",
+      "value": "in the interest of justice"
+    },
+    {
+      "file": "booking-ocr.pdf",
+      "docType": "booking_sheet",
+      "field": "person_name",
+      "value": "Dana Whitfield"
+    },
+    {
+      "file": "booking-ocr.pdf",
+      "docType": "booking_sheet",
+      "field": "date_of_birth",
+      "value": "1988-08-21"
+    },
+    {
+      "file": "booking-ocr.pdf",
+      "docType": "booking_sheet",
+      "field": "arrest_date",
+      "value": "2020-11-14"
+    },
+    {
+      "file": "booking-ocr.pdf",
+      "docType": "booking_sheet",
+      "field": "arresting_agency",
+      "value": "Baytown Police Dept"
+    },
+    {
+      "file": "booking-ocr.pdf",
+      "docType": "booking_sheet",
+      "field": "booking_number",
+      "value": "TEST-20-1114-507"
+    },
+    {
+      "file": "booking-ocr.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Theft Prop >=$100<$750"
+    },
+    {
+      "file": "booking-ocr.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_b"
+    },
+    {
+      "file": "booking-ocr.pdf",
+      "docType": "booking_sheet",
+      "field": "offense",
+      "value": "Criminal Trespass"
+    },
+    {
+      "file": "booking-ocr.pdf",
+      "docType": "booking_sheet",
+      "field": "offense_level",
+      "value": "class_b"
+    }
+  ]
+}

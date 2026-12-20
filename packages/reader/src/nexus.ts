@@ -17,7 +17,7 @@ export type Message = { role: "system" | "user" | "assistant"; content: string |
 
 type ChatResponse = {
   model: string;
-  choices: { message: { content?: string | null; tool_calls?: { function: { name: string; arguments: string } }[] } }[];
+  choices: { finish_reason?: string; message: { content?: string | null; tool_calls?: { function: { name: string; arguments: string } }[] } }[];
   usage?: { prompt_tokens?: number; completion_tokens?: number };
 };
 
@@ -66,6 +66,8 @@ export async function record<S extends z.ZodType>(opts: {
   messages: Message[];
   maxTokens?: number;
   mayUseClaude?: boolean;
+  /** Sent as reasoning_effort. "none" stops a routed reasoning model from thinking past the token limit. */
+  reasoningEffort?: "none" | "low" | "medium" | "high";
 }): Promise<{ data: z.infer<S>; event: AiEvent }> {
   const { $schema: _drop, ...parameters } = z.toJSONSchema(opts.schema) as Record<string, unknown>;
   const headers: Record<string, string> = {};
@@ -84,6 +86,7 @@ export async function record<S extends z.ZodType>(opts: {
         temperature: 0,
         tools: [{ type: "function", function: { name: opts.tool, description: opts.description, parameters } }],
         tool_choice: { type: "function", function: { name: opts.tool } },
+        ...(opts.reasoningEffort ? { reasoning_effort: opts.reasoningEffort } : {}),
       },
       headers,
     );
@@ -99,7 +102,8 @@ export async function record<S extends z.ZodType>(opts: {
     try {
       raw = call ? JSON.parse(call.function.arguments) : JSON.parse(msg?.content ?? "");
     } catch {
-      lastError = call ? "arguments were not valid JSON" : `no ${opts.tool} call in the reply`;
+      const cut = res.choices[0]?.finish_reason === "length";
+      lastError = call ? "arguments were not valid JSON" : cut ? `reply hit the ${opts.maxTokens ?? 1500}-token limit before calling ${opts.tool}` : `no ${opts.tool} call in the reply`;
       messages.push({ role: "user", content: `That reply was not usable (${lastError}). Call ${opts.tool} again with valid arguments.` });
       continue;
     }
@@ -111,5 +115,16 @@ export async function record<S extends z.ZodType>(opts: {
     lastError = z.prettifyError(parsed.error).slice(0, 600);
     messages.push({ role: "user", content: `Your ${opts.tool} arguments did not match the schema:\n${lastError}\nCall ${opts.tool} again with corrected arguments.` });
   }
-  throw new Error(`${opts.step} ${opts.target}: ${lastError}`);
+  event.ms = Math.round(event.ms);
+  throw new RecordError(`${opts.step} ${opts.target}: ${lastError}`, event);
+}
+
+/** A record() call that gave no usable answer. Carries the event so the tokens it spent can still be logged. */
+export class RecordError extends Error {
+  constructor(
+    message: string,
+    readonly event: AiEvent,
+  ) {
+    super(message);
+  }
 }
