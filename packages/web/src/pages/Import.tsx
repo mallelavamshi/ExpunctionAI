@@ -13,7 +13,7 @@ const mb = (bytes: number) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
  * A new client's papers from the lawyer's computer or phone: PDFs, photos and scans. The browser
  * prepares every page (src/upload/prepare.ts), the Worker keeps them and reads them.
  */
-function UploadPapers({ blocked, note }: { blocked: string | null; note: string }) {
+function UploadPapers({ blocked, note }: { blocked: string | null; note: string | null }) {
   const { data, recheck, paused } = useApp();
   const [name, setName] = useState("");
   const [chosen, setChosen] = useState<(Chosen & { key: number })[]>([]);
@@ -82,9 +82,11 @@ function UploadPapers({ blocked, note }: { blocked: string | null; note: string 
         </div>
         {paused && <PausedReason />}
       </div>
-      <p className="row-sub" style={{ padding: "0 18px 12px", margin: 0 }}>
-        {note}
-      </p>
+      {note && (
+        <p className="row-sub" style={{ padding: "0 18px 12px", margin: 0 }}>
+          {note}
+        </p>
+      )}
       <div style={{ padding: "0 18px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
         <label className="field" style={{ maxWidth: 360 }}>
           Client's name
@@ -191,15 +193,11 @@ export function Import() {
   const jobs = data.firm.imports;
   const running = jobs.some((j) => j.status === "running");
   const ready = data.firm.readerReady;
-  const importsLeft = data.firm.limits?.importsLeft ?? 0;
-  const IMPORTS_USED = "Today's imports are used. They reset at midnight US Central time.";
   const importNote = !ready
     ? data.firm.hosted
       ? "Reading new files is switched off on this site right now. Everything already read works as usual."
       : "To read new files, add the reading key to packages/web/.dev.vars as .dev.vars.example shows, then restart pnpm dev."
-    : importsLeft > 0
-      ? `${importsLeft} of 3 imports left today`
-      : IMPORTS_USED;
+    : null;
 
   const load = useCallback(() => {
     call<{ folders: Folder[] }>("GET", "/api/imports/folders")
@@ -233,7 +231,7 @@ export function Import() {
     <>
       <Top title="Import" sub="Read a client's papers, then check them like any other case" />
       <Content>
-        <UploadPapers blocked={!ready ? importNote : importsLeft === 0 ? IMPORTS_USED : null} note={importNote} />
+        <UploadPapers blocked={!ready ? importNote : null} note={importNote} />
         <section className="card" data-tour="import">
           <div className="card-head">
             <div>
@@ -245,9 +243,11 @@ export function Import() {
             </div>
             {paused && <PausedReason />}
           </div>
-          <p className="row-sub" style={{ padding: "0 18px 12px", margin: 0 }}>
-            {importNote}
-          </p>
+          {importNote && (
+            <p className="row-sub" style={{ padding: "0 18px 12px", margin: 0 }}>
+              {importNote}
+            </p>
+          )}
           <div className="rows">
             {folders === null && !error && (
               <p className="empty" style={{ display: "flex", gap: 8, alignItems: "center" }}>
@@ -277,9 +277,9 @@ export function Import() {
                   <button
                     className="btn primary small"
                     type="button"
-                    disabled={!ready || importsLeft === 0 || paused}
+                    disabled={!ready || paused}
                     onClick={() => start(f.caseId)}
-                    title={paused ? PAUSED_REASON : !ready ? "Reading new files is switched off" : importsLeft === 0 ? IMPORTS_USED : ""}
+                    title={paused ? PAUSED_REASON : !ready ? "Reading new files is switched off" : ""}
                   >
                     <ScanText size={15} /> Read the file
                   </button>

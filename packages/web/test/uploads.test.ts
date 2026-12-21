@@ -166,7 +166,6 @@ describe("uploading a client's papers", () => {
     expect(c.source).toBe("inbox");
     expect(c.files.map((f) => f.file)).toEqual(["order-of-dismissal.pdf", "photo.jpg"]);
     expect(c.judgment).toBeDefined();
-    expect(mine.firm.limits.importsLeft).toBe(2);
     expect(seen.calls).toBeGreaterThan(0);
   });
 
@@ -246,7 +245,6 @@ describe("uploading a client's papers", () => {
     expect(await errorOf(fake)).toMatch(/order\.pdf isn't a PDF, JPG or PNG/);
 
     expect(t.files.keys()).toEqual([]);
-    expect((await a.check()).firm.limits.importsLeft).toBe(3);
   });
 
   it("without NEXUS_API_KEY answers 409 and stores nothing", async () => {
@@ -259,17 +257,14 @@ describe("uploading a client's papers", () => {
     expect((await a.check()).firm.imports).toEqual([]);
   });
 
-  it("refuses an upload once today's imports are used", async () => {
+  it("never limits how many uploads are read in a day", async () => {
     const t = await setup({ NEXUS_API_KEY: "test-key" });
     stubNexus();
     const a = browser(t);
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 5; i++) {
       expect((await a.upload((await papers()).body())).status).toBe(200);
       await t.settle();
     }
-    const fourth = await a.upload((await papers()).body());
-    expect(fourth.status).toBe(429);
-    expect(await errorOf(fourth)).toContain("midnight US Central");
   });
 });
 

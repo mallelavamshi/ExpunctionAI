@@ -107,7 +107,7 @@ export type Firm = {
   /** True on the public site. */
   hosted: boolean;
   /** What this workspace has left of today's AI budget. */
-  limits: { importsLeft: number; draftsLeft: number };
+  limits: { draftsLeft: number };
   /** "base" only for the sample firm itself (seeding); a visitor's copy is "private". */
   workspace: "base" | "private";
   /** This browser works in its own copy of the sample firm, which it can start over (Firm settings). */

@@ -10,11 +10,11 @@ import { AppContext, type AppState } from "../src/ui.tsx";
 
 const TODAY = "2026-12-17";
 
-type FirmOpts = { readerReady?: boolean; hosted?: boolean; importsLeft?: number; draftsLeft?: number };
-const firm = ({ readerReady = true, hosted = false, importsLeft = 3, draftsLeft = 20 }: FirmOpts = {}) => ({
+type FirmOpts = { readerReady?: boolean; hosted?: boolean; draftsLeft?: number };
+const firm = ({ readerReady = true, hosted = false, draftsLeft = 20 }: FirmOpts = {}) => ({
   readerReady,
   hosted,
-  limits: { importsLeft, draftsLeft },
+  limits: { draftsLeft },
   imports: [],
 });
 
@@ -148,26 +148,15 @@ describe("Import with reading switched on or off", () => {
     expect(html).not.toMatch(/Nexus/);
   });
 
-  it("shows how many imports are left today when configured", () => {
+  it("puts no daily limit on reading files", () => {
     const html = text(
       renderToStaticMarkup(
-        <AppContext.Provider value={state(firm({ importsLeft: 2 }))}>
+        <AppContext.Provider value={state(firm())}>
           <Import />
         </AppContext.Provider>,
       ),
     );
-    expect(html).toContain("2 of 3 imports left today");
-  });
-
-  it("shows the reset message when no imports are left", () => {
-    const html = text(
-      renderToStaticMarkup(
-        <AppContext.Provider value={state(firm({ importsLeft: 0 }))}>
-          <Import />
-        </AppContext.Provider>,
-      ),
-    );
-    expect(html).toContain("Today's imports are used. They reset at midnight US Central time.");
+    expect(html).not.toMatch(/imports left|imports are used|midnight/);
   });
 });
 

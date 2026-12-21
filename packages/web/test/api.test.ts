@@ -94,7 +94,7 @@ describe("workspaces", () => {
     expect(r.firm.hosted).toBe(false);
     expect(r.firm.readerReady).toBe(false);
     expect(r.firm.workspace).toBe("private");
-    expect(r.firm.limits).toEqual({ importsLeft: 3, draftsLeft: 20 });
+    expect(r.firm.limits).toEqual({ draftsLeft: 20 });
   });
 
   it("resets a workspace to the sample firm", async () => {
@@ -181,18 +181,14 @@ describe("AI limits", { timeout: 30_000 }, () => {
     expect(check.firm.readerReady).toBe(true);
   });
 
-  it("refuses a 4th import the same day", async () => {
+  it("never limits how many files a visitor reads in a day", async () => {
     const t = await setup({ NEXUS_API_KEY: "test-key" });
     const seen = stubNexus();
     const a = browser(t);
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 8; i++) {
       expect((await a.req("/api/imports", { json: { caseId: "bell-marcus" } })).status).toBe(200);
       await t.settle();
     }
-    const fourth = await a.req("/api/imports", { json: { caseId: "bell-marcus" } });
-    expect(fourth.status).toBe(429);
-    expect(((await fourth.json()) as { error: string }).error).toContain("midnight US Central");
-    expect((await a.check()).firm.limits.importsLeft).toBe(0);
     expect(seen.badAuth).toBe(0);
   });
 
