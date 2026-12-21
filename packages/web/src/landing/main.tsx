@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter";
+import "@fontsource/space-grotesk/700.css";
 import "@fontsource-variable/source-serif-4";
 import "@fontsource/schibsted-grotesk/600.css";
 import "@fontsource/schibsted-grotesk/700.css";

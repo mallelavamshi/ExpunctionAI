@@ -1,9 +1,22 @@
 import { useEffect, useState } from "react";
-import { CircleCheck, LoaderCircle, Lock, Scale } from "lucide-react";
+import { CircleCheck, FlaskConical, LoaderCircle, Lock, Scale } from "lucide-react";
 import { call } from "../api.ts";
 import { fmtFull } from "../lib.ts";
 
-type Hello = { firstName: string; firm: { name: string; lawyer: string; phone: string }; locked: boolean; canVerify: boolean };
+type Hello = {
+  firstName: string;
+  firm: { name: string; lawyer: string; phone: string };
+  locked: boolean;
+  canVerify: boolean;
+  /** On the hosted sample site only: a fictional client's details, shown so a visitor can try the page. */
+  sample: { lastName: string; dateOfBirth: string } | null;
+};
+
+/** 1998-06-30 → 06/30/1998, the way the date box takes it. */
+const usDate = (iso: string) => {
+  const [y, m, d] = iso.split("-");
+  return `${m}/${d}/${y}`;
+};
 type Details = {
   offer: { remedy: "expunction" | "nondisclosure"; status: "eligible" | "waiting"; eligibleOn: string | null; fee: number; checkout: "in_app" | "stripe" } | null;
   explanation?: { text: string; source: "ai" | "template"; model: string | null };
@@ -226,6 +239,7 @@ function Verify({ token, hello, onDone }: { token: string; hello: Hello; onDone:
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [locked, setLocked] = useState(hello.locked);
+  const sample = hello.sample;
 
   if (!hello.canVerify || locked) {
     return (
@@ -260,13 +274,35 @@ function Verify({ token, hello, onDone }: { token: string; hello: Hello; onDone:
     <form onSubmit={submit}>
       <h1>Hi {hello.firstName}</h1>
       <p>For your privacy, please confirm two details from our file before we share anything.</p>
+      {sample && (
+        <div className="box amber" style={{ marginTop: 12, marginBottom: 0 }}>
+          <div className="box-title">
+            <FlaskConical size={15} /> For testing
+          </div>
+          <p style={{ margin: "4px 0 8px", fontSize: 13 }}>This is a fictional sample client, so the details to type are shown beside each box.</p>
+          <button
+            className="btn"
+            type="button"
+            onClick={() => {
+              setLastName(sample.lastName);
+              setDob(sample.dateOfBirth);
+            }}
+          >
+            Fill in the sample details
+          </button>
+        </div>
+      )}
       <div style={{ display: "grid", gap: 12, margin: "16px 0" }}>
         <label className="field">
-          Last name
+          <span className="field-head">
+            Last name {sample && <small className="sample-hint">For testing: {sample.lastName}</small>}
+          </span>
           <input className="input" autoComplete="family-name" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
         </label>
         <label className="field">
-          Date of birth
+          <span className="field-head">
+            Date of birth {sample && <small className="sample-hint">For testing: {usDate(sample.dateOfBirth)}</small>}
+          </span>
           <input className="input" type="date" value={dob} onChange={(e) => setDob(e.target.value)} required />
         </label>
       </div>

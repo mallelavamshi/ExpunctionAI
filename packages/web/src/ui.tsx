@@ -1,3 +1,4 @@
+import { LogoMark } from "./brand.tsx";
 import { createContext, Fragment, useContext, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   ArrowLeft,
@@ -254,7 +255,7 @@ export function Rail({ route, data }: { route: Route; data: CheckResponse | null
   return (
     <nav className="rail" aria-label="Main">
       <div className="logo" aria-hidden="true">
-        <Scale size={26} strokeWidth={2} />
+        <LogoMark size={28} />
       </div>
       <a className="add" href="#/import" aria-label="Import cases" title="Import cases">
         <Plus size={20} strokeWidth={2.2} />

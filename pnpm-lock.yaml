@@ -72,6 +72,9 @@ importers:
       '@fontsource/schibsted-grotesk':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/space-grotesk':
+        specifier: ^5.3.1
+        version: 5.3.1
       hono:
         specifier: ^5.0.2
         version: 5.0.2
@@ -365,6 +368,9 @@ packages:
 
   '@fontsource/schibsted-grotesk@5.3.1':
     resolution: {integrity: sha512-YrQIiSMt6wiMdAnYQo/rQaYHH/M7iVbM/or4V52pIVX4Ee+0gEUCEQH0ypVcr6mbzeBa9cDVuXFu4N2vJwpfJw==}
+
+  '@fontsource/space-grotesk@5.3.1':
+    resolution: {integrity: sha512-z5zh+8Ik923J2wJy51NxiDVcGEV5PAkYCXKJ4PMle6m6A6p4nIYKdTcN+MWxxRvsQG25/8Cg3FzY7gn0V9Xsnw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1632,6 +1638,8 @@ snapshots:
   '@fontsource/jetbrains-mono@5.3.1': {}
 
   '@fontsource/schibsted-grotesk@5.3.1': {}
+
+  '@fontsource/space-grotesk@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 

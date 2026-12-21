@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { PublicStats } from "../server/api.ts";
@@ -60,6 +61,42 @@ describe("the landing page with live numbers", () => {
   it("does not claim nothing reaches a client without the lawyer", () => {
     expect(html).not.toContain("Nothing reaches a client without you");
     expect(html).toContain("Nothing goes out unchecked");
+  });
+});
+
+describe("the landing page's message", () => {
+  const html = renderToStaticMarkup(<Landing stats={STATS} />);
+  const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+
+  it("names no state or city, on the page or in its title and description", () => {
+    expect(html).not.toMatch(/Texas|Houston|Tex\./);
+    expect(index).not.toMatch(/Texas|Houston/);
+  });
+
+  it("leads with the first move the platform makes for the firm", () => {
+    const h1 = html.match(/<h1>(.*?)<\/h1>/)?.[1] ?? "";
+    expect(h1).toContain("first move");
+    expect(html).toContain("For law firms");
+  });
+
+  it("shows the lawyer and the client, every photo described", () => {
+    const imgs = html.match(/<img [^>]*>/g) ?? [];
+    expect(imgs.length).toBeGreaterThanOrEqual(4);
+    for (const img of imgs) expect(img).toMatch(/alt="[^"]{12,}"/);
+    expect(html).toContain("A defense lawyer at her desk shows a former client a court form");
+    expect(html).toContain("A man in his kitchen reads a letter, smiling with relief");
+  });
+
+  it("tells the pitch: the stalemate, both words for the remedy, outreach in the attorney's name", () => {
+    const text = html.replace(/&#x27;/g, "'");
+    expect(text).toContain("Clients don't know to ask. Attorneys don't want to sell.");
+    expect(text).toMatch(/expunction \(expungement\)/);
+    expect(text).toContain("in your name");
+    expect(text).toContain("Clear records without cold calls.");
+  });
+
+  it("says the photos are illustrations", () => {
+    expect(html).toContain("the photos are illustrations");
   });
 });
 

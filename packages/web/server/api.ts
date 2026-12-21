@@ -33,6 +33,7 @@ import { packetDocuments } from "./forms/forms.ts";
 import { afterOrderLetters, coverLetterTitle, grantedOn, type Letter } from "./forms/letters.ts";
 import { ATTEST_BLANK, ATTESTATION, blanksBlockingReady, findCharge, petitionPacket, withAttestation, withCauseNumber, type PetitionPacket, type PetitionState } from "./petition.ts";
 import { BASE, copyIsCurrent, countPortalTry, createWorkspace, findPortalWorkspace, listCases, loadStore, lockPortal, putCase, resetWorkspace, saveStore, touchWorkspace } from "./repo.ts";
+import { isRefusal, keyRefused, noteRefused, READING_OFF, readerStatus } from "./reader-status.ts";
 import { CONTENT_TYPE, kindOfName } from "./upload-rules.ts";
 import { caseFileDir, caseIdFor, MAX_UPLOAD_BYTES, parseUpload, storeUpload, uploadDir } from "./uploads.ts";
 import {
@@ -222,7 +223,8 @@ async function firm(): Promise<Firm> {
     payments: [...s.payments].reverse(),
     aiEvents: [...s.aiEvents].reverse(),
     imports: s.imports.map(importNow).reverse(),
-    readerReady: !!env.NEXUS_API_KEY,
+    // Off without a key, and off once the reading service has refused the key (server/reader-status.ts).
+    readerReady: !!env.NEXUS_API_KEY && !keyRefused(env.NEXUS_API_KEY),
     hosted: env.HOSTED === "1",
     limits: await leftToday(env.DB, ws, today()),
     workspace: ws === BASE ? "base" : "private",
@@ -349,6 +351,9 @@ app.post("/api/check", async (c) => {
   const judgedInMs = Math.round((performance.now() - started) * 10) / 10;
   return c.json({ asOf, today: today(), notice: NOTICE, judgedInMs, cases, firm: await firm() } satisfies CheckResponse);
 });
+
+/** Whether reading new files works: the key is set and the reading service accepts it. Creates nothing. */
+app.get("/api/public/reader-status", async (c) => c.json(await readerStatus(c.env.NEXUS_API_KEY)));
 
 /** Numbers for the landing page: the sample firm, judged as of today. Creates nothing. */
 app.get("/api/public/stats", async (c) => {
@@ -668,7 +673,11 @@ function inbox(caseId: string, subject: string, body: string) {
   });
 }
 
-/** Before identity is confirmed the portal shows only the first name and the firm. */
+/**
+ * Before identity is confirmed the portal shows only the first name and the firm. On the hosted sample
+ * site it also shows a fictional client's last name and birth date, so a visitor can get past the check;
+ * never for a client whose papers were uploaded, and never on a firm's own site.
+ */
 app.get("/api/portal/:token", async (c) => {
   const found = await portalFor(c.req.param("token"));
   if (!found) return c.json({ error: BAD_PORTAL_LINK }, 404);
@@ -679,7 +688,10 @@ app.get("/api/portal/:token", async (c) => {
     });
     inbox(p.caseId, `${first} opened the private link`, "They have not confirmed their identity yet.");
   }
-  return c.json({ firstName: first, firm: FIRM, locked: !!p.lockedAt, canVerify: !!found.judgment.person.dateOfBirth });
+  const dateOfBirth = found.judgment.person.dateOfBirth;
+  const uploaded = load().imports.some((j) => j.caseId === p.caseId && j.folder === UPLOAD_FOLDER);
+  const sample = ctx().env.HOSTED === "1" && !uploaded && dateOfBirth ? { lastName: found.last, dateOfBirth } : null;
+  return c.json({ firstName: first, firm: FIRM, locked: !!p.lockedAt, canVerify: !!dateOfBirth, sample });
 });
 
 async function details(found: NonNullable<Awaited<ReturnType<typeof portalFor>>>) {
@@ -1317,10 +1329,12 @@ async function runImport(env: Env, ws: string, job: ImportJob, apiKey: string, r
       j.progress.push(`Done: ${result.facts.length} facts read in ${(result.totals.ms / 1000).toFixed(1)} s`);
     });
   } catch (e) {
+    // A refused key switches reading off for everyone, and the visitor gets plain words, not the service's reply.
+    if (isRefusal(e)) noteRefused(apiKey);
     await set((j) => {
       j.status = "failed";
       j.finishedAt = now();
-      j.error = (e instanceof Error ? e.message : String(e)).slice(0, 300);
+      j.error = isRefusal(e) ? READING_OFF : (e instanceof Error ? e.message : String(e)).slice(0, 300);
     });
   }
 }

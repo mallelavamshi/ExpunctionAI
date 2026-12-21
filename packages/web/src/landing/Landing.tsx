@@ -1,6 +1,11 @@
 import type { PublicStats } from "../../server/api.ts";
+import { Logo } from "../brand.tsx";
 import heroRaw from "../../../../seed/hero.json?raw";
 import pageImage from "../../../../seed/pages/bell-marcus/judgment-of-acquittal-p1.png";
+import clientLetter from "./img/client-letter.webp";
+import lawyerFiles from "./img/lawyer-files.webp";
+import meetingNarrow from "./img/meeting-960.webp";
+import meetingWide from "./img/meeting-1920.webp";
 import {
   addDay,
   daysBetween,
@@ -133,16 +138,20 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
   return (
     <>
       <header className="hero">
+        <img
+          className="hero-photo"
+          src={meetingWide}
+          srcSet={`${meetingNarrow} 960w, ${meetingWide} 1920w`}
+          sizes="(max-width: 760px) 100vw, 82vw"
+          width={1920}
+          height={1080}
+          fetchPriority="high"
+          alt="A defense lawyer at her desk shows a former client a court form"
+        />
+        <div className="hero-shade" aria-hidden="true" />
         <div className="bar">
           <a className="brand" href="/">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
-              <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
-              <path d="M7 21h10" />
-              <path d="M12 3v18" />
-              <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
-            </svg>
-            Expunction AI
+            <Logo size={30} />
           </a>
           <nav>
             <a href="#how">How it works</a>
@@ -153,18 +162,18 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
           </nav>
         </div>
 
-        <div className="stage">
+        <div className="stage solo">
           <div>
             <span className="tex">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
               </svg>
-              For Texas criminal-defense firms
+              For law firms
             </span>
-            <h1>Your closed files hold clients who can clear their record today.</h1>
+            <h1>Nobody makes the first move. Expunction AI does.</h1>
             <p className="lede">
-              Expunction AI reads each former client's court papers, quotes the line behind every fact, and applies Texas expunction and
-              nondisclosure law in code. You see who qualifies, from what day, and why. Then it helps you reach them and file.
+              Clients don't know to ask. Attorneys don't want to sell. Expunction AI tracks the day each former client qualifies, reaches out
+              in your name, and has the expunction (expungement) petition ready for your one-click approval.
             </p>
             <div className="ctas">
               <a className="btn btn-go" href="/app/">
@@ -177,44 +186,82 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
             <p className="fine">No sign-up. You get your own copy of a sample firm, with every person and case made up.</p>
           </div>
 
-          <div className="proof" aria-label="A sample court order read by Expunction AI">
-            <figure className="paper page">
-              <div className="sheet">
-                <img src={pageImage} width={hero.image.width} height={hero.image.height} alt="The judgment of acquittal by jury in Marcus Bell's file, on the Texas courts' standard judgment form" />
-                {MARKS.map(({ n, r }, i) => (
-                  <span key={i} className="hl" data-n={String(n)} style={{ left: pct(r[0]), top: pct(r[1]), width: pct(r[2] - r[0]), height: pct(r[3] - r[1]) }} />
-                ))}
-              </div>
-              <figcaption className="foot">Fictional test document. No real person or case.</figcaption>
-            </figure>
-
-            <div className="facts">
-              {FACT_ROWS.map(({ label, fact }) => (
-                <div className="fact" key={label}>
-                  <div className="k">{label}</div>
-                  <div className="v">{factValue(fact)}</div>
-                  {fact.verification === "verified" ? <div className="q">✓ Quote found on page {fact.page}</div> : <div className="q">A lawyer confirms it on page {fact.page}</div>}
-                </div>
-              ))}
-            </div>
-
-            <div className="verdict">
-              <span className="st">● {statusText}</span>
-              <div className="big">
-                {available ? `${remedy}, available since ${fmtDate(RESULT.eligibleOn)}` : RESULT.title}
-              </div>
-              <div className="rule">
-                {RESULT.cite}, {RESULT.title}
-              </div>
-              <div className="how">
-                <span>Read in {hero.seconds} seconds</span>
-                <span>Rule applied as written</span>
-              </div>
-            </div>
-          </div>
         </div>
         <div className="hero-tail" />
       </header>
+
+      <section className="readout" aria-labelledby="read-h">
+        <div className="readout-in">
+          <div>
+            <h2 id="read-h">It reads the court papers for you</h2>
+            <p>
+              Every fact comes with the exact words that show it, checked against the page, and the law is applied in code. This judgment was
+              read in {hero.seconds} seconds.
+            </p>
+          </div>
+            <div className="proof" aria-label="A sample court order read by Expunction AI">
+              <figure className="paper page">
+                <div className="sheet">
+                  <img src={pageImage} width={hero.image.width} height={hero.image.height} alt="The judgment of acquittal by jury in Marcus Bell's file, on the court's standard judgment form" />
+                  {MARKS.map(({ n, r }, i) => (
+                    <span key={i} className="hl" data-n={String(n)} style={{ left: pct(r[0]), top: pct(r[1]), width: pct(r[2] - r[0]), height: pct(r[3] - r[1]) }} />
+                  ))}
+                </div>
+                <figcaption className="foot">Fictional test document. No real person or case.</figcaption>
+              </figure>
+  
+              <div className="facts">
+                {FACT_ROWS.map(({ label, fact }) => (
+                  <div className="fact" key={label}>
+                    <div className="k">{label}</div>
+                    <div className="v">{factValue(fact)}</div>
+                    {fact.verification === "verified" ? <div className="q">✓ Quote found on page {fact.page}</div> : <div className="q">A lawyer confirms it on page {fact.page}</div>}
+                  </div>
+                ))}
+              </div>
+  
+              <div className="verdict">
+                <span className="st">● {statusText}</span>
+                <div className="big">
+                  {available ? `${remedy}, available since ${fmtDate(RESULT.eligibleOn)}` : RESULT.title}
+                </div>
+                <div className="rule">
+                  {shortCite(RESULT.cite)}, {RESULT.title}
+                </div>
+                <div className="how">
+                  <span>Read in {hero.seconds} seconds</span>
+                  <span>Rule applied as written</span>
+                </div>
+              </div>
+            </div>
+        </div>
+      </section>
+
+      <section className="move" aria-labelledby="move-h">
+        <div className="move-in">
+          <h2 id="move-h">Calling a former client feels like selling. So nobody calls.</h2>
+          <p>
+            Expunction AI reaches out for you, only to your own former clients, on the day each one qualifies. When they say yes, you get a
+            one-page summary and a petition waiting for your approval.
+          </p>
+        </div>
+        <div className="pair">
+          <figure>
+            <img src={lawyerFiles} width={1100} height={733} loading="lazy" decoding="async" alt="A lawyer working late pulls a thick folder from a box of old case files" />
+            <figcaption>
+              <strong>For the firm.</strong> New matters from people who already trust you, with no cold selling. Every closed file is read,
+              and each client who qualifies lands in one pipeline, from the first email to the signed order.
+            </figcaption>
+          </figure>
+          <figure>
+            <img src={clientLetter} width={1100} height={733} loading="lazy" decoding="async" alt="A man in his kitchen reads a letter, smiling with relief" />
+            <figcaption>
+              <strong>For the client.</strong> A second chance they didn't know they had: the record that blocks jobs, housing and licenses,
+              taken to court by the attorney they already know.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
       <section className="firm">
         <div>
@@ -222,7 +269,7 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
           {stats ? (
             <>
               <p>
-                The dashboard opens on a sample {stats.firm.city} defense firm with <strong>{stats.clients} former clients</strong> already
+                The dashboard opens on a sample defense firm with <strong>{stats.clients} former clients</strong> already
                 checked. <strong>{stats.eligibleNow} can file today</strong>, {stats.upcoming.length} more qualify in the next 90 days, and the
                 firm is somewhere in the middle of every step: emails out to {stats.contacted} clients, {stats.saidYes} said yes,{" "}
                 {stats.filed} petitions filed, {stats.granted} orders granted.
@@ -235,7 +282,7 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
           ) : (
             <>
               <p>
-                The dashboard opens on a sample Houston defense firm with its former clients already checked. Some can file today, more
+                The dashboard opens on a sample defense firm with its former clients already checked. Some can file today, more
                 qualify soon, and the firm is somewhere in the middle of every step: emails out, clients who said yes, petitions filed,
                 orders granted.
               </p>
@@ -262,7 +309,7 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
           <div className="step">
             <div className="n">2</div>
             <h3>Apply the law</h3>
-            <p>Chapter 55A and Chapter 411 rules run in code, with the article cited and the waiting period counted.</p>
+            <p>Expunction and record-sealing rules run in code, with the statute cited and the waiting period counted.</p>
             <div className="art">
               {RESULT.title}
               <br />
@@ -272,7 +319,7 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
           <div className="step">
             <div className="n">3</div>
             <h3>Reach the client</h3>
-            <p>The firm approves one first email. Each client's copy carries only their first name, checks keep case details out, and nothing goes out until you send it.</p>
+            <p>One email in your name and tone, approved once. Each client's copy carries only their first name, checks keep case details out, and nothing goes out until you send it.</p>
             <div className="art">
               <span className="ok">✓</span> No case details
               <br />
@@ -284,7 +331,7 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
           <div className="step">
             <div className="n">4</div>
             <h3>File and follow through</h3>
-            <p>Once the client has paid, the official forms are filled from verified facts, checked for consistency, and tracked from filing to the judge's order.</p>
+            <p>When the client says yes and pays, the official forms are filled from verified facts and checked. You review and approve; nothing is filed without you. Then it's tracked to the judge's order.</p>
             <div className="art">
               Petitioner was arrested on <span className="blank">[arrest date]</span>
               <br />
@@ -305,7 +352,7 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
             <div>
               <dt>The law decides eligibility</dt>
               <dd>
-                The rules are written as code from the Code of Criminal Procedure and the Government Code. The same facts on the same day
+                The rules are written as code from the statutes themselves. The same facts on the same day
                 always give the same answer.
               </dd>
             </div>
@@ -322,14 +369,15 @@ export function Landing({ stats }: { stats: PublicStats | null }) {
 
       <section className="end">
         <div className="end-in">
-          <h2>See who your firm could help this week.</h2>
+          <h2>Clear records without cold calls.</h2>
           <a className="btn btn-go" href="/app/">
             Open the dashboard
           </a>
         </div>
       </section>
       <footer>
-        <span>Every person, case and document here is fictional. A screening aid: a lawyer reviews every result before anything is filed.</span>
+        <Logo size={22} />
+        <span>Every person, case and document here is fictional, and the photos are illustrations. A screening aid: a lawyer reviews every result before anything is filed.</span>
       </footer>
     </>
   );

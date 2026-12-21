@@ -1,8 +1,13 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+  <img src="docs/logo-light.svg" alt="Expunction AI" height="56">
+</picture>
+
 # Expunction AI
 
-Finds former clients of a Texas criminal-defense firm who can now clear a record, then helps the lawyer reach them and file. Built for the Fireworks Ultra-fast Buildathon (Dec 14–20, 2026). Every AI step runs on Fireworks Nexus Auto.
+Tracks when each former client becomes eligible to clear their record, reaches out in the attorney's name, and has the expunction (expungement) petition ready for one-click attorney approval. Nobody makes the first move: clients don't know to ask, and attorneys don't want to sell. Expunction AI does. Built for the Fireworks Ultra-fast Buildathon (Dec 14–20, 2026). Every AI step runs on Fireworks Nexus Auto.
 
-**Try it:** https://expunction-ai.m-vamshikrishna22.workers.dev. No sign-up. Each visitor gets a private copy of a sample Houston firm, with 45 fictional former clients.
+**Try it:** https://expunction-ai.m-vamshikrishna22.workers.dev. No sign-up. Each visitor gets a private copy of a sample defense firm, with 45 fictional former clients. The rules engine implements Texas law today (Code of Criminal Procedure ch. 55A and Government Code ch. 411).
 
 ![The landing page](docs/screenshots/landing.jpg)
 ![The dashboard](docs/screenshots/dashboard.jpg)
